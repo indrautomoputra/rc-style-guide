@@ -1,10 +1,11 @@
 # Panduan UI untuk AI: gaya "modern minimalis" IM Cell
 
-Paket ini berisi semua yang dibutuhkan AI (Claude, Cursor, Copilot, dan lain-lain) untuk meniru gaya situs elearning-im di project lain. Salin ketiga file `.md` ke project tujuan. AI tidak perlu melihat repo asalnya.
+Paket ini berisi semua yang dibutuhkan AI (Claude, Cursor, Copilot, dan lain-lain) untuk meniru gaya situs elearning-im di project lain. Salin `README.md`, `01-fondasi.md`, dan `02-komponen.md` ke project tujuan. AI tidak perlu melihat repo asalnya.
 
 | File | Isi |
 |---|---|
 | `README.md` | Cara pakai, aturan wajib, langkah kerja, checklist |
+| [`SKILL.md`](SKILL.md) | Pintu masuk kalau folder ini dipasang sebagai skill AI agent |
 | [`01-fondasi.md`](01-fondasi.md) | Warna, font, spasi, radius, bayangan, grid, mode gelap, CSS dasar |
 | [`02-komponen.md`](02-komponen.md) | HTML dan CSS siap salin untuk setiap komponen |
 | [`demo.html`](demo.html) | Semua komponen dalam satu halaman, untuk dilihat di browser. Dibuat otomatis, jangan diedit |
@@ -12,7 +13,7 @@ Paket ini berisi semua yang dibutuhkan AI (Claude, Cursor, Copilot, dan lain-lai
 
 ## Cara pakai
 
-1. Salin ketiga file `.md` ke `docs/ui-style/` di project tujuan.
+1. Salin `README.md`, `01-fondasi.md`, dan `02-komponen.md` ke `docs/ui-style/` di project tujuan.
 2. Tempel salah satu prompt di bawah ke AI.
 3. Supaya AI selalu ingat, tambahkan baris ini ke `CLAUDE.md`, `AGENTS.md`, atau aturan AI project itu:
 
