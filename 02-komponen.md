@@ -47,7 +47,7 @@ Urutan: [Tombol](#1-tombol) · [Header](#2-header) · [Pencarian](#3-pencarian) 
 @media (max-width: 768px) { .actions .btn { flex: 1; } }
 ```
 
-Tombol yang merusak (hapus) memakai `btn-ghost` dengan teks `--color-red`, bukan tombol merah penuh.
+Tombol yang merusak (hapus) memakai `btn-ghost` dengan teks `--color-danger`, bukan tombol merah penuh.
 
 ## 2. Header
 
@@ -126,7 +126,7 @@ Hasil tampil di dalam `.search` sebagai `<div class="search-results">` berisi `<
 .search { position: relative; width: 240px; min-width: 0; flex-shrink: 1; }
 .search input {
   width: 100%; height: 36px; padding: 0 var(--space-3) 0 36px;
-  border: 1px solid var(--color-gray-200); border-radius: var(--radius-full);
+  border: 1px solid var(--color-gray-500); border-radius: var(--radius-full);
   background: var(--color-white) no-repeat 12px center / 15px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
   font-family: inherit; font-size: var(--text-base); color: var(--color-gray-800);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
@@ -142,6 +142,7 @@ Hasil tampil di dalam `.search` sebagai `<div class="search-results">` berisi `<
 .search-empty { padding: var(--space-6); text-align: center; font-size: var(--text-base); color: var(--color-gray-500); }
 @media (max-width: 768px) {
   .search { width: 140px; }
+  .search input { font-size: var(--text-lg); } /* 16px: iPhone tidak memperbesar layar */
   .search-results { position: fixed; top: calc(var(--header-height) + var(--space-1)); left: var(--space-2); right: var(--space-2); width: auto; max-height: 60vh; }
 }
 ```
@@ -188,7 +189,7 @@ Menu aktif punya tiga tanda sekaligus: latar `red-soft`, batang 3px di tepi kiri
 .side-nav .active > a { background: var(--color-red-soft); color: var(--color-navy); font-weight: 600; }
 .side-nav .active > a::before { content: ''; position: absolute; left: calc(var(--space-4) * -1); top: var(--space-2); bottom: var(--space-2); width: 3px; border-radius: 0 3px 3px 0; background: var(--color-red); }
 .side-nav .active .num { background: var(--color-red); color: var(--color-on-accent); }
-.side-nav .done:not(.active) .num { background: var(--color-green); color: var(--color-on-accent); }
+.side-nav .done:not(.active) .num { background: var(--color-green); color: var(--color-on-status); }
 /* 25px = tengah chip nomor (12 + 26/2), supaya garis pohon lurus */
 .side-nav .sub a { margin-left: 25px; padding-left: var(--space-4); min-height: 32px; font-size: var(--text-sm); color: var(--color-gray-500); border-left: 1px solid var(--color-gray-200); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
 .side-nav .sub.active > a { background: transparent; color: var(--color-red); border-left: 2px solid var(--color-red); }
@@ -196,6 +197,7 @@ Menu aktif punya tiga tanda sekaligus: latar `red-soft`, batang 3px di tepi kiri
 @media (max-width: 768px) {
   /* visibility: menu yang tertutup tidak ikut terjangkau tombol Tab */
   .sidebar { transform: translateX(-100%); visibility: hidden; transition: transform var(--transition-normal), visibility var(--transition-normal); }
+  .side-nav a, .side-nav .sub a { min-height: 44px; }
   .sidebar.open { transform: none; visibility: visible; box-shadow: var(--shadow-lg); }
 }
 ```
@@ -373,7 +375,7 @@ Satu section punya nomor, judul, dan isi. Mulai 1200px judul pindah ke kolom kir
 </section>
 <section class="sec" data-kind="summary">
   <div class="sec-head"><span class="sec-num">03</span><h2>Ringkasan</h2></div>
-  <div class="sec-body prose"><ul><li>Cek sumber sebelum menulis.</li><li>Satu angka, satu sumber.</li></ul></div>
+  <div class="sec-body prose"><ul><li>Cek sumber sebelum menulis.</li><li>Satu angka, satu sumber. Lihat <a href="#">daftar sumber</a>.</li></ul></div>
 </section>
 ```
 
@@ -387,8 +389,8 @@ Satu section punya nomor, judul, dan isi. Mulai 1200px judul pindah ke kolom kir
 .sec[data-kind] .sec-body { padding: var(--space-6); border-radius: var(--radius-lg); }
 .sec[data-kind="example"] .sec-body { background: var(--color-white); border: 1px solid var(--color-gray-200); }
 .sec[data-kind="warning"] .sec-body { background: var(--color-callout-critical-bg); }
-.sec[data-kind="warning"] .sec-num, .sec[data-kind="warning"] li::marker { color: var(--color-red); }
-.sec[data-kind="summary"] .sec-body, .sec[data-kind="summary"] .sec-body strong { color: var(--color-white); }
+.sec[data-kind="warning"] .sec-num, .sec[data-kind="warning"] li::marker { color: var(--color-danger); }
+.sec[data-kind="summary"] .sec-body, .sec[data-kind="summary"] .sec-body :is(strong, h3, h4, a, blockquote, pre) { color: var(--color-white); }
 .sec[data-kind="summary"] .sec-body { background: var(--color-navy); }
 .sec[data-kind="summary"] .sec-body li::marker { content: '\2192\00a0\00a0'; color: inherit; }
 .sec[data-kind="aside"] .sec-body { border: 1px dashed var(--color-gray-300); color: var(--color-gray-600); }
@@ -494,12 +496,15 @@ Baris dalam satu kartu. Seluruh baris bisa diklik karena memakai `<label>`.
 ```css
 input[type="checkbox"] {
   -webkit-appearance: none; appearance: none; flex-shrink: 0; width: 18px; height: 18px; cursor: pointer;
-  border: 1.5px solid var(--color-gray-500); border-radius: 5px; background: var(--color-white) center / 12px no-repeat;
+  border: 1.5px solid var(--color-gray-500); border-radius: 5px; background: var(--color-white);
+  display: inline-grid; place-content: center;
   transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 input[type="checkbox"]:checked {
   background-color: var(--color-red); border-color: var(--color-red);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+}
+input[type="checkbox"]:checked::before {
+  content: ''; width: 5px; height: 10px; border: solid var(--color-on-accent); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg);
 }
 input[type="checkbox"]:active { transform: scale(0.9); }
 .checklist { list-style: none; overflow: hidden; background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); }
@@ -535,7 +540,7 @@ Pembungkus yang digulir, bukan halamannya. `tabindex="0"` membuatnya bisa diguli
 .table-wrap tr:last-child td { border-bottom: none; }
 .table-wrap td:first-child { font-weight: 500; color: var(--color-navy); }
 .prio-high, .prio-mid, .prio-low { font-weight: 600; }
-.prio-high { color: var(--color-red); } .prio-mid { color: var(--color-orange); } .prio-low { color: var(--color-green); }
+.prio-high { color: var(--color-danger); } .prio-mid { color: var(--color-orange); } .prio-low { color: var(--color-green); }
 @media (max-width: 768px) { .table-wrap th, .table-wrap td { padding: var(--space-3); } }
 ```
 
@@ -568,14 +573,14 @@ Label selalu di atas isian. Pesan salah ada di bawahnya dan dihubungkan dengan `
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--space-3) var(--space-4); align-items: start; }
 .field { display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-sm); font-weight: 500; color: var(--color-gray-600); }
 .field input, .field select, .field textarea {
-  width: 100%; height: 44px; padding: 0 var(--space-3); border: 1px solid var(--color-gray-300); border-radius: var(--radius-md);
+  width: 100%; height: 44px; padding: 0 var(--space-3); border: 1px solid var(--color-gray-500); border-radius: var(--radius-md);
   background: var(--color-white); font: inherit; font-size: var(--text-lg); font-weight: 400; color: var(--color-gray-800); font-variant-numeric: tabular-nums;
 }
 .field textarea { height: auto; min-height: 96px; padding: var(--space-3); line-height: 1.6; }
 .field ::placeholder { color: var(--color-gray-500); opacity: 1; }
 .field :is(input, select, textarea):focus-visible { outline-offset: 1px; border-radius: var(--radius-md); }
-.field [aria-invalid="true"] { border-color: var(--color-red); background: var(--color-red-soft); }
-.field-error { color: var(--color-red); }
+.field [aria-invalid="true"] { border-color: var(--color-danger); background: var(--color-danger-soft); }
+.field-error { color: var(--color-danger); }
 .form-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
 ```
 
@@ -615,9 +620,9 @@ Untuk kuis, opsi tunggal, atau pilihan paket. Setelah dijawab, semua tombol dino
 .key { flex-shrink: 0; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); background: var(--color-gray-100); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 600; color: var(--color-gray-500); }
 .option-mark { margin-left: auto; font-size: var(--text-sm); font-weight: 600; color: var(--color-navy); white-space: nowrap; }
 .option.is-correct, .option.is-correct:hover { border-color: var(--color-green); background: var(--color-green-soft); color: var(--color-navy); }
-.option.is-correct .key { background: var(--color-green); color: var(--color-on-accent); }
-.option.is-wrong, .option.is-wrong:hover { border-color: var(--color-red); background: var(--color-red-soft); }
-.option.is-wrong .key { background: var(--color-red); color: var(--color-on-accent); }
+.option.is-correct .key { background: var(--color-green); color: var(--color-on-status); }
+.option.is-wrong, .option.is-wrong:hover { border-color: var(--color-danger); background: var(--color-danger-soft); }
+.option.is-wrong .key { background: var(--color-danger); color: var(--color-on-status); }
 ```
 
 ## 18. Pesan dan hasil
@@ -643,8 +648,9 @@ Untuk kuis, opsi tunggal, atau pilihan paket. Setelah dijawab, semua tombol dino
 .card .note { margin-top: var(--space-3); }
 .note strong { font-weight: 600; color: var(--color-navy); }
 .note.note-good { background: var(--color-green-soft); }
-.note.note-bad { background: var(--color-red-soft); }
-.note.note-strong, .note.note-strong strong { background: var(--color-navy); color: var(--color-white); }
+.note.note-bad { background: var(--color-danger-soft); }
+.note.note-strong, .note.note-strong :is(strong, a) { background: var(--color-navy); color: var(--color-white); }
+.note.note-strong a { text-decoration: underline; text-underline-offset: 3px; }
 ```
 
 ## 19. Kemajuan dan angka
@@ -674,12 +680,12 @@ Untuk kuis, opsi tunggal, atau pilihan paket. Setelah dijawab, semua tombol dino
 .kpi { padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-gray-50); border-bottom: 3px solid var(--color-navy); }
 .kpi strong { display: block; font-size: var(--text-2xl); line-height: 1.1; color: var(--color-navy); }
 .kpi span { font-size: var(--text-xs); color: var(--color-gray-500); }
-.kpi.is-bad { border-color: var(--color-red); } .kpi.is-bad strong { color: var(--color-red); }
+.kpi.is-bad { border-color: var(--color-danger); } .kpi.is-bad strong { color: var(--color-danger); }
 .kpi.is-good { border-color: var(--color-green); }
 .bar { display: grid; grid-template-columns: minmax(90px, 32%) 1fr auto; align-items: center; gap: var(--space-3); font-size: var(--text-sm); color: var(--color-gray-600); }
 .bar + .bar { margin-top: var(--space-2); }
 .bar i { height: 12px; border-radius: 6px; background: linear-gradient(var(--color-navy) 0 0) 0 / var(--v) 100% no-repeat var(--color-gray-100); }
-.bar.is-bad i { background-image: linear-gradient(var(--color-red) 0 0); }
+.bar.is-bad i { background-image: linear-gradient(var(--color-danger) 0 0); }
 .bar b { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; color: var(--color-navy); }
 ```
 
@@ -704,7 +710,7 @@ Untuk proses bertahap seperti simulasi, pendaftaran, atau pembayaran. Di ponsel 
 .flow .on { border-color: var(--color-red); box-shadow: 0 0 0 3px var(--color-red-soft); font-weight: 600; color: var(--color-navy); }
 .flow .on .n { background: var(--color-red); color: var(--color-on-accent); }
 .flow .ok { color: var(--color-gray-600); }
-.flow .ok .n { background: var(--color-green); color: var(--color-on-accent); }
+.flow .ok .n { background: var(--color-green); color: var(--color-on-status); }
 @media (max-width: 768px) {
   .flow { display: flex; overflow-x: auto; padding: 3px; scroll-snap-type: x mandatory; }
   .flow li { flex: 0 0 150px; scroll-snap-align: start; }

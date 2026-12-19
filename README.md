@@ -1,16 +1,18 @@
 # Panduan UI untuk AI: gaya "modern minimalis" IM Cell
 
-Paket ini berisi semua yang dibutuhkan AI (Claude, Cursor, Copilot, dan lain-lain) untuk meniru gaya situs elearning-im di project lain. Salin ketiga filenya ke project tujuan. AI tidak perlu melihat repo asalnya.
+Paket ini berisi semua yang dibutuhkan AI (Claude, Cursor, Copilot, dan lain-lain) untuk meniru gaya situs elearning-im di project lain. Salin ketiga file `.md` ke project tujuan. AI tidak perlu melihat repo asalnya.
 
 | File | Isi |
 |---|---|
 | `README.md` | Cara pakai, aturan wajib, langkah kerja, checklist |
 | [`01-fondasi.md`](01-fondasi.md) | Warna, font, spasi, radius, bayangan, grid, mode gelap, CSS dasar |
 | [`02-komponen.md`](02-komponen.md) | HTML dan CSS siap salin untuk setiap komponen |
+| [`demo.html`](demo.html) | Semua komponen dalam satu halaman, untuk dilihat di browser. Dibuat otomatis, jangan diedit |
+| `build-demo.mjs` | Jalankan `node build-demo.mjs` setelah mengubah file `.md` |
 
 ## Cara pakai
 
-1. Salin ketiga file ini ke `docs/ui-style/` di project tujuan.
+1. Salin ketiga file `.md` ke `docs/ui-style/` di project tujuan.
 2. Tempel salah satu prompt di bawah ke AI.
 3. Supaya AI selalu ingat, tambahkan baris ini ke `CLAUDE.md`, `AGENTS.md`, atau aturan AI project itu:
 
@@ -58,7 +60,7 @@ nilai sekarang, nilai yang benar. Periksa mode terang, mode gelap, dan lebar 375
 1. **Pakai token, jangan nilai langsung.** Warna, font, radius, bayangan, dan spasi 4px ke atas diambil dari `01-fondasi.md`. Yang boleh ditulis langsung: garis 1–3px, jarak mikro 1–3px, ukuran tetap komponen yang tertulis di `02-komponen.md`, dan warna merek pihak ketiga.
 2. **Nama token adalah peran, bukan warna.** `--color-white` berarti "permukaan kartu" dan menjadi hampir hitam di mode gelap. `--color-navy` berarti "tinta utama" dan menjadi hampir putih. Jangan membuat aturan mode gelap per komponen kalau tokennya sudah cukup.
 3. **Tombol utama navy, bukan warna aksen.** Aksen hanya untuk penanda.
-4. **Teks di atas aksen atau hijau memakai `--color-on-accent`,** bukan `#FFFFFF`. Di mode gelap teks itu harus gelap.
+4. **Teks di atas aksen memakai `--color-on-accent`, di atas danger atau hijau memakai `--color-on-status`,** bukan `#FFFFFF`. Di mode gelap teks itu harus gelap.
 5. **Teks paling pudar adalah `--color-gray-500`.** `--color-gray-400` dan yang lebih muda hanya untuk garis dan hiasan karena kontrasnya kurang.
 6. **Status tidak boleh hanya dibedakan lewat warna.** Sertakan teks atau simbol (✓, ✗, "Selesai").
 7. **Fokus keyboard harus selalu terlihat.** Jangan menghapus `outline` tanpa gantinya.
@@ -79,7 +81,7 @@ nilai sekarang, nilai yang benar. Periksa mode terang, mode gelap, dan lebar 375
 1. **Kenali project.** Cari stack, file CSS global, token, dan komponen yang sudah ada.
 2. **Pasang fondasi.** Salin blok token dan CSS dasar dari `01-fondasi.md`, muat font, lalu pasang skrip tema di `<head>`.
 3. **Tentukan aksen.** Kalau bukan merah bawaan, ikuti bagian "Mengganti warna aksen".
-4. **Susun layout,** lalu isi dengan komponen dari `02-komponen.md`.
+4. **Susun layout** dari kerangka di `01-fondasi.md` bagian 7, lalu isi dengan komponen dari `02-komponen.md`.
 5. **Komponen yang tidak ada di panduan** dibuat dari pola terdekat (lihat "Membuat komponen baru").
 6. **Periksa** dengan checklist di bawah, di browser, bukan hanya dari kode.
 
@@ -102,6 +104,7 @@ nilai sekarang, nilai yang benar. Periksa mode terang, mode gelap, dan lebar 375
   --color-accent-soft: var(--color-red-soft);
   --color-accent-fg: var(--color-on-accent);
   --color-success: var(--color-green);
+  --color-danger-fg: var(--color-on-status);
 }
 ```
 
@@ -120,7 +123,7 @@ Turunkan dari resep ini, jangan mengarang gaya baru:
 | Baris yang bisa dipilih | tinggi minimal 44px, garis 1px `gray-200`, radius `md`, hover latar `gray-50` |
 | Terpilih | garis `navy`, latar `gray-100` |
 | Aktif/sedang berjalan | garis `red`, ditambah `box-shadow: 0 0 0 3px` `red-soft` |
-| Benar / salah | garis dan latar `green` + `green-soft` / `red` + `red-soft` |
+| Benar / salah | garis dan latar `green` + `green-soft` / `danger` + `danger-soft` |
 | Nonaktif | `opacity` 0.3–0.55, kursor `default` |
 | Label kecil | mono, `text-xs`, 500, `gray-500` |
 | Dialog atau popover | latar `white`, garis `gray-200`, radius `lg`, `shadow-lg` |

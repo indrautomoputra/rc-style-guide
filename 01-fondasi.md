@@ -31,7 +31,11 @@ Salin utuh. Semua komponen bergantung pada nama-nama ini.
   --color-navy: #0B1220;
   --color-white: #FFFFFF;
   --color-bg: #FAFAF9;
-  --color-on-accent: #FFFFFF; /* teks di atas merah/hijau */
+  --color-on-accent: #FFFFFF; /* teks di atas aksen */
+  /* Status: tidak ikut berubah saat aksen diganti */
+  --color-danger: #D52B1E;
+  --color-danger-soft: rgba(213, 43, 30, 0.08);
+  --color-on-status: #FFFFFF; /* teks di atas danger/hijau */
   --color-gray-50: #F5F5F4;
   --color-gray-100: #EFEFED;
   --color-gray-200: #E7E5E4;
@@ -97,7 +101,8 @@ Salin utuh. Semua komponen bergantung pada nama-nama ini.
 html { transition: background var(--transition-slow), color var(--transition-slow); }
 html *, html *::before, html *::after { transition: background-color var(--transition-slow), border-color var(--transition-slow); }
 @media (prefers-reduced-motion: reduce) {
-  html *, html *::before, html *::after { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto !important; }
+  html, html *, html *::before, html *::after { transition: none !important; animation: none !important; }
 }
 
 /* Dark mode - override token values */
@@ -118,6 +123,9 @@ html *, html *::before, html *::after { transition: background-color var(--trans
   --color-gray-700: #D0D0D0;
   --color-gray-800: #E8E8E8;
   --color-on-accent: #0C0C0C;
+  --color-danger: #F25C50;
+  --color-danger-soft: rgba(242, 92, 80, 0.12);
+  --color-on-status: #0C0C0C;
   --color-green: #4ADE80;
   --color-green-soft: rgba(74, 222, 128, 0.12);
   --color-orange: #FBBF24;
@@ -135,15 +143,17 @@ html *, html *::before, html *::after { transition: background-color var(--trans
 | `--color-bg` | Latar halaman, sidebar | Kartu |
 | `--color-white` | Permukaan: kartu, input, tabel | Teks di atas aksen |
 | `--color-navy` | Judul, teks tebal, tombol utama, blok gelap | Garis |
-| `--color-red` | Menu aktif, penekanan, peringatan, salah, garis fokus | Tombol utama, latar luas |
-| `--color-red-soft` | Latar menu aktif, hasil, jawaban salah | Teks |
-| `--color-on-accent` | Teks di atas merah atau hijau | Teks di atas navy (pakai `--color-white`) |
+| `--color-red` | Menu aktif, penekanan, garis fokus | Tombol utama, latar luas |
+| `--color-red-soft` | Latar menu aktif | Teks |
+| `--color-danger`, `--color-danger-soft` | Salah, peringatan, hapus | Penekanan biasa |
+| `--color-on-accent` | Teks di atas aksen | Teks di atas navy (pakai `--color-white`) |
+| `--color-on-status` | Teks di atas danger atau hijau | Teks di atas aksen |
 | `--color-gray-50` | Header tabel, kotak di dalam kartu, hover baris | |
 | `--color-gray-100` | Chip, nomor, hover tombol ikon | |
 | `--color-gray-200` | Garis tepi dan pemisah standar | |
 | `--color-gray-300` | Garis saat hover, garis tombol sekunder | Teks |
-| `--color-gray-400` | Garis input saat fokus, hiasan | Teks |
-| `--color-gray-500` | Teks paling pudar: keterangan, label, placeholder | |
+| `--color-gray-400` | Garis pilihan saat hover, hiasan | Teks |
+| `--color-gray-500` | Teks paling pudar: keterangan, label, placeholder. Garis input dan checkbox (kontras minimal 3:1) | |
 | `--color-gray-600` | Teks sekunder, menu | |
 | `--color-gray-700` | Teks isi | |
 | `--color-gray-800` | Teks input dan kode | |
@@ -160,10 +170,9 @@ Ubah nilainya saja, jangan nama tokennya. Contoh untuk aksen biru:
 |---|---|---|
 | `--color-red` | warna merek, kontras minimal 4.5:1 terhadap `#FAFAF9` | versi lebih terang, minimal 4.5:1 terhadap `#0C0C0C` |
 | `--color-red-soft` | aksen dengan alpha 0.08 | aksen dengan alpha 0.12 |
-| `--color-callout-critical-bg` | tetap merah | tetap merah |
 | `--color-on-accent` | `#FFFFFF` kalau kontrasnya 4.5:1, kalau tidak `#0C0C0C` | sama |
 
-Kalau aksennya bukan merah, tambahkan token `--color-danger` (`#D52B1E` / `#F25C50`) dan `--color-danger-soft`, lalu pakai untuk status salah dan peringatan. Jangan memakai aksen biru untuk menandai jawaban salah. Kalau aksennya hijau, status benar tetap harus punya simbol ✓ supaya tidak tertukar dengan menu aktif.
+Jangan ubah `--color-danger`, `--color-danger-soft`, `--color-on-status`, dan `--color-callout-critical-bg`. Komponen status salah dan peringatan sudah memakainya, jadi tetap merah apa pun aksennya. Kalau aksennya hijau, status benar tetap harus punya simbol ✓ supaya tidak tertukar dengan menu aktif.
 
 ## 3. Tipografi
 
@@ -264,6 +273,40 @@ Ada dua kerangka halaman.
 **A. Halaman depan:** tanpa sidebar, isi di tengah selebar 1120px.
 
 **B. Halaman kerja atau bacaan:** header tetap 64px, sidebar tetap 272px, isi maksimal 1200px.
+
+Susunan `<body>` di bawah ini wajib diikuti. Isi header, sidebar, dan footer ada di [`02-komponen.md`](02-komponen.md). `id="main"` adalah tujuan skip-link, dan footer harus berada tepat setelah `<main>` supaya ikut bergeser dari sidebar.
+
+```html
+<!-- A. Halaman depan -->
+<body>
+  <a href="#main" class="skip-link">Lompat ke konten utama</a>
+  <header class="site-header">...</header>
+  <main id="main" class="main">
+    <section class="hero">...</section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>Topik inti</h2><p>Satu kalimat pengantar.</p></div>
+        <div class="grid" style="--cols:2">...</div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">...</footer>
+</body>
+
+<!-- B. Halaman kerja atau bacaan -->
+<body>
+  <a href="#main" class="skip-link">Lompat ke konten utama</a>
+  <header class="site-header">...</header>
+  <aside id="sidebar" class="sidebar">...</aside>
+  <main id="main" class="main with-sidebar">
+    <nav class="breadcrumb" aria-label="Breadcrumb">...</nav>
+    <header class="page-head">...</header>
+    <section class="sec">...</section>
+    <nav class="pager" aria-label="Halaman sebelum dan sesudah">...</nav>
+  </main>
+  <footer class="site-footer">...</footer>
+</body>
+```
 
 ```css
 /* A */
