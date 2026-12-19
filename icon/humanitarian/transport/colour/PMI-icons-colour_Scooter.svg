@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <g fill="#F5333F"><path d="M90 290c10-40 50-55 100-55h110l15 60-40 60H175a60 60 0 0 0-85-65Z"/></g>
+    <g fill="none" stroke="#011E41" stroke-width="16" stroke-miterlimit="10"><circle cx="115" cy="360" r="48"/><circle cx="385" cy="360" r="48"/><circle cx="115" cy="360" r="8"/><circle cx="385" cy="360" r="8"/><path d="M58 310c10-60 60-80 120-80h100l20 65h45M85 225h205M175 360h110c35 0 55-30 60-65M385 312 335 140h-60M335 140l20-50M345 170l65 70-40 25M60 265H35"/></g>
+</svg>

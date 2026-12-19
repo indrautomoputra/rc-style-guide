@@ -2,6 +2,6 @@
 icon/**
 !icon/**/
 !icon/**/*.svg
-!icon/go-icons/LICENSE
-# Salinan ganda dari icon/White/svg
-icon/White/eps/
+!icon/LICENSE-go-icons
+# Salinan ganda dari icon/humanitarian/<kategori>/white/
+icon/humanitarian/*/white/eps/

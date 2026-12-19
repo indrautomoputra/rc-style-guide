@@ -8,9 +8,10 @@ Paket ini berisi semua yang dibutuhkan AI (Claude, Cursor, Copilot, dan lain-lai
 | [`SKILL.md`](SKILL.md) | Pintu masuk kalau folder ini dipasang sebagai skill AI agent |
 | [`01-fondasi.md`](01-fondasi.md) | Warna, font, spasi, radius, bayangan, grid, mode gelap, CSS dasar |
 | [`02-komponen.md`](02-komponen.md) | HTML dan CSS siap salin untuk setiap komponen |
-| [`icon/`](icon) | Ikon SVG: go-icons untuk antarmuka, ikon IFRC untuk topik kemanusiaan |
+| [`icon/`](icon) | Ikon SVG: `ui/` untuk antarmuka dan DevOps, `humanitarian/` untuk layanan kemanusiaan; keduanya dibagi per kategori |
 | [`demo.html`](demo.html) | Panduan gaya yang bisa dilihat di browser: aturan, token, dan semua komponen beserta kodenya. Dibuat otomatis, jangan diedit |
 | `build-demo.mjs` | Jalankan `node build-demo.mjs` setelah mengubah file `.md` |
+| `build-icons.mjs` | Membuat ikon tambahan DevOps dan layanan PMI di `icon/`. Jalankan `node build-icons.mjs` setelah mengubah gambarnya |
 
 ## Cara pakai
 

@@ -818,14 +818,71 @@ Selalu gelap di kedua tema, dengan garis atas aksen 3px. Warnanya sengaja dituli
 
 ## 24. Ikon
 
-Ambil dari folder [`icon/`](icon), jangan menggambar ikon baru kalau yang cocok sudah ada. Cari lewat nama filenya (bahasa Inggris), misalnya `flood`, `water`, `download`.
+Ambil dari folder [`icon/`](icon), jangan menggambar ikon baru kalau yang cocok sudah ada. Isinya dua folder besar: `ui/` untuk antarmuka dan DevOps, `humanitarian/` untuk layanan kemanusiaan. Pilih kategorinya, atau cari lewat nama filenya (bahasa Inggris), misalnya `flood`, `water`, `download`.
 
-| Folder | Untuk | Cara pakai |
+| Letak file | Untuk | Cara pakai |
 |---|---|---|
-| `icon/go-icons/` | Ikon antarmuka 18–20px: tombol, menu, status. Pilih akhiran `-line`; `-fill` hanya untuk keadaan aktif | Tempel isi SVG langsung, tambahkan `class="icon"`. Di React boleh memakai paket `@ifrc-go/icons` |
-| `icon/Black/svg/` | Ikon topik kemanusiaan 40px ke atas: kartu, bencana, layanan | Kelas `icon-ifrc`; warnanya mengikuti `color` dan mode gelap |
-| `icon/Colour/svg/` | Ilustrasi dua warna, paling banyak satu kelompok per halaman | `<img>` di mode terang, `icon-ifrc` di mode gelap |
-| `icon/White/svg/` | Di luar web, misalnya slide berlatar gelap | Di web pakai `icon-ifrc` |
+| `icon/ui/<kategori>/`, dan SVG yang langsung berada di `icon/humanitarian/<kategori>/` | Ikon kecil 18–20px: tombol, menu, status. Pilih akhiran `-line`; `-fill` hanya untuk keadaan aktif | Tempel isi SVG langsung, tambahkan `class="icon"`. Di React boleh memakai paket `@ifrc-go/icons`, kecuali untuk ikon tambahan dari `build-icons.mjs` |
+| `icon/humanitarian/<kategori>/black/` | Ikon topik kemanusiaan 40px ke atas: kartu, bencana, layanan | Kelas `icon-ifrc`; warnanya mengikuti `color` dan mode gelap |
+| `icon/humanitarian/<kategori>/colour/` | Ilustrasi dua warna, paling banyak satu kelompok per halaman | `<img>` di mode terang, `icon-ifrc` di mode gelap |
+| `icon/humanitarian/<kategori>/white/` | Di luar web, misalnya slide berlatar gelap | Di web pakai `icon-ifrc` |
+
+Di dalam `black/`, `colour/`, dan `white/`, awalan `IFRC-icons-` adalah ikon IFRC dan `PMI-icons-` adalah tambahan untuk layanan PMI. Untuk rilis aplikasi pakai `ui/devops/rocket-line` dan untuk pemantauan sistem `ui/devops/pulse-line`; `humanitarian/people/deploy` bergambar orang berangkat tugas.
+
+| Kategori | Isi |
+|---|---|
+| **`ui/`** | |
+| `navigation/`, `actions/`, `status/` | Panah dan menu; tambah, ubah, hapus, cari, unduh; peringatan, centang, notifikasi |
+| `forms/`, `layout/`, `settings/`, `files/` | Checkbox dan kalender; tabel dan dashboard; pengaturan; file, folder, gambar |
+| `account-security/`, `design/`, `media/`, `devops/` | Login, pengguna, kunci; alat gambar dan mode terang/gelap; play, pause, volume, video; server, database, git, pipeline, backup, firewall |
+| `charts/`, `devices/` | Grafik batang, garis, lingkaran; laptop, ponsel, wifi, QR code |
+| `communication/` | Telepon, email, media sosial |
+| **`humanitarian/`** | |
+| `disasters/`, `environment/` | Bencana dan cuaca; polusi dan lingkungan |
+| `health/`, `relief/` | Kesehatan dan donor darah; pangan, air, hunian, perlindungan |
+| `people/`, `volunteers/`, `transport/`, `equipment/` | Kelompok orang; relawan dan pelatihan; kendaraan dan logistik; peralatan lapangan |
+| `communication/`, `operations/`, `finance/` | Wawancara, pengeras suara, siaran pers; rencana, analisis, koordinasi; dana dan donasi |
+| `principles/`, `movement/` | Tujuh prinsip dasar; Perhimpunan Nasional, wilayah, lambang |
+
+Padanan layanan PMI dan Gerakan. Semua ada dalam `black/`, `colour/`, dan `white/`; nama yang diawali `*` adalah ikon IFRC, sisanya `PMI-icons-`.
+
+| Layanan | Ikon |
+|---|---|
+| Tujuh prinsip dasar | `principles/Seven-fundamental-principles`, `principles/*Humanity`, `principles/*Impartiality`, `principles/*Neutrality`, `principles/*Independence`, `principles/*Voluntary-service`, `principles/*Unity`, `principles/*Universality` |
+| Pengembangan PMR dan relawan, pelatihan | `volunteers/Youth-and-volunteer-development`, `volunteers/Training`, `volunteers/Youth-volunteer-PMR`, `volunteers/Volunteer-corps-KSR`, `volunteers/Skilled-volunteer-TSR`, `volunteers/Community-action-team-SIBAT`, `volunteers/PMR-Mula`, `volunteers/PMR-Madya`, `volunteers/PMR-Wira` |
+| Kegiatan dan kelengkapan organisasi | `volunteers/Jumbara`, `volunteers/Temu-Karya`, `volunteers/Member-card`, `volunteers/Certificate`, `volunteers/Uniform`, `movement/General-assembly`, `movement/Headquarters`, `finance/Fundraising-month` |
+| Diseminasi, humas, umpan balik masyarakat | `communication/Dissemination`, `communication/Public-relations`, `communication/Community-feedback` |
+| Pelayanan darah/UDD | `health/Blood-center`, `health/Blood-stock`, `health/Blood-type`, `health/*Blood-donation`, `transport/Blood-mobile-unit` |
+| Golongan dan proses donor darah | `health/Blood-type-B`, `health/Blood-type-AB`, `health/Blood-type-O`, `health/Blood-rhesus`, `health/Platelets-and-plasma`, `health/Apheresis`, `health/Hemoglobin-check`, `health/Donor-chair`, `health/Blood-cooler-box`, `health/Donor-card` |
+| Pelayanan kesehatan, rumah sakit, wabah | `health/Health-service`, `health/Hospital`, `health/Epidemic-preparedness`, `health/Dengue`, `health/Diarrhoea-cholera`, `health/Rabies` |
+| Kesehatan masyarakat dan alat bantu | `health/Maternal-child-health`, `health/Nutrition`, `health/Elderly-home-care`, `health/Wheelchair`, `health/Oxygen-cylinder` |
+| WASH dan promosi kebersihan | `relief/*Water-and-sanitation-WASH`, `relief/Hygiene-promotion` |
+| Barang bantuan | `relief/Hygiene-kit`, `relief/Family-kit`, `relief/Baby-kit`, `relief/School-kit`, `relief/Kitchen-set`, `relief/Tarpaulin`, `relief/Jerrycan`, `relief/Mosquito-net`, `relief/Sleeping-mat`, `relief/Foldable-jerrycan`, `relief/Floor-mat` |
+| Sandang dan perlengkapan diri | `relief/Clothing`, `relief/Underwear`, `relief/Sarong`, `relief/Towel`, `relief/Footwear`, `relief/Holy-book`, `relief/Face-mask`, `relief/Diapers`, `relief/School-bag` |
+| Bantuan pangan | `relief/Food-package`, `relief/Rice`, `relief/Instant-noodles`, `relief/Biscuits`, `relief/Salted-eggs`, `relief/Shredded-meat-abon`, `relief/Canned-food`, `relief/Cooking-oil`, `relief/Ready-to-eat-meal`, `relief/Infant-formula` |
+| Perlengkapan rumah tangga | `relief/Folding-bed`, `relief/Gas-stove`, `relief/Bucket`, `relief/Water-filter`, `relief/Solar-lamp`, `relief/Portable-radio` |
+| Alat kebersihan | `relief/Cleaning-kit`, `relief/Broom-and-mop`, `relief/Brush-and-dustpan`, `relief/Floor-squeegee`, `relief/Disinfectant-liquid` |
+| Perbaikan rumah dan mata pencaharian | `relief/Shelter-tool-kit`, `relief/Roofing-sheet`, `relief/Plywood`, `relief/Cement`, `relief/Nails`, `relief/Paint`, `relief/Seedlings`, `relief/Fertilizer`, `relief/Voucher` |
+| Relief, RFL, shelter, dapur umum | `relief/Relief-distribution`, `relief/Restoring-family-links`, `relief/I-am-safe`, `relief/I-am-searching`, `relief/*Shelter`, `relief/Public-kitchen` |
+| Dukungan psikososial (PSP) | `health/*PSS-psychosocial-support`, `relief/Trauma-healing` |
+| IM, posko, pusat data dan informasi | `operations/Information-management`, `operations/Command-post`, `operations/Data-information-center` |
+| Logistik, asesmen, pemetaan | `transport/*Logistics`, `operations/Warehouse`, `operations/Assessment`, `operations/Mapping` |
+| Mobil | `transport/Double-cabin-pickup`, `transport/Water-tanker`, `transport/Relief-truck`, `transport/Tracked-vehicle-Hagglunds`, `transport/Mobile-kitchen`, `transport/Mobile-clinic` |
+| Alat berat dan angkut | `transport/Excavator`, `transport/Forklift`, `transport/Trailer` |
+| Ambulans darurat, transportasi, jenazah | `transport/Ambulance`, `transport/Patient-transport-ambulance`, `transport/Hearse` |
+| Motor, motor roda tiga, perahu | `transport/Scooter`, `transport/Motorcycle`, `transport/Cargo-tricycle`, `transport/Rescue-boat` |
+| Peralatan | `equipment/Water-pump`, `equipment/Water-treatment`, `equipment/Generator`, `equipment/Handheld-radio`, `equipment/Disinfectant-sprayer`, `equipment/Emergency-go-bag`, `equipment/Mud-pump`, `equipment/High-pressure-washer`, `equipment/Fogging-machine`, `equipment/Water-bladder`, `equipment/Tap-stand`, `equipment/Water-hose` |
+| Alat kerja | `equipment/Hand-saw`, `equipment/Hammer`, `equipment/Hoe-and-shovel`, `equipment/Wheelbarrow`, `equipment/Tin-snips`, `equipment/Measuring-tape`, `equipment/Axe`, `equipment/Crowbar`, `equipment/Ladder`, `equipment/Toolbox` |
+| Alat pelindung diri | `equipment/Safety-gloves`, `equipment/Safety-boots`, `equipment/Safety-goggles`, `equipment/Hazmat-suit` |
+| Listrik dan komunikasi | `equipment/Floodlight`, `equipment/Solar-panel`, `equipment/Cable-reel`, `equipment/Satellite-phone`, `equipment/Satellite-internet`, `equipment/Radio-tower`, `equipment/GPS-device`, `equipment/Drone` |
+| Sarana lapangan | `equipment/Platoon-tent`, `equipment/Family-tent`, `equipment/Field-kitchen-unit`, `equipment/Portable-toilet`, `equipment/Folding-table-and-chair` |
+| Alat medis lapangan | `equipment/Spinal-board`, `equipment/Neck-collar`, `equipment/Splint`, `equipment/AED`, `equipment/Blood-pressure-monitor`, `equipment/Infrared-thermometer`, `equipment/Body-bag` |
+| Pencarian dan penyelamatan | `equipment/Life-jacket`, `equipment/Rescue-rope`, `equipment/Chainsaw`, `equipment/Safety-helmet`, `equipment/Flashlight`, `equipment/Safety-harness`, `equipment/Carabiner`, `equipment/Hydraulic-cutter`, `equipment/Fire-extinguisher`, `equipment/Paddle`, `equipment/Outboard-motor`, `equipment/Diving-gear` |
+| Prabencana | `disasters/Mitigation`, `disasters/*Disaster-Preparedness`, `disasters/Early-warning-system`, `disasters/Anticipatory-action`, `disasters/Risk-awareness`, `environment/Tree-planting` |
+| Jenis bencana tambahan | `disasters/Coastal-erosion`, `disasters/Flash-flood`, `disasters/Liquefaction`, `disasters/Settlement-fire`, `disasters/Transport-accident`, `disasters/Civil-unrest`, `disasters/Technological-failure` |
+| Saat bencana | `disasters/Victim-evacuation`, `health/*First-aid-CPR`, `relief/*Tent`, `relief/*Water-tank` |
+| Pascabencana | `relief/Public-facility-rehabilitation`, `relief/Housing-reconstruction`, `relief/Reconstruction`, `relief/New-start`, `relief/*Livelihoods` |
+| Perlindungan dan layanan ICRC | `people/Safeguarding`, `people/Detention-visit`, `disasters/Weapon-contamination`, `movement/International-humanitarian-law`, `health/Physical-rehabilitation`, `health/Dead-body-management` |
 
 ```html
 <div class="stack">
@@ -843,12 +900,12 @@ Ambil dari folder [`icon/`](icon), jangan menggambar ikon baru kalau yang cocok 
     Ikon antarmuka, 18px
   </p>
   <p class="tags">
-    <span class="icon-ifrc" style="--icon:url('/icon/Black/svg/IFRC-icons-black_Floods.svg')" aria-hidden="true"></span>
+    <span class="icon-ifrc" style="--icon:url('/icon/humanitarian/disasters/black/IFRC-icons-black_Floods.svg')" aria-hidden="true"></span>
     Ikon topik, 40px
   </p>
   <p class="tags">
-    <img class="icon-colour only-light" src="/icon/Colour/svg/IFRC-icons-colour_Airdrop.svg" alt="">
-    <span class="icon-ifrc only-dark" style="--icon:url('/icon/Black/svg/IFRC-icons-black_Airdrop.svg')" aria-hidden="true"></span>
+    <img class="icon-colour only-light" src="/icon/humanitarian/transport/colour/IFRC-icons-colour_Airdrop.svg" alt="">
+    <span class="icon-ifrc only-dark" style="--icon:url('/icon/humanitarian/transport/black/IFRC-icons-black_Airdrop.svg')" aria-hidden="true"></span>
     Ikon dua warna, 40px
   </p>
 </div>
@@ -861,6 +918,7 @@ Ambil dari folder [`icon/`](icon), jangan menggambar ikon baru kalau yang cocok 
 
 - Salin hanya file ikon yang dipakai ke project tujuan, lalu sesuaikan `/icon/...` dengan alamat folder aset di sana. Tulis dari akar situs, dan ganti spasi di nama file dengan `%20`.
 - `icon-ifrc` memerlukan server web. Kalau HTML dibuka langsung dari disk (`file://`), browser memblokir mask dan ikonnya tidak tampil.
-- Jangan menempelkan isi SVG dari `Black`, `Colour`, atau `White` ke HTML. Nama kelas di dalamnya (`.st0`, `.st1`) sama di semua file, sehingga warnanya saling menimpa.
+- Jangan menempelkan isi SVG berawalan `IFRC-icons-` atau `additional-icons_` ke HTML. Nama kelas di dalamnya (`.st0`, `.st1`) sama di semua file, sehingga warnanya saling menimpa.
+- Ikon berawalan `PMI-icons-` dan ikon antarmuka yang tercantum di `build-icons.mjs` dibuat untuk panduan ini, bukan ikon resmi IFRC atau PMI. Ubah gambarnya di `build-icons.mjs`, lalu jalankan `node build-icons.mjs`; jangan mengedit SVG-nya langsung.
 - Jangan memakai lambang palang merah, bulan sabit merah, atau logo IFRC sebagai ikon medis, hiasan, atau identitas project lain. Lambang itu dilindungi hukum.
-- `go-icons` berasal dari [IFRCGo/go-icons](https://github.com/IFRCGo/go-icons) versi 2.0.2 (commit `7e43947`), lisensi MIT. Sertakan [`LICENSE`](icon/go-icons/LICENSE) kalau menyalinnya. Folder ikon IFRC lainnya tidak menyertakan lisensi; pastikan izinnya sebelum dipakai di luar IFRC/PMI.
+- Ikon antarmuka selain yang tercantum di `build-icons.mjs` berasal dari [IFRCGo/go-icons](https://github.com/IFRCGo/go-icons) versi 2.0.2 (commit `7e43947`), lisensi MIT. Sertakan [`LICENSE-go-icons`](icon/LICENSE-go-icons) kalau menyalinnya. Ikon berawalan `IFRC-icons-` dan `additional-icons_` tidak menyertakan lisensi; pastikan izinnya sebelum dipakai di luar IFRC/PMI.

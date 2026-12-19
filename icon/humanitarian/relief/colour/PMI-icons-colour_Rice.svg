@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <g fill="#F5333F"><path d="M165 150c-60 90-70 205-30 300h260c40-95 30-210-30-300Z"/></g>
+    <g fill="none" stroke="#011E41" stroke-width="16" stroke-miterlimit="10"><path d="M150 130c-60 90-70 210-30 305h260c40-95 30-215-30-305ZM150 130l-35-65h270l-35 65"/><ellipse cx="250" cy="265" rx="15" ry="32" transform="rotate(0 250 265)"/><ellipse cx="205" cy="305" rx="15" ry="32" transform="rotate(-40 205 305)"/><ellipse cx="295" cy="305" rx="15" ry="32" transform="rotate(40 295 305)"/></g>
+</svg>

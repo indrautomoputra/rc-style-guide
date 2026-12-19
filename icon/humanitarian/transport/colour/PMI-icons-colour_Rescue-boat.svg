@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <g fill="#F5333F"><path d="M100 300h350l-45 70H140Z"/></g>
+    <g fill="none" stroke="#011E41" stroke-width="16" stroke-miterlimit="10"><path d="M75 285h365l-45 80H120ZM75 285v-50H40v100h62"/><circle cx="190" cy="150" r="30"/><path d="M145 285v-35a45 45 0 0 1 90 0v35"/><circle cx="305" cy="150" r="30"/><path d="M260 285v-35a45 45 0 0 1 90 0v35"/><path d="M50 410q20-24 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/><path d="M90 450q20-24 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/></g>
+</svg>
