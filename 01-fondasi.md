@@ -1,0 +1,322 @@
+# 01. Fondasi
+
+Pasang bagian ini sekali, sebelum membuat komponen apa pun.
+
+## 1. Bagian `<head>`
+
+Skrip tema harus berada sebelum CSS supaya layar tidak berkedip putih di mode gelap.
+
+```text
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+```
+
+Tema bawaan adalah terang. Pilihan pengguna disimpan di `localStorage` dengan kunci `theme`.
+
+## 2. Token
+
+Salin utuh. Semua komponen bergantung pada nama-nama ini.
+
+```css
+/* ===== Design Tokens - modern minimalis ===== */
+:root {
+  color-scheme: light;
+  /* Brand & netral */
+  --color-red: #D52B1E;
+  --color-red-soft: rgba(213, 43, 30, 0.08);
+  --color-navy: #0B1220;
+  --color-white: #FFFFFF;
+  --color-bg: #FAFAF9;
+  --color-on-accent: #FFFFFF; /* teks di atas merah/hijau */
+  --color-gray-50: #F5F5F4;
+  --color-gray-100: #EFEFED;
+  --color-gray-200: #E7E5E4;
+  --color-gray-300: #D6D3D1;
+  --color-gray-400: #A8A29E; /* garis & hiasan saja, kontrasnya kurang untuk teks */
+  --color-gray-500: #706964;
+  --color-gray-600: #57534E;
+  --color-gray-700: #3F3B38;
+  --color-gray-800: #1C1917;
+  --color-green: #166534;
+  --color-green-soft: rgba(22, 101, 52, 0.1);
+  --color-orange: #B45309;
+  /* Callout */
+  --color-callout-critical-bg: rgba(213, 43, 30, 0.07);
+  /* Tipografi */
+  --font-heading: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1rem;
+  --text-xl: 1.125rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  /* Skala spasi (kelipatan 4px). Pakai token ini, jangan angka bebas. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  /* Standar jarak section */
+  --section-gap: var(--space-12);   /* antar section: 48px (ponsel 32px) */
+  --section-head-gap: var(--space-6); /* judul section -> isi: 24px */
+  --gutter: var(--space-8);         /* tepi kiri-kanan: 32px (ponsel 16px) */
+  /* Layout */
+  --sidebar-width: 272px;
+  --header-height: 64px;
+  /* Radius & shadow */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 2px rgba(12, 10, 9, 0.04);
+  --shadow-md: 0 4px 16px -4px rgba(12, 10, 9, 0.08);
+  --shadow-lg: 0 16px 40px -12px rgba(12, 10, 9, 0.18);
+  /* Transisi */
+  --transition-fast: 150ms ease;
+  --transition-normal: 220ms ease;
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 768px) {
+  :root { --section-gap: var(--space-8); --gutter: var(--space-4); }
+}
+
+/* Smooth transition untuk theme switch */
+html { transition: background var(--transition-slow), color var(--transition-slow); }
+html *, html *::before, html *::after { transition: background-color var(--transition-slow), border-color var(--transition-slow); }
+@media (prefers-reduced-motion: reduce) {
+  html *, html *::before, html *::after { transition: none !important; animation: none !important; }
+}
+
+/* Dark mode - override token values */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-red: #F25C50;
+  --color-red-soft: rgba(242, 92, 80, 0.12);
+  --color-navy: #F5F5F4;
+  --color-white: #121212;
+  --color-bg: #0C0C0C;
+  --color-gray-50: #181818;
+  --color-gray-100: #1F1F1F;
+  --color-gray-200: #2A2A2A;
+  --color-gray-300: #3A3A3A;
+  --color-gray-400: #6E6E6E;
+  --color-gray-500: #9A9A9A;
+  --color-gray-600: #B5B5B5;
+  --color-gray-700: #D0D0D0;
+  --color-gray-800: #E8E8E8;
+  --color-on-accent: #0C0C0C;
+  --color-green: #4ADE80;
+  --color-green-soft: rgba(74, 222, 128, 0.12);
+  --color-orange: #FBBF24;
+  --color-callout-critical-bg: rgba(242, 92, 80, 0.1);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px -4px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
+}
+```
+
+### Peran warna
+
+| Token | Dipakai untuk | Jangan dipakai untuk |
+|---|---|---|
+| `--color-bg` | Latar halaman, sidebar | Kartu |
+| `--color-white` | Permukaan: kartu, input, tabel | Teks di atas aksen |
+| `--color-navy` | Judul, teks tebal, tombol utama, blok gelap | Garis |
+| `--color-red` | Menu aktif, penekanan, peringatan, salah, garis fokus | Tombol utama, latar luas |
+| `--color-red-soft` | Latar menu aktif, hasil, jawaban salah | Teks |
+| `--color-on-accent` | Teks di atas merah atau hijau | Teks di atas navy (pakai `--color-white`) |
+| `--color-gray-50` | Header tabel, kotak di dalam kartu, hover baris | |
+| `--color-gray-100` | Chip, nomor, hover tombol ikon | |
+| `--color-gray-200` | Garis tepi dan pemisah standar | |
+| `--color-gray-300` | Garis saat hover, garis tombol sekunder | Teks |
+| `--color-gray-400` | Garis input saat fokus, hiasan | Teks |
+| `--color-gray-500` | Teks paling pudar: keterangan, label, placeholder | |
+| `--color-gray-600` | Teks sekunder, menu | |
+| `--color-gray-700` | Teks isi | |
+| `--color-gray-800` | Teks input dan kode | |
+| `--color-green`, `--color-green-soft` | Benar, selesai, kemajuan | Hiasan |
+| `--color-orange` | Prioritas sedang, perhatian | Hiasan |
+
+Perkiraan porsi warna di satu layar: 90% netral, 8% navy, 2% aksen.
+
+### Mengganti warna aksen
+
+Ubah nilainya saja, jangan nama tokennya. Contoh untuk aksen biru:
+
+| Token | Terang | Gelap |
+|---|---|---|
+| `--color-red` | warna merek, kontras minimal 4.5:1 terhadap `#FAFAF9` | versi lebih terang, minimal 4.5:1 terhadap `#0C0C0C` |
+| `--color-red-soft` | aksen dengan alpha 0.08 | aksen dengan alpha 0.12 |
+| `--color-callout-critical-bg` | tetap merah | tetap merah |
+| `--color-on-accent` | `#FFFFFF` kalau kontrasnya 4.5:1, kalau tidak `#0C0C0C` | sama |
+
+Kalau aksennya bukan merah, tambahkan token `--color-danger` (`#D52B1E` / `#F25C50`) dan `--color-danger-soft`, lalu pakai untuk status salah dan peringatan. Jangan memakai aksen biru untuk menandai jawaban salah. Kalau aksennya hijau, status benar tetap harus punya simbol ✓ supaya tidak tertukar dengan menu aktif.
+
+## 3. Tipografi
+
+Inter untuk semua teks. JetBrains Mono hanya untuk nomor, label kecil, kode, dan angka di grafik.
+
+| Peran | Ukuran | Tebal | Tinggi baris | Spasi huruf |
+|---|---|---|---|---|
+| Judul hero | `clamp(var(--text-3xl), 4.4vw, 3.5rem)` | 700 | 1.05 | -0.045em |
+| Judul halaman | `clamp(2rem, 4vw, var(--text-4xl))` | 700 | 1.08 | -0.04em |
+| Judul section | `--text-2xl` | 650–700 | 1.2–1.25 | -0.02 sampai -0.03em |
+| Judul section di kolom kiri | `--text-xl` | 650 | 1.25 | -0.02em |
+| Sub-judul | `--text-xl` | 600 | 1.4 | -0.02em |
+| Judul kartu | `--text-lg` | 600 | 1.35 | -0.02em |
+| Pengantar halaman | `--text-xl` | 400, `gray-500` | 1.6 | |
+| Isi bacaan | `--text-lg` (16px) | 400, `gray-700` | 1.75 | |
+| Teks UI, menu, isi kartu | `--text-base` (14px) | 400–500 | 1.35–1.55 | |
+| Keterangan | `--text-sm` | 400–500 | 1.5 | |
+| Label kecil, header tabel | `--text-xs`, kapital | 500–600 | | 0.04–0.06em |
+
+- Lebar baca maksimal `68ch`, pengantar `52ch`, judul halaman `18ch`.
+- Angka yang berubah atau dibandingkan memakai `font-variant-numeric: tabular-nums`.
+- Satu kata atau frasa di judul hero boleh berwarna aksen, tidak lebih.
+
+## 4. Spasi
+
+Skala 4, 8, 12, 16, 24, 32, 48, 64px. Tidak ada 20px dan 40px.
+
+| Situasi | Token |
+|---|---|
+| Ikon ke teks | `space-2` atau `space-3` |
+| Antar kartu dalam grid | `space-3` |
+| Antar isian form | `space-3` / `space-4` |
+| Judul kartu ke isi | `space-2` |
+| Padding kartu | `space-6` (ponsel `space-4`) |
+| Padding kotak di dalam kartu | `space-4` atau `space-6` |
+| Padding sel tabel | `space-3 space-4` |
+| Judul section ke isi | `--section-head-gap` |
+| Antar section | `--section-gap` |
+| Tepi halaman | `--gutter` |
+
+## 5. Radius, bayangan, gerak
+
+| Radius | Untuk |
+|---|---|
+| 4–5px (langsung) | Kode dalam teks, chip nomor, checkbox |
+| `--radius-sm` 6px | Menu, sel kecil, badge kotak |
+| `--radius-md` 10px | Input, tabel, pilihan jawaban, kotak di dalam kartu |
+| `--radius-lg` 14px | Kartu |
+| `--radius-full` | Tombol, chip, pencarian |
+| 24px (ponsel 18px) | Foto hero saja |
+
+| Bayangan | Untuk |
+|---|---|
+| tanpa bayangan | Kartu saat diam |
+| `--shadow-md` | Kartu saat hover |
+| `--shadow-lg` | Popover, menu geser di ponsel, hover tombol utama |
+
+- Hover kartu yang bisa diklik: garis `gray-300`, `shadow-md`, `translateY(-2px)`.
+- Saat ditekan: tombol `scale(0.97)`, kartu `scale(0.99)`, tombol ikon `scale(0.94)`.
+- Panah di tombol dan nomor di kartu bergeser 3px ke kanan saat hover.
+- Durasi: warna 150ms, posisi dan bayangan 220ms, ganti tema 300ms.
+
+## 6. CSS dasar
+
+Letakkan tepat setelah token.
+
+```css
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + var(--space-6)); }
+body {
+  font-family: var(--font-body); font-feature-settings: 'cv11', 'ss01';
+  color: var(--color-gray-700); background: var(--color-bg); line-height: 1.7;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+a { color: var(--color-red); text-decoration: none; transition: color var(--transition-fast); }
+a:hover { color: var(--color-navy); }
+img { max-width: 100%; height: auto; }
+button { font: inherit; }
+h1, h2, h3, h4 { text-wrap: balance; color: var(--color-navy); letter-spacing: -0.02em; }
+h2 { font-size: var(--text-2xl); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
+h3 { font-size: var(--text-lg); font-weight: 600; line-height: 1.35; }
+::selection { background: var(--color-red-soft); color: var(--color-navy); }
+:focus-visible { outline: 2px solid var(--color-red); outline-offset: 3px; border-radius: 4px; }
+.icon { width: 18px; height: 18px; display: inline-block; vertical-align: middle; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link {
+  position: absolute; top: -100%; left: var(--space-3); z-index: 1000;
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-full);
+  background: var(--color-navy); color: var(--color-white); font-size: var(--text-sm); font-weight: 500;
+}
+.skip-link:focus { top: var(--space-3); color: var(--color-white); }
+```
+
+## 7. Layout dan grid
+
+Ada dua kerangka halaman.
+
+**A. Halaman depan:** tanpa sidebar, isi di tengah selebar 1120px.
+
+**B. Halaman kerja atau bacaan:** header tetap 64px, sidebar tetap 272px, isi maksimal 1200px.
+
+```css
+/* A */
+.wrap { max-width: calc(1120px + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+.section { padding-top: var(--section-gap); }
+.section:last-child { padding-bottom: var(--section-gap); }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-bottom: var(--section-head-gap); }
+.section-head p { max-width: 52ch; font-size: var(--text-md); color: var(--color-gray-500); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-12); }
+.grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--space-3); }
+
+/* B */
+.main { margin-top: var(--header-height); min-height: calc(100dvh - var(--header-height)); }
+.main.with-sidebar { margin-left: var(--sidebar-width); max-width: 1200px; padding: var(--space-12) var(--space-16) var(--space-16); }
+
+@media (max-width: 1024px) {
+  .main.with-sidebar { padding: var(--space-8) var(--space-8) var(--space-12); }
+}
+@media (max-width: 768px) {
+  :root { --header-height: 56px; }
+  .section-head { flex-direction: column; margin-bottom: var(--space-4); }
+  .split { grid-template-columns: 1fr; gap: var(--space-4); }
+  .grid { grid-template-columns: repeat(var(--cols-sm, 1), minmax(0, 1fr)); }
+  .main.with-sidebar { margin-left: 0; padding: var(--space-6) var(--gutter) var(--space-12); }
+}
+```
+
+| Lebar | Yang berubah |
+|---|---|
+| ≥ 1200px | Section bacaan menjadi dua kolom: judul 220px yang menempel, lalu isi |
+| ≤ 1024px | Padding isi mengecil, grid 5 kolom menjadi 3 |
+| ≤ 768px | Sidebar menjadi menu geser, `--section-gap` 32px, `--gutter` 16px, kartu utama 1 kolom |
+| ≤ 420px | Grid kecil yang masih 2 kolom menjadi 1 |
+
+Jumlah kolom di desktop: kartu berisi ringkasan 2, kartu pendek 3, langkah singkat 5. Selalu pakai `minmax(0, 1fr)` supaya teks panjang tidak mendorong grid keluar layar.
+
+## 8. Mode gelap
+
+Komponen yang memakai token otomatis benar. Yang perlu diurus sendiri:
+
+- **Logo, ikon berwarna, dan grafik:** sediakan dua versi, lalu tampilkan sesuai tema.
+- **Blok navy** (tombol utama, Ringkasan) berbalik menjadi terang dengan teks gelap. Itu memang disengaja.
+- **Footer** tetap gelap di kedua tema, jadi warnanya sengaja tidak memakai token tema.
+
+```css
+.only-dark { display: none !important; }
+[data-theme="dark"] .only-light { display: none !important; }
+[data-theme="dark"] .only-dark { display: block !important; }
+```
+
+## 9. Ikon dan gambar
+
+- Ikon: SVG garis, `viewBox="0 0 24 24"`, `stroke="currentColor"`, `stroke-width="2"`, ujung bulat, tampil 18–20px. Ikon kartu 40px.
+- Ikon hiasan diberi `aria-hidden="true"`. Tombol yang hanya berisi ikon wajib punya `aria-label`.
+- Foto: satu foto besar di hero, boleh duotone (aksen + navy). Jangan memakai foto kecil di dalam kartu.
+- Grafik: warna netral untuk data biasa, aksen hanya untuk data yang ditonjolkan.
