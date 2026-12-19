@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<title>Demo panduan UI</title>
+<title>Panduan UI modern minimalis</title>
 <style>
 /* ===== Design Tokens - modern minimalis ===== */
 :root {
@@ -525,7 +525,33 @@ input[type="checkbox"]:active { transform: scale(0.9); }
   .footer-top { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
 }
 
-.demo-label { margin: var(--space-12) 0 var(--space-4); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-gray-500); }
+.icon-ifrc, .icon-colour { display: inline-block; width: 40px; height: 40px; flex-shrink: 0; }
+.icon-ifrc { color: var(--color-navy); background-color: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+
+/* Hanya untuk halaman demo */
+.demo-group { margin-top: var(--space-16); font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-red); }
+.demo-sec { padding: var(--space-8) 0; border-top: 1px solid var(--color-gray-200); }
+.demo-group + .demo-sec { margin-top: var(--space-4); }
+.demo-sec > h2 { margin-bottom: var(--space-4); }
+.demo-sec > * + * { margin-top: var(--space-4); }
+.demo-sec > .prose { font-size: var(--text-lg); }
+.demo-sec > .prose .table-wrap, .demo-sec > .prose .checklist { margin: var(--space-4) 0; }
+.demo-sec > .prose .checklist li { margin: 0; padding: 0; }
+.demo-stage { padding: var(--space-6); border: 1px dashed var(--color-gray-300); border-radius: var(--radius-lg); }
+/* transform membuat elemen position: fixed tetap di dalam bingkai */
+.demo-stage-search { --header-height: 64px; min-height: 180px; transform: translateZ(0); }
+@media (min-width: 769px) { .demo-stage-search .search-results { right: auto; left: 0; } }
+.demo-frame { position: relative; overflow: hidden; padding: 0; transform: translateZ(0); }
+.demo-frame-header { height: 120px; }
+.demo-frame-sidebar { --header-height: 0px; height: 340px; }
+.demo-frame-sidebar .sidebar { transform: none; visibility: visible; }
+.demo-code pre { max-height: 420px; overflow: auto; padding: var(--space-4) var(--space-6); font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.6; color: var(--color-gray-800); }
+.demo-tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: var(--space-4); }
+.demo-tokens code, .demo-type code { display: block; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-gray-700); overflow-wrap: anywhere; }
+.demo-tokens small { display: block; font-size: var(--text-xs); line-height: 1.5; color: var(--color-gray-500); }
+.demo-box { display: block; height: 64px; margin-bottom: var(--space-2); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-white); }
+.demo-type > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-gray-200); line-height: 1.2; color: var(--color-navy); }
+.demo-bar { height: 16px; border-radius: 2px; background: var(--color-navy); }
 </style>
 </head>
 <body>
@@ -534,156 +560,1004 @@ input[type="checkbox"]:active { transform: scale(0.9); }
   <button type="button" id="nav-toggle" class="btn-icon nav-toggle" aria-label="Buka atau tutup menu" aria-controls="sidebar" aria-expanded="false">
     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
   </button>
-  <a href="#" class="site-logo">NamaProject</a>
+  <a href="#" class="site-logo">Panduan UI</a>
   <div class="site-tools">
-    <div class="search">
-      <input type="search" placeholder="Cari..." aria-label="Cari">
-    </div>
     <button type="button" id="theme-toggle" class="btn-icon" aria-label="Ganti mode terang atau gelap">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
   </div>
 </header>
-<aside id="sidebar" class="sidebar">
+<aside id="sidebar" class="sidebar"><nav aria-label="Isi panduan"><ul class="side-nav">
+<li class="sep">Aturan</li>
+<li><a href="#aturan-wajib">Aturan wajib</a></li>
+<li><a href="#jangan">Jangan</a></li>
+<li><a href="#membuat-komponen-baru">Membuat komponen baru</a></li>
+<li><a href="#checklist-selesai">Checklist selesai</a></li>
+<li class="sep">Fondasi</li>
+<li><a href="#1-bagian-head"><span class="num">01</span>Bagian `&lt;head&gt;`</a></li>
+<li><a href="#2-token"><span class="num">02</span>Token</a></li>
+<li><a href="#3-tipografi"><span class="num">03</span>Tipografi</a></li>
+<li><a href="#4-spasi"><span class="num">04</span>Spasi</a></li>
+<li><a href="#5-radius-bayangan-gerak"><span class="num">05</span>Radius, bayangan, gerak</a></li>
+<li><a href="#6-css-dasar"><span class="num">06</span>CSS dasar</a></li>
+<li><a href="#7-layout-dan-grid"><span class="num">07</span>Layout dan grid</a></li>
+<li><a href="#8-mode-gelap"><span class="num">08</span>Mode gelap</a></li>
+<li><a href="#9-ikon-dan-gambar"><span class="num">09</span>Ikon dan gambar</a></li>
+<li class="sep">Komponen</li>
+<li><a href="#1-tombol"><span class="num">01</span>Tombol</a></li>
+<li><a href="#2-header"><span class="num">02</span>Header</a></li>
+<li><a href="#3-pencarian"><span class="num">03</span>Pencarian</a></li>
+<li><a href="#4-sidebar"><span class="num">04</span>Sidebar</a></li>
+<li><a href="#5-breadcrumb"><span class="num">05</span>Breadcrumb</a></li>
+<li><a href="#6-hero-halaman-depan"><span class="num">06</span>Hero halaman depan</a></li>
+<li><a href="#7-kepala-halaman-isi"><span class="num">07</span>Kepala halaman isi</a></li>
+<li><a href="#8-kartu"><span class="num">08</span>Kartu</a></li>
+<li><a href="#9-chip-dan-badge"><span class="num">09</span>Chip dan badge</a></li>
+<li><a href="#10-section-bacaan"><span class="num">10</span>Section bacaan</a></li>
+<li><a href="#11-teks-bacaan"><span class="num">11</span>Teks bacaan</a></li>
+<li><a href="#12-daftar-isi-dan-lipatan"><span class="num">12</span>Daftar isi dan lipatan</a></li>
+<li><a href="#13-langkah-bernomor"><span class="num">13</span>Langkah bernomor</a></li>
+<li><a href="#14-checklist"><span class="num">14</span>Checklist</a></li>
+<li><a href="#15-tabel"><span class="num">15</span>Tabel</a></li>
+<li><a href="#16-form"><span class="num">16</span>Form</a></li>
+<li><a href="#17-pilihan-jawaban"><span class="num">17</span>Pilihan jawaban</a></li>
+<li><a href="#18-pesan-dan-hasil"><span class="num">18</span>Pesan dan hasil</a></li>
+<li><a href="#19-kemajuan-dan-angka"><span class="num">19</span>Kemajuan dan angka</a></li>
+<li><a href="#20-alur-langkah"><span class="num">20</span>Alur langkah</a></li>
+<li><a href="#21-kartu-unduhan"><span class="num">21</span>Kartu unduhan</a></li>
+<li><a href="#22-sebelumnya-dan-berikutnya"><span class="num">22</span>Sebelumnya dan berikutnya</a></li>
+<li><a href="#23-footer"><span class="num">23</span>Footer</a></li>
+<li><a href="#24-ikon"><span class="num">24</span>Ikon</a></li>
+</ul></nav></aside>
+<main id="main" class="main with-sidebar">
+<header class="page-head">
+<p class="eyebrow">Panduan gaya</p>
+<h1>UI modern minimalis</h1>
+<p class="page-lead">Aturan, fondasi, dan semua komponen beserta kodenya. Ganti tema lewat tombol di kanan atas.</p>
+</header>
+<p class="demo-group">Aturan</p>
+<section class="demo-sec" id="aturan-wajib">
+<h2>Aturan wajib</h2>
+<div class="prose"><ol><li><strong>Pakai token, jangan nilai langsung.</strong> Warna, font, radius, bayangan, dan spasi 4px ke atas diambil dari <code>01-fondasi.md</code>. Yang boleh ditulis langsung: garis 1–3px, jarak mikro 1–3px, ukuran tetap komponen yang tertulis di <code>02-komponen.md</code>, dan warna merek pihak ketiga.</li><li><strong>Nama token adalah peran, bukan warna.</strong> <code>--color-white</code> berarti "permukaan kartu" dan menjadi hampir hitam di mode gelap. <code>--color-navy</code> berarti "tinta utama" dan menjadi hampir putih. Jangan membuat aturan mode gelap per komponen kalau tokennya sudah cukup.</li><li><strong>Tombol utama navy, bukan warna aksen.</strong> Aksen hanya untuk penanda.</li><li><strong>Teks di atas aksen memakai <code>--color-on-accent</code>, di atas danger atau hijau memakai <code>--color-on-status</code>,</strong> bukan <code>#FFFFFF</code>. Di mode gelap teks itu harus gelap.</li><li><strong>Teks paling pudar adalah <code>--color-gray-500</code>.</strong> <code>--color-gray-400</code> dan yang lebih muda hanya untuk garis dan hiasan karena kontrasnya kurang.</li><li><strong>Status tidak boleh hanya dibedakan lewat warna.</strong> Sertakan teks atau simbol (✓, ✗, "Selesai").</li><li><strong>Fokus keyboard harus selalu terlihat.</strong> Jangan menghapus <code>outline</code> tanpa gantinya.</li><li><strong>Gunakan elemen HTML yang tepat:</strong> <code>&lt;a&gt;</code> untuk pindah halaman, <code>&lt;button&gt;</code> untuk aksi, <code>&lt;details&gt;</code> untuk lipatan.</li></ol></div>
+</section>
+<section class="demo-sec" id="jangan">
+<h2>Jangan</h2>
+<div class="prose"><ul><li>Gradien, efek kaca (kecuali header), bayangan tebal, atau garis tepi berwarna pada kartu biasa.</li><li>Lebih dari satu tombol utama dalam satu kelompok.</li><li>Judul huruf kapital semua. Kapital hanya untuk label kecil 12px dan header tabel.</li><li>Emoji sebagai ikon. Pakai SVG dari <code>icon/</code> atau karakter → ↓ ✓.</li><li>Font ketiga, atau ketebalan di atas 700.</li><li>Animasi selain transisi hover 150–300ms.</li><li>Menyalin logo PMI/IFRC, nama, atau foto situs asal ke project lain. Yang ditiru gayanya, bukan identitasnya.</li></ul></div>
+</section>
+<section class="demo-sec" id="membuat-komponen-baru">
+<h2>Membuat komponen baru</h2>
+<div class="prose"><p>Turunkan dari resep ini, jangan mengarang gaya baru:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Butuh</th><th>Resep</th></tr></thead><tbody><tr><td>Wadah isi</td><td>latar <code>white</code>, garis 1px <code>gray-200</code>, radius <code>lg</code>, padding <code>space-6</code></td></tr><tr><td>Wadah di dalam kartu</td><td>latar <code>gray-50</code>, tanpa garis, radius <code>md</code>, padding <code>space-4</code></td></tr><tr><td>Baris yang bisa dipilih</td><td>tinggi minimal 44px, garis 1px <code>gray-200</code>, radius <code>md</code>, hover latar <code>gray-50</code></td></tr><tr><td>Terpilih</td><td>garis <code>navy</code>, latar <code>gray-100</code></td></tr><tr><td>Aktif/sedang berjalan</td><td>garis <code>red</code>, ditambah <code>box-shadow: 0 0 0 3px</code> <code>red-soft</code></td></tr><tr><td>Benar / salah</td><td>garis dan latar <code>green</code> + <code>green-soft</code> / <code>danger</code> + <code>danger-soft</code></td></tr><tr><td>Nonaktif</td><td><code>opacity</code> 0.3–0.55, kursor <code>default</code></td></tr><tr><td>Label kecil</td><td>mono, <code>text-xs</code>, 500, <code>gray-500</code></td></tr><tr><td>Dialog atau popover</td><td>latar <code>white</code>, garis <code>gray-200</code>, radius <code>lg</code>, <code>shadow-lg</code></td></tr><tr><td>Kosong atau memuat</td><td>teks <code>gray-500</code>, rata tengah, padding <code>space-6</code>, tanpa ilustrasi</td></tr></tbody></table></div></div>
+</section>
+<section class="demo-sec" id="checklist-selesai">
+<h2>Checklist selesai</h2>
+<div class="prose"><ul class="checklist"><li><label><input type="checkbox"> <span>Tidak ada kode warna langsung di CSS komponen selain warna merek pihak ketiga.</span></label></li><li><label><input type="checkbox"> <span>Padding, margin, dan gap memakai <code>--space-*</code> (kecuali 1–3px dan ukuran yang tertulis di panduan).</span></label></li><li><label><input type="checkbox"> <span>Semua <code>var(--...)</code> yang dipakai memang didefinisikan.</span></label></li><li><label><input type="checkbox"> <span>Hanya satu tombol utama per kelompok, warnanya navy.</span></label></li><li><label><input type="checkbox"> <span>Mode terang dan gelap sama-sama dicek di browser; tidak ada kedip putih saat memuat.</span></label></li><li><label><input type="checkbox"> <span>Kontras teks minimal 4.5:1 (3:1 untuk teks 24px ke atas) di kedua mode.</span></label></li><li><label><input type="checkbox"> <span>Lebar 375px, 768px, dan 1280px: halaman tidak bisa digeser ke samping.</span></label></li><li><label><input type="checkbox"> <span>Semua aksi bisa dijangkau dengan Tab dan fokusnya terlihat.</span></label></li><li><label><input type="checkbox"> <span>Target sentuh utama minimal 44px; kontrol sekunder minimal 32px.</span></label></li><li><label><input type="checkbox"> <span>Ada skip-link, satu <code>&lt;h1&gt;</code>, dan urutan judul tidak melompat.</span></label></li><li><label><input type="checkbox"> <span>Transisi mati saat <code>prefers-reduced-motion</code> aktif.</span></label></li><li><label><input type="checkbox"> <span>Identitas situs asal (logo, nama, foto) tidak ikut tersalin.</span></label></li></ul></div>
+</section>
+<p class="demo-group">Fondasi</p>
+<section class="demo-sec" id="1-bagian-head">
+<h2>1. Bagian `&lt;head&gt;`</h2>
+<div class="prose"><p>Skrip tema harus berada sebelum CSS supaya layar tidak berkedip putih di mode gelap.</p></div>
+<details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;script&gt;try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}&lt;/script&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"&gt;
+</code></pre></details>
+<div class="prose"><p>Tema bawaan adalah terang. Pilihan pengguna disimpan di <code>localStorage</code> dengan kunci <code>theme</code>.</p></div>
+</section>
+<section class="demo-sec" id="2-token">
+<h2>2. Token</h2>
+<div class="demo-tokens"><div><i class="demo-box" style="background:var(--color-red)"></i><code>--color-red</code><small>Terang #D52B1E<br>Gelap #F25C50</small></div><div><i class="demo-box" style="background:var(--color-red-soft)"></i><code>--color-red-soft</code><small>Terang rgba(213, 43, 30, 0.08)<br>Gelap rgba(242, 92, 80, 0.12)</small></div><div><i class="demo-box" style="background:var(--color-navy)"></i><code>--color-navy</code><small>Terang #0B1220<br>Gelap #F5F5F4</small></div><div><i class="demo-box" style="background:var(--color-white)"></i><code>--color-white</code><small>Terang #FFFFFF<br>Gelap #121212</small></div><div><i class="demo-box" style="background:var(--color-bg)"></i><code>--color-bg</code><small>Terang #FAFAF9<br>Gelap #0C0C0C</small></div><div><i class="demo-box" style="background:var(--color-on-accent)"></i><code>--color-on-accent</code><small>Terang #FFFFFF<br>Gelap #0C0C0C</small></div><div><i class="demo-box" style="background:var(--color-danger)"></i><code>--color-danger</code><small>Terang #D52B1E<br>Gelap #F25C50</small></div><div><i class="demo-box" style="background:var(--color-danger-soft)"></i><code>--color-danger-soft</code><small>Terang rgba(213, 43, 30, 0.08)<br>Gelap rgba(242, 92, 80, 0.12)</small></div><div><i class="demo-box" style="background:var(--color-on-status)"></i><code>--color-on-status</code><small>Terang #FFFFFF<br>Gelap #0C0C0C</small></div><div><i class="demo-box" style="background:var(--color-gray-50)"></i><code>--color-gray-50</code><small>Terang #F5F5F4<br>Gelap #181818</small></div><div><i class="demo-box" style="background:var(--color-gray-100)"></i><code>--color-gray-100</code><small>Terang #EFEFED<br>Gelap #1F1F1F</small></div><div><i class="demo-box" style="background:var(--color-gray-200)"></i><code>--color-gray-200</code><small>Terang #E7E5E4<br>Gelap #2A2A2A</small></div><div><i class="demo-box" style="background:var(--color-gray-300)"></i><code>--color-gray-300</code><small>Terang #D6D3D1<br>Gelap #3A3A3A</small></div><div><i class="demo-box" style="background:var(--color-gray-400)"></i><code>--color-gray-400</code><small>Terang #A8A29E<br>Gelap #6E6E6E</small></div><div><i class="demo-box" style="background:var(--color-gray-500)"></i><code>--color-gray-500</code><small>Terang #706964<br>Gelap #9A9A9A</small></div><div><i class="demo-box" style="background:var(--color-gray-600)"></i><code>--color-gray-600</code><small>Terang #57534E<br>Gelap #B5B5B5</small></div><div><i class="demo-box" style="background:var(--color-gray-700)"></i><code>--color-gray-700</code><small>Terang #3F3B38<br>Gelap #D0D0D0</small></div><div><i class="demo-box" style="background:var(--color-gray-800)"></i><code>--color-gray-800</code><small>Terang #1C1917<br>Gelap #E8E8E8</small></div><div><i class="demo-box" style="background:var(--color-green)"></i><code>--color-green</code><small>Terang #166534<br>Gelap #4ADE80</small></div><div><i class="demo-box" style="background:var(--color-green-soft)"></i><code>--color-green-soft</code><small>Terang rgba(22, 101, 52, 0.1)<br>Gelap rgba(74, 222, 128, 0.12)</small></div><div><i class="demo-box" style="background:var(--color-orange)"></i><code>--color-orange</code><small>Terang #B45309<br>Gelap #FBBF24</small></div><div><i class="demo-box" style="background:var(--color-callout-critical-bg)"></i><code>--color-callout-critical-bg</code><small>Terang rgba(213, 43, 30, 0.07)<br>Gelap rgba(242, 92, 80, 0.1)</small></div></div><div class="prose"><p>Salin utuh. Semua komponen bergantung pada nama-nama ini.</p></div>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>/* ===== Design Tokens - modern minimalis ===== */
+:root {
+  color-scheme: light;
+  /* Brand &amp; netral */
+  --color-red: #D52B1E;
+  --color-red-soft: rgba(213, 43, 30, 0.08);
+  --color-navy: #0B1220;
+  --color-white: #FFFFFF;
+  --color-bg: #FAFAF9;
+  --color-on-accent: #FFFFFF; /* teks di atas aksen */
+  /* Status: tidak ikut berubah saat aksen diganti */
+  --color-danger: #D52B1E;
+  --color-danger-soft: rgba(213, 43, 30, 0.08);
+  --color-on-status: #FFFFFF; /* teks di atas danger/hijau */
+  --color-gray-50: #F5F5F4;
+  --color-gray-100: #EFEFED;
+  --color-gray-200: #E7E5E4;
+  --color-gray-300: #D6D3D1;
+  --color-gray-400: #A8A29E; /* garis &amp; hiasan saja, kontrasnya kurang untuk teks */
+  --color-gray-500: #706964;
+  --color-gray-600: #57534E;
+  --color-gray-700: #3F3B38;
+  --color-gray-800: #1C1917;
+  --color-green: #166534;
+  --color-green-soft: rgba(22, 101, 52, 0.1);
+  --color-orange: #B45309;
+  /* Callout */
+  --color-callout-critical-bg: rgba(213, 43, 30, 0.07);
+  /* Tipografi */
+  --font-heading: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1rem;
+  --text-xl: 1.125rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  /* Skala spasi (kelipatan 4px). Pakai token ini, jangan angka bebas. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  /* Standar jarak section */
+  --section-gap: var(--space-12);   /* antar section: 48px (ponsel 32px) */
+  --section-head-gap: var(--space-6); /* judul section -&gt; isi: 24px */
+  --gutter: var(--space-8);         /* tepi kiri-kanan: 32px (ponsel 16px) */
+  /* Layout */
+  --sidebar-width: 272px;
+  --header-height: 64px;
+  /* Radius &amp; shadow */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 2px rgba(12, 10, 9, 0.04);
+  --shadow-md: 0 4px 16px -4px rgba(12, 10, 9, 0.08);
+  --shadow-lg: 0 16px 40px -12px rgba(12, 10, 9, 0.18);
+  /* Transisi */
+  --transition-fast: 150ms ease;
+  --transition-normal: 220ms ease;
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 768px) {
+  :root { --section-gap: var(--space-8); --gutter: var(--space-4); }
+}
+
+/* Smooth transition untuk theme switch */
+html { transition: background var(--transition-slow), color var(--transition-slow); }
+html *, html *::before, html *::after { transition: background-color var(--transition-slow), border-color var(--transition-slow); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  html, html *, html *::before, html *::after { transition: none !important; animation: none !important; }
+}
+
+/* Dark mode - override token values */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-red: #F25C50;
+  --color-red-soft: rgba(242, 92, 80, 0.12);
+  --color-navy: #F5F5F4;
+  --color-white: #121212;
+  --color-bg: #0C0C0C;
+  --color-gray-50: #181818;
+  --color-gray-100: #1F1F1F;
+  --color-gray-200: #2A2A2A;
+  --color-gray-300: #3A3A3A;
+  --color-gray-400: #6E6E6E;
+  --color-gray-500: #9A9A9A;
+  --color-gray-600: #B5B5B5;
+  --color-gray-700: #D0D0D0;
+  --color-gray-800: #E8E8E8;
+  --color-on-accent: #0C0C0C;
+  --color-danger: #F25C50;
+  --color-danger-soft: rgba(242, 92, 80, 0.12);
+  --color-on-status: #0C0C0C;
+  --color-green: #4ADE80;
+  --color-green-soft: rgba(74, 222, 128, 0.12);
+  --color-orange: #FBBF24;
+  --color-callout-critical-bg: rgba(242, 92, 80, 0.1);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px -4px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
+}
+</code></pre></details>
+<div class="prose"><h3>Peran warna</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Token</th><th>Dipakai untuk</th><th>Jangan dipakai untuk</th></tr></thead><tbody><tr><td><code>--color-bg</code></td><td>Latar halaman, sidebar</td><td>Kartu</td></tr><tr><td><code>--color-white</code></td><td>Permukaan: kartu, input, tabel</td><td>Teks di atas aksen</td></tr><tr><td><code>--color-navy</code></td><td>Judul, teks tebal, tombol utama, blok gelap</td><td>Garis</td></tr><tr><td><code>--color-red</code></td><td>Menu aktif, penekanan, garis fokus</td><td>Tombol utama, latar luas</td></tr><tr><td><code>--color-red-soft</code></td><td>Latar menu aktif</td><td>Teks</td></tr><tr><td><code>--color-danger</code>, <code>--color-danger-soft</code></td><td>Salah, peringatan, hapus</td><td>Penekanan biasa</td></tr><tr><td><code>--color-on-accent</code></td><td>Teks di atas aksen</td><td>Teks di atas navy (pakai <code>--color-white</code>)</td></tr><tr><td><code>--color-on-status</code></td><td>Teks di atas danger atau hijau</td><td>Teks di atas aksen</td></tr><tr><td><code>--color-gray-50</code></td><td>Header tabel, kotak di dalam kartu, hover baris</td><td></td></tr><tr><td><code>--color-gray-100</code></td><td>Chip, nomor, hover tombol ikon</td><td></td></tr><tr><td><code>--color-gray-200</code></td><td>Garis tepi dan pemisah standar</td><td></td></tr><tr><td><code>--color-gray-300</code></td><td>Garis saat hover, garis tombol sekunder</td><td>Teks</td></tr><tr><td><code>--color-gray-400</code></td><td>Garis pilihan saat hover, hiasan</td><td>Teks</td></tr><tr><td><code>--color-gray-500</code></td><td>Teks paling pudar: keterangan, label, placeholder. Garis input dan checkbox (kontras minimal 3:1)</td><td></td></tr><tr><td><code>--color-gray-600</code></td><td>Teks sekunder, menu</td><td></td></tr><tr><td><code>--color-gray-700</code></td><td>Teks isi</td><td></td></tr><tr><td><code>--color-gray-800</code></td><td>Teks input dan kode</td><td></td></tr><tr><td><code>--color-green</code>, <code>--color-green-soft</code></td><td>Benar, selesai, kemajuan</td><td>Hiasan</td></tr><tr><td><code>--color-orange</code></td><td>Prioritas sedang, perhatian</td><td>Hiasan</td></tr></tbody></table></div>
+<p>Perkiraan porsi warna di satu layar: 90% netral, 8% navy, 2% aksen.</p>
+<h3>Mengganti warna aksen</h3>
+<p>Ubah nilainya saja, jangan nama tokennya. Contoh untuk aksen biru:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Token</th><th>Terang</th><th>Gelap</th></tr></thead><tbody><tr><td><code>--color-red</code></td><td>warna merek, kontras minimal 4.5:1 terhadap <code>#FAFAF9</code></td><td>versi lebih terang, minimal 4.5:1 terhadap <code>#0C0C0C</code></td></tr><tr><td><code>--color-red-soft</code></td><td>aksen dengan alpha 0.08</td><td>aksen dengan alpha 0.12</td></tr><tr><td><code>--color-on-accent</code></td><td><code>#FFFFFF</code> kalau kontrasnya 4.5:1, kalau tidak <code>#0C0C0C</code></td><td>sama</td></tr></tbody></table></div>
+<p>Jangan ubah <code>--color-danger</code>, <code>--color-danger-soft</code>, <code>--color-on-status</code>, dan <code>--color-callout-critical-bg</code>. Komponen status salah dan peringatan sudah memakainya, jadi tetap merah apa pun aksennya. Kalau aksennya hijau, status benar tetap harus punya simbol ✓ supaya tidak tertukar dengan menu aktif.</p></div>
+</section>
+<section class="demo-sec" id="3-tipografi">
+<h2>3. Tipografi</h2>
+<div class="demo-type"><div><span style="font-size:var(--text-4xl)">Contoh teks</span><code>--text-4xl · 3rem</code></div><div><span style="font-size:var(--text-3xl)">Contoh teks</span><code>--text-3xl · 2.25rem</code></div><div><span style="font-size:var(--text-2xl)">Contoh teks</span><code>--text-2xl · 1.5rem</code></div><div><span style="font-size:var(--text-xl)">Contoh teks</span><code>--text-xl · 1.125rem</code></div><div><span style="font-size:var(--text-lg)">Contoh teks</span><code>--text-lg · 1rem</code></div><div><span style="font-size:var(--text-md)">Contoh teks</span><code>--text-md · 0.9375rem</code></div><div><span style="font-size:var(--text-base)">Contoh teks</span><code>--text-base · 0.875rem</code></div><div><span style="font-size:var(--text-sm)">Contoh teks</span><code>--text-sm · 0.8125rem</code></div><div><span style="font-size:var(--text-xs)">Contoh teks</span><code>--text-xs · 0.75rem</code></div><div><span style="font-family:var(--font-mono)">JetBrains Mono 0123</span><code>--font-mono</code></div></div><div class="prose"><p>Inter untuk semua teks. JetBrains Mono hanya untuk nomor, label kecil, kode, dan angka di grafik.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Peran</th><th>Ukuran</th><th>Tebal</th><th>Tinggi baris</th><th>Spasi huruf</th></tr></thead><tbody><tr><td>Judul hero</td><td><code>clamp(var(--text-3xl), 4.4vw, 3.5rem)</code></td><td>700</td><td>1.05</td><td>-0.045em</td></tr><tr><td>Judul halaman</td><td><code>clamp(2rem, 4vw, var(--text-4xl))</code></td><td>700</td><td>1.08</td><td>-0.04em</td></tr><tr><td>Judul section</td><td><code>--text-2xl</code></td><td>650–700</td><td>1.2–1.25</td><td>-0.02 sampai -0.03em</td></tr><tr><td>Judul section di kolom kiri</td><td><code>--text-xl</code></td><td>650</td><td>1.25</td><td>-0.02em</td></tr><tr><td>Sub-judul</td><td><code>--text-xl</code></td><td>600</td><td>1.4</td><td>-0.02em</td></tr><tr><td>Judul kartu</td><td><code>--text-lg</code></td><td>600</td><td>1.35</td><td>-0.02em</td></tr><tr><td>Pengantar halaman</td><td><code>--text-xl</code></td><td>400, <code>gray-500</code></td><td>1.6</td><td></td></tr><tr><td>Isi bacaan</td><td><code>--text-lg</code> (16px)</td><td>400, <code>gray-700</code></td><td>1.75</td><td></td></tr><tr><td>Teks UI, menu, isi kartu</td><td><code>--text-base</code> (14px)</td><td>400–500</td><td>1.35–1.55</td><td></td></tr><tr><td>Keterangan</td><td><code>--text-sm</code></td><td>400–500</td><td>1.5</td><td></td></tr><tr><td>Label kecil, header tabel</td><td><code>--text-xs</code>, kapital</td><td>500–600</td><td></td><td>0.04–0.06em</td></tr></tbody></table></div>
+<ul><li>Lebar baca maksimal <code>68ch</code>, pengantar <code>52ch</code>, judul halaman <code>18ch</code>.</li><li>Angka yang berubah atau dibandingkan memakai <code>font-variant-numeric: tabular-nums</code>.</li><li>Satu kata atau frasa di judul hero boleh berwarna aksen, tidak lebih.</li></ul></div>
+</section>
+<section class="demo-sec" id="4-spasi">
+<h2>4. Spasi</h2>
+<div class="demo-type"><div><i class="demo-bar" style="width:var(--space-1)"></i><code>--space-1 · 4px</code></div><div><i class="demo-bar" style="width:var(--space-2)"></i><code>--space-2 · 8px</code></div><div><i class="demo-bar" style="width:var(--space-3)"></i><code>--space-3 · 12px</code></div><div><i class="demo-bar" style="width:var(--space-4)"></i><code>--space-4 · 16px</code></div><div><i class="demo-bar" style="width:var(--space-6)"></i><code>--space-6 · 24px</code></div><div><i class="demo-bar" style="width:var(--space-8)"></i><code>--space-8 · 32px</code></div><div><i class="demo-bar" style="width:var(--space-12)"></i><code>--space-12 · 48px</code></div><div><i class="demo-bar" style="width:var(--space-16)"></i><code>--space-16 · 64px</code></div></div><div class="prose"><p>Skala 4, 8, 12, 16, 24, 32, 48, 64px. Tidak ada 20px dan 40px.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Situasi</th><th>Token</th></tr></thead><tbody><tr><td>Ikon ke teks</td><td><code>space-2</code> atau <code>space-3</code></td></tr><tr><td>Antar kartu dalam grid</td><td><code>space-3</code></td></tr><tr><td>Antar isian form</td><td><code>space-3</code> / <code>space-4</code></td></tr><tr><td>Judul kartu ke isi</td><td><code>space-2</code></td></tr><tr><td>Padding kartu</td><td><code>space-6</code> (ponsel <code>space-4</code>)</td></tr><tr><td>Padding kotak di dalam kartu</td><td><code>space-4</code> atau <code>space-6</code></td></tr><tr><td>Padding sel tabel</td><td><code>space-3 space-4</code></td></tr><tr><td>Judul section ke isi</td><td><code>--section-head-gap</code></td></tr><tr><td>Antar section</td><td><code>--section-gap</code></td></tr><tr><td>Tepi halaman</td><td><code>--gutter</code></td></tr></tbody></table></div></div>
+</section>
+<section class="demo-sec" id="5-radius-bayangan-gerak">
+<h2>5. Radius, bayangan, gerak</h2>
+<div class="demo-tokens"><div><i class="demo-box" style="border-radius:var(--radius-sm)"></i><code>--radius-sm</code><small>6px</small></div><div><i class="demo-box" style="border-radius:var(--radius-md)"></i><code>--radius-md</code><small>10px</small></div><div><i class="demo-box" style="border-radius:var(--radius-lg)"></i><code>--radius-lg</code><small>14px</small></div><div><i class="demo-box" style="border-radius:var(--radius-full)"></i><code>--radius-full</code><small>999px</small></div></div><div class="demo-tokens"><div><i class="demo-box" style="box-shadow:var(--shadow-sm)"></i><code>--shadow-sm</code><small>0 1px 2px rgba(12, 10, 9, 0.04)</small></div><div><i class="demo-box" style="box-shadow:var(--shadow-md)"></i><code>--shadow-md</code><small>0 4px 16px -4px rgba(12, 10, 9, 0.08)</small></div><div><i class="demo-box" style="box-shadow:var(--shadow-lg)"></i><code>--shadow-lg</code><small>0 16px 40px -12px rgba(12, 10, 9, 0.18)</small></div></div><div class="prose"><div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Radius</th><th>Untuk</th></tr></thead><tbody><tr><td>4–5px (langsung)</td><td>Kode dalam teks, chip nomor, checkbox</td></tr><tr><td><code>--radius-sm</code> 6px</td><td>Menu, sel kecil, badge kotak</td></tr><tr><td><code>--radius-md</code> 10px</td><td>Input, tabel, pilihan jawaban, kotak di dalam kartu</td></tr><tr><td><code>--radius-lg</code> 14px</td><td>Kartu</td></tr><tr><td><code>--radius-full</code></td><td>Tombol, chip, pencarian</td></tr><tr><td>24px (ponsel 18px)</td><td>Foto hero saja</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Bayangan</th><th>Untuk</th></tr></thead><tbody><tr><td>tanpa bayangan</td><td>Kartu saat diam</td></tr><tr><td><code>--shadow-md</code></td><td>Kartu saat hover</td></tr><tr><td><code>--shadow-lg</code></td><td>Popover, menu geser di ponsel, hover tombol utama</td></tr></tbody></table></div>
+<ul><li>Hover kartu yang bisa diklik: garis <code>gray-300</code>, <code>shadow-md</code>, <code>translateY(-2px)</code>.</li><li>Saat ditekan: tombol <code>scale(0.97)</code>, kartu <code>scale(0.99)</code>, tombol ikon <code>scale(0.94)</code>.</li><li>Panah di tombol dan nomor di kartu bergeser 3px ke kanan saat hover.</li><li>Durasi: warna 150ms, posisi dan bayangan 220ms, ganti tema 300ms.</li></ul></div>
+</section>
+<section class="demo-sec" id="6-css-dasar">
+<h2>6. CSS dasar</h2>
+<div class="prose"><p>Letakkan tepat setelah token.</p></div>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + var(--space-6)); }
+body {
+  font-family: var(--font-body); font-feature-settings: 'cv11', 'ss01';
+  color: var(--color-gray-700); background: var(--color-bg); line-height: 1.7;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+a { color: var(--color-red); text-decoration: none; transition: color var(--transition-fast); }
+a:hover { color: var(--color-navy); }
+img { max-width: 100%; height: auto; }
+button { font: inherit; }
+h1, h2, h3, h4 { text-wrap: balance; color: var(--color-navy); letter-spacing: -0.02em; }
+h2 { font-size: var(--text-2xl); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
+h3 { font-size: var(--text-lg); font-weight: 600; line-height: 1.35; }
+::selection { background: var(--color-red-soft); color: var(--color-navy); }
+:focus-visible { outline: 2px solid var(--color-red); outline-offset: 3px; border-radius: 4px; }
+.icon { width: 18px; height: 18px; display: inline-block; vertical-align: middle; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link {
+  position: absolute; top: -100%; left: var(--space-3); z-index: 1000;
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-full);
+  background: var(--color-navy); color: var(--color-white); font-size: var(--text-sm); font-weight: 500;
+}
+.skip-link:focus { top: var(--space-3); color: var(--color-white); }
+</code></pre></details>
+</section>
+<section class="demo-sec" id="7-layout-dan-grid">
+<h2>7. Layout dan grid</h2>
+<div class="prose"><p>Ada dua kerangka halaman.</p>
+<p><strong>A. Halaman depan:</strong> tanpa sidebar, isi di tengah selebar 1120px.</p>
+<p><strong>B. Halaman kerja atau bacaan:</strong> header tetap 64px, sidebar tetap 272px, isi maksimal 1200px.</p>
+<p>Susunan <code>&lt;body&gt;</code> di bawah ini wajib diikuti. Isi header, sidebar, dan footer ada di <a href="02-komponen.md"><code>02-komponen.md</code></a>. <code>id="main"</code> adalah tujuan skip-link, dan footer harus berada tepat setelah <code>&lt;main&gt;</code> supaya ikut bergeser dari sidebar.</p></div>
+<details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;!-- A. Halaman depan --&gt;
+&lt;body&gt;
+  &lt;a href="#main" class="skip-link"&gt;Lompat ke konten utama&lt;/a&gt;
+  &lt;header class="site-header"&gt;...&lt;/header&gt;
+  &lt;main id="main" class="main"&gt;
+    &lt;section class="hero"&gt;...&lt;/section&gt;
+    &lt;section class="section"&gt;
+      &lt;div class="wrap"&gt;
+        &lt;div class="section-head"&gt;&lt;h2&gt;Judul section&lt;/h2&gt;&lt;p&gt;Satu kalimat pengantar.&lt;/p&gt;&lt;/div&gt;
+        &lt;div class="grid" style="--cols:2"&gt;...&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer class="site-footer"&gt;...&lt;/footer&gt;
+&lt;/body&gt;
+
+&lt;!-- B. Halaman kerja atau bacaan --&gt;
+&lt;body&gt;
+  &lt;a href="#main" class="skip-link"&gt;Lompat ke konten utama&lt;/a&gt;
+  &lt;header class="site-header"&gt;...&lt;/header&gt;
+  &lt;aside id="sidebar" class="sidebar"&gt;...&lt;/aside&gt;
+  &lt;main id="main" class="main with-sidebar"&gt;
+    &lt;nav class="breadcrumb" aria-label="Breadcrumb"&gt;...&lt;/nav&gt;
+    &lt;header class="page-head"&gt;...&lt;/header&gt;
+    &lt;section class="sec"&gt;...&lt;/section&gt;
+    &lt;nav class="pager" aria-label="Halaman sebelum dan sesudah"&gt;...&lt;/nav&gt;
+  &lt;/main&gt;
+  &lt;footer class="site-footer"&gt;...&lt;/footer&gt;
+&lt;/body&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>/* A */
+.wrap { max-width: calc(1120px + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+.section { padding-top: var(--section-gap); }
+.section:last-child { padding-bottom: var(--section-gap); }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-bottom: var(--section-head-gap); }
+.section-head p { max-width: 52ch; font-size: var(--text-md); color: var(--color-gray-500); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-12); }
+.grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--space-3); }
+
+/* B */
+.main { margin-top: var(--header-height); min-height: calc(100dvh - var(--header-height)); }
+.main.with-sidebar { margin-left: var(--sidebar-width); max-width: 1200px; padding: var(--space-12) var(--space-16) var(--space-16); }
+
+@media (max-width: 1024px) {
+  .main.with-sidebar { padding: var(--space-8) var(--space-8) var(--space-12); }
+}
+@media (max-width: 768px) {
+  :root { --header-height: 56px; }
+  .section-head { flex-direction: column; margin-bottom: var(--space-4); }
+  .split { grid-template-columns: 1fr; gap: var(--space-4); }
+  .grid { grid-template-columns: repeat(var(--cols-sm, 1), minmax(0, 1fr)); }
+  .main.with-sidebar { margin-left: 0; padding: var(--space-6) var(--gutter) var(--space-12); }
+}
+</code></pre></details>
+<div class="prose"><div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Lebar</th><th>Yang berubah</th></tr></thead><tbody><tr><td>≥ 1200px</td><td>Section bacaan menjadi dua kolom: judul 220px yang menempel, lalu isi</td></tr><tr><td>≤ 1024px</td><td>Padding isi mengecil, grid 5 kolom menjadi 3</td></tr><tr><td>≤ 768px</td><td>Sidebar menjadi menu geser, <code>--section-gap</code> 32px, <code>--gutter</code> 16px, kartu utama 1 kolom</td></tr><tr><td>≤ 420px</td><td>Grid kecil yang masih 2 kolom menjadi 1</td></tr></tbody></table></div>
+<p>Jumlah kolom di desktop: kartu berisi ringkasan 2, kartu pendek 3, langkah singkat 5. Selalu pakai <code>minmax(0, 1fr)</code> supaya teks panjang tidak mendorong grid keluar layar.</p></div>
+</section>
+<section class="demo-sec" id="8-mode-gelap">
+<h2>8. Mode gelap</h2>
+<div class="prose"><p>Komponen yang memakai token otomatis benar. Yang perlu diurus sendiri:</p>
+<ul><li><strong>Logo, ikon berwarna, dan grafik:</strong> sediakan dua versi, lalu tampilkan sesuai tema.</li><li><strong>Blok navy</strong> (tombol utama, Ringkasan) berbalik menjadi terang dengan teks gelap. Itu memang disengaja.</li><li><strong>Footer</strong> tetap gelap di kedua tema, jadi warnanya sengaja tidak memakai token tema.</li></ul></div>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.only-dark { display: none !important; }
+[data-theme="dark"] .only-light { display: none !important; }
+[data-theme="dark"] .only-dark { display: block !important; }
+</code></pre></details>
+</section>
+<section class="demo-sec" id="9-ikon-dan-gambar">
+<h2>9. Ikon dan gambar</h2>
+<div class="prose"><ul><li>Ikon: ambil dari folder <code>icon/</code>, lihat <a href="#24-ikon"><code>02-komponen.md</code></a> bagian 24. Ikon antarmuka tampil 18–20px, ikon kartu 40px.</li><li>Kalau tidak ada yang cocok, buat SVG garis: <code>viewBox="0 0 24 24"</code>, <code>stroke="currentColor"</code>, <code>stroke-width="2"</code>, ujung bulat.</li><li>Ikon hiasan diberi <code>aria-hidden="true"</code>. Tombol yang hanya berisi ikon wajib punya <code>aria-label</code>.</li><li>Foto: satu foto besar di hero, boleh duotone (aksen + navy). Jangan memakai foto kecil di dalam kartu.</li><li>Grafik: warna netral untuk data biasa, aksen hanya untuk data yang ditonjolkan.</li></ul></div>
+</section>
+<p class="demo-group">Komponen</p>
+<section class="demo-sec" id="1-tombol">
+<h2>1. Tombol</h2>
+<div class="prose"><div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Varian</th><th>Kapan</th></tr></thead><tbody><tr><td><code>btn-primary</code></td><td>Aksi utama, satu per kelompok</td></tr><tr><td><code>btn-ghost</code></td><td>Aksi kedua</td></tr><tr><td><code>btn-arrow</code></td><td>Tambahan untuk tombol yang membawa ke halaman lain</td></tr><tr><td><code>btn-icon</code></td><td>Tombol ikon di header</td></tr></tbody></table></div></div>
+<div class="demo-stage ">
+<div class="actions">
+  <a href="#isi" class="btn btn-primary btn-arrow">Aksi utama</a>
+  <button type="button" class="btn btn-ghost">Aksi kedua</button>
+  <button type="button" class="btn btn-primary" disabled>Nonaktif</button>
+</div>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;div class="actions"&gt;
+  &lt;a href="#isi" class="btn btn-primary btn-arrow"&gt;Aksi utama&lt;/a&gt;
+  &lt;button type="button" class="btn btn-ghost"&gt;Aksi kedua&lt;/button&gt;
+  &lt;button type="button" class="btn btn-primary" disabled&gt;Nonaktif&lt;/button&gt;
+&lt;/div&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  height: 44px; padding: 0 var(--space-6); border: 1px solid transparent; border-radius: var(--radius-full);
+  font-size: var(--text-md); font-weight: 600; white-space: nowrap; cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-normal), background var(--transition-fast);
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; cursor: default; transform: none; box-shadow: none; }
+.btn-primary, .btn-primary:hover { background: var(--color-navy); color: var(--color-white); }
+.btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-lg); }
+.btn-ghost, .btn-ghost:hover { background: transparent; color: var(--color-navy); border-color: var(--color-gray-300); }
+.btn-ghost:hover { background: var(--color-gray-100); }
+.btn-arrow::after { content: '\2192'; transition: transform var(--transition-fast); }
+.btn-arrow:hover::after { transform: translateX(3px); }
+.btn-icon {
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0;
+  border: none; border-radius: var(--radius-full); background: transparent; color: var(--color-gray-600); cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+.btn-icon:hover { background: var(--color-gray-100); color: var(--color-navy); }
+.btn-icon:active { transform: scale(0.94); }
+@media (max-width: 768px) { .actions .btn { flex: 1; } }
+</code></pre></details>
+<div class="prose"><p>Tombol yang merusak (hapus) memakai <code>btn-ghost</code> dengan teks <code>--color-danger</code>, bukan tombol merah penuh.</p></div>
+</section>
+<section class="demo-sec" id="2-header">
+<h2>2. Header</h2>
+<div class="prose"><p>Tetap di atas, tembus pandang dengan blur. Ini satu-satunya tempat efek blur dipakai.</p></div>
+<div class="demo-stage demo-frame demo-frame-header">
+<header class="site-header">
+  <button type="button" class="btn-icon nav-toggle" aria-label="Buka atau tutup menu" aria-expanded="false">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a href="#" class="site-logo">NamaProject</a>
+  <div class="site-tools">
+    <div class="search">
+      <input type="search" placeholder="Cari..." aria-label="Cari">
+    </div>
+    <button type="button" class="btn-icon" aria-label="Ganti mode terang atau gelap">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;a href="#main" class="skip-link"&gt;Lompat ke konten utama&lt;/a&gt;
+&lt;header class="site-header"&gt;
+  &lt;button type="button" id="nav-toggle" class="btn-icon nav-toggle" aria-label="Buka atau tutup menu" aria-controls="sidebar" aria-expanded="false"&gt;
+    &lt;svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"&gt;&lt;path d="M4 6h16M4 12h16M4 18h16"/&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;a href="#" class="site-logo"&gt;NamaProject&lt;/a&gt;
+  &lt;div class="site-tools"&gt;
+    &lt;div class="search"&gt;
+      &lt;input type="search" placeholder="Cari..." aria-label="Cari"&gt;
+    &lt;/div&gt;
+    &lt;button type="button" id="theme-toggle" class="btn-icon" aria-label="Ganti mode terang atau gelap"&gt;
+      &lt;svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-height);
+  display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-6);
+  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--color-gray-200);
+}
+.site-logo, .site-logo:hover { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.03em; color: var(--color-navy); }
+.site-logo img { height: 32px; width: auto; display: block; }
+.site-tools { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; min-width: 0; }
+.nav-toggle { display: none; }
+@media (max-width: 768px) {
+  .site-header { padding: 0 var(--space-3); }
+  .site-tools { gap: var(--space-1); }
+  .nav-toggle { display: inline-flex; }
+}
+</code></pre></details>
+<div class="prose"><p>Halaman tanpa sidebar tidak memerlukan <code>nav-toggle</code>.</p></div>
+<details class="fold demo-code"><summary>Kode JavaScript</summary><pre tabindex="0"><code>const themeBtn = document.getElementById('theme-toggle');
+themeBtn?.addEventListener('click', () =&gt; {
+  const root = document.documentElement;
+  const dark = root.getAttribute('data-theme') !== 'dark';
+  if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+});
+
+const navBtn = document.getElementById('nav-toggle');
+const sidebar = document.getElementById('sidebar');
+if (navBtn &amp;&amp; sidebar) {
+  const setOpen = (open) =&gt; {
+    sidebar.classList.toggle('open', open);
+    navBtn.setAttribute('aria-expanded', String(open));
+  };
+  navBtn.addEventListener('click', () =&gt; setOpen(!sidebar.classList.contains('open')));
+  document.addEventListener('click', (e) =&gt; {
+    if (!sidebar.contains(e.target) &amp;&amp; !navBtn.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) =&gt; {
+    if (e.key === 'Escape' &amp;&amp; sidebar.classList.contains('open')) { setOpen(false); navBtn.focus(); }
+  });
+}
+</code></pre></details>
+</section>
+<section class="demo-sec" id="3-pencarian">
+<h2>3. Pencarian</h2>
+<div class="prose"><p>Hasil tampil di dalam <code>.search</code> sebagai <code>&lt;div class="search-results"&gt;</code> berisi <code>&lt;a class="search-item"&gt;</code>. Hanya render saat ada kata kunci. Kalau kosong, tampilkan <code>&lt;p class="search-empty"&gt;Tidak ditemukan&lt;/p&gt;</code>.</p></div>
+<div class="demo-stage demo-stage-search">
+<div class="search">
+  <input type="search" value="kartu" aria-label="Cari">
+  <div class="search-results">
+    <a href="#" class="search-item">Kartu yang bisa diklik</a>
+    <a href="#" class="search-item">Kartu unduhan</a>
+  </div>
+</div>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;div class="search"&gt;
+  &lt;input type="search" value="kartu" aria-label="Cari"&gt;
+  &lt;div class="search-results"&gt;
+    &lt;a href="#" class="search-item"&gt;Kartu yang bisa diklik&lt;/a&gt;
+    &lt;a href="#" class="search-item"&gt;Kartu unduhan&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.search { position: relative; width: 240px; min-width: 0; flex-shrink: 1; }
+.search input {
+  width: 100%; height: 36px; padding: 0 var(--space-3) 0 36px;
+  border: 1px solid var(--color-gray-500); border-radius: var(--radius-full);
+  background: var(--color-white) no-repeat 12px center / 15px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+  font-family: inherit; font-size: var(--text-base); color: var(--color-gray-800);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.search input::placeholder { color: var(--color-gray-500); opacity: 1; }
+.search input:focus-visible { outline-offset: 1px; border-radius: var(--radius-full); }
+.search-results {
+  position: absolute; top: calc(100% + var(--space-2)); right: 0; z-index: 200; width: max(100%, 320px); max-height: 360px; overflow-y: auto;
+  padding: var(--space-2); background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+}
+.search-item { display: block; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: var(--text-base); line-height: 1.5; color: var(--color-gray-700); }
+.search-item:hover, .search-item:focus { background: var(--color-gray-50); color: var(--color-navy); }
+.search-empty { padding: var(--space-6); text-align: center; font-size: var(--text-base); color: var(--color-gray-500); }
+@media (max-width: 768px) {
+  .search { width: 140px; }
+  .search input { font-size: var(--text-lg); } /* 16px: iPhone tidak memperbesar layar */
+  .search-results { position: fixed; top: calc(var(--header-height) + var(--space-1)); left: var(--space-2); right: var(--space-2); width: auto; max-height: 60vh; }
+}
+</code></pre></details>
+</section>
+<section class="demo-sec" id="4-sidebar">
+<h2>4. Sidebar</h2>
+<div class="prose"><p>Menu aktif punya tiga tanda sekaligus: latar <code>red-soft</code>, batang 3px di tepi kiri, dan nomor berlatar aksen.</p></div>
+<div class="demo-stage demo-frame demo-frame-sidebar">
+<aside class="sidebar">
   <nav aria-label="Navigasi utama">
     <ul class="side-nav">
-      <li class="sep">Topik inti</li>
-      <li class="done"><a href="#"><span class="num">✓</span>Pengantar<span class="visually-hidden"> (selesai)</span></a></li>
-      <li class="active"><a href="#" aria-current="page"><span class="num">02</span>Menyusun laporan</a></li>
-      <li class="sub"><a href="#">Contoh laporan</a></li>
-      <li><a href="#"><span class="num">03</span>Analisis data</a></li>
-      <li class="sep">Panduan</li>
-      <li><a href="#">Glosarium</a></li>
+      <li class="sep">Grup satu</li>
+      <li class="done"><a href="#"><span class="num">✓</span>Menu selesai<span class="visually-hidden"> (selesai)</span></a></li>
+      <li class="active"><a href="#" aria-current="page"><span class="num">02</span>Menu aktif</a></li>
+      <li class="sub"><a href="#">Submenu</a></li>
+      <li><a href="#"><span class="num">03</span>Menu biasa</a></li>
+      <li class="sep">Grup dua</li>
+      <li><a href="#">Menu tanpa nomor</a></li>
     </ul>
   </nav>
 </aside>
-<main id="main" class="main with-sidebar">
-<p class="demo-label">Tombol</p>
-<div class="actions">
-  <a href="#isi" class="btn btn-primary btn-arrow">Mulai belajar</a>
-  <button type="button" class="btn btn-ghost">Lihat semua</button>
-  <button type="button" class="btn btn-primary" disabled>Simpan</button>
-</div>
-
-<p class="demo-label">Breadcrumb</p>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;aside id="sidebar" class="sidebar"&gt;
+  &lt;nav aria-label="Navigasi utama"&gt;
+    &lt;ul class="side-nav"&gt;
+      &lt;li class="sep"&gt;Grup satu&lt;/li&gt;
+      &lt;li class="done"&gt;&lt;a href="#"&gt;&lt;span class="num"&gt;✓&lt;/span&gt;Menu selesai&lt;span class="visually-hidden"&gt; (selesai)&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li class="active"&gt;&lt;a href="#" aria-current="page"&gt;&lt;span class="num"&gt;02&lt;/span&gt;Menu aktif&lt;/a&gt;&lt;/li&gt;
+      &lt;li class="sub"&gt;&lt;a href="#"&gt;Submenu&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;&lt;span class="num"&gt;03&lt;/span&gt;Menu biasa&lt;/a&gt;&lt;/li&gt;
+      &lt;li class="sep"&gt;Grup dua&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Menu tanpa nomor&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/aside&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; z-index: 90; width: var(--sidebar-width);
+  padding: var(--space-6) var(--space-4) var(--space-8); overflow-y: auto; scrollbar-width: thin;
+  background: var(--color-bg); border-right: 1px solid var(--color-gray-200);
+}
+.side-nav { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.side-nav .sep { padding: var(--space-6) var(--space-3) var(--space-2); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-gray-500); }
+.side-nav .sep:first-child { padding-top: 0; }
+.side-nav a {
+  position: relative; display: flex; align-items: center; gap: var(--space-3); min-height: 36px; padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm); font-size: var(--text-base); font-weight: 500; line-height: 1.35; color: var(--color-gray-600);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.side-nav a:hover { background: var(--color-gray-100); color: var(--color-navy); }
+.num {
+  flex-shrink: 0; width: 26px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border-radius: 5px;
+  font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; color: var(--color-gray-500); background: var(--color-gray-100);
+}
+.side-nav .active &gt; a { background: var(--color-red-soft); color: var(--color-navy); font-weight: 600; }
+.side-nav .active &gt; a::before { content: ''; position: absolute; left: calc(var(--space-4) * -1); top: var(--space-2); bottom: var(--space-2); width: 3px; border-radius: 0 3px 3px 0; background: var(--color-red); }
+.side-nav .active .num { background: var(--color-red); color: var(--color-on-accent); }
+.side-nav .done:not(.active) .num { background: var(--color-green); color: var(--color-on-status); }
+/* 25px = tengah chip nomor (12 + 26/2), supaya garis pohon lurus */
+.side-nav .sub a { margin-left: 25px; padding-left: var(--space-4); min-height: 32px; font-size: var(--text-sm); color: var(--color-gray-500); border-left: 1px solid var(--color-gray-200); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.side-nav .sub.active &gt; a { background: transparent; color: var(--color-red); border-left: 2px solid var(--color-red); }
+.side-nav .sub.active &gt; a::before { display: none; }
+@media (max-width: 768px) {
+  /* visibility: menu yang tertutup tidak ikut terjangkau tombol Tab */
+  .sidebar { transform: translateX(-100%); visibility: hidden; transition: transform var(--transition-normal), visibility var(--transition-normal); }
+  .side-nav a, .side-nav .sub a { min-height: 44px; }
+  .sidebar.open { transform: none; visibility: visible; box-shadow: var(--shadow-lg); }
+}
+</code></pre></details>
+</section>
+<section class="demo-sec" id="5-breadcrumb">
+<h2>5. Breadcrumb</h2>
+<div class="demo-stage ">
 <nav class="breadcrumb" aria-label="Breadcrumb">
-  <a href="#">Beranda</a><span class="slash" aria-hidden="true">/</span><span aria-current="page">Menyusun laporan</span>
+  <a href="#">Beranda</a><span class="slash" aria-hidden="true">/</span><span aria-current="page">Halaman ini</span>
 </nav>
-
-<p class="demo-label">Hero halaman depan</p>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;nav class="breadcrumb" aria-label="Breadcrumb"&gt;
+  &lt;a href="#"&gt;Beranda&lt;/a&gt;&lt;span class="slash" aria-hidden="true"&gt;/&lt;/span&gt;&lt;span aria-current="page"&gt;Halaman ini&lt;/span&gt;
+&lt;/nav&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.breadcrumb { display: flex; flex-wrap: wrap; margin-bottom: var(--space-6); font-size: var(--text-sm); }
+.breadcrumb a { color: var(--color-gray-500); }
+.breadcrumb a:hover { color: var(--color-navy); }
+.breadcrumb [aria-current] { color: var(--color-gray-700); font-weight: 500; }
+.breadcrumb .slash { margin: 0 var(--space-2); color: var(--color-gray-300); }
+</code></pre></details>
+</section>
+<section class="demo-sec" id="6-hero-halaman-depan">
+<h2>6. Hero halaman depan</h2>
+<div class="prose"><p>Teks di kiri, satu foto di kanan. Di ponsel foto naik ke atas.</p></div>
+<div class="demo-stage ">
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="eyebrow-pill">Platform belajar</p>
-      <h1><em>Kelola data</em> dengan lebih rapi.</h1>
-      <p class="lead">Langsung praktik, langsung berguna untuk pekerjaan sehari-hari.</p>
+      <p class="eyebrow-pill">Label pembuka</p>
+      <h1><em>Frasa penting</em> di judul hero.</h1>
+      <p class="lead">Satu kalimat pengantar tentang manfaat utama halaman ini.</p>
       <div class="actions">
-        <a href="#isi" class="btn btn-primary btn-arrow">Mulai</a>
-        <a href="#isi" class="btn btn-ghost">Lihat semua topik</a>
+        <a href="#isi" class="btn btn-primary btn-arrow">Aksi utama</a>
+        <a href="#isi" class="btn btn-ghost">Aksi kedua</a>
       </div>
       <dl class="stats">
-        <div><dt>Topik inti</dt><dd>8</dd></div>
-        <div><dt>Panduan</dt><dd>4</dd></div>
-        <div><dt>Soal</dt><dd>40</dd></div>
+        <div><dt>Angka satu</dt><dd>8</dd></div>
+        <div><dt>Angka dua</dt><dd>4</dd></div>
+        <div><dt>Angka tiga</dt><dd>40</dd></div>
       </dl>
     </div>
     <div class="hero-media" role="img" aria-label="Deskripsi foto"></div>
   </div>
 </section>
-
-<p class="demo-label">Kepala halaman isi</p>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;section class="hero"&gt;
+  &lt;div class="wrap hero-grid"&gt;
+    &lt;div class="hero-text"&gt;
+      &lt;p class="eyebrow-pill"&gt;Label pembuka&lt;/p&gt;
+      &lt;h1&gt;&lt;em&gt;Frasa penting&lt;/em&gt; di judul hero.&lt;/h1&gt;
+      &lt;p class="lead"&gt;Satu kalimat pengantar tentang manfaat utama halaman ini.&lt;/p&gt;
+      &lt;div class="actions"&gt;
+        &lt;a href="#isi" class="btn btn-primary btn-arrow"&gt;Aksi utama&lt;/a&gt;
+        &lt;a href="#isi" class="btn btn-ghost"&gt;Aksi kedua&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;dl class="stats"&gt;
+        &lt;div&gt;&lt;dt&gt;Angka satu&lt;/dt&gt;&lt;dd&gt;8&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Angka dua&lt;/dt&gt;&lt;dd&gt;4&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Angka tiga&lt;/dt&gt;&lt;dd&gt;40&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+    &lt;/div&gt;
+    &lt;div class="hero-media" role="img" aria-label="Deskripsi foto"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.hero { padding-top: var(--section-gap); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-12); align-items: stretch; }
+.hero-text { display: flex; flex-direction: column; justify-content: center; padding: var(--space-6) 0; }
+.eyebrow-pill { align-self: flex-start; margin-bottom: var(--space-6); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-gray-200); border-radius: var(--radius-full); background: var(--color-white); font-size: var(--text-sm); font-weight: 500; color: var(--color-gray-600); }
+.hero h1 { margin-bottom: var(--space-4); font-size: clamp(var(--text-3xl), 4.4vw, 3.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.045em; }
+.hero h1 em { font-style: normal; color: var(--color-red); }
+.lead { max-width: 44ch; margin-bottom: var(--space-6); font-size: var(--text-xl); line-height: 1.6; color: var(--color-gray-500); }
+.stats { display: flex; margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--color-gray-200); }
+.stats &gt; div { flex: 1; display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-right: var(--space-4); }
+.stats &gt; div + div { padding-left: var(--space-6); border-left: 1px solid var(--color-gray-200); }
+.stats dd { font-size: var(--text-2xl); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; color: var(--color-navy); }
+.stats dt { margin-top: 2px; font-size: var(--text-sm); color: var(--color-gray-500); }
+/* ganti latar ini dengan: url('foto.jpg') center / cover no-repeat */
+.hero-media { min-height: 400px; border-radius: 24px; background: var(--color-gray-200); }
+@media (max-width: 1024px) { .hero-grid { gap: var(--space-8); } }
+@media (max-width: 768px) {
+  .hero { padding-top: var(--space-4); }
+  .hero-grid { grid-template-columns: 1fr; gap: var(--space-6); }
+  .hero-text { padding: 0; }
+  .hero-media { order: -1; min-height: 200px; border-radius: 18px; }
+}
+</code></pre></details>
+</section>
+<section class="demo-sec" id="7-kepala-halaman-isi">
+<h2>7. Kepala halaman isi</h2>
+<div class="demo-stage ">
 <header class="page-head">
-  <p class="eyebrow">Topik 02 / 08</p>
-  <h1>Menyusun laporan harian</h1>
+  <p class="eyebrow">Label 02 / 08</p>
+  <h1>Judul halaman isi</h1>
   <p class="page-lead">Satu atau dua kalimat yang menjelaskan apa yang akan didapat pembaca.</p>
-  <p class="page-meta">±5 menit baca</p>
+  <p class="page-meta">Keterangan tambahan</p>
 </header>
-
-<p class="demo-label">Kartu</p>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;header class="page-head"&gt;
+  &lt;p class="eyebrow"&gt;Label 02 / 08&lt;/p&gt;
+  &lt;h1&gt;Judul halaman isi&lt;/h1&gt;
+  &lt;p class="page-lead"&gt;Satu atau dua kalimat yang menjelaskan apa yang akan didapat pembaca.&lt;/p&gt;
+  &lt;p class="page-meta"&gt;Keterangan tambahan&lt;/p&gt;
+&lt;/header&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.page-head { margin-bottom: var(--space-6); padding-bottom: var(--space-8); border-bottom: 1px solid var(--color-gray-200); }
+.eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-4); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-red); }
+.eyebrow::before { content: ''; width: 18px; height: 2px; border-radius: 2px; background: currentColor; }
+.page-head h1 { max-width: 18ch; margin-bottom: var(--space-4); font-size: clamp(2rem, 4vw, var(--text-4xl)); font-weight: 700; line-height: 1.08; letter-spacing: -0.04em; }
+.page-lead { max-width: 52ch; margin-bottom: var(--space-6); font-size: var(--text-xl); line-height: 1.6; color: var(--color-gray-500); }
+.page-meta { font-size: var(--text-sm); color: var(--color-gray-500); }
+</code></pre></details>
+</section>
+<section class="demo-sec" id="8-kartu">
+<h2>8. Kartu</h2>
+<div class="prose"><p>Kartu yang bisa diklik adalah satu <code>&lt;a&gt;</code> utuh, jangan menaruh link atau tombol lain di dalamnya. Kartu yang tidak bisa diklik tidak boleh punya efek hover.</p></div>
+<div class="demo-stage ">
 <div class="grid" style="--cols:2">
   <a href="#" class="card card-link card-topic">
     <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>
     <div>
-      <h3>Menyusun laporan</h3>
+      <h3>Judul kartu</h3>
       <p>Isi singkat kartu, satu sampai dua kalimat.</p>
-      <p class="tags"><span class="chip">Saat harus melapor</span><span class="chip chip-done">✓ Selesai</span></p>
+      <p class="tags"><span class="chip">Chip</span><span class="chip chip-done">✓ Selesai</span></p>
     </div>
     <span class="card-no" aria-hidden="true">01</span>
   </a>
-  <a href="#" class="card card-link card-short"><strong>Excel</strong><span>Olah dan bersihkan data</span></a>
+  <a href="#" class="card card-link card-short"><strong>Kartu pendek</strong><span>Keterangan satu baris</span></a>
 </div>
-
-<p class="demo-label">Chip dan badge</p>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;div class="grid" style="--cols:2"&gt;
+  &lt;a href="#" class="card card-link card-topic"&gt;
+    &lt;svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/&gt;&lt;/svg&gt;
+    &lt;div&gt;
+      &lt;h3&gt;Judul kartu&lt;/h3&gt;
+      &lt;p&gt;Isi singkat kartu, satu sampai dua kalimat.&lt;/p&gt;
+      &lt;p class="tags"&gt;&lt;span class="chip"&gt;Chip&lt;/span&gt;&lt;span class="chip chip-done"&gt;✓ Selesai&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;span class="card-no" aria-hidden="true"&gt;01&lt;/span&gt;
+  &lt;/a&gt;
+  &lt;a href="#" class="card card-link card-short"&gt;&lt;strong&gt;Kartu pendek&lt;/strong&gt;&lt;span&gt;Keterangan satu baris&lt;/span&gt;&lt;/a&gt;
+&lt;/div&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.card { padding: var(--space-6); background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); }
+.card-link, .card-link:hover { color: inherit; }
+.card-link { transition: border-color var(--transition-fast), box-shadow var(--transition-normal), transform var(--transition-normal); }
+.card-link:hover { border-color: var(--color-gray-300); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.card-link:active { transform: scale(0.99); }
+.card h3 { margin-bottom: var(--space-2); }
+.card p { font-size: var(--text-base); line-height: 1.55; color: var(--color-gray-500); }
+.card-topic { display: flex; align-items: flex-start; gap: var(--space-4); }
+.card-topic &gt; div { flex: 1; min-width: 0; }
+.card-icon { width: 40px; height: 40px; flex-shrink: 0; color: var(--color-navy); }
+.card-no { font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 500; line-height: 1.6; color: var(--color-gray-500); transition: transform var(--transition-normal), color var(--transition-fast); }
+.card-link:hover .card-no { color: var(--color-red); transform: translateX(3px); }
+.card-short { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4) var(--space-6); }
+.card-short strong { font-size: var(--text-md); font-weight: 600; color: var(--color-navy); }
+.card-short span { font-size: var(--text-sm); color: var(--color-gray-500); }
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
+@media (max-width: 768px) { .card { padding: var(--space-4); } .card-topic { gap: var(--space-3); } }
+</code></pre></details>
+</section>
+<section class="demo-sec" id="9-chip-dan-badge">
+<h2>9. Chip dan badge</h2>
+<div class="prose"><p><code>level</code> menunjukkan tingkat 1–3 lewat jumlah batang yang terisi. Teksnya wajib ada.</p></div>
+<div class="demo-stage ">
 <p class="tags">
-  <span class="chip">Hari pertama</span>
+  <span class="chip">Netral</span>
   <span class="chip chip-done">✓ Selesai</span>
   <span class="level" data-level="2"><i></i><i></i><i></i>Menengah</span>
 </p>
-
-<p class="demo-label">Section bacaan</p>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;p class="tags"&gt;
+  &lt;span class="chip"&gt;Netral&lt;/span&gt;
+  &lt;span class="chip chip-done"&gt;✓ Selesai&lt;/span&gt;
+  &lt;span class="level" data-level="2"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;Menengah&lt;/span&gt;
+&lt;/p&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.chip { display: inline-block; padding: 3px var(--space-3); border-radius: var(--radius-full); background: var(--color-gray-100); font-size: var(--text-xs); font-weight: 500; line-height: 1.6; color: var(--color-gray-600); }
+.chip-done { background: var(--color-green-soft); font-weight: 600; color: var(--color-green); }
+.level { display: inline-flex; align-items: center; gap: var(--space-2); height: 24px; padding: 0 var(--space-2); border: 1px solid var(--color-gray-200); border-radius: var(--radius-full); background: var(--color-white); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; color: var(--color-gray-600); }
+.level i { width: 3px; margin-right: -5px; border-radius: 1px; background: var(--color-gray-300); }
+.level i:nth-child(1) { height: 5px; } .level i:nth-child(2) { height: 8px; } .level i:nth-child(3) { height: 11px; margin-right: 0; }
+.level[data-level="1"] i:nth-child(-n+1), .level[data-level="2"] i:nth-child(-n+2), .level[data-level="3"] i { background: var(--color-red); }
+</code></pre></details>
+</section>
+<section class="demo-sec" id="10-section-bacaan">
+<h2>10. Section bacaan</h2>
+<div class="prose"><p>Satu section punya nomor, judul, dan isi. Mulai 1200px judul pindah ke kolom kiri dan menempel saat digulir. Tambahkan <code>data-kind</code> hanya kalau isinya memang khusus.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th><code>data-kind</code></th><th>Tampilan</th><th>Untuk</th></tr></thead><tbody><tr><td>(kosong)</td><td>Tanpa kotak</td><td>Isi biasa</td></tr><tr><td><code>example</code></td><td>Kotak putih</td><td>Contoh, tugas</td></tr><tr><td><code>warning</code></td><td>Kotak merah muda</td><td>Kapan harus berhenti atau minta bantuan</td></tr><tr><td><code>summary</code></td><td>Kotak navy</td><td>Ringkasan, sekali per halaman</td></tr><tr><td><code>aside</code></td><td>Garis putus-putus</td><td>Catatan untuk pembaca tertentu</td></tr></tbody></table></div></div>
+<div class="demo-stage ">
 <section class="sec">
-  <div class="sec-head"><span class="sec-num">01</span><h2>Siapkan data</h2></div>
+  <div class="sec-head"><span class="sec-num">01</span><h2>Section biasa</h2></div>
   <div class="sec-body prose">
     <p>Paragraf biasa dengan <strong>teks penting</strong>, <a href="#">tautan</a>, dan <code>kode</code>.</p>
     <blockquote><p>Kutipan singkat yang ingin ditonjolkan.</p></blockquote>
-    <pre><code>total = terdampak / populasi * 100</code></pre>
+    <pre><code>hasil = nilai / total * 100</code></pre>
   </div>
 </section>
 <section class="sec" data-kind="warning">
-  <div class="sec-head"><span class="sec-num">02</span><h2>Kapan minta bantuan</h2></div>
-  <div class="sec-body prose"><ul><li>Data dari dua sumber saling bertentangan.</li></ul></div>
+  <div class="sec-head"><span class="sec-num">02</span><h2>Section peringatan</h2></div>
+  <div class="sec-body prose"><ul><li>Hal yang perlu diwaspadai pembaca.</li></ul></div>
+</section>
+<section class="sec" data-kind="example">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Section contoh</h2></div>
+  <div class="sec-body prose"><p>Contoh atau tugas di dalam kotak putih.</p></div>
+</section>
+<section class="sec" data-kind="aside">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Section catatan</h2></div>
+  <div class="sec-body prose"><p>Catatan untuk pembaca tertentu.</p></div>
 </section>
 <section class="sec" data-kind="summary">
-  <div class="sec-head"><span class="sec-num">03</span><h2>Ringkasan</h2></div>
-  <div class="sec-body prose"><ul><li>Cek sumber sebelum menulis.</li><li>Satu angka, satu sumber. Lihat <a href="#">daftar sumber</a>.</li></ul></div>
+  <div class="sec-head"><span class="sec-num">05</span><h2>Section ringkasan</h2></div>
+  <div class="sec-body prose"><ul><li>Poin utama pertama.</li><li>Poin kedua dengan <a href="#">tautan</a>.</li></ul></div>
 </section>
-
-<p class="demo-label">Daftar isi dan lipatan</p>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;section class="sec"&gt;
+  &lt;div class="sec-head"&gt;&lt;span class="sec-num"&gt;01&lt;/span&gt;&lt;h2&gt;Section biasa&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class="sec-body prose"&gt;
+    &lt;p&gt;Paragraf biasa dengan &lt;strong&gt;teks penting&lt;/strong&gt;, &lt;a href="#"&gt;tautan&lt;/a&gt;, dan &lt;code&gt;kode&lt;/code&gt;.&lt;/p&gt;
+    &lt;blockquote&gt;&lt;p&gt;Kutipan singkat yang ingin ditonjolkan.&lt;/p&gt;&lt;/blockquote&gt;
+    &lt;pre&gt;&lt;code&gt;hasil = nilai / total * 100&lt;/code&gt;&lt;/pre&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;section class="sec" data-kind="warning"&gt;
+  &lt;div class="sec-head"&gt;&lt;span class="sec-num"&gt;02&lt;/span&gt;&lt;h2&gt;Section peringatan&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class="sec-body prose"&gt;&lt;ul&gt;&lt;li&gt;Hal yang perlu diwaspadai pembaca.&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;section class="sec" data-kind="example"&gt;
+  &lt;div class="sec-head"&gt;&lt;span class="sec-num"&gt;03&lt;/span&gt;&lt;h2&gt;Section contoh&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class="sec-body prose"&gt;&lt;p&gt;Contoh atau tugas di dalam kotak putih.&lt;/p&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;section class="sec" data-kind="aside"&gt;
+  &lt;div class="sec-head"&gt;&lt;span class="sec-num"&gt;04&lt;/span&gt;&lt;h2&gt;Section catatan&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class="sec-body prose"&gt;&lt;p&gt;Catatan untuk pembaca tertentu.&lt;/p&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;section class="sec" data-kind="summary"&gt;
+  &lt;div class="sec-head"&gt;&lt;span class="sec-num"&gt;05&lt;/span&gt;&lt;h2&gt;Section ringkasan&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class="sec-body prose"&gt;&lt;ul&gt;&lt;li&gt;Poin utama pertama.&lt;/li&gt;&lt;li&gt;Poin kedua dengan &lt;a href="#"&gt;tautan&lt;/a&gt;.&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+&lt;/section&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.sec { padding: calc(var(--section-gap) / 2) 0; border-top: 1px solid var(--color-gray-200); }
+.sec:first-of-type { border-top: none; }
+.sec-head { margin-bottom: var(--space-4); }
+.sec-num { display: block; margin-bottom: var(--space-2); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.04em; color: var(--color-gray-500); }
+.sec-head h2 { font-weight: 650; line-height: 1.25; letter-spacing: -0.02em; }
+.sec-body { min-width: 0; }
+.sec[data-kind] .sec-body { padding: var(--space-6); border-radius: var(--radius-lg); }
+.sec[data-kind="example"] .sec-body { background: var(--color-white); border: 1px solid var(--color-gray-200); }
+.sec[data-kind="warning"] .sec-body { background: var(--color-callout-critical-bg); }
+.sec[data-kind="warning"] .sec-num, .sec[data-kind="warning"] li::marker { color: var(--color-danger); }
+.sec[data-kind="summary"] .sec-body, .sec[data-kind="summary"] .sec-body :is(strong, h3, h4, a, blockquote, pre) { color: var(--color-white); }
+.sec[data-kind="summary"] .sec-body { background: var(--color-navy); }
+.sec[data-kind="summary"] .sec-body li::marker { content: '\2192\00a0\00a0'; color: inherit; }
+.sec[data-kind="aside"] .sec-body { border: 1px dashed var(--color-gray-300); color: var(--color-gray-600); }
+@media (min-width: 1200px) {
+  .sec { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--space-12); }
+  .sec-head { position: sticky; top: calc(var(--header-height) + var(--space-6)); align-self: start; margin: 0; }
+  .sec-head h2 { font-size: var(--text-xl); }
+  .sec-num { margin-bottom: var(--space-3); font-size: var(--text-sm); }
+}
+</code></pre></details>
+</section>
+<section class="demo-sec" id="11-teks-bacaan">
+<h2>11. Teks bacaan</h2>
+<div class="prose"><p>Bungkus isi artikel atau hasil Markdown dengan <code>.prose</code>. Tautan di dalam bacaan berwarna navy dan bergaris bawah, supaya halaman tidak penuh warna aksen.</p></div>
+<div class="demo-stage ">
+<article class="prose">
+  <p>Paragraf pembuka dengan <strong>teks penting</strong>, <a href="#">tautan</a>, dan <code>kode</code>.</p>
+  <h3>Subjudul</h3>
+  <ul><li>Butir pertama.</li><li>Butir kedua.</li></ul>
+  <h4>Subjudul kecil</h4>
+  <p>Lebar baris dibatasi supaya nyaman dibaca.</p>
+</article>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;article class="prose"&gt;
+  &lt;p&gt;Paragraf pembuka dengan &lt;strong&gt;teks penting&lt;/strong&gt;, &lt;a href="#"&gt;tautan&lt;/a&gt;, dan &lt;code&gt;kode&lt;/code&gt;.&lt;/p&gt;
+  &lt;h3&gt;Subjudul&lt;/h3&gt;
+  &lt;ul&gt;&lt;li&gt;Butir pertama.&lt;/li&gt;&lt;li&gt;Butir kedua.&lt;/li&gt;&lt;/ul&gt;
+  &lt;h4&gt;Subjudul kecil&lt;/h4&gt;
+  &lt;p&gt;Lebar baris dibatasi supaya nyaman dibaca.&lt;/p&gt;
+&lt;/article&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.prose { font-size: var(--text-lg); line-height: 1.75; color: var(--color-gray-700); }
+.prose &gt; :first-child { margin-top: 0; }
+.prose &gt; :last-child { margin-bottom: 0; }
+.prose h3 { margin: var(--space-8) 0 var(--space-2); font-size: var(--text-xl); line-height: 1.4; }
+.prose h4 { margin: var(--space-6) 0 var(--space-2); font-size: var(--text-lg); font-weight: 600; }
+.prose p { max-width: 68ch; margin-bottom: var(--space-4); }
+.prose ul, .prose ol { margin: 0 0 var(--space-4) var(--space-6); }
+.prose li { margin-bottom: var(--space-2); padding-left: var(--space-1); }
+.prose li::marker { color: var(--color-gray-500); }
+.prose strong { font-weight: 600; color: var(--color-navy); }
+.prose a { color: var(--color-navy); text-decoration: underline; text-decoration-color: var(--color-gray-300); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose a:hover { color: var(--color-red); text-decoration-color: currentColor; }
+.prose blockquote { margin: var(--space-6) 0; padding: var(--space-1) 0 var(--space-1) var(--space-6); border-left: 2px solid var(--color-red); font-size: var(--text-xl); line-height: 1.6; color: var(--color-gray-600); }
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose code { font-family: var(--font-mono); font-size: 0.875em; }
+.prose :not(pre) &gt; code { padding: 2px var(--space-2); border-radius: 4px; background: var(--color-gray-100); color: var(--color-gray-800); }
+.prose pre { margin: var(--space-6) 0; padding: var(--space-4) var(--space-6); overflow-x: auto; border-radius: var(--radius-md); background: var(--color-red-soft); font-size: var(--text-md); line-height: 1.6; color: var(--color-navy); }
+.prose img { margin: var(--space-6) 0; border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); }
+</code></pre></details>
+<div class="prose"><p><code>pre</code> di atas berlatar merah muda untuk rumus. Untuk kode program, ganti latarnya menjadi <code>--color-gray-50</code> dengan garis 1px <code>--color-gray-200</code>.</p></div>
+</section>
+<section class="demo-sec" id="12-daftar-isi-dan-lipatan">
+<h2>12. Daftar isi dan lipatan</h2>
+<div class="prose"><p>Pakai <code>&lt;details&gt;</code> untuk semua isi yang bisa dilipat.</p></div>
+<div class="demo-stage ">
 <details class="fold" open>
   <summary>Daftar isi <small>4 bagian</small></summary>
   <ol class="toc">
-    <li><a href="#"><span class="num">01</span>Siapkan data</a></li>
-    <li><a href="#"><span class="num">02</span>Kapan minta bantuan</a></li>
-    <li><a href="#"><span class="num">03</span>Ringkasan</a></li>
-    <li><a href="#"><span class="num">04</span>Rujukan</a></li>
+    <li><a href="#"><span class="num">01</span>Bagian pertama</a></li>
+    <li><a href="#"><span class="num">02</span>Bagian kedua</a></li>
+    <li><a href="#"><span class="num">03</span>Bagian ketiga</a></li>
+    <li><a href="#"><span class="num">04</span>Bagian keempat</a></li>
   </ol>
 </details>
-
-<p class="demo-label">Langkah bernomor</p>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;details class="fold" open&gt;
+  &lt;summary&gt;Daftar isi &lt;small&gt;4 bagian&lt;/small&gt;&lt;/summary&gt;
+  &lt;ol class="toc"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;&lt;span class="num"&gt;01&lt;/span&gt;Bagian pertama&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;&lt;span class="num"&gt;02&lt;/span&gt;Bagian kedua&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;&lt;span class="num"&gt;03&lt;/span&gt;Bagian ketiga&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;&lt;span class="num"&gt;04&lt;/span&gt;Bagian keempat&lt;/a&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/details&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.fold { background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); }
+.fold summary { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-6); list-style: none; cursor: pointer; font-size: var(--text-md); font-weight: 600; color: var(--color-navy); }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary small { font-size: var(--text-sm); font-weight: 400; color: var(--color-gray-500); }
+.fold summary:hover { color: var(--color-red); }
+.fold summary::after { content: ''; width: 8px; height: 8px; margin-left: auto; border-right: 1.5px solid var(--color-gray-500); border-bottom: 1.5px solid var(--color-gray-500); transform: translateY(-2px) rotate(45deg); transition: transform var(--transition-normal); }
+.fold[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.fold[open] summary { border-bottom: 1px solid var(--color-gray-200); }
+.toc { list-style: none; columns: 2; column-gap: var(--space-3); padding: var(--space-3); }
+.toc li { break-inside: avoid; }
+.toc a { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: var(--text-base); line-height: 1.4; color: var(--color-gray-600); }
+.toc a:hover { background: var(--color-gray-100); color: var(--color-navy); }
+@media (max-width: 768px) { .fold summary { padding: var(--space-3) var(--space-4); } .toc { columns: 1; padding: var(--space-2); } }
+</code></pre></details>
+</section>
+<section class="demo-sec" id="13-langkah-bernomor">
+<h2>13. Langkah bernomor</h2>
+<div class="prose"><p>Nomor dalam lingkaran, dihubungkan garis tipis.</p></div>
+<div class="demo-stage ">
 <ol class="steps">
-  <li><strong>Kumpulkan</strong> data dari semua sumber.</li>
-  <li><strong>Bersihkan</strong> baris yang ganda.</li>
-  <li><strong>Kirim</strong> ke penanggung jawab.</li>
+  <li><strong>Langkah pertama</strong> dengan penjelasan singkat.</li>
+  <li><strong>Langkah kedua</strong> dengan penjelasan singkat.</li>
+  <li><strong>Langkah terakhir</strong> tanpa garis penghubung.</li>
 </ol>
-
-<p class="demo-label">Checklist</p>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;ol class="steps"&gt;
+  &lt;li&gt;&lt;strong&gt;Langkah pertama&lt;/strong&gt; dengan penjelasan singkat.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Langkah kedua&lt;/strong&gt; dengan penjelasan singkat.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Langkah terakhir&lt;/strong&gt; tanpa garis penghubung.&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.steps { list-style: none; counter-reset: step; }
+.steps &gt; li { position: relative; counter-increment: step; padding: 0 0 var(--space-6) var(--space-12); }
+.steps &gt; li:last-child { padding-bottom: 0; }
+.steps &gt; li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-gray-300); border-radius: 50%; background: var(--color-white); font-size: var(--text-sm); font-weight: 600; color: var(--color-navy); }
+.steps &gt; li:not(:last-child)::after { content: ''; position: absolute; left: 15px; top: 34px; bottom: 4px; width: 1px; background: var(--color-gray-200); }
+.steps strong { font-weight: 600; color: var(--color-navy); }
+</code></pre></details>
+</section>
+<section class="demo-sec" id="14-checklist">
+<h2>14. Checklist</h2>
+<div class="prose"><p>Baris dalam satu kartu. Seluruh baris bisa diklik karena memakai <code>&lt;label&gt;</code>.</p></div>
+<div class="demo-stage ">
 <ul class="checklist">
-  <li><label><input type="checkbox" checked> Sumber data sudah dicatat</label></li>
-  <li><label><input type="checkbox"> Angka sudah dicek dua kali</label></li>
+  <li><label><input type="checkbox" checked> Butir yang sudah selesai</label></li>
+  <li><label><input type="checkbox"> Butir yang belum selesai</label></li>
 </ul>
-
-<p class="demo-label">Tabel</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Kebutuhan per sektor">
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;ul class="checklist"&gt;
+  &lt;li&gt;&lt;label&gt;&lt;input type="checkbox" checked&gt; Butir yang sudah selesai&lt;/label&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;label&gt;&lt;input type="checkbox"&gt; Butir yang belum selesai&lt;/label&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>input[type="checkbox"] {
+  -webkit-appearance: none; appearance: none; flex-shrink: 0; width: 18px; height: 18px; cursor: pointer;
+  border: 1.5px solid var(--color-gray-500); border-radius: 5px; background: var(--color-white);
+  display: inline-grid; place-content: center;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+input[type="checkbox"]:checked {
+  background-color: var(--color-red); border-color: var(--color-red);
+}
+input[type="checkbox"]:checked::before {
+  content: ''; width: 5px; height: 10px; border: solid var(--color-on-accent); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg);
+}
+input[type="checkbox"]:active { transform: scale(0.9); }
+.checklist { list-style: none; overflow: hidden; background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); }
+.checklist li + li { border-top: 1px solid var(--color-gray-200); }
+.checklist label { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4); line-height: 1.6; cursor: pointer; }
+.checklist input { margin-top: var(--space-1); }
+.checklist label:has(:checked) { color: var(--color-gray-500); text-decoration: line-through; text-decoration-color: var(--color-gray-300); }
+.checklist input:focus-visible { outline-offset: 1px; }
+</code></pre></details>
+</section>
+<section class="demo-sec" id="15-tabel">
+<h2>15. Tabel</h2>
+<div class="prose"><p>Pembungkus yang digulir, bukan halamannya. <code>tabindex="0"</code> membuatnya bisa digulir dengan keyboard.</p></div>
+<div class="demo-stage ">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Contoh tabel">
   <table>
-    <thead><tr><th>Sektor</th><th>Kebutuhan</th><th>Prioritas</th></tr></thead>
+    <thead><tr><th>Nama</th><th>Jumlah</th><th>Prioritas</th></tr></thead>
     <tbody>
-      <tr><td>Air bersih</td><td>15.000 liter</td><td class="prio-high">Tinggi</td></tr>
-      <tr><td>Makanan</td><td>2.100 paket</td><td class="prio-mid">Sedang</td></tr>
-      <tr><td>Hunian</td><td>120 unit</td><td class="prio-low">Rendah</td></tr>
+      <tr><td>Baris pertama</td><td>15.000</td><td class="prio-high">Tinggi</td></tr>
+      <tr><td>Baris kedua</td><td>2.100</td><td class="prio-mid">Sedang</td></tr>
+      <tr><td>Baris ketiga</td><td>120</td><td class="prio-low">Rendah</td></tr>
     </tbody>
   </table>
 </div>
-
-<p class="demo-label">Form</p>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;div class="table-wrap" tabindex="0" role="region" aria-label="Contoh tabel"&gt;
+  &lt;table&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Nama&lt;/th&gt;&lt;th&gt;Jumlah&lt;/th&gt;&lt;th&gt;Prioritas&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Baris pertama&lt;/td&gt;&lt;td&gt;15.000&lt;/td&gt;&lt;td class="prio-high"&gt;Tinggi&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Baris kedua&lt;/td&gt;&lt;td&gt;2.100&lt;/td&gt;&lt;td class="prio-mid"&gt;Sedang&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Baris ketiga&lt;/td&gt;&lt;td&gt;120&lt;/td&gt;&lt;td class="prio-low"&gt;Rendah&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.table-wrap { overflow-x: auto; background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: var(--text-base); }
+.table-wrap th { padding: var(--space-3) var(--space-4); text-align: left; white-space: nowrap; background: var(--color-gray-50); border-bottom: 1px solid var(--color-gray-200); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-gray-500); }
+.table-wrap td { padding: var(--space-3) var(--space-4); vertical-align: top; border-bottom: 1px solid var(--color-gray-200); }
+.table-wrap tr:last-child td { border-bottom: none; }
+.table-wrap td:first-child { font-weight: 500; color: var(--color-navy); }
+.prio-high, .prio-mid, .prio-low { font-weight: 600; }
+.prio-high { color: var(--color-danger); } .prio-mid { color: var(--color-orange); } .prio-low { color: var(--color-green); }
+@media (max-width: 768px) { .table-wrap th, .table-wrap td { padding: var(--space-3); } }
+</code></pre></details>
+<div class="prose"><p>Baris yang bisa diklik: kursor <code>pointer</code>, hover latar <code>gray-50</code>, terpilih latar <code>gray-100</code>.</p></div>
+</section>
+<section class="demo-sec" id="16-form">
+<h2>16. Form</h2>
+<div class="prose"><p>Label selalu di atas isian. Pesan salah ada di bawahnya dan dihubungkan dengan <code>aria-describedby</code>.</p></div>
+<div class="demo-stage ">
 <form class="card">
   <div class="form-grid">
-    <label class="field">Nama lokasi <input type="text" placeholder="Contoh: Desa Suka Maju"></label>
-    <label class="field">Jenis data
-      <select><option>Primer</option><option>Sekunder</option></select>
+    <label class="field">Isian teks <input type="text" placeholder="Contoh isian"></label>
+    <label class="field">Pilihan
+      <select><option>Opsi satu</option><option>Opsi dua</option></select>
     </label>
-    <label class="field">Jumlah jiwa
-      <input type="number" value="-5" aria-invalid="true" aria-describedby="err-jiwa">
-      <span class="field-error" id="err-jiwa">Jumlah tidak boleh kurang dari 0.</span>
+    <label class="field">Isian yang salah
+      <input type="number" value="-5" aria-invalid="true" aria-describedby="err-jumlah">
+      <span class="field-error" id="err-jumlah">Jumlah tidak boleh kurang dari 0.</span>
     </label>
   </div>
   <div class="form-actions">
@@ -691,68 +1565,325 @@ input[type="checkbox"]:active { transform: scale(0.9); }
     <button type="button" class="btn btn-primary">Simpan</button>
   </div>
 </form>
-
-<p class="demo-label">Pilihan jawaban</p>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;form class="card"&gt;
+  &lt;div class="form-grid"&gt;
+    &lt;label class="field"&gt;Isian teks &lt;input type="text" placeholder="Contoh isian"&gt;&lt;/label&gt;
+    &lt;label class="field"&gt;Pilihan
+      &lt;select&gt;&lt;option&gt;Opsi satu&lt;/option&gt;&lt;option&gt;Opsi dua&lt;/option&gt;&lt;/select&gt;
+    &lt;/label&gt;
+    &lt;label class="field"&gt;Isian yang salah
+      &lt;input type="number" value="-5" aria-invalid="true" aria-describedby="err-jumlah"&gt;
+      &lt;span class="field-error" id="err-jumlah"&gt;Jumlah tidak boleh kurang dari 0.&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class="form-actions"&gt;
+    &lt;button type="button" class="btn btn-ghost"&gt;Batal&lt;/button&gt;
+    &lt;button type="button" class="btn btn-primary"&gt;Simpan&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--space-3) var(--space-4); align-items: start; }
+.field { display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-sm); font-weight: 500; color: var(--color-gray-600); }
+.field input, .field select, .field textarea {
+  width: 100%; height: 44px; padding: 0 var(--space-3); border: 1px solid var(--color-gray-500); border-radius: var(--radius-md);
+  background: var(--color-white); font: inherit; font-size: var(--text-lg); font-weight: 400; color: var(--color-gray-800); font-variant-numeric: tabular-nums;
+}
+.field textarea { height: auto; min-height: 96px; padding: var(--space-3); line-height: 1.6; }
+.field ::placeholder { color: var(--color-gray-500); opacity: 1; }
+.field :is(input, select, textarea):focus-visible { outline-offset: 1px; border-radius: var(--radius-md); }
+.field [aria-invalid="true"] { border-color: var(--color-danger); background: var(--color-danger-soft); }
+.field-error { color: var(--color-danger); }
+.form-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+</code></pre></details>
+<div class="prose"><p>Teks isian 16px supaya iPhone tidak memperbesar layar sendiri saat isian disentuh.</p></div>
+</section>
+<section class="demo-sec" id="17-pilihan-jawaban">
+<h2>17. Pilihan jawaban</h2>
+<div class="prose"><p>Untuk kuis, opsi tunggal, atau pilihan paket. Setelah dijawab, semua tombol dinonaktifkan lalu diberi kelas status.</p></div>
+<div class="demo-stage ">
 <div class="card">
-  <p class="question"><small>Soal 1</small>Berapa batas waktu pembaruan data?</p>
+  <p class="question"><small>Pertanyaan 1</small>Teks pertanyaan ditulis di sini?</p>
   <div class="options" role="group" aria-label="Pilihan jawaban">
-    <button type="button" class="option is-correct"><span class="key">A</span>Maksimal 24 jam <span class="option-mark">✓ Benar</span></button>
-    <button type="button" class="option is-wrong"><span class="key">B</span>Setiap akhir bulan <span class="option-mark">✗ Salah</span></button>
-    <button type="button" class="option"><span class="key">C</span>Hanya saat diminta</button>
+    <button type="button" class="option is-correct"><span class="key">A</span>Jawaban yang benar <span class="option-mark">✓ Benar</span></button>
+    <button type="button" class="option is-wrong"><span class="key">B</span>Jawaban yang dipilih tetapi salah <span class="option-mark">✗ Salah</span></button>
+    <button type="button" class="option"><span class="key">C</span>Jawaban lain</button>
   </div>
-  <p class="note"><strong>Penjelasan.</strong> Data lama membuat keputusan meleset.</p>
+  <p class="note"><strong>Penjelasan.</strong> Alasan singkat kenapa jawabannya benar.</p>
 </div>
-
-<p class="demo-label">Pesan dan hasil</p>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;div class="card"&gt;
+  &lt;p class="question"&gt;&lt;small&gt;Pertanyaan 1&lt;/small&gt;Teks pertanyaan ditulis di sini?&lt;/p&gt;
+  &lt;div class="options" role="group" aria-label="Pilihan jawaban"&gt;
+    &lt;button type="button" class="option is-correct"&gt;&lt;span class="key"&gt;A&lt;/span&gt;Jawaban yang benar &lt;span class="option-mark"&gt;✓ Benar&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="option is-wrong"&gt;&lt;span class="key"&gt;B&lt;/span&gt;Jawaban yang dipilih tetapi salah &lt;span class="option-mark"&gt;✗ Salah&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="option"&gt;&lt;span class="key"&gt;C&lt;/span&gt;Jawaban lain&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class="note"&gt;&lt;strong&gt;Penjelasan.&lt;/strong&gt; Alasan singkat kenapa jawabannya benar.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.question { margin-bottom: var(--space-3); font-weight: 600; }
+.card .question { font-size: var(--text-lg); color: var(--color-navy); }
+.question small { display: block; margin-bottom: var(--space-1); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; color: var(--color-gray-500); }
+.options { display: flex; flex-direction: column; gap: var(--space-2); }
+.option {
+  display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 44px; padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-white);
+  font-size: var(--text-base); text-align: left; color: var(--color-gray-700); cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+.option:hover:not(:disabled) { border-color: var(--color-gray-400); background: var(--color-gray-50); }
+.option[aria-pressed="true"] { border-color: var(--color-navy); background: var(--color-gray-100); }
+.option:disabled { cursor: default; }
+.option:disabled:not(.is-correct, .is-wrong) { opacity: 0.55; }
+.key { flex-shrink: 0; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); background: var(--color-gray-100); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 600; color: var(--color-gray-500); }
+.option-mark { margin-left: auto; font-size: var(--text-sm); font-weight: 600; color: var(--color-navy); white-space: nowrap; }
+.option.is-correct, .option.is-correct:hover { border-color: var(--color-green); background: var(--color-green-soft); color: var(--color-navy); }
+.option.is-correct .key { background: var(--color-green); color: var(--color-on-status); }
+.option.is-wrong, .option.is-wrong:hover { border-color: var(--color-danger); background: var(--color-danger-soft); }
+.option.is-wrong .key { background: var(--color-danger); color: var(--color-on-status); }
+</code></pre></details>
+</section>
+<section class="demo-sec" id="18-pesan-dan-hasil">
+<h2>18. Pesan dan hasil</h2>
+<div class="prose"><div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Kelas</th><th>Untuk</th></tr></thead><tbody><tr><td><code>note</code></td><td>Penjelasan netral</td></tr><tr><td><code>note note-bad</code> / <code>note note-good</code></td><td>Hasil atau peringatan</td></tr><tr><td><code>note note-strong</code></td><td>Rekomendasi akhir, satu per layar</td></tr></tbody></table></div></div>
+<div class="demo-stage ">
 <div class="stack">
-  <p class="note"><strong>Catatan.</strong> Angka ini masih perkiraan.</p>
-  <p class="note note-good" role="status"><strong>5/5</strong> Semua jawaban benar.</p>
-  <p class="note note-bad" role="alert"><strong>Belum lengkap.</strong> Isi jumlah jiwa dulu.</p>
-  <p class="note note-strong"><strong>Rekomendasi:</strong> dahulukan air bersih.</p>
+  <p class="note"><strong>Catatan.</strong> Penjelasan netral untuk pembaca.</p>
+  <p class="note note-good" role="status"><strong>Berhasil.</strong> Perubahan sudah disimpan.</p>
+  <p class="note note-bad" role="alert"><strong>Belum lengkap.</strong> Isi kolom yang wajib dulu.</p>
+  <p class="note note-strong"><strong>Rekomendasi:</strong> satu saran akhir per layar.</p>
 </div>
-
-<p class="demo-label">Kemajuan dan angka</p>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;div class="stack"&gt;
+  &lt;p class="note"&gt;&lt;strong&gt;Catatan.&lt;/strong&gt; Penjelasan netral untuk pembaca.&lt;/p&gt;
+  &lt;p class="note note-good" role="status"&gt;&lt;strong&gt;Berhasil.&lt;/strong&gt; Perubahan sudah disimpan.&lt;/p&gt;
+  &lt;p class="note note-bad" role="alert"&gt;&lt;strong&gt;Belum lengkap.&lt;/strong&gt; Isi kolom yang wajib dulu.&lt;/p&gt;
+  &lt;p class="note note-strong"&gt;&lt;strong&gt;Rekomendasi:&lt;/strong&gt; satu saran akhir per layar.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.stack { display: flex; flex-direction: column; gap: var(--space-3); }
+.note, .card .note { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-gray-50); font-size: var(--text-base); line-height: 1.6; color: var(--color-gray-700); }
+.card .note { margin-top: var(--space-3); }
+.note strong { font-weight: 600; color: var(--color-navy); }
+.note.note-good { background: var(--color-green-soft); }
+.note.note-bad { background: var(--color-danger-soft); }
+.note.note-strong, .note.note-strong :is(strong, a) { background: var(--color-navy); color: var(--color-white); }
+.note.note-strong a { text-decoration: underline; text-underline-offset: 3px; }
+</code></pre></details>
+</section>
+<section class="demo-sec" id="19-kemajuan-dan-angka">
+<h2>19. Kemajuan dan angka</h2>
+<div class="demo-stage ">
 <div class="stack">
   <div class="progress"><span>Kemajuan: <strong>3 dari 8</strong> selesai</span><progress value="3" max="8">3 dari 8</progress></div>
   <div class="kpis">
-    <div class="kpi"><strong>14</strong><span>Titik dampak</span></div>
-    <div class="kpi is-bad"><strong>27</strong><span>Rumah rusak</span></div>
-    <div class="kpi is-good"><strong>92%</strong><span>Data lengkap</span></div>
+    <div class="kpi"><strong>14</strong><span>Angka netral</span></div>
+    <div class="kpi is-bad"><strong>27</strong><span>Angka buruk</span></div>
+    <div class="kpi is-good"><strong>92%</strong><span>Angka baik</span></div>
   </div>
   <div class="bars">
-    <div class="bar is-bad"><span>Air bersih</span><i style="--v:80%"></i><b>11.875</b></div>
-    <div class="bar"><span>Makanan</span><i style="--v:25%"></i><b>3.000</b></div>
+    <div class="bar is-bad"><span>Ditonjolkan</span><i style="--v:80%"></i><b>11.875</b></div>
+    <div class="bar"><span>Biasa</span><i style="--v:25%"></i><b>3.000</b></div>
   </div>
 </div>
-
-<p class="demo-label">Alur langkah</p>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;div class="stack"&gt;
+  &lt;div class="progress"&gt;&lt;span&gt;Kemajuan: &lt;strong&gt;3 dari 8&lt;/strong&gt; selesai&lt;/span&gt;&lt;progress value="3" max="8"&gt;3 dari 8&lt;/progress&gt;&lt;/div&gt;
+  &lt;div class="kpis"&gt;
+    &lt;div class="kpi"&gt;&lt;strong&gt;14&lt;/strong&gt;&lt;span&gt;Angka netral&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="kpi is-bad"&gt;&lt;strong&gt;27&lt;/strong&gt;&lt;span&gt;Angka buruk&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="kpi is-good"&gt;&lt;strong&gt;92%&lt;/strong&gt;&lt;span&gt;Angka baik&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="bars"&gt;
+    &lt;div class="bar is-bad"&gt;&lt;span&gt;Ditonjolkan&lt;/span&gt;&lt;i style="--v:80%"&gt;&lt;/i&gt;&lt;b&gt;11.875&lt;/b&gt;&lt;/div&gt;
+    &lt;div class="bar"&gt;&lt;span&gt;Biasa&lt;/span&gt;&lt;i style="--v:25%"&gt;&lt;/i&gt;&lt;b&gt;3.000&lt;/b&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.progress { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--text-base); color: var(--color-gray-600); }
+.progress progress { -webkit-appearance: none; appearance: none; flex: 1; min-width: 160px; max-width: 320px; height: 6px; overflow: hidden; border: none; border-radius: 3px; background: var(--color-gray-200); }
+.progress progress::-webkit-progress-bar { background: var(--color-gray-200); }
+.progress progress::-webkit-progress-value { background: var(--color-green); }
+.progress progress::-moz-progress-bar { background: var(--color-green); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--space-2); }
+.kpi { padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-gray-50); border-bottom: 3px solid var(--color-navy); }
+.kpi strong { display: block; font-size: var(--text-2xl); line-height: 1.1; color: var(--color-navy); }
+.kpi span { font-size: var(--text-xs); color: var(--color-gray-500); }
+.kpi.is-bad { border-color: var(--color-danger); } .kpi.is-bad strong { color: var(--color-danger); }
+.kpi.is-good { border-color: var(--color-green); }
+.bar { display: grid; grid-template-columns: minmax(90px, 32%) 1fr auto; align-items: center; gap: var(--space-3); font-size: var(--text-sm); color: var(--color-gray-600); }
+.bar + .bar { margin-top: var(--space-2); }
+.bar i { height: 12px; border-radius: 6px; background: linear-gradient(var(--color-navy) 0 0) 0 / var(--v) 100% no-repeat var(--color-gray-100); }
+.bar.is-bad i { background-image: linear-gradient(var(--color-danger) 0 0); }
+.bar b { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; color: var(--color-navy); }
+</code></pre></details>
+<div class="prose"><p><code>linear-gradient</code> di sini hanya cara mengisi batang dengan satu warna, bukan efek gradien.</p></div>
+</section>
+<section class="demo-sec" id="20-alur-langkah">
+<h2>20. Alur langkah</h2>
+<div class="prose"><p>Untuk proses bertahap seperti simulasi, pendaftaran, atau pembayaran. Di ponsel daftarnya digeser ke samping.</p></div>
+<div class="demo-stage ">
 <ol class="flow">
-  <li class="ok"><span class="n">✓</span>Isi data</li>
-  <li class="on" aria-current="step"><span class="n">2</span>Periksa</li>
-  <li><span class="n">3</span>Kirim</li>
+  <li class="ok"><span class="n">✓</span>Langkah selesai</li>
+  <li class="on" aria-current="step"><span class="n">2</span>Langkah aktif</li>
+  <li><span class="n">3</span>Langkah berikutnya</li>
 </ol>
-
-<p class="demo-label">Kartu unduhan</p>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;ol class="flow"&gt;
+  &lt;li class="ok"&gt;&lt;span class="n"&gt;✓&lt;/span&gt;Langkah selesai&lt;/li&gt;
+  &lt;li class="on" aria-current="step"&gt;&lt;span class="n"&gt;2&lt;/span&gt;Langkah aktif&lt;/li&gt;
+  &lt;li&gt;&lt;span class="n"&gt;3&lt;/span&gt;Langkah berikutnya&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.flow { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-2); }
+.flow li { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-white); font-size: var(--text-sm); line-height: 1.35; color: var(--color-gray-500); }
+.flow .n { flex-shrink: 0; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-full); background: var(--color-gray-100); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 600; }
+.flow .on { border-color: var(--color-red); box-shadow: 0 0 0 3px var(--color-red-soft); font-weight: 600; color: var(--color-navy); }
+.flow .on .n { background: var(--color-red); color: var(--color-on-accent); }
+.flow .ok { color: var(--color-gray-600); }
+.flow .ok .n { background: var(--color-green); color: var(--color-on-status); }
+@media (max-width: 768px) {
+  .flow { display: flex; overflow-x: auto; padding: 3px; scroll-snap-type: x mandatory; }
+  .flow li { flex: 0 0 150px; scroll-snap-align: start; }
+}
+</code></pre></details>
+</section>
+<section class="demo-sec" id="21-kartu-unduhan">
+<h2>21. Kartu unduhan</h2>
+<div class="demo-stage ">
 <a href="#" class="card card-link download" download>
   <span class="file-type">PDF</span>
-  <span class="download-text"><strong>Template laporan</strong><small>2 halaman, 120 KB</small></span>
+  <span class="download-text"><strong>Nama file</strong><small>2 halaman, 120 KB</small></span>
 </a>
-
-<p class="demo-label">Sebelumnya dan berikutnya</p>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;a href="#" class="card card-link download" download&gt;
+  &lt;span class="file-type"&gt;PDF&lt;/span&gt;
+  &lt;span class="download-text"&gt;&lt;strong&gt;Nama file&lt;/strong&gt;&lt;small&gt;2 halaman, 120 KB&lt;/small&gt;&lt;/span&gt;
+&lt;/a&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.download { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4); }
+.file-type { flex-shrink: 0; width: 44px; height: 52px; display: inline-flex; align-items: flex-end; justify-content: center; padding-bottom: var(--space-2); border-radius: var(--radius-sm); background: var(--color-navy); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; color: var(--color-white); }
+.download-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.download-text strong { font-size: var(--text-base); font-weight: 600; line-height: 1.35; color: var(--color-navy); }
+.download-text small { font-size: var(--text-sm); color: var(--color-gray-500); }
+.download::after { content: '\2193'; flex-shrink: 0; width: 32px; height: 32px; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-full); background: var(--color-gray-100); font-weight: 600; color: var(--color-gray-600); transition: background var(--transition-fast), color var(--transition-fast); }
+.download:hover::after { background: var(--color-red); color: var(--color-on-accent); }
+</code></pre></details>
+<div class="prose"><p>Warna badge boleh memakai warna merek jenis file (Word <code>#2B579A</code>, Excel <code>#217346</code>) dengan teks <code>#FFFFFF</code> di kedua tema.</p></div>
+</section>
+<section class="demo-sec" id="22-sebelumnya-dan-berikutnya">
+<h2>22. Sebelumnya dan berikutnya</h2>
+<div class="demo-stage ">
 <nav class="pager" aria-label="Halaman sebelum dan sesudah">
-  <a href="#"><small>Sebelumnya</small>← Pengantar</a>
-  <a href="#" class="next"><small>Berikutnya</small>Analisis data →</a>
+  <a href="#"><small>Sebelumnya</small>← Halaman sebelumnya</a>
+  <a href="#" class="next"><small>Berikutnya</small>Halaman berikutnya →</a>
 </nav>
-</main>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;nav class="pager" aria-label="Halaman sebelum dan sesudah"&gt;
+  &lt;a href="#"&gt;&lt;small&gt;Sebelumnya&lt;/small&gt;← Halaman sebelumnya&lt;/a&gt;
+  &lt;a href="#" class="next"&gt;&lt;small&gt;Berikutnya&lt;/small&gt;Halaman berikutnya →&lt;/a&gt;
+&lt;/nav&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.pager { display: flex; justify-content: space-between; gap: var(--space-3); margin-top: var(--section-gap); padding-top: var(--space-6); border-top: 1px solid var(--color-gray-200); }
+.pager a { flex: 1; max-width: 50%; padding: var(--space-4) var(--space-6); background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); font-size: var(--text-md); font-weight: 500; color: var(--color-navy); transition: border-color var(--transition-fast), box-shadow var(--transition-normal); }
+.pager a:hover { border-color: var(--color-gray-300); box-shadow: var(--shadow-md); }
+.pager small { display: block; margin-bottom: var(--space-1); font-size: var(--text-xs); letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-gray-500); }
+.pager .next { margin-left: auto; text-align: right; }
+@media (max-width: 768px) { .pager { flex-direction: column; } .pager a { max-width: none; } .pager .next { margin-left: 0; } }
+</code></pre></details>
+</section>
+<section class="demo-sec" id="23-footer">
+<h2>23. Footer</h2>
+<div class="prose"><p>Selalu gelap di kedua tema, dengan garis atas aksen 3px. Warnanya sengaja ditulis langsung karena tidak ikut tema.</p></div>
+<div class="demo-stage ">
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
       <div><a href="#" class="footer-title">NamaProject</a><p>Satu kalimat tentang project ini.</p></div>
-      <nav aria-label="Navigasi footer"><a href="#">Beranda</a><a href="#">Topik</a><a href="#">Glosarium</a></nav>
+      <nav aria-label="Navigasi footer"><a href="#">Beranda</a><a href="#">Menu satu</a><a href="#">Menu dua</a></nav>
     </div>
     <div class="footer-bottom"><span>Dibangun oleh tim kamu</span><span>2026</span></div>
   </div>
 </footer>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;footer class="site-footer"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;div class="footer-top"&gt;
+      &lt;div&gt;&lt;a href="#" class="footer-title"&gt;NamaProject&lt;/a&gt;&lt;p&gt;Satu kalimat tentang project ini.&lt;/p&gt;&lt;/div&gt;
+      &lt;nav aria-label="Navigasi footer"&gt;&lt;a href="#"&gt;Beranda&lt;/a&gt;&lt;a href="#"&gt;Menu satu&lt;/a&gt;&lt;a href="#"&gt;Menu dua&lt;/a&gt;&lt;/nav&gt;
+    &lt;/div&gt;
+    &lt;div class="footer-bottom"&gt;&lt;span&gt;Dibangun oleh tim kamu&lt;/span&gt;&lt;span&gt;2026&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.site-footer { --f-bg: #0B1220; --f-fg: #F5F5F4; --f-muted: #9CA3AF; --f-line: rgba(255, 255, 255, 0.1); padding: var(--space-8) 0 var(--space-6); background: var(--f-bg); border-top: 3px solid var(--color-red); font-size: var(--text-sm); color: var(--f-muted); }
+[data-theme="dark"] .site-footer { --f-bg: #000000; }
+.footer-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-6); padding-bottom: var(--space-6); }
+.footer-title { font-size: var(--text-md); font-weight: 700; }
+.footer-top nav { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); font-weight: 500; }
+.site-footer a, .site-footer a:hover { color: var(--f-fg); }
+.site-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2) var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--f-line); font-size: var(--text-xs); }
+.main.with-sidebar ~ .site-footer { margin-left: var(--sidebar-width); }
+@media (max-width: 768px) {
+  .main.with-sidebar ~ .site-footer { margin-left: 0; }
+  .footer-top { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+}
+</code></pre></details>
+</section>
+<section class="demo-sec" id="24-ikon">
+<h2>24. Ikon</h2>
+<div class="prose"><p>Ambil dari folder <a href="icon"><code>icon/</code></a>, jangan menggambar ikon baru kalau yang cocok sudah ada. Cari lewat nama filenya (bahasa Inggris), misalnya <code>flood</code>, <code>water</code>, <code>download</code>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Folder</th><th>Untuk</th><th>Cara pakai</th></tr></thead><tbody><tr><td><code>icon/go-icons/</code></td><td>Ikon antarmuka 18–20px: tombol, menu, status. Pilih akhiran <code>-line</code>; <code>-fill</code> hanya untuk keadaan aktif</td><td>Tempel isi SVG langsung, tambahkan <code>class="icon"</code>. Di React boleh memakai paket <code>@ifrc-go/icons</code></td></tr><tr><td><code>icon/Black/svg/</code></td><td>Ikon topik kemanusiaan 40px ke atas: kartu, bencana, layanan</td><td>Kelas <code>icon-ifrc</code>; warnanya mengikuti <code>color</code> dan mode gelap</td></tr><tr><td><code>icon/Colour/svg/</code></td><td>Ilustrasi dua warna, paling banyak satu kelompok per halaman</td><td><code>&lt;img&gt;</code> di mode terang, <code>icon-ifrc</code> di mode gelap</td></tr><tr><td><code>icon/White/svg/</code></td><td>Di luar web, misalnya slide berlatar gelap</td><td>Di web pakai <code>icon-ifrc</code></td></tr></tbody></table></div></div>
+<div class="demo-stage ">
+<div class="stack">
+  <p class="tags">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+        <g clip-path="url(#alert-line_svg__a)">
+            <path d="m12.866 3 9.526 16.5a1 1 0 0 1-.866 1.5H2.474a1 1 0 0 1-.866-1.5L11.134 3a1 1 0 0 1 1.732 0Zm-8.66 16h15.588L12 5.5 4.206 19ZM11 16h2v2h-2v-2Zm0-7h2v5h-2V9Z"/>
+        </g>
+        <defs>
+            <clipPath id="alert-line_svg__a">
+                <path d="M0 0h24v24H0z"/>
+            </clipPath>
+        </defs>
+    </svg>
+    Ikon antarmuka, 18px
+  </p>
+  <p class="tags">
+    <span class="icon-ifrc" style="--icon:url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI0LjEuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiCgkgdmlld0JveD0iMCAwIDUwMCA1MDAiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDUwMCA1MDA7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4KCS5zdDB7ZmlsbDpub25lO3N0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxNjtzdHJva2UtbWl0ZXJsaW1pdDoxMDt9Cgkuc3Qxe2Rpc3BsYXk6bm9uZTt9Cgkuc3Qye2Rpc3BsYXk6aW5saW5lO30KCS5zdDN7ZmlsbDpub25lO3N0cm9rZTojRDFEM0Q0O3N0cm9rZS13aWR0aDoyO3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDR7ZGlzcGxheTppbmxpbmU7ZmlsbDpub25lO3N0cm9rZTojQkNCRUMwO3N0cm9rZS13aWR0aDo0O3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDV7ZmlsbDpub25lO3N0cm9rZTojQkNCRUMwO3N0cm9rZS13aWR0aDo0O3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDZ7ZGlzcGxheTppbmxpbmU7ZmlsbDpub25lO3N0cm9rZTojRDFEM0Q0O3N0cm9rZS13aWR0aDoyO3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDd7ZGlzcGxheTpub25lO29wYWNpdHk6MC4zNTtmaWxsOm5vbmU7c3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjE2O3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDh7ZmlsbDpub25lO3N0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxNjtzdHJva2UtbGluZWpvaW46YmV2ZWw7c3Ryb2tlLW1pdGVybGltaXQ6MTA7fQoJLnN0OXtmaWxsOm5vbmU7c3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjE2O3N0cm9rZS1saW5lY2FwOnNxdWFyZTtzdHJva2UtbWl0ZXJsaW1pdDoxMDt9Cgkuc3QxMHtmaWxsOm5vbmU7c3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjE2O3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDExe2ZpbGw6bm9uZTtzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6ODtzdHJva2UtbWl0ZXJsaW1pdDoxMDt9Cjwvc3R5bGU+CjxnIGlkPSJJY29ucyI+Cgk8Zz4KCQk8Zz4KCQkJPGxpbmUgY2xhc3M9InN0MCIgeDE9IjQ0MC43NyIgeTE9IjE2OC45MSIgeDI9IjQ0OS45OCIgeTI9IjE2NC4zNiIvPgoJCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNjkuOCwxNjIuNThsMjQuODcsMTIuNThjMTQuNDgsNy4zMiwzMS41NSw3LjQsNDYuMSwwLjIybDEuNTktMC43OGMxNC43MS03LjI3LDMyLjAxLTcuMSw0Ni41OCwwLjQ2bDAsMAoJCQkJYzE0Ljc0LDcuNjUsMzIuMjUsNy43Myw0Ny4wNiwwLjIybDAsMGM5LjE1LTQuNjQsMTkuMzQtNi4zOCwyOS4yNi01LjIzIi8+CgkJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yMjQuMjgsMjE3LjQ1YzMuOTUtMC45Myw3LjgzLTIuMzMsMTEuNTMtNC4yMWwwLDBjOS4xNS00LjY0LDE5LjM0LTYuMzgsMjkuMjYtNS4yMyIvPgoJCQk8bGluZSBjbGFzcz0ic3QwIiB4MT0iNjkuNjIiIHkxPSIyMDAuNTUiIHgyPSI5NC40OSIgeTI9IjIxMy4xMyIvPgoJCQk8bGluZSBjbGFzcz0ic3QwIiB4MT0iNDI1LjQ4IiB5MT0iMTM1LjU2IiB4Mj0iNDUwLjE3IiB5Mj0iMTIzLjM2Ii8+CgkJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02OS45OSwxMjEuNThsMjQuODcsMTIuNThjMTQuNDgsNy4zMiwzMS41NSw3LjQsNDYuMSwwLjIybDEuNTktMC43OGMxNC43MS03LjI3LDMyLjAxLTcuMSw0Ni41OCwwLjQ2bDAsMAoJCQkJYzE0Ljc0LDcuNjUsMzIuMjUsNy43Myw0Ny4wNiwwLjIybDAsMGMxNC42NC03LjQyLDMxLjkzLTcuNDMsNDYuNTgtMC4wMmwxLjU4LDAuOCIvPgoJCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjM1LjYzLDI1Mi4xNkwyMzUuNjMsMjUyLjE2YzkuMTUtNC42NCwxOS4zNC02LjM4LDI5LjI2LTUuMjMiLz4KCQkJPGxpbmUgY2xhc3M9InN0MCIgeDE9IjY5LjQ0IiB5MT0iMjM5LjQ2IiB4Mj0iODEuNTgiIHkyPSIyNDUuNjEiLz4KCQk8L2c+CgkJPGc+CgkJCTxwb2x5bGluZSBjbGFzcz0ic3QwIiBwb2ludHM9IjcwLjk4LDM2NC42NyA3MC45OCwyNjguMTQgMjQ1LjksMjY4LjE0IDI0NS45LDM2NC42NyAJCQkiLz4KCQkJPGc+CgkJCQk8cmVjdCB4PSIxMDQuNDciIHk9IjI5OC44MyIgY2xhc3M9InN0MCIgd2lkdGg9IjM1Ljk4IiBoZWlnaHQ9IjQ2LjkxIi8+CgkJCQk8cmVjdCB4PSIxNzYuNDMiIHk9IjI5OC44MyIgY2xhc3M9InN0MCIgd2lkdGg9IjM1Ljk4IiBoZWlnaHQ9IjQ2LjkxIi8+CgkJCTwvZz4KCQk8L2c+CgkJPGc+CgkJCTxwb2x5bGluZSBjbGFzcz0ic3QwIiBwb2ludHM9IjI2Ni43MSwyODIuMDcgMjY2LjcxLDE3OC41MyA0NDEuNjMsMTc4LjUzIDQ0MS42MywyODIuMDcgCQkJIi8+CgkJCTxwb2x5bGluZSBjbGFzcz0ic3Q5IiBwb2ludHM9IjI2OS4zMSwxNjcuNTMgMjk3LjMxLDEyMi40NCA0MTEuMDMsMTIyLjQ0IDQzOS4wMywxNjcuNTMgCQkJIi8+CgkJCTxnPgoJCQkJPHJlY3QgeD0iMzAwLjIiIHk9IjIwOC4yMyIgY2xhc3M9InN0MCIgd2lkdGg9IjM1Ljk4IiBoZWlnaHQ9IjQ2LjkxIi8+CgkJCQk8cmVjdCB4PSIzNzIuMTYiIHk9IjIwOC4yMyIgY2xhc3M9InN0MCIgd2lkdGg9IjM1Ljk4IiBoZWlnaHQ9IjQ2LjkxIi8+CgkJCTwvZz4KCQk8L2c+CgkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTY5Ljc4LDM1OC45NGwyNC45MywxMi40N2MxNC41MSw3LjI1LDMxLjU5LDcuMjUsNDYuMSwwbDEuNTgtMC43OWMxNC42OC03LjM0LDMxLjk4LTcuMjUsNDYuNTgsMC4yNGwwLDAKCQkJYzE0Ljc3LDcuNTgsMzIuMjksNy41OCw0Ny4wNiwwbDAsMGMxNC42LTcuNDksMzEuOS03LjU4LDQ2LjU4LTAuMjRsMS41OCwwLjc5YzE0LjUxLDcuMjUsMzEuNTksNy4yNSw0Ni4xLDBsMS41OC0wLjc5CgkJCWMxNC42OC03LjM0LDMxLjk4LTcuMjUsNDYuNTgsMC4yNGwwLjMsMC4xNWMxNC42LDcuNDksMzEuOSw3LjU4LDQ2LjU4LDAuMjRsMjQuNjMtMTIuMzEiLz4KCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNjkuNzgsNDAxLjUybDI0LjkzLDEyLjQ3YzE0LjUxLDcuMjUsMzEuNTksNy4yNSw0Ni4xLDBsMS41OC0wLjc5YzE0LjY4LTcuMzQsMzEuOTgtNy4yNSw0Ni41OCwwLjI0aDAKCQkJYzE0Ljc3LDcuNTgsMzIuMjksNy41OCw0Ny4wNiwwaDBjMTQuNi03LjQ5LDMxLjktNy41OCw0Ni41OC0wLjI0bDEuNTgsMC43OWMxNC41MSw3LjI1LDMxLjU5LDcuMjUsNDYuMSwwbDEuNTgtMC43OQoJCQljMTQuNjgtNy4zNCwzMS45OC03LjI1LDQ2LjU4LDAuMjRsMC4zLDAuMTVjMTQuNiw3LjQ5LDMxLjksNy41OCw0Ni41OCwwLjI0bDI0LjYzLTEyLjMxIi8+CgkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTI0OC45NCwyODQuMDJjMTAuMDUtMS4zMSwyMC40LTEuNjQsMjkuNywzLjAxbDEuNTgsMC43OWMxNC41MSw3LjI1LDMxLjU5LDcuMjUsNDYuMSwwbDEuNTgtMC43OQoJCQljMTQuNjgtNy4zNCwzMS45OC03LjI1LDQ2LjU4LDAuMjRsMC4zLDAuMTVjMTQuNiw3LjQ5LDMxLjksNy41OCw0Ni41OCwwLjI0TDQ0NiwyNzUuMzYiLz4KCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjQ4Ljk0LDMyNS4wM2MxMC4wNS0xLjMxLDIwLjQtMS42NCwyOS43LDMuMDFsMS41OCwwLjc5YzE0LjUxLDcuMjUsMzEuNTksNy4yNSw0Ni4xLDBsMS41OC0wLjc5CgkJCWMxNC42OC03LjM0LDMxLjk4LTcuMjUsNDYuNTgsMC4yNGwwLjMsMC4xNWMxNC42LDcuNDksMzEuOSw3LjU4LDQ2LjU4LDAuMjRMNDQ2LDMxNi4zNiIvPgoJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik03MC4xOCw4MC41OGwyNC44NywxMi41OGMxNC40OCw3LjMyLDMxLjU1LDcuNCw0Ni4xLDAuMjJsMS41OS0wLjc4YzE0LjcxLTcuMjcsMzIuMDEtNy4xLDQ2LjU4LDAuNDZsMCwwCgkJCWMxNC43NCw3LjY1LDMyLjI1LDcuNzMsNDcuMDYsMC4yMmwwLDBjMTQuNjQtNy40MiwzMS45My03LjQzLDQ2LjU4LTAuMDJsMS41OCwwLjhjMTQuNDgsNy4zMiwzMS41NSw3LjQsNDYuMSwwLjIybDEuNTktMC43OAoJCQljMTQuNzEtNy4yNywzMi4wMS03LjEsNDYuNTgsMC40NmwwLjMsMC4xNmMxNC41Nyw3LjU2LDMxLjg2LDcuNzMsNDYuNTgsMC40NmwyNC42OS0xMi4yIi8+CgkJPHBvbHlsaW5lIGNsYXNzPSJzdDkiIHBvaW50cz0iMjQzLjMsMjU3LjE0IDIxNS4zLDIwNi4wNCAxMDEuNTgsMjA2LjA0IDczLjU4LDI1Ny4xNCAJCSIvPgoJPC9nPgo8L2c+CjxnIGlkPSJUZXh0IiBjbGFzcz0ic3QxIj4KPC9nPgo8L3N2Zz4K')" aria-hidden="true"></span>
+    Ikon topik, 40px
+  </p>
+  <p class="tags">
+    <img class="icon-colour only-light" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI2LjAuMSwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiCgkgdmlld0JveD0iMCAwIDUwMCA1MDAiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDUwMCA1MDA7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4KCS5zdDB7ZmlsbDojRjUzMzNGO30KCS5zdDF7ZmlsbDpub25lO3N0cm9rZTojMDExRTQxO3N0cm9rZS13aWR0aDoxNjtzdHJva2UtbWl0ZXJsaW1pdDoxMDt9Cgkuc3Qye2Rpc3BsYXk6bm9uZTt9Cgkuc3Qze2Rpc3BsYXk6aW5saW5lO30KCS5zdDR7ZmlsbDpub25lO3N0cm9rZTojRDFEM0Q0O3N0cm9rZS13aWR0aDoyO3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDV7ZGlzcGxheTppbmxpbmU7ZmlsbDpub25lO3N0cm9rZTojQkNCRUMwO3N0cm9rZS13aWR0aDo0O3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDZ7ZmlsbDpub25lO3N0cm9rZTojQkNCRUMwO3N0cm9rZS13aWR0aDo0O3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDd7ZGlzcGxheTppbmxpbmU7ZmlsbDpub25lO3N0cm9rZTojRDFEM0Q0O3N0cm9rZS13aWR0aDoyO3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDh7ZGlzcGxheTpub25lO29wYWNpdHk6MC4zNTtmaWxsOm5vbmU7c3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjE2O3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDl7ZmlsbDpub25lO3N0cm9rZTojMDExRTQxO3N0cm9rZS13aWR0aDoxNjtzdHJva2UtbGluZWpvaW46YmV2ZWw7c3Ryb2tlLW1pdGVybGltaXQ6MTA7fQoJLnN0MTB7ZmlsbDpub25lO3N0cm9rZTojRjUzMzNGO3N0cm9rZS13aWR0aDoxNjtzdHJva2UtbWl0ZXJsaW1pdDoxMDt9Cgkuc3QxMXtmaWxsOiMwMTFFNDE7fQoJLnN0MTJ7ZmlsbDpub25lO3N0cm9rZTojMDExRTQxO3N0cm9rZS13aWR0aDoxNjtzdHJva2UtbGluZWNhcDpzcXVhcmU7c3Ryb2tlLW1pdGVybGltaXQ6MTA7fQoJLnN0MTN7ZmlsbDpub25lO3N0cm9rZTojMDExRTQxO3N0cm9rZS13aWR0aDoxNjtzdHJva2UtbGluZWNhcDpyb3VuZDtzdHJva2UtbWl0ZXJsaW1pdDoxMDt9Cgkuc3QxNHtmaWxsOm5vbmU7c3Ryb2tlOiNFRjM3NDE7c3Ryb2tlLXdpZHRoOjE2O3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDE1e2ZpbGw6I0Y1MzMzRjtzdHJva2U6IzAxMUU0MTtzdHJva2Utd2lkdGg6MTY7c3Ryb2tlLW1pdGVybGltaXQ6MTA7fQoJLnN0MTZ7ZmlsbDojRUYzNzQxO30KCS5zdDE3e2ZpbGw6bm9uZTtzdHJva2U6IzAxMUU0MTtzdHJva2Utd2lkdGg6ODtzdHJva2UtbWl0ZXJsaW1pdDoxMDt9Cgkuc3QxOHtmaWxsOm5vbmU7c3Ryb2tlOiNFNzM4NDM7c3Ryb2tlLXdpZHRoOjE2O3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDE5e2ZpbGw6bm9uZTtzdHJva2U6IzAxMUU0MTtzdHJva2Utd2lkdGg6MTMuNDE2ODtzdHJva2UtbWl0ZXJsaW1pdDoxMDt9Cgkuc3QyMHtmaWxsOm5vbmU7c3Ryb2tlOiMwMTFFNDE7c3Ryb2tlLXdpZHRoOjEzLjg5Njk7c3Ryb2tlLW1pdGVybGltaXQ6MTA7fQoJLnN0MjF7ZmlsbDpub25lO3N0cm9rZTojMDExRTQxO3N0cm9rZS13aWR0aDoxNC4yMDY0O3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDIye2ZpbGw6bm9uZTtzdHJva2U6IzAxMUU0MTtzdHJva2Utd2lkdGg6MTUuMDU4NDtzdHJva2UtbWl0ZXJsaW1pdDoxMDt9Cgkuc3QyM3tmaWxsOm5vbmU7c3Ryb2tlOiMwMTFFNDE7c3Ryb2tlLXdpZHRoOjE1LjE0NzM7c3Ryb2tlLW1pdGVybGltaXQ6MTA7fQoJLnN0MjR7ZmlsbDpub25lO3N0cm9rZTojMDExRTQxO3N0cm9rZS13aWR0aDoxNi41NjA0O3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDI1e2ZpbGw6bm9uZTtzdHJva2U6IzAxMUU0MTtzdHJva2Utd2lkdGg6MTQuMzQxODtzdHJva2UtbWl0ZXJsaW1pdDoxMDt9Cgkuc3QyNntmaWxsOm5vbmU7c3Ryb2tlOiMwMTFFNDE7c3Ryb2tlLXdpZHRoOjE1Ljg1MTU7c3Ryb2tlLW1pdGVybGltaXQ6MTA7fQoJLnN0Mjd7ZmlsbDojRjUzMzQwO30KPC9zdHlsZT4KPGcgaWQ9Ikljb25zIj4KCTxnPgoJCTxyZWN0IHg9IjE3Ny40NCIgeT0iMzMwLjU1IiBjbGFzcz0ic3QxIiB3aWR0aD0iMTQ1LjMxIiBoZWlnaHQ9IjExNi44OSIvPgoJCTxnPgoJCQk8bGluZSBjbGFzcz0ic3QxIiB4MT0iMTc3LjkxIiB5MT0iMzczLjYiIHgyPSIzMjEuODQiIHkyPSIzNzMuNiIvPgoJCQk8bGluZSBjbGFzcz0ic3QxIiB4MT0iMTc3LjkxIiB5MT0iNDA0LjM4IiB4Mj0iMzIxLjg0IiB5Mj0iNDA0LjM4Ii8+CgkJPC9nPgoJCTxnPgoJCQk8bGluZSBjbGFzcz0ic3QxIiB4MT0iMTk5LjU1IiB5MT0iMzMwLjU1IiB4Mj0iMTEzLjIyIiB5Mj0iMjUzLjE5Ii8+CgkJCTxsaW5lIGNsYXNzPSJzdDEiIHgxPSIyMjUuNjEiIHkxPSIzMjUuNzYiIHgyPSIyMTMuNjkiIHkyPSIyNjUuNzkiLz4KCQkJPGxpbmUgY2xhc3M9InN0MSIgeDE9IjMwMC42NCIgeTE9IjMzMC41NSIgeDI9IjM4Ni45NyIgeTI9IjI1My4xOSIvPgoJCQk8bGluZSBjbGFzcz0ic3QxIiB4MT0iMjc0LjU5IiB5MT0iMzI1Ljc2IiB4Mj0iMjg2LjUxIiB5Mj0iMjY1Ljc5Ii8+CgkJPC9nPgoJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yMzAuMSw1Mi41NkwyMzAuMSw1Mi41NmMtODAuNTUsMC0xNDUuODUsNjUuMy0xNDUuODUsMTQ1Ljg1djAuMDZjMCwyMC41MiwxNi43OSwzNy43MSwzNy4zMSwzNy4zMQoJCQljMTguNjQtMC4zNiwzMy44Ni0xNC42NCwzNS43LTMyLjg4YzIuMjEsMTguNSwxOC4wMiwzMy4yNCwzNy4wNCwzMi44OGMxOS44OC0wLjM4LDM1Ljg5LTE2LjYyLDM1Ljg5LTM2LjU5CgkJCWMwLDE5Ljk3LDE1LjQ1LDM2LjIxLDM1LjM0LDM2LjU5YzE5Ljg0LDAuMzgsMzYuMi0xNS42OCwzNy4yNi0zNS4zYzAuNjcsMTkuMzgsMTYuNCwzNC45MywzNS44NSwzNS4zCgkJCWMyMC41MiwwLjM5LDM3LjMxLTE2Ljc5LDM3LjMxLTM3LjMxdi0wLjA2QzM3NS45NCwxMTcuODYsMzEwLjY1LDUyLjU2LDIzMC4xLDUyLjU2eiIvPgoJCTxnPgoJCQk8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMTc3LjQ1LDIyOS4xOWMwLDE5Ljk3LTE2LDM2LjIxLTM1Ljg5LDM2LjU5Yy0yMC41MiwwLjM5LTM3LjMxLTE2Ljc5LTM3LjMxLTM3LjMxdi0wLjA2CgkJCQljMC04MC41NSw2NS4zLTE0NS44NSwxNDUuODUtMTQ1Ljg1aDBjODAuNTUsMCwxNDUuODUsNjUuMywxNDUuODUsMTQ1Ljg1djAuMDZjMCwyMC41Mi0xNi43OSwzNy43MS0zNy4zMSwzNy4zMQoJCQkJYy0xOS44OC0wLjM4LTM1Ljg5LTE2LjYyLTM1Ljg5LTM2LjU5Ii8+CgkJPC9nPgoJCTxwYXRoIGNsYXNzPSJzdDEiIGQ9Ik0yNTAuMTksMjI5LjE5YzAsMTkuOTcsMTUuNDUsMzYuMjEsMzUuMzQsMzYuNTljMjAuNTIsMC4zOSwzNy4zMS0xNi43OSwzNy4zMS0zNy4zMXYtMC4wNgoJCQljMC02NS4zNS0yMS45LTEyNC42Mi03My4xOS0xNDQuNjVsLTAuMTEsMC4wMWMtNTAuODQsMjAuMjctNzIuNTUsNzkuNTUtNzIuNTUsMTQ0LjY0djAuMDZjMCwyMC41MiwxNi43OSwzNy43MSwzNy4zMSwzNy4zMQoJCQlDMjM0LjE4LDI2NS40LDI1MC4xOSwyNDkuMTYsMjUwLjE5LDIyOS4xOWwtMC42My0xNDIuMDEiLz4KCTwvZz4KPC9nPgo8ZyBpZD0iVGV4dCI+CjwvZz4KPC9zdmc+Cg==" alt="">
+    <span class="icon-ifrc only-dark" style="--icon:url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI0LjEuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiCgkgdmlld0JveD0iMCAwIDUwMCA1MDAiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDUwMCA1MDA7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4KCS5zdDB7ZmlsbDpub25lO3N0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxNjtzdHJva2UtbWl0ZXJsaW1pdDoxMDt9Cgkuc3Qxe2Rpc3BsYXk6bm9uZTt9Cgkuc3Qye2Rpc3BsYXk6aW5saW5lO30KCS5zdDN7ZmlsbDpub25lO3N0cm9rZTojRDFEM0Q0O3N0cm9rZS13aWR0aDoyO3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDR7ZGlzcGxheTppbmxpbmU7ZmlsbDpub25lO3N0cm9rZTojQkNCRUMwO3N0cm9rZS13aWR0aDo0O3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDV7ZmlsbDpub25lO3N0cm9rZTojQkNCRUMwO3N0cm9rZS13aWR0aDo0O3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDZ7ZGlzcGxheTppbmxpbmU7ZmlsbDpub25lO3N0cm9rZTojRDFEM0Q0O3N0cm9rZS13aWR0aDoyO3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDd7ZGlzcGxheTpub25lO29wYWNpdHk6MC4zNTtmaWxsOm5vbmU7c3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjE2O3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDh7ZmlsbDpub25lO3N0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxNjtzdHJva2UtbGluZWpvaW46YmV2ZWw7c3Ryb2tlLW1pdGVybGltaXQ6MTA7fQoJLnN0OXtmaWxsOm5vbmU7c3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjE2O3N0cm9rZS1saW5lY2FwOnNxdWFyZTtzdHJva2UtbWl0ZXJsaW1pdDoxMDt9Cgkuc3QxMHtmaWxsOm5vbmU7c3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjE2O3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1taXRlcmxpbWl0OjEwO30KCS5zdDExe2ZpbGw6bm9uZTtzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6ODtzdHJva2UtbWl0ZXJsaW1pdDoxMDt9Cjwvc3R5bGU+CjxnIGlkPSJJY29ucyI+Cgk8Zz4KCQk8cmVjdCB4PSIxNzcuNDQiIHk9IjMzMC41NSIgY2xhc3M9InN0MCIgd2lkdGg9IjE0NS4zMSIgaGVpZ2h0PSIxMTYuODkiLz4KCQk8Zz4KCQkJPGxpbmUgY2xhc3M9InN0MCIgeDE9IjE3Ny45MSIgeTE9IjM3My42IiB4Mj0iMzIxLjg0IiB5Mj0iMzczLjYiLz4KCQkJPGxpbmUgY2xhc3M9InN0MCIgeDE9IjE3Ny45MSIgeTE9IjQwNC4zOCIgeDI9IjMyMS44NCIgeTI9IjQwNC4zOCIvPgoJCTwvZz4KCQk8Zz4KCQkJPGxpbmUgY2xhc3M9InN0MCIgeDE9IjE5OS41NSIgeTE9IjMzMC41NSIgeDI9IjExMy4yMiIgeTI9IjI1My4xOSIvPgoJCQk8bGluZSBjbGFzcz0ic3QwIiB4MT0iMjI1LjYxIiB5MT0iMzI1Ljc2IiB4Mj0iMjEzLjY5IiB5Mj0iMjY1Ljc5Ii8+CgkJCTxsaW5lIGNsYXNzPSJzdDAiIHgxPSIzMDAuNjQiIHkxPSIzMzAuNTUiIHgyPSIzODYuOTciIHkyPSIyNTMuMTkiLz4KCQkJPGxpbmUgY2xhc3M9InN0MCIgeDE9IjI3NC41OSIgeTE9IjMyNS43NiIgeDI9IjI4Ni41MSIgeTI9IjI2NS43OSIvPgoJCTwvZz4KCQk8Zz4KCQkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTE3Ny40NSwyMjkuMTljMCwxOS45Ny0xNiwzNi4yMS0zNS44OSwzNi41OWMtMjAuNTIsMC4zOS0zNy4zMS0xNi43OS0zNy4zMS0zNy4zMXYtMC4wNgoJCQkJYzAtODAuNTUsNjUuMy0xNDUuODUsMTQ1Ljg1LTE0NS44NWgwYzgwLjU1LDAsMTQ1Ljg1LDY1LjMsMTQ1Ljg1LDE0NS44NXYwLjA2YzAsMjAuNTItMTYuNzksMzcuNzEtMzcuMzEsMzcuMzEKCQkJCWMtMTkuODgtMC4zOC0zNS44OS0xNi42Mi0zNS44OS0zNi41OSIvPgoJCTwvZz4KCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjUwLjE5LDIyOS4xOWMwLDE5Ljk3LDE1LjQ1LDM2LjIxLDM1LjM0LDM2LjU5YzIwLjUyLDAuMzksMzcuMzEtMTYuNzksMzcuMzEtMzcuMzF2LTAuMDYKCQkJYzAtNjUuMzUtMjEuOS0xMjQuNjItNzMuMTktMTQ0LjY1bC0wLjExLDAuMDFjLTUwLjg0LDIwLjI3LTcyLjU1LDc5LjU1LTcyLjU1LDE0NC42NHYwLjA2YzAsMjAuNTIsMTYuNzksMzcuNzEsMzcuMzEsMzcuMzEKCQkJQzIzNC4xOCwyNjUuNCwyNTAuMTksMjQ5LjE2LDI1MC4xOSwyMjkuMTlsLTAuNjMtMTQyLjAxIi8+Cgk8L2c+CjwvZz4KPGcgaWQ9IlRleHQiIGNsYXNzPSJzdDEiPgo8L2c+Cjwvc3ZnPgo=')" aria-hidden="true"></span>
+    Ikon dua warna, 40px
+  </p>
+</div>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre tabindex="0"><code>&lt;div class="stack"&gt;
+  &lt;p class="tags"&gt;
+    &lt;svg class="icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"&gt;
+        &lt;g clip-path="url(#alert-line_svg__a)"&gt;
+            &lt;path d="m12.866 3 9.526 16.5a1 1 0 0 1-.866 1.5H2.474a1 1 0 0 1-.866-1.5L11.134 3a1 1 0 0 1 1.732 0Zm-8.66 16h15.588L12 5.5 4.206 19ZM11 16h2v2h-2v-2Zm0-7h2v5h-2V9Z"/&gt;
+        &lt;/g&gt;
+        &lt;defs&gt;
+            &lt;clipPath id="alert-line_svg__a"&gt;
+                &lt;path d="M0 0h24v24H0z"/&gt;
+            &lt;/clipPath&gt;
+        &lt;/defs&gt;
+    &lt;/svg&gt;
+    Ikon antarmuka, 18px
+  &lt;/p&gt;
+  &lt;p class="tags"&gt;
+    &lt;span class="icon-ifrc" style="--icon:url('/icon/Black/svg/IFRC-icons-black_Floods.svg')" aria-hidden="true"&gt;&lt;/span&gt;
+    Ikon topik, 40px
+  &lt;/p&gt;
+  &lt;p class="tags"&gt;
+    &lt;img class="icon-colour only-light" src="/icon/Colour/svg/IFRC-icons-colour_Airdrop.svg" alt=""&gt;
+    &lt;span class="icon-ifrc only-dark" style="--icon:url('/icon/Black/svg/IFRC-icons-black_Airdrop.svg')" aria-hidden="true"&gt;&lt;/span&gt;
+    Ikon dua warna, 40px
+  &lt;/p&gt;
+&lt;/div&gt;
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre tabindex="0"><code>.icon-ifrc, .icon-colour { display: inline-block; width: 40px; height: 40px; flex-shrink: 0; }
+.icon-ifrc { color: var(--color-navy); background-color: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+</code></pre></details>
+<div class="prose"><ul><li>Salin hanya file ikon yang dipakai ke project tujuan, lalu sesuaikan <code>/icon/...</code> dengan alamat folder aset di sana. Tulis dari akar situs, dan ganti spasi di nama file dengan <code>%20</code>.</li><li><code>icon-ifrc</code> memerlukan server web. Kalau HTML dibuka langsung dari disk (<code>file://</code>), browser memblokir mask dan ikonnya tidak tampil.</li><li>Jangan menempelkan isi SVG dari <code>Black</code>, <code>Colour</code>, atau <code>White</code> ke HTML. Nama kelas di dalamnya (<code>.st0</code>, <code>.st1</code>) sama di semua file, sehingga warnanya saling menimpa.</li><li>Jangan memakai lambang palang merah, bulan sabit merah, atau logo IFRC sebagai ikon medis, hiasan, atau identitas project lain. Lambang itu dilindungi hukum.</li><li><code>go-icons</code> berasal dari <a href="https://github.com/IFRCGo/go-icons">IFRCGo/go-icons</a> versi 2.0.2 (commit <code>7e43947</code>), lisensi MIT. Sertakan <a href="icon/go-icons/LICENSE"><code>LICENSE</code></a> kalau menyalinnya. Folder ikon IFRC lainnya tidak menyertakan lisensi; pastikan izinnya sebelum dipakai di luar IFRC/PMI.</li></ul></div>
+</section>
+</main>
 <script>
 const themeBtn = document.getElementById('theme-toggle');
 themeBtn?.addEventListener('click', () => {
@@ -777,6 +1908,23 @@ if (navBtn && sidebar) {
     if (e.key === 'Escape' && sidebar.classList.contains('open')) { setOpen(false); navBtn.focus(); }
   });
 }
+
+// Hanya untuk halaman demo: tautan contoh tidak ke mana-mana, menu mengikuti posisi gulir
+document.addEventListener('click', (e) => {
+  if (e.target.closest('.demo-stage a')) e.preventDefault();
+  if (e.target.closest('#sidebar a') && sidebar.classList.contains('open')) navBtn.click();
+});
+const amati = new IntersectionObserver((daftar) => {
+  for (const { isIntersecting, target } of daftar) {
+    if (!isIntersecting) continue;
+    for (const a of sidebar.querySelectorAll('a')) {
+      const aktif = a.hash === '#' + target.id;
+      a.parentElement.classList.toggle('active', aktif);
+      if (aktif) { a.setAttribute('aria-current', 'true'); sidebar.scrollTop = a.offsetTop - sidebar.clientHeight / 2; } else a.removeAttribute('aria-current');
+    }
+  }
+}, { rootMargin: '-20% 0px -75% 0px' });
+document.querySelectorAll('.demo-sec').forEach((s) => amati.observe(s));
 </script>
 </body>
 </html>

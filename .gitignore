@@ -1,0 +1,7 @@
+# Hanya SVG yang dilacak. EPS, AI, PDF, dan PNG sumber (sekitar 400 MB) tetap lokal.
+icon/**
+!icon/**/
+!icon/**/*.svg
+!icon/go-icons/LICENSE
+# Salinan ganda dari icon/White/svg
+icon/White/eps/

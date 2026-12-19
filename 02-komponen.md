@@ -2,7 +2,7 @@
 
 Setiap komponen punya HTML dan CSS yang bisa langsung disalin. Semuanya membutuhkan token dan CSS dasar dari [`01-fondasi.md`](01-fondasi.md). Salin hanya yang dipakai.
 
-Urutan: [Tombol](#1-tombol) · [Header](#2-header) · [Pencarian](#3-pencarian) · [Sidebar](#4-sidebar) · [Breadcrumb](#5-breadcrumb) · [Hero](#6-hero-halaman-depan) · [Kepala halaman](#7-kepala-halaman-isi) · [Kartu](#8-kartu) · [Chip](#9-chip-dan-badge) · [Section bacaan](#10-section-bacaan) · [Teks bacaan](#11-teks-bacaan) · [Daftar isi](#12-daftar-isi-dan-lipatan) · [Langkah](#13-langkah-bernomor) · [Checklist](#14-checklist) · [Tabel](#15-tabel) · [Form](#16-form) · [Pilihan](#17-pilihan-jawaban) · [Pesan](#18-pesan-dan-hasil) · [Kemajuan](#19-kemajuan-dan-angka) · [Alur langkah](#20-alur-langkah) · [Unduhan](#21-kartu-unduhan) · [Navigasi bawah](#22-sebelumnya-dan-berikutnya) · [Footer](#23-footer)
+Urutan: [Tombol](#1-tombol) · [Header](#2-header) · [Pencarian](#3-pencarian) · [Sidebar](#4-sidebar) · [Breadcrumb](#5-breadcrumb) · [Hero](#6-hero-halaman-depan) · [Kepala halaman](#7-kepala-halaman-isi) · [Kartu](#8-kartu) · [Chip](#9-chip-dan-badge) · [Section bacaan](#10-section-bacaan) · [Teks bacaan](#11-teks-bacaan) · [Daftar isi](#12-daftar-isi-dan-lipatan) · [Langkah](#13-langkah-bernomor) · [Checklist](#14-checklist) · [Tabel](#15-tabel) · [Form](#16-form) · [Pilihan](#17-pilihan-jawaban) · [Pesan](#18-pesan-dan-hasil) · [Kemajuan](#19-kemajuan-dan-angka) · [Alur langkah](#20-alur-langkah) · [Unduhan](#21-kartu-unduhan) · [Navigasi bawah](#22-sebelumnya-dan-berikutnya) · [Footer](#23-footer) · [Ikon](#24-ikon)
 
 ## 1. Tombol
 
@@ -15,9 +15,9 @@ Urutan: [Tombol](#1-tombol) · [Header](#2-header) · [Pencarian](#3-pencarian) 
 
 ```html
 <div class="actions">
-  <a href="#isi" class="btn btn-primary btn-arrow">Mulai belajar</a>
-  <button type="button" class="btn btn-ghost">Lihat semua</button>
-  <button type="button" class="btn btn-primary" disabled>Simpan</button>
+  <a href="#isi" class="btn btn-primary btn-arrow">Aksi utama</a>
+  <button type="button" class="btn btn-ghost">Aksi kedua</button>
+  <button type="button" class="btn btn-primary" disabled>Nonaktif</button>
 </div>
 ```
 
@@ -122,6 +122,16 @@ if (navBtn && sidebar) {
 
 Hasil tampil di dalam `.search` sebagai `<div class="search-results">` berisi `<a class="search-item">`. Hanya render saat ada kata kunci. Kalau kosong, tampilkan `<p class="search-empty">Tidak ditemukan</p>`.
 
+```html
+<div class="search">
+  <input type="search" value="kartu" aria-label="Cari">
+  <div class="search-results">
+    <a href="#" class="search-item">Kartu yang bisa diklik</a>
+    <a href="#" class="search-item">Kartu unduhan</a>
+  </div>
+</div>
+```
+
 ```css
 .search { position: relative; width: 240px; min-width: 0; flex-shrink: 1; }
 .search input {
@@ -155,13 +165,13 @@ Menu aktif punya tiga tanda sekaligus: latar `red-soft`, batang 3px di tepi kiri
 <aside id="sidebar" class="sidebar">
   <nav aria-label="Navigasi utama">
     <ul class="side-nav">
-      <li class="sep">Topik inti</li>
-      <li class="done"><a href="#"><span class="num">✓</span>Pengantar<span class="visually-hidden"> (selesai)</span></a></li>
-      <li class="active"><a href="#" aria-current="page"><span class="num">02</span>Menyusun laporan</a></li>
-      <li class="sub"><a href="#">Contoh laporan</a></li>
-      <li><a href="#"><span class="num">03</span>Analisis data</a></li>
-      <li class="sep">Panduan</li>
-      <li><a href="#">Glosarium</a></li>
+      <li class="sep">Grup satu</li>
+      <li class="done"><a href="#"><span class="num">✓</span>Menu selesai<span class="visually-hidden"> (selesai)</span></a></li>
+      <li class="active"><a href="#" aria-current="page"><span class="num">02</span>Menu aktif</a></li>
+      <li class="sub"><a href="#">Submenu</a></li>
+      <li><a href="#"><span class="num">03</span>Menu biasa</a></li>
+      <li class="sep">Grup dua</li>
+      <li><a href="#">Menu tanpa nomor</a></li>
     </ul>
   </nav>
 </aside>
@@ -206,7 +216,7 @@ Menu aktif punya tiga tanda sekaligus: latar `red-soft`, batang 3px di tepi kiri
 
 ```html
 <nav class="breadcrumb" aria-label="Breadcrumb">
-  <a href="#">Beranda</a><span class="slash" aria-hidden="true">/</span><span aria-current="page">Menyusun laporan</span>
+  <a href="#">Beranda</a><span class="slash" aria-hidden="true">/</span><span aria-current="page">Halaman ini</span>
 </nav>
 ```
 
@@ -226,17 +236,17 @@ Teks di kiri, satu foto di kanan. Di ponsel foto naik ke atas.
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="eyebrow-pill">Platform belajar</p>
-      <h1><em>Kelola data</em> dengan lebih rapi.</h1>
-      <p class="lead">Langsung praktik, langsung berguna untuk pekerjaan sehari-hari.</p>
+      <p class="eyebrow-pill">Label pembuka</p>
+      <h1><em>Frasa penting</em> di judul hero.</h1>
+      <p class="lead">Satu kalimat pengantar tentang manfaat utama halaman ini.</p>
       <div class="actions">
-        <a href="#isi" class="btn btn-primary btn-arrow">Mulai</a>
-        <a href="#isi" class="btn btn-ghost">Lihat semua topik</a>
+        <a href="#isi" class="btn btn-primary btn-arrow">Aksi utama</a>
+        <a href="#isi" class="btn btn-ghost">Aksi kedua</a>
       </div>
       <dl class="stats">
-        <div><dt>Topik inti</dt><dd>8</dd></div>
-        <div><dt>Panduan</dt><dd>4</dd></div>
-        <div><dt>Soal</dt><dd>40</dd></div>
+        <div><dt>Angka satu</dt><dd>8</dd></div>
+        <div><dt>Angka dua</dt><dd>4</dd></div>
+        <div><dt>Angka tiga</dt><dd>40</dd></div>
       </dl>
     </div>
     <div class="hero-media" role="img" aria-label="Deskripsi foto"></div>
@@ -272,10 +282,10 @@ Teks di kiri, satu foto di kanan. Di ponsel foto naik ke atas.
 
 ```html
 <header class="page-head">
-  <p class="eyebrow">Topik 02 / 08</p>
-  <h1>Menyusun laporan harian</h1>
+  <p class="eyebrow">Label 02 / 08</p>
+  <h1>Judul halaman isi</h1>
   <p class="page-lead">Satu atau dua kalimat yang menjelaskan apa yang akan didapat pembaca.</p>
-  <p class="page-meta">±5 menit baca</p>
+  <p class="page-meta">Keterangan tambahan</p>
 </header>
 ```
 
@@ -297,13 +307,13 @@ Kartu yang bisa diklik adalah satu `<a>` utuh, jangan menaruh link atau tombol l
   <a href="#" class="card card-link card-topic">
     <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>
     <div>
-      <h3>Menyusun laporan</h3>
+      <h3>Judul kartu</h3>
       <p>Isi singkat kartu, satu sampai dua kalimat.</p>
-      <p class="tags"><span class="chip">Saat harus melapor</span><span class="chip chip-done">✓ Selesai</span></p>
+      <p class="tags"><span class="chip">Chip</span><span class="chip chip-done">✓ Selesai</span></p>
     </div>
     <span class="card-no" aria-hidden="true">01</span>
   </a>
-  <a href="#" class="card card-link card-short"><strong>Excel</strong><span>Olah dan bersihkan data</span></a>
+  <a href="#" class="card card-link card-short"><strong>Kartu pendek</strong><span>Keterangan satu baris</span></a>
 </div>
 ```
 
@@ -333,7 +343,7 @@ Kartu yang bisa diklik adalah satu `<a>` utuh, jangan menaruh link atau tombol l
 
 ```html
 <p class="tags">
-  <span class="chip">Hari pertama</span>
+  <span class="chip">Netral</span>
   <span class="chip chip-done">✓ Selesai</span>
   <span class="level" data-level="2"><i></i><i></i><i></i>Menengah</span>
 </p>
@@ -354,7 +364,7 @@ Satu section punya nomor, judul, dan isi. Mulai 1200px judul pindah ke kolom kir
 
 | `data-kind` | Tampilan | Untuk |
 |---|---|---|
-| (kosong) | Tanpa kotak | Materi biasa |
+| (kosong) | Tanpa kotak | Isi biasa |
 | `example` | Kotak putih | Contoh, tugas |
 | `warning` | Kotak merah muda | Kapan harus berhenti atau minta bantuan |
 | `summary` | Kotak navy | Ringkasan, sekali per halaman |
@@ -362,20 +372,28 @@ Satu section punya nomor, judul, dan isi. Mulai 1200px judul pindah ke kolom kir
 
 ```html
 <section class="sec">
-  <div class="sec-head"><span class="sec-num">01</span><h2>Siapkan data</h2></div>
+  <div class="sec-head"><span class="sec-num">01</span><h2>Section biasa</h2></div>
   <div class="sec-body prose">
     <p>Paragraf biasa dengan <strong>teks penting</strong>, <a href="#">tautan</a>, dan <code>kode</code>.</p>
     <blockquote><p>Kutipan singkat yang ingin ditonjolkan.</p></blockquote>
-    <pre><code>total = terdampak / populasi * 100</code></pre>
+    <pre><code>hasil = nilai / total * 100</code></pre>
   </div>
 </section>
 <section class="sec" data-kind="warning">
-  <div class="sec-head"><span class="sec-num">02</span><h2>Kapan minta bantuan</h2></div>
-  <div class="sec-body prose"><ul><li>Data dari dua sumber saling bertentangan.</li></ul></div>
+  <div class="sec-head"><span class="sec-num">02</span><h2>Section peringatan</h2></div>
+  <div class="sec-body prose"><ul><li>Hal yang perlu diwaspadai pembaca.</li></ul></div>
+</section>
+<section class="sec" data-kind="example">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Section contoh</h2></div>
+  <div class="sec-body prose"><p>Contoh atau tugas di dalam kotak putih.</p></div>
+</section>
+<section class="sec" data-kind="aside">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Section catatan</h2></div>
+  <div class="sec-body prose"><p>Catatan untuk pembaca tertentu.</p></div>
 </section>
 <section class="sec" data-kind="summary">
-  <div class="sec-head"><span class="sec-num">03</span><h2>Ringkasan</h2></div>
-  <div class="sec-body prose"><ul><li>Cek sumber sebelum menulis.</li><li>Satu angka, satu sumber. Lihat <a href="#">daftar sumber</a>.</li></ul></div>
+  <div class="sec-head"><span class="sec-num">05</span><h2>Section ringkasan</h2></div>
+  <div class="sec-body prose"><ul><li>Poin utama pertama.</li><li>Poin kedua dengan <a href="#">tautan</a>.</li></ul></div>
 </section>
 ```
 
@@ -406,6 +424,16 @@ Satu section punya nomor, judul, dan isi. Mulai 1200px judul pindah ke kolom kir
 
 Bungkus isi artikel atau hasil Markdown dengan `.prose`. Tautan di dalam bacaan berwarna navy dan bergaris bawah, supaya halaman tidak penuh warna aksen.
 
+```html
+<article class="prose">
+  <p>Paragraf pembuka dengan <strong>teks penting</strong>, <a href="#">tautan</a>, dan <code>kode</code>.</p>
+  <h3>Subjudul</h3>
+  <ul><li>Butir pertama.</li><li>Butir kedua.</li></ul>
+  <h4>Subjudul kecil</h4>
+  <p>Lebar baris dibatasi supaya nyaman dibaca.</p>
+</article>
+```
+
 ```css
 .prose { font-size: var(--text-lg); line-height: 1.75; color: var(--color-gray-700); }
 .prose > :first-child { margin-top: 0; }
@@ -427,7 +455,7 @@ Bungkus isi artikel atau hasil Markdown dengan `.prose`. Tautan di dalam bacaan 
 .prose img { margin: var(--space-6) 0; border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); }
 ```
 
-`pre` di atas berlatar merah muda karena di situs asal dipakai untuk rumus. Untuk kode program, ganti latarnya menjadi `--color-gray-50` dengan garis 1px `--color-gray-200`.
+`pre` di atas berlatar merah muda untuk rumus. Untuk kode program, ganti latarnya menjadi `--color-gray-50` dengan garis 1px `--color-gray-200`.
 
 ## 12. Daftar isi dan lipatan
 
@@ -437,10 +465,10 @@ Pakai `<details>` untuk semua isi yang bisa dilipat.
 <details class="fold" open>
   <summary>Daftar isi <small>4 bagian</small></summary>
   <ol class="toc">
-    <li><a href="#"><span class="num">01</span>Siapkan data</a></li>
-    <li><a href="#"><span class="num">02</span>Kapan minta bantuan</a></li>
-    <li><a href="#"><span class="num">03</span>Ringkasan</a></li>
-    <li><a href="#"><span class="num">04</span>Rujukan</a></li>
+    <li><a href="#"><span class="num">01</span>Bagian pertama</a></li>
+    <li><a href="#"><span class="num">02</span>Bagian kedua</a></li>
+    <li><a href="#"><span class="num">03</span>Bagian ketiga</a></li>
+    <li><a href="#"><span class="num">04</span>Bagian keempat</a></li>
   </ol>
 </details>
 ```
@@ -467,9 +495,9 @@ Nomor dalam lingkaran, dihubungkan garis tipis.
 
 ```html
 <ol class="steps">
-  <li><strong>Kumpulkan</strong> data dari semua sumber.</li>
-  <li><strong>Bersihkan</strong> baris yang ganda.</li>
-  <li><strong>Kirim</strong> ke penanggung jawab.</li>
+  <li><strong>Langkah pertama</strong> dengan penjelasan singkat.</li>
+  <li><strong>Langkah kedua</strong> dengan penjelasan singkat.</li>
+  <li><strong>Langkah terakhir</strong> tanpa garis penghubung.</li>
 </ol>
 ```
 
@@ -488,8 +516,8 @@ Baris dalam satu kartu. Seluruh baris bisa diklik karena memakai `<label>`.
 
 ```html
 <ul class="checklist">
-  <li><label><input type="checkbox" checked> Sumber data sudah dicatat</label></li>
-  <li><label><input type="checkbox"> Angka sudah dicek dua kali</label></li>
+  <li><label><input type="checkbox" checked> Butir yang sudah selesai</label></li>
+  <li><label><input type="checkbox"> Butir yang belum selesai</label></li>
 </ul>
 ```
 
@@ -520,13 +548,13 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 Pembungkus yang digulir, bukan halamannya. `tabindex="0"` membuatnya bisa digulir dengan keyboard.
 
 ```html
-<div class="table-wrap" tabindex="0" role="region" aria-label="Kebutuhan per sektor">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Contoh tabel">
   <table>
-    <thead><tr><th>Sektor</th><th>Kebutuhan</th><th>Prioritas</th></tr></thead>
+    <thead><tr><th>Nama</th><th>Jumlah</th><th>Prioritas</th></tr></thead>
     <tbody>
-      <tr><td>Air bersih</td><td>15.000 liter</td><td class="prio-high">Tinggi</td></tr>
-      <tr><td>Makanan</td><td>2.100 paket</td><td class="prio-mid">Sedang</td></tr>
-      <tr><td>Hunian</td><td>120 unit</td><td class="prio-low">Rendah</td></tr>
+      <tr><td>Baris pertama</td><td>15.000</td><td class="prio-high">Tinggi</td></tr>
+      <tr><td>Baris kedua</td><td>2.100</td><td class="prio-mid">Sedang</td></tr>
+      <tr><td>Baris ketiga</td><td>120</td><td class="prio-low">Rendah</td></tr>
     </tbody>
   </table>
 </div>
@@ -553,13 +581,13 @@ Label selalu di atas isian. Pesan salah ada di bawahnya dan dihubungkan dengan `
 ```html
 <form class="card">
   <div class="form-grid">
-    <label class="field">Nama lokasi <input type="text" placeholder="Contoh: Desa Suka Maju"></label>
-    <label class="field">Jenis data
-      <select><option>Primer</option><option>Sekunder</option></select>
+    <label class="field">Isian teks <input type="text" placeholder="Contoh isian"></label>
+    <label class="field">Pilihan
+      <select><option>Opsi satu</option><option>Opsi dua</option></select>
     </label>
-    <label class="field">Jumlah jiwa
-      <input type="number" value="-5" aria-invalid="true" aria-describedby="err-jiwa">
-      <span class="field-error" id="err-jiwa">Jumlah tidak boleh kurang dari 0.</span>
+    <label class="field">Isian yang salah
+      <input type="number" value="-5" aria-invalid="true" aria-describedby="err-jumlah">
+      <span class="field-error" id="err-jumlah">Jumlah tidak boleh kurang dari 0.</span>
     </label>
   </div>
   <div class="form-actions">
@@ -592,13 +620,13 @@ Untuk kuis, opsi tunggal, atau pilihan paket. Setelah dijawab, semua tombol dino
 
 ```html
 <div class="card">
-  <p class="question"><small>Soal 1</small>Berapa batas waktu pembaruan data?</p>
+  <p class="question"><small>Pertanyaan 1</small>Teks pertanyaan ditulis di sini?</p>
   <div class="options" role="group" aria-label="Pilihan jawaban">
-    <button type="button" class="option is-correct"><span class="key">A</span>Maksimal 24 jam <span class="option-mark">✓ Benar</span></button>
-    <button type="button" class="option is-wrong"><span class="key">B</span>Setiap akhir bulan <span class="option-mark">✗ Salah</span></button>
-    <button type="button" class="option"><span class="key">C</span>Hanya saat diminta</button>
+    <button type="button" class="option is-correct"><span class="key">A</span>Jawaban yang benar <span class="option-mark">✓ Benar</span></button>
+    <button type="button" class="option is-wrong"><span class="key">B</span>Jawaban yang dipilih tetapi salah <span class="option-mark">✗ Salah</span></button>
+    <button type="button" class="option"><span class="key">C</span>Jawaban lain</button>
   </div>
-  <p class="note"><strong>Penjelasan.</strong> Data lama membuat keputusan meleset.</p>
+  <p class="note"><strong>Penjelasan.</strong> Alasan singkat kenapa jawabannya benar.</p>
 </div>
 ```
 
@@ -635,10 +663,10 @@ Untuk kuis, opsi tunggal, atau pilihan paket. Setelah dijawab, semua tombol dino
 
 ```html
 <div class="stack">
-  <p class="note"><strong>Catatan.</strong> Angka ini masih perkiraan.</p>
-  <p class="note note-good" role="status"><strong>5/5</strong> Semua jawaban benar.</p>
-  <p class="note note-bad" role="alert"><strong>Belum lengkap.</strong> Isi jumlah jiwa dulu.</p>
-  <p class="note note-strong"><strong>Rekomendasi:</strong> dahulukan air bersih.</p>
+  <p class="note"><strong>Catatan.</strong> Penjelasan netral untuk pembaca.</p>
+  <p class="note note-good" role="status"><strong>Berhasil.</strong> Perubahan sudah disimpan.</p>
+  <p class="note note-bad" role="alert"><strong>Belum lengkap.</strong> Isi kolom yang wajib dulu.</p>
+  <p class="note note-strong"><strong>Rekomendasi:</strong> satu saran akhir per layar.</p>
 </div>
 ```
 
@@ -659,13 +687,13 @@ Untuk kuis, opsi tunggal, atau pilihan paket. Setelah dijawab, semua tombol dino
 <div class="stack">
   <div class="progress"><span>Kemajuan: <strong>3 dari 8</strong> selesai</span><progress value="3" max="8">3 dari 8</progress></div>
   <div class="kpis">
-    <div class="kpi"><strong>14</strong><span>Titik dampak</span></div>
-    <div class="kpi is-bad"><strong>27</strong><span>Rumah rusak</span></div>
-    <div class="kpi is-good"><strong>92%</strong><span>Data lengkap</span></div>
+    <div class="kpi"><strong>14</strong><span>Angka netral</span></div>
+    <div class="kpi is-bad"><strong>27</strong><span>Angka buruk</span></div>
+    <div class="kpi is-good"><strong>92%</strong><span>Angka baik</span></div>
   </div>
   <div class="bars">
-    <div class="bar is-bad"><span>Air bersih</span><i style="--v:80%"></i><b>11.875</b></div>
-    <div class="bar"><span>Makanan</span><i style="--v:25%"></i><b>3.000</b></div>
+    <div class="bar is-bad"><span>Ditonjolkan</span><i style="--v:80%"></i><b>11.875</b></div>
+    <div class="bar"><span>Biasa</span><i style="--v:25%"></i><b>3.000</b></div>
   </div>
 </div>
 ```
@@ -697,9 +725,9 @@ Untuk proses bertahap seperti simulasi, pendaftaran, atau pembayaran. Di ponsel 
 
 ```html
 <ol class="flow">
-  <li class="ok"><span class="n">✓</span>Isi data</li>
-  <li class="on" aria-current="step"><span class="n">2</span>Periksa</li>
-  <li><span class="n">3</span>Kirim</li>
+  <li class="ok"><span class="n">✓</span>Langkah selesai</li>
+  <li class="on" aria-current="step"><span class="n">2</span>Langkah aktif</li>
+  <li><span class="n">3</span>Langkah berikutnya</li>
 </ol>
 ```
 
@@ -722,7 +750,7 @@ Untuk proses bertahap seperti simulasi, pendaftaran, atau pembayaran. Di ponsel 
 ```html
 <a href="#" class="card card-link download" download>
   <span class="file-type">PDF</span>
-  <span class="download-text"><strong>Template laporan</strong><small>2 halaman, 120 KB</small></span>
+  <span class="download-text"><strong>Nama file</strong><small>2 halaman, 120 KB</small></span>
 </a>
 ```
 
@@ -742,8 +770,8 @@ Warna badge boleh memakai warna merek jenis file (Word `#2B579A`, Excel `#217346
 
 ```html
 <nav class="pager" aria-label="Halaman sebelum dan sesudah">
-  <a href="#"><small>Sebelumnya</small>← Pengantar</a>
-  <a href="#" class="next"><small>Berikutnya</small>Analisis data →</a>
+  <a href="#"><small>Sebelumnya</small>← Halaman sebelumnya</a>
+  <a href="#" class="next"><small>Berikutnya</small>Halaman berikutnya →</a>
 </nav>
 ```
 
@@ -765,7 +793,7 @@ Selalu gelap di kedua tema, dengan garis atas aksen 3px. Warnanya sengaja dituli
   <div class="wrap">
     <div class="footer-top">
       <div><a href="#" class="footer-title">NamaProject</a><p>Satu kalimat tentang project ini.</p></div>
-      <nav aria-label="Navigasi footer"><a href="#">Beranda</a><a href="#">Topik</a><a href="#">Glosarium</a></nav>
+      <nav aria-label="Navigasi footer"><a href="#">Beranda</a><a href="#">Menu satu</a><a href="#">Menu dua</a></nav>
     </div>
     <div class="footer-bottom"><span>Dibangun oleh tim kamu</span><span>2026</span></div>
   </div>
@@ -787,3 +815,52 @@ Selalu gelap di kedua tema, dengan garis atas aksen 3px. Warnanya sengaja dituli
   .footer-top { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
 }
 ```
+
+## 24. Ikon
+
+Ambil dari folder [`icon/`](icon), jangan menggambar ikon baru kalau yang cocok sudah ada. Cari lewat nama filenya (bahasa Inggris), misalnya `flood`, `water`, `download`.
+
+| Folder | Untuk | Cara pakai |
+|---|---|---|
+| `icon/go-icons/` | Ikon antarmuka 18–20px: tombol, menu, status. Pilih akhiran `-line`; `-fill` hanya untuk keadaan aktif | Tempel isi SVG langsung, tambahkan `class="icon"`. Di React boleh memakai paket `@ifrc-go/icons` |
+| `icon/Black/svg/` | Ikon topik kemanusiaan 40px ke atas: kartu, bencana, layanan | Kelas `icon-ifrc`; warnanya mengikuti `color` dan mode gelap |
+| `icon/Colour/svg/` | Ilustrasi dua warna, paling banyak satu kelompok per halaman | `<img>` di mode terang, `icon-ifrc` di mode gelap |
+| `icon/White/svg/` | Di luar web, misalnya slide berlatar gelap | Di web pakai `icon-ifrc` |
+
+```html
+<div class="stack">
+  <p class="tags">
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+        <g clip-path="url(#alert-line_svg__a)">
+            <path d="m12.866 3 9.526 16.5a1 1 0 0 1-.866 1.5H2.474a1 1 0 0 1-.866-1.5L11.134 3a1 1 0 0 1 1.732 0Zm-8.66 16h15.588L12 5.5 4.206 19ZM11 16h2v2h-2v-2Zm0-7h2v5h-2V9Z"/>
+        </g>
+        <defs>
+            <clipPath id="alert-line_svg__a">
+                <path d="M0 0h24v24H0z"/>
+            </clipPath>
+        </defs>
+    </svg>
+    Ikon antarmuka, 18px
+  </p>
+  <p class="tags">
+    <span class="icon-ifrc" style="--icon:url('/icon/Black/svg/IFRC-icons-black_Floods.svg')" aria-hidden="true"></span>
+    Ikon topik, 40px
+  </p>
+  <p class="tags">
+    <img class="icon-colour only-light" src="/icon/Colour/svg/IFRC-icons-colour_Airdrop.svg" alt="">
+    <span class="icon-ifrc only-dark" style="--icon:url('/icon/Black/svg/IFRC-icons-black_Airdrop.svg')" aria-hidden="true"></span>
+    Ikon dua warna, 40px
+  </p>
+</div>
+```
+
+```css
+.icon-ifrc, .icon-colour { display: inline-block; width: 40px; height: 40px; flex-shrink: 0; }
+.icon-ifrc { color: var(--color-navy); background-color: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+```
+
+- Salin hanya file ikon yang dipakai ke project tujuan, lalu sesuaikan `/icon/...` dengan alamat folder aset di sana. Tulis dari akar situs, dan ganti spasi di nama file dengan `%20`.
+- `icon-ifrc` memerlukan server web. Kalau HTML dibuka langsung dari disk (`file://`), browser memblokir mask dan ikonnya tidak tampil.
+- Jangan menempelkan isi SVG dari `Black`, `Colour`, atau `White` ke HTML. Nama kelas di dalamnya (`.st0`, `.st1`) sama di semua file, sehingga warnanya saling menimpa.
+- Jangan memakai lambang palang merah, bulan sabit merah, atau logo IFRC sebagai ikon medis, hiasan, atau identitas project lain. Lambang itu dilindungi hukum.
+- `go-icons` berasal dari [IFRCGo/go-icons](https://github.com/IFRCGo/go-icons) versi 2.0.2 (commit `7e43947`), lisensi MIT. Sertakan [`LICENSE`](icon/go-icons/LICENSE) kalau menyalinnya. Folder ikon IFRC lainnya tidak menyertakan lisensi; pastikan izinnya sebelum dipakai di luar IFRC/PMI.

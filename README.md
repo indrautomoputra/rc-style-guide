@@ -8,12 +8,14 @@ Paket ini berisi semua yang dibutuhkan AI (Claude, Cursor, Copilot, dan lain-lai
 | [`SKILL.md`](SKILL.md) | Pintu masuk kalau folder ini dipasang sebagai skill AI agent |
 | [`01-fondasi.md`](01-fondasi.md) | Warna, font, spasi, radius, bayangan, grid, mode gelap, CSS dasar |
 | [`02-komponen.md`](02-komponen.md) | HTML dan CSS siap salin untuk setiap komponen |
-| [`demo.html`](demo.html) | Semua komponen dalam satu halaman, untuk dilihat di browser. Dibuat otomatis, jangan diedit |
+| [`icon/`](icon) | Ikon SVG: go-icons untuk antarmuka, ikon IFRC untuk topik kemanusiaan |
+| [`demo.html`](demo.html) | Panduan gaya yang bisa dilihat di browser: aturan, token, dan semua komponen beserta kodenya. Dibuat otomatis, jangan diedit |
 | `build-demo.mjs` | Jalankan `node build-demo.mjs` setelah mengubah file `.md` |
 
 ## Cara pakai
 
 1. Salin `README.md`, `01-fondasi.md`, dan `02-komponen.md` ke `docs/ui-style/` di project tujuan.
+   Kalau butuh ikon, salin juga file yang dipakai dari `icon/`.
 2. Tempel salah satu prompt di bawah ke AI.
 3. Supaya AI selalu ingat, tambahkan baris ini ke `CLAUDE.md`, `AGENTS.md`, atau aturan AI project itu:
 
@@ -72,7 +74,7 @@ nilai sekarang, nilai yang benar. Periksa mode terang, mode gelap, dan lebar 375
 - Gradien, efek kaca (kecuali header), bayangan tebal, atau garis tepi berwarna pada kartu biasa.
 - Lebih dari satu tombol utama dalam satu kelompok.
 - Judul huruf kapital semua. Kapital hanya untuk label kecil 12px dan header tabel.
-- Emoji sebagai ikon. Pakai SVG garis atau karakter → ↓ ✓.
+- Emoji sebagai ikon. Pakai SVG dari `icon/` atau karakter → ↓ ✓.
 - Font ketiga, atau ketebalan di atas 700.
 - Animasi selain transisi hover 150–300ms.
 - Menyalin logo PMI/IFRC, nama, atau foto situs asal ke project lain. Yang ditiru gayanya, bukan identitasnya.

@@ -285,7 +285,7 @@ Susunan `<body>` di bawah ini wajib diikuti. Isi header, sidebar, dan footer ada
     <section class="hero">...</section>
     <section class="section">
       <div class="wrap">
-        <div class="section-head"><h2>Topik inti</h2><p>Satu kalimat pengantar.</p></div>
+        <div class="section-head"><h2>Judul section</h2><p>Satu kalimat pengantar.</p></div>
         <div class="grid" style="--cols:2">...</div>
       </div>
     </section>
@@ -359,7 +359,8 @@ Komponen yang memakai token otomatis benar. Yang perlu diurus sendiri:
 
 ## 9. Ikon dan gambar
 
-- Ikon: SVG garis, `viewBox="0 0 24 24"`, `stroke="currentColor"`, `stroke-width="2"`, ujung bulat, tampil 18–20px. Ikon kartu 40px.
+- Ikon: ambil dari folder `icon/`, lihat [`02-komponen.md`](02-komponen.md#24-ikon) bagian 24. Ikon antarmuka tampil 18–20px, ikon kartu 40px.
+- Kalau tidak ada yang cocok, buat SVG garis: `viewBox="0 0 24 24"`, `stroke="currentColor"`, `stroke-width="2"`, ujung bulat.
 - Ikon hiasan diberi `aria-hidden="true"`. Tombol yang hanya berisi ikon wajib punya `aria-label`.
 - Foto: satu foto besar di hero, boleh duotone (aksen + navy). Jangan memakai foto kecil di dalam kartu.
 - Grafik: warna netral untuk data biasa, aksen hanya untuk data yang ditonjolkan.
