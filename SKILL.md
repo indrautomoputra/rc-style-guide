@@ -1,9 +1,9 @@
 ---
 name: ifrc-style-guide
-description: Panduan UI "modern minimalis" berbahasa Indonesia, berisi token warna, tipografi, layout, mode gelap, ikon, grafik, peta, dan komponen HTML/CSS siap salin. Gunakan saat pengguna meminta gaya IFRC, IM Cell, elearning-im, atau modern minimalis untuk membuat, mengubah, atau memeriksa tampilan web (HTML, React, Vue, Svelte, Tailwind). Jangan gunakan untuk project yang sudah punya design system sendiri, kecuali pengguna memintanya.
+description: RC Style Guide, panduan UI "modern minimalis" berbahasa Indonesia, berisi token warna, tipografi, layout, mode gelap, ikon, grafik, peta, dan komponen HTML/CSS siap salin. Gunakan saat pengguna meminta gaya IFRC, IM Cell, elearning-im, atau modern minimalis untuk membuat, mengubah, atau memeriksa tampilan web (HTML, React, Vue, Svelte, Tailwind). Jangan gunakan untuk project yang sudah punya design system sendiri, kecuali pengguna memintanya.
 ---
 
-# Panduan UI modern minimalis
+# RC Style Guide
 
 Semua path di bawah relatif terhadap folder skill ini.
 

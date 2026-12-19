@@ -1,4 +1,4 @@
-# Panduan UI untuk AI: gaya "modern minimalis" IM Cell
+# RC Style Guide
 
 Paket ini berisi semua yang dibutuhkan AI (Claude, Cursor, Copilot, dan lain-lain) untuk meniru gaya situs elearning-im di project lain. Salin `README.md`, `01-fondasi.md`, dan `02-komponen.md` ke project tujuan. AI tidak perlu melihat repo asalnya.
 
@@ -161,3 +161,16 @@ Turunkan dari resep ini, jangan mengarang gaya baru:
 - [ ] Ada skip-link, satu `<h1>`, dan urutan judul tidak melompat.
 - [ ] Transisi mati saat `prefers-reduced-motion` aktif.
 - [ ] Identitas situs asal (logo, nama, foto) tidak ikut tersalin.
+
+## Lisensi
+
+Panduan, kode, dan ikon buatan sendiri (berawalan `PMI-icons-` dan yang tercantum di `build-icons.mjs`) memakai [lisensi MIT](LICENSE). Bebas dipakai, diubah, dan disebarkan, asal teks lisensinya disertakan.
+
+Bahan dari pihak lain mengikuti ketentuan pemiliknya:
+
+| Bahan | Ketentuan |
+|---|---|
+| Ikon antarmuka lain di `icon/ui/` | MIT, © IFRC-GO. Sertakan [`LICENSE-go-icons`](icon/LICENSE-go-icons) |
+| Ikon berawalan `IFRC-icons-` dan `additional-icons_` | Milik IFRC, tidak termasuk lisensi MIT ini |
+| Lambang palang merah dan bulan sabit merah, nama dan logo PMI/IFRC | Dilindungi hukum, tidak termasuk lisensi MIT ini |
+| Gambar peta di `demo-aset/` | © kontributor [OpenStreetMap](https://www.openstreetmap.org/copyright) |

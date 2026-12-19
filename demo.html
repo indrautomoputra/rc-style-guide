@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<title>Panduan UI modern minimalis</title>
+<title>RC Style Guide</title>
 <style>
 /* ===== Design Tokens - modern minimalis ===== */
 :root {
@@ -729,7 +729,7 @@ input[type="checkbox"]:active { transform: scale(0.9); }
   <button type="button" id="nav-toggle" class="btn-icon nav-toggle" aria-label="Buka atau tutup menu" aria-controls="sidebar" aria-expanded="false">
     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
   </button>
-  <a href="#" class="site-logo">Panduan UI</a>
+  <a href="#" class="site-logo">RC Style Guide</a>
   <div class="site-tools">
     <button type="button" id="theme-toggle" class="btn-icon" aria-label="Ganti mode terang atau gelap">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -743,7 +743,7 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 <li><a href="#membuat-komponen-baru">Membuat komponen baru</a></li>
 <li><a href="#checklist-selesai">Checklist selesai</a></li>
 <li class="sep">Fondasi</li>
-<li><a href="#1-bagian-head"><span class="num">01</span>Bagian `&lt;head&gt;`</a></li>
+<li><a href="#1-bagian-head"><span class="num">01</span>Bagian &lt;head&gt;</a></li>
 <li><a href="#2-token"><span class="num">02</span>Token</a></li>
 <li><a href="#3-tipografi"><span class="num">03</span>Tipografi</a></li>
 <li><a href="#4-spasi"><span class="num">04</span>Spasi</a></li>
@@ -784,8 +784,8 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 </ul></nav></aside>
 <main id="main" class="main with-sidebar">
 <header class="page-head">
-<h1>UI modern minimalis</h1>
-<p class="page-lead">Aturan, fondasi, semua komponen beserta kodenya, dan pustaka ikon. Ganti tema lewat tombol di kanan atas.</p>
+<h1>RC Style Guide</h1>
+<p class="page-lead">Panduan UI modern minimalis: aturan, fondasi, semua komponen beserta kodenya, dan pustaka ikon. Ganti tema lewat tombol di kanan atas.</p>
 </header>
 <h2 class="demo-group">Aturan</h2>
 <section class="demo-sec" id="aturan-wajib">
@@ -807,7 +807,7 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 </section>
 <h2 class="demo-group">Fondasi</h2>
 <section class="demo-sec" id="1-bagian-head">
-<h3>1. Bagian `&lt;head&gt;`</h3>
+<h3>1. Bagian &lt;head&gt;</h3>
 <div class="prose"><p>Skrip tema harus berada sebelum CSS supaya layar tidak berkedip putih di mode gelap.</p></div>
 <details class="fold demo-code"><summary>Kode HTML</summary><pre class="code" tabindex="0"><code><span class="c-tag">&lt;meta</span> <span class="c-attr">charset</span>=<span class="c-str">"UTF-8"</span><span class="c-tag">&gt;</span>
 <span class="c-tag">&lt;meta</span> <span class="c-attr">name</span>=<span class="c-str">"viewport"</span> <span class="c-attr">content</span>=<span class="c-str">"width=device-width, initial-scale=1"</span><span class="c-tag">&gt;</span>

@@ -91,7 +91,7 @@ function bagian({ judul, isi }, hidup) {
     if (!m) return p.trim() && `<div class="prose">${teks(p)}</div>`;
     return (hidup && m[1] === 'html' ? panggung(judul, m[2]) : '') + kode(m[1], m[2]);
   }).filter(Boolean).join('\n');
-  return `<section class="demo-sec" id="${slug(judul)}">\n<h3>${esc(judul)}</h3>\n${tampilan[judul] ?? ''}${badan}\n</section>`;
+  return `<section class="demo-sec" id="${slug(judul)}">\n<h3>${esc(judul.replaceAll("`", ""))}</h3>\n${tampilan[judul] ?? ''}${badan}\n</section>`;
 }
 
 // --- Pustaka ikon: satu kotak per ikon. Gambarnya baru dipasang saat kategori dibuka; ribuan <img> sekaligus membuat halaman macet.
@@ -166,20 +166,20 @@ const grup = [['Aturan', aturan, false], ['Fondasi', sections(fondasi), false], 
 
 const menu = grup.map(([nama, isi]) => `<li class="sep">${nama}</li>\n` + isi.map(({ judul }) => {
   const [, no, label] = judul.match(/^(?:(\d+)\. )?(.+)/);
-  return `<li><a href="#${slug(judul)}">${no ? `<span class="num">${no.padStart(2, '0')}</span>` : ''}${esc(label)}</a></li>`;
+  return `<li><a href="#${slug(judul)}">${no ? `<span class="num">${no.padStart(2, '0')}</span>` : ''}${esc(label.replaceAll("`", ""))}</a></li>`;
 }).join('\n')).join('\n');
 
 // Alamat dan hash Leaflet diambil dari panduan supaya hanya ditulis sekali
 const leaflet = (atribut) => komponen.match(new RegExp(`${atribut}="(https://unpkg.com/leaflet[^"]+)" integrity="([^"]+)"`)).slice(1).map((v, i) => `${[atribut, 'integrity'][i]}: '${v}'`).join(', ');
 const potret = (tema) => `url(data:image/jpeg;base64,${readFileSync(new URL(`demo-aset/peta-${tema}.jpg`, import.meta.url)).toString('base64')}) center / cover`;
 const header = blocks(sections(komponen).find((s) => s.judul === '2. Header').isi, 'html')[0]
-  .replace(/ *<div class="search">[\s\S]*?<\/div>\n/, '').replace('NamaProject', 'Panduan UI');
+  .replace(/ *<div class="search">[\s\S]*?<\/div>\n/, '').replace('NamaProject', 'RC Style Guide');
 
 writeFileSync(new URL('demo.html', import.meta.url), `<!DOCTYPE html>
 <!-- Dibuat oleh build-demo.mjs. Jangan diedit langsung. -->
 <html lang="id">
 <head>
-${head}<title>Panduan UI modern minimalis</title>
+${head}<title>RC Style Guide</title>
 <style>
 ${css}
 /* Hanya untuk halaman demo */
@@ -241,8 +241,8 @@ ${menu}
 </ul></nav></aside>
 <main id="main" class="main with-sidebar">
 <header class="page-head">
-<h1>UI modern minimalis</h1>
-<p class="page-lead">Aturan, fondasi, semua komponen beserta kodenya, dan pustaka ikon. Ganti tema lewat tombol di kanan atas.</p>
+<h1>RC Style Guide</h1>
+<p class="page-lead">Panduan UI modern minimalis: aturan, fondasi, semua komponen beserta kodenya, dan pustaka ikon. Ganti tema lewat tombol di kanan atas.</p>
 </header>
 ${grup.map(([nama, isi, hidup]) => `<h2 class="demo-group">${nama}</h2>\n${isi.map((s) => bagian(s, hidup)).join('\n')}`).join('\n')}
 </main>
