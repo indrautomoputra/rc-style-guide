@@ -50,6 +50,9 @@ Salin utuh. Semua komponen bergantung pada nama-nama ini.
   --color-orange: #B45309;
   /* Callout */
   --color-callout-critical-bg: rgba(213, 43, 30, 0.07);
+  /* Grafik: seri setara (urutannya tetap), lalu nilai sedikit ke banyak */
+  --color-chart-1: #2A78D6; --color-chart-2: #E0602C; --color-chart-3: #12A071;
+  --color-seq-1: #B6D5F8; --color-seq-2: #84B9F3; --color-seq-3: #519CED; --color-seq-4: #2370CD; --color-seq-5: #0F4A96;
   /* Tipografi */
   --font-heading: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -73,7 +76,7 @@ Salin utuh. Semua komponen bergantung pada nama-nama ini.
   --space-12: 48px;
   --space-16: 64px;
   /* Standar jarak section */
-  --section-gap: var(--space-12);   /* antar section: 48px (ponsel 32px) */
+  --section-gap: var(--space-8);    /* antar section: 32px (ponsel 24px) */
   --section-head-gap: var(--space-6); /* judul section -> isi: 24px */
   --gutter: var(--space-8);         /* tepi kiri-kanan: 32px (ponsel 16px) */
   /* Layout */
@@ -94,7 +97,7 @@ Salin utuh. Semua komponen bergantung pada nama-nama ini.
 }
 
 @media (max-width: 768px) {
-  :root { --section-gap: var(--space-8); --gutter: var(--space-4); }
+  :root { --section-gap: var(--space-6); --gutter: var(--space-4); }
 }
 
 /* Smooth transition untuk theme switch */
@@ -130,6 +133,8 @@ html *, html *::before, html *::after { transition: background-color var(--trans
   --color-green-soft: rgba(74, 222, 128, 0.12);
   --color-orange: #FBBF24;
   --color-callout-critical-bg: rgba(242, 92, 80, 0.1);
+  --color-chart-1: #3987E5; --color-chart-2: #D95926; --color-chart-3: #199E70;
+  --color-seq-1: #0E3D7E; --color-seq-2: #1757AC; --color-seq-3: #1F66C0; --color-seq-4: #6AABF1; --color-seq-5: #B6D5F8;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 4px 16px -4px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
@@ -159,6 +164,7 @@ html *, html *::before, html *::after { transition: background-color var(--trans
 | `--color-gray-800` | Teks input dan kode | |
 | `--color-green`, `--color-green-soft` | Benar, selesai, kemajuan | Hiasan |
 | `--color-orange` | Prioritas sedang, perhatian | Hiasan |
+| `--color-chart-*`, `--color-seq-*` | Grafik dan peta, lihat [`02-komponen.md`](02-komponen.md#25-grafik) bagian 25 | Teks, tombol, status |
 
 Perkiraan porsi warna di satu layar: 90% netral, 8% navy, 2% aksen.
 
@@ -194,6 +200,7 @@ Inter untuk semua teks. JetBrains Mono hanya untuk nomor, label kecil, kode, dan
 
 - Lebar baca maksimal `68ch`, pengantar `52ch`, judul halaman `18ch`.
 - Angka yang berubah atau dibandingkan memakai `font-variant-numeric: tabular-nums`.
+- Tingkat judul dibedakan lewat ukuran dan tebal, warnanya selalu navy. Teks kecil berwarna aksen atau kapital bukan judul.
 - Satu kata atau frasa di judul hero boleh berwarna aksen, tidak lebih.
 
 ## 4. Spasi
@@ -320,7 +327,7 @@ Susunan `<body>` di bawah ini wajib diikuti. Isi header, sidebar, dan footer ada
 
 /* B */
 .main { margin-top: var(--header-height); min-height: calc(100dvh - var(--header-height)); }
-.main.with-sidebar { margin-left: var(--sidebar-width); max-width: 1200px; padding: var(--space-12) var(--space-16) var(--space-16); }
+.main.with-sidebar { margin-left: var(--sidebar-width); max-width: 1200px; padding: var(--space-8) var(--space-16) var(--space-16); }
 
 @media (max-width: 1024px) {
   .main.with-sidebar { padding: var(--space-8) var(--space-8) var(--space-12); }
@@ -338,7 +345,7 @@ Susunan `<body>` di bawah ini wajib diikuti. Isi header, sidebar, dan footer ada
 |---|---|
 | ≥ 1200px | Section bacaan menjadi dua kolom: judul 220px yang menempel, lalu isi |
 | ≤ 1024px | Padding isi mengecil, grid 5 kolom menjadi 3 |
-| ≤ 768px | Sidebar menjadi menu geser, `--section-gap` 32px, `--gutter` 16px, kartu utama 1 kolom |
+| ≤ 768px | Sidebar menjadi menu geser, `--section-gap` 24px, `--gutter` 16px, kartu utama 1 kolom |
 | ≤ 420px | Grid kecil yang masih 2 kolom menjadi 1 |
 
 Jumlah kolom di desktop: kartu berisi ringkasan 2, kartu pendek 3, langkah singkat 5. Selalu pakai `minmax(0, 1fr)` supaya teks panjang tidak mendorong grid keluar layar.
@@ -347,9 +354,9 @@ Jumlah kolom di desktop: kartu berisi ringkasan 2, kartu pendek 3, langkah singk
 
 Komponen yang memakai token otomatis benar. Yang perlu diurus sendiri:
 
-- **Logo, ikon berwarna, dan grafik:** sediakan dua versi, lalu tampilkan sesuai tema.
+- **Logo, ikon berwarna, dan grafik berupa gambar:** sediakan dua versi, lalu tampilkan sesuai tema.
 - **Blok navy** (tombol utama, Ringkasan) berbalik menjadi terang dengan teks gelap. Itu memang disengaja.
-- **Footer** tetap gelap di kedua tema, jadi warnanya sengaja tidak memakai token tema.
+- **Footer dan blok kode** tetap gelap di kedua tema, jadi warnanya sengaja tidak memakai token tema.
 
 ```css
 .only-dark { display: none !important; }
@@ -359,8 +366,8 @@ Komponen yang memakai token otomatis benar. Yang perlu diurus sendiri:
 
 ## 9. Ikon dan gambar
 
-- Ikon: ambil dari folder `icon/`, lihat [`02-komponen.md`](02-komponen.md#24-ikon) bagian 24. Ikon antarmuka tampil 18–20px, ikon kartu 40px.
-- Kalau tidak ada yang cocok, buat SVG garis: `viewBox="0 0 24 24"`, `stroke="currentColor"`, `stroke-width="2"`, ujung bulat.
+- Ikon: ambil dari folder `icon/`, lihat [`02-komponen.md`](02-komponen.md#24-ikon) bagian 24. Ikon antarmuka tampil 18–20px (boleh sampai 32px), ikon kartu 40px.
+- Kalau tidak ada yang cocok, buat SVG garis: `viewBox="0 0 24 24"`, `stroke="currentColor"`, ujung bulat. `stroke-width="2"` untuk ukuran sampai 32px, `1.5` untuk ikon kartu 40px.
 - Ikon hiasan diberi `aria-hidden="true"`. Tombol yang hanya berisi ikon wajib punya `aria-label`.
 - Foto: satu foto besar di hero, boleh duotone (aksen + navy). Jangan memakai foto kecil di dalam kartu.
-- Grafik: warna netral untuk data biasa, aksen hanya untuk data yang ditonjolkan.
+- Grafik dan peta: warna netral untuk data biasa, aksen hanya untuk data yang ditonjolkan. Lihat [`02-komponen.md`](02-komponen.md#25-grafik) bagian 25 dan 26.

@@ -2,7 +2,7 @@
 
 Setiap komponen punya HTML dan CSS yang bisa langsung disalin. Semuanya membutuhkan token dan CSS dasar dari [`01-fondasi.md`](01-fondasi.md). Salin hanya yang dipakai.
 
-Urutan: [Tombol](#1-tombol) · [Header](#2-header) · [Pencarian](#3-pencarian) · [Sidebar](#4-sidebar) · [Breadcrumb](#5-breadcrumb) · [Hero](#6-hero-halaman-depan) · [Kepala halaman](#7-kepala-halaman-isi) · [Kartu](#8-kartu) · [Chip](#9-chip-dan-badge) · [Section bacaan](#10-section-bacaan) · [Teks bacaan](#11-teks-bacaan) · [Daftar isi](#12-daftar-isi-dan-lipatan) · [Langkah](#13-langkah-bernomor) · [Checklist](#14-checklist) · [Tabel](#15-tabel) · [Form](#16-form) · [Pilihan](#17-pilihan-jawaban) · [Pesan](#18-pesan-dan-hasil) · [Kemajuan](#19-kemajuan-dan-angka) · [Alur langkah](#20-alur-langkah) · [Unduhan](#21-kartu-unduhan) · [Navigasi bawah](#22-sebelumnya-dan-berikutnya) · [Footer](#23-footer) · [Ikon](#24-ikon)
+Urutan: [Tombol](#1-tombol) · [Header](#2-header) · [Pencarian](#3-pencarian) · [Sidebar](#4-sidebar) · [Breadcrumb](#5-breadcrumb) · [Hero](#6-hero-halaman-depan) · [Kepala halaman](#7-kepala-halaman-isi) · [Kartu](#8-kartu) · [Chip](#9-chip-dan-badge) · [Section bacaan](#10-section-bacaan) · [Teks bacaan](#11-teks-bacaan) · [Daftar isi](#12-daftar-isi-dan-lipatan) · [Langkah](#13-langkah-bernomor) · [Checklist](#14-checklist) · [Tabel](#15-tabel) · [Form](#16-form) · [Pilihan](#17-pilihan-jawaban) · [Pesan](#18-pesan-dan-hasil) · [Kemajuan](#19-kemajuan-dan-angka) · [Alur langkah](#20-alur-langkah) · [Unduhan](#21-kartu-unduhan) · [Navigasi bawah](#22-sebelumnya-dan-berikutnya) · [Footer](#23-footer) · [Ikon](#24-ikon) · [Grafik](#25-grafik) · [Peta](#26-peta)
 
 ## 1. Tombol
 
@@ -15,7 +15,7 @@ Urutan: [Tombol](#1-tombol) · [Header](#2-header) · [Pencarian](#3-pencarian) 
 
 ```html
 <div class="actions">
-  <a href="#isi" class="btn btn-primary btn-arrow">Aksi utama</a>
+  <a href="#" class="btn btn-primary btn-arrow">Aksi utama</a>
   <button type="button" class="btn btn-ghost">Aksi kedua</button>
   <button type="button" class="btn btn-primary" disabled>Nonaktif</button>
 </div>
@@ -240,8 +240,8 @@ Teks di kiri, satu foto di kanan. Di ponsel foto naik ke atas.
       <h1><em>Frasa penting</em> di judul hero.</h1>
       <p class="lead">Satu kalimat pengantar tentang manfaat utama halaman ini.</p>
       <div class="actions">
-        <a href="#isi" class="btn btn-primary btn-arrow">Aksi utama</a>
-        <a href="#isi" class="btn btn-ghost">Aksi kedua</a>
+        <a href="#" class="btn btn-primary btn-arrow">Aksi utama</a>
+        <a href="#" class="btn btn-ghost">Aksi kedua</a>
       </div>
       <dl class="stats">
         <div><dt>Angka satu</dt><dd>8</dd></div>
@@ -280,6 +280,8 @@ Teks di kiri, satu foto di kanan. Di ponsel foto naik ke atas.
 
 ## 7. Kepala halaman isi
 
+`eyebrow` hanya keterangan posisi di atas `<h1>`, misalnya "Modul 02 / 08". Jangan dipakai sebagai judul bagian, dan hapus kalau tidak memberi informasi baru.
+
 ```html
 <header class="page-head">
   <p class="eyebrow">Label 02 / 08</p>
@@ -290,12 +292,11 @@ Teks di kiri, satu foto di kanan. Di ponsel foto naik ke atas.
 ```
 
 ```css
-.page-head { margin-bottom: var(--space-6); padding-bottom: var(--space-8); border-bottom: 1px solid var(--color-gray-200); }
-.eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-4); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-red); }
-.eyebrow::before { content: ''; width: 18px; height: 2px; border-radius: 2px; background: currentColor; }
+.page-head { margin-bottom: var(--space-6); }
+.eyebrow { margin-bottom: var(--space-2); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-gray-500); }
 .page-head h1 { max-width: 18ch; margin-bottom: var(--space-4); font-size: clamp(2rem, 4vw, var(--text-4xl)); font-weight: 700; line-height: 1.08; letter-spacing: -0.04em; }
-.page-lead { max-width: 52ch; margin-bottom: var(--space-6); font-size: var(--text-xl); line-height: 1.6; color: var(--color-gray-500); }
-.page-meta { font-size: var(--text-sm); color: var(--color-gray-500); }
+.page-lead { max-width: 52ch; font-size: var(--text-xl); line-height: 1.6; color: var(--color-gray-500); }
+.page-meta { margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-gray-500); }
 ```
 
 ## 8. Kartu
@@ -398,8 +399,7 @@ Satu section punya nomor, judul, dan isi. Mulai 1200px judul pindah ke kolom kir
 ```
 
 ```css
-.sec { padding: calc(var(--section-gap) / 2) 0; border-top: 1px solid var(--color-gray-200); }
-.sec:first-of-type { border-top: none; }
+.sec { padding: calc(var(--section-gap) / 2) 0; }
 .sec-head { margin-bottom: var(--space-4); }
 .sec-num { display: block; margin-bottom: var(--space-2); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.04em; color: var(--color-gray-500); }
 .sec-head h2 { font-weight: 650; line-height: 1.25; letter-spacing: -0.02em; }
@@ -455,7 +455,31 @@ Bungkus isi artikel atau hasil Markdown dengan `.prose`. Tautan di dalam bacaan 
 .prose img { margin: var(--space-6) 0; border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); }
 ```
 
-`pre` di atas berlatar merah muda untuk rumus. Untuk kode program, ganti latarnya menjadi `--color-gray-50` dengan garis 1px `--color-gray-200`.
+`pre` biasa berlatar merah muda, hanya untuk rumus. Kode program memakai `<pre class="code">`, yang tampil seperti code editor: latar gelap di kedua tema.
+
+```html
+<pre class="code" tabindex="0"><code><span class="c-com">// Hitung persentase</span>
+<span class="c-key">const</span> hasil = <span class="c-fn">hitung</span>(<span class="c-num">3</span>, <span class="c-str">'selesai'</span>);</code></pre>
+```
+
+```css
+/* Warna ditulis langsung karena editor tetap gelap di kedua tema */
+.code, .prose pre.code {
+  --c-bg: #1E1E1E; --c-fg: #D4D4D4; color-scheme: dark;
+  padding: var(--space-4) var(--space-6); overflow: auto; border-radius: var(--radius-md); background: var(--c-bg);
+  font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.6; tab-size: 2; color: var(--c-fg);
+}
+.c-com { color: #7CB668; } .c-str { color: #CE9178; } .c-num { color: #B5CEA8; }
+.c-key { color: #C586C0; } .c-tag { color: #569CD6; } .c-attr { color: #9CDCFE; } .c-fn { color: #DCDCAA; } .c-sel { color: #D7BA7D; }
+```
+
+| Kelas | Untuk |
+|---|---|
+| `c-com`, `c-str`, `c-num` | Komentar; teks dalam tanda kutip; angka dan kode warna |
+| `c-key`, `c-fn` | Kata kunci seperti `const` dan `@media`; nama fungsi |
+| `c-tag`, `c-attr`, `c-sel` | Tag HTML; atribut HTML dan properti CSS; selektor CSS |
+
+Kalau project sudah memakai pewarna kode (Prism, Shiki, highlight.js), pakai itu dengan tema gelap. Tanpa pewarna, cukup latar dan teksnya.
 
 ## 12. Daftar isi dan lipatan
 
@@ -622,9 +646,9 @@ Untuk kuis, opsi tunggal, atau pilihan paket. Setelah dijawab, semua tombol dino
 <div class="card">
   <p class="question"><small>Pertanyaan 1</small>Teks pertanyaan ditulis di sini?</p>
   <div class="options" role="group" aria-label="Pilihan jawaban">
-    <button type="button" class="option is-correct"><span class="key">A</span>Jawaban yang benar <span class="option-mark">✓ Benar</span></button>
-    <button type="button" class="option is-wrong"><span class="key">B</span>Jawaban yang dipilih tetapi salah <span class="option-mark">✗ Salah</span></button>
-    <button type="button" class="option"><span class="key">C</span>Jawaban lain</button>
+    <button type="button" class="option is-correct" disabled><span class="key">A</span>Jawaban yang benar <span class="option-mark">✓ Benar</span></button>
+    <button type="button" class="option is-wrong" disabled><span class="key">B</span>Jawaban yang dipilih tetapi salah <span class="option-mark">✗ Salah</span></button>
+    <button type="button" class="option" disabled><span class="key">C</span>Jawaban lain</button>
   </div>
   <p class="note"><strong>Penjelasan.</strong> Alasan singkat kenapa jawabannya benar.</p>
 </div>
@@ -710,11 +734,12 @@ Untuk kuis, opsi tunggal, atau pilihan paket. Setelah dijawab, semua tombol dino
 .kpi span { font-size: var(--text-xs); color: var(--color-gray-500); }
 .kpi.is-bad { border-color: var(--color-danger); } .kpi.is-bad strong { color: var(--color-danger); }
 .kpi.is-good { border-color: var(--color-green); }
-.bar { display: grid; grid-template-columns: minmax(90px, 32%) 1fr auto; align-items: center; gap: var(--space-3); font-size: var(--text-sm); color: var(--color-gray-600); }
-.bar + .bar { margin-top: var(--space-2); }
+/* subgrid: semua baris memakai lebar kolom yang sama, jadi panjang batang bisa dibandingkan */
+.bars { display: grid; grid-template-columns: minmax(90px, 32%) 1fr auto; gap: var(--space-2) var(--space-3); }
+.bar { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; font-size: var(--text-sm); color: var(--color-gray-600); }
 .bar i { height: 12px; border-radius: 6px; background: linear-gradient(var(--color-navy) 0 0) 0 / var(--v) 100% no-repeat var(--color-gray-100); }
 .bar.is-bad i { background-image: linear-gradient(var(--color-danger) 0 0); }
-.bar b { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; color: var(--color-navy); }
+.bar b { text-align: right; font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; color: var(--color-navy); }
 ```
 
 `linear-gradient` di sini hanya cara mengisi batang dengan satu warna, bukan efek gradien.
@@ -822,12 +847,12 @@ Ambil dari folder [`icon/`](icon), jangan menggambar ikon baru kalau yang cocok 
 
 | Letak file | Untuk | Cara pakai |
 |---|---|---|
-| `icon/ui/<kategori>/`, dan SVG yang langsung berada di `icon/humanitarian/<kategori>/` | Ikon kecil 18–20px: tombol, menu, status. Pilih akhiran `-line`; `-fill` hanya untuk keadaan aktif | Tempel isi SVG langsung, tambahkan `class="icon"`. Di React boleh memakai paket `@ifrc-go/icons`, kecuali untuk ikon tambahan dari `build-icons.mjs` |
+| `icon/ui/<kategori>/` | Ikon kecil, biasanya 18–20px: tombol, menu, status. Untuk 24–32px tetap pakai ikon ini dan ubah lebar serta tingginya. Pilih akhiran `-line`; `-fill` hanya untuk keadaan aktif. Ikon padat di `ui/humanitarian/` juga hanya untuk ukuran kecil | Tempel isi SVG langsung, tambahkan `class="icon"`. Di React boleh memakai paket `@ifrc-go/icons`, kecuali untuk ikon tambahan dari `build-icons.mjs` |
 | `icon/humanitarian/<kategori>/black/` | Ikon topik kemanusiaan 40px ke atas: kartu, bencana, layanan | Kelas `icon-ifrc`; warnanya mengikuti `color` dan mode gelap |
 | `icon/humanitarian/<kategori>/colour/` | Ilustrasi dua warna, paling banyak satu kelompok per halaman | `<img>` di mode terang, `icon-ifrc` di mode gelap |
 | `icon/humanitarian/<kategori>/white/` | Di luar web, misalnya slide berlatar gelap | Di web pakai `icon-ifrc` |
 
-Di dalam `black/`, `colour/`, dan `white/`, awalan `IFRC-icons-` adalah ikon IFRC dan `PMI-icons-` adalah tambahan untuk layanan PMI. Untuk rilis aplikasi pakai `ui/devops/rocket-line` dan untuk pemantauan sistem `ui/devops/pulse-line`; `humanitarian/people/deploy` bergambar orang berangkat tugas.
+Di dalam `black/`, `colour/`, dan `white/`, awalan `IFRC-icons-` adalah ikon IFRC dan `PMI-icons-` adalah tambahan untuk layanan PMI; `additional-icons_` adalah tambahan IFRC yang hanya ada di `colour/`. Untuk rilis aplikasi pakai `ui/devops/rocket-line` dan untuk pemantauan sistem `ui/devops/pulse-line`; `ui/humanitarian/deploy` bergambar orang berangkat tugas.
 
 | Kategori | Isi |
 |---|---|
@@ -837,6 +862,7 @@ Di dalam `black/`, `colour/`, dan `white/`, awalan `IFRC-icons-` adalah ikon IFR
 | `account-security/`, `design/`, `media/`, `devops/` | Login, pengguna, kunci; alat gambar dan mode terang/gelap; play, pause, volume, video; server, database, git, pipeline, backup, firewall |
 | `charts/`, `devices/` | Grafik batang, garis, lingkaran; laptop, ponsel, wifi, QR code |
 | `communication/` | Telepon, email, media sosial |
+| `humanitarian/` | Versi kecil dan padat untuk topik kemanusiaan: label peta, menu, filter. Jangan dicampur dengan ikon bergaya IFRC |
 | **`humanitarian/`** | |
 | `disasters/`, `environment/` | Bencana dan cuaca; polusi dan lingkungan |
 | `health/`, `relief/` | Kesehatan dan donor darah; pangan, air, hunian, perlindungan |
@@ -848,7 +874,7 @@ Padanan layanan PMI dan Gerakan. Semua ada dalam `black/`, `colour/`, dan `white
 
 | Layanan | Ikon |
 |---|---|
-| Tujuh prinsip dasar | `principles/Seven-fundamental-principles`, `principles/*Humanity`, `principles/*Impartiality`, `principles/*Neutrality`, `principles/*Independence`, `principles/*Voluntary-service`, `principles/*Unity`, `principles/*Universality` |
+| Tujuh prinsip dasar | `principles/Seven-fundamental-principles`, `principles/*Humanity`, `principles/*Impartiality`, `principles/*Neutrality`, `principles/*Independence`, `principles/*Voluntary-service`, `principles/*Unity`, `principles/*Universality`, dan versi kedua: `principles/Humanity-v2`, `principles/Impartiality-v2`, `principles/Neutrality-v2`, `principles/Independence-v2`, `principles/Voluntary-service-v2`, `principles/Unity-v2`, `principles/Universality-v2`. Bawaannya versi IFRC (`*`); pakai `-v2` kalau ikon di sekitarnya berisian merah. Jangan mencampur keduanya dalam satu tampilan |
 | Pengembangan PMR dan relawan, pelatihan | `volunteers/Youth-and-volunteer-development`, `volunteers/Training`, `volunteers/Youth-volunteer-PMR`, `volunteers/Volunteer-corps-KSR`, `volunteers/Skilled-volunteer-TSR`, `volunteers/Community-action-team-SIBAT`, `volunteers/PMR-Mula`, `volunteers/PMR-Madya`, `volunteers/PMR-Wira` |
 | Kegiatan dan kelengkapan organisasi | `volunteers/Jumbara`, `volunteers/Temu-Karya`, `volunteers/Member-card`, `volunteers/Certificate`, `volunteers/Uniform`, `movement/General-assembly`, `movement/Headquarters`, `finance/Fundraising-month` |
 | Diseminasi, humas, umpan balik masyarakat | `communication/Dissemination`, `communication/Public-relations`, `communication/Community-feedback` |
@@ -916,9 +942,580 @@ Padanan layanan PMI dan Gerakan. Semua ada dalam `black/`, `colour/`, dan `white
 .icon-ifrc { color: var(--color-navy); background-color: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
 ```
 
-- Salin hanya file ikon yang dipakai ke project tujuan, lalu sesuaikan `/icon/...` dengan alamat folder aset di sana. Tulis dari akar situs, dan ganti spasi di nama file dengan `%20`.
+- Salin hanya file ikon yang dipakai ke project tujuan, lalu sesuaikan `/icon/...` dengan alamat folder aset di sana. Tulis dari akar situs.
 - `icon-ifrc` memerlukan server web. Kalau HTML dibuka langsung dari disk (`file://`), browser memblokir mask dan ikonnya tidak tampil.
 - Jangan menempelkan isi SVG berawalan `IFRC-icons-` atau `additional-icons_` ke HTML. Nama kelas di dalamnya (`.st0`, `.st1`) sama di semua file, sehingga warnanya saling menimpa.
 - Ikon berawalan `PMI-icons-` dan ikon antarmuka yang tercantum di `build-icons.mjs` dibuat untuk panduan ini, bukan ikon resmi IFRC atau PMI. Ubah gambarnya di `build-icons.mjs`, lalu jalankan `node build-icons.mjs`; jangan mengedit SVG-nya langsung.
 - Jangan memakai lambang palang merah, bulan sabit merah, atau logo IFRC sebagai ikon medis, hiasan, atau identitas project lain. Lambang itu dilindungi hukum.
+- Ikon yang memuat lambang itu: `humanitarian/movement/*Red-Cross-NS`, `humanitarian/movement/*Red-Crescent-NS`, `humanitarian/principles/*Independence`, serta `appeals`, `appeals-two`, `dref`, `sims`, dan `red-cross-national-society` di `ui/humanitarian/`. Pakai hanya untuk menyebut Gerakan atau Perhimpunan Nasional. `go-main` adalah logo IFRC GO, jadi hanya untuk menautkan ke sana.
+- Ikon medis yang memuat tanda tambah (`clinic`, `evac`, `emergency-response-unit`, `healthadvice`, `case-management`, `recovery` di `ui/humanitarian/`) jangan diberi warna merah di atas latar putih, karena akan menyerupai lambang palang merah.
 - Ikon antarmuka selain yang tercantum di `build-icons.mjs` berasal dari [IFRCGo/go-icons](https://github.com/IFRCGo/go-icons) versi 2.0.2 (commit `7e43947`), lisensi MIT. Sertakan [`LICENSE-go-icons`](icon/LICENSE-go-icons) kalau menyalinnya. Ikon berawalan `IFRC-icons-` dan `additional-icons_` tidak menyertakan lisensi; pastikan izinnya sebelum dipakai di luar IFRC/PMI.
+
+## 25. Grafik
+
+Tentukan dulu pertanyaan yang dijawab, baru bentuknya. Judul menyebut isinya, keterangan di bawahnya menyebut satuan dan periode. Semua angka di sini adalah data contoh.
+
+| Pertanyaan | Bentuk |
+|---|---|
+| Berapa sekarang? | Satu angka (`kpi`, bagian 19), boleh dengan garis kecil |
+| Bagaimana perubahannya? | Garis; area untuk satu jumlah seperti stok; kolom kalau periodenya sedikit |
+| Mana yang paling besar? | Batang mendatar, urut dari terbesar |
+| Bagaimana dua hal dibandingkan per wilayah? | Kolom berkelompok |
+| Sudah mencapai target? | Batang dengan garis target, atau `progress` (bagian 19) |
+| Naik atau turun? | Naik-turun |
+| Berapa bagiannya? | Komposisi; kolom bertumpuk untuk beberapa wilayah; donat untuk satu jumlah |
+| Bagaimana usia dan jenis kelaminnya? | Piramida penduduk |
+| Bagaimana sebarannya? | Histogram |
+| Apakah dua ukuran berhubungan? | Sebar |
+| Kapan paling ramai? | Peta panas |
+| Kapan tiap tahap berjalan? | Linimasa |
+| Berapa yang tersisa di tiap tahap? | Batang mendatar, urut menurut tahap |
+| Di mana? | Peta (bagian 26) |
+
+| Warna | Untuk |
+|---|---|
+| `--color-gray-500` dan satu `--color-red` | Bawaan: satu data ditonjolkan, sisanya netral |
+| `--color-chart-1`, `-2`, `-3` | Dua atau tiga seri yang setara. Pakai berurutan, dan satu seri tetap satu warna di semua grafik. Bagian keempat memakai `--color-gray-500` |
+| `--color-seq-1` sampai `-5` | Nilai sedikit ke banyak: peta panas dan peta wilayah |
+| `--color-danger`, `--color-orange`, `--color-green` | Hanya kalau artinya memang buruk, perhatian, atau baik |
+
+### Perubahan waktu
+
+```html
+<div class="chart-grid">
+  <figure class="card chart">
+    <figcaption><strong>Garis: donor per bulan</strong><span>Jumlah orang, Januari–Juni</span></figcaption>
+    <ul class="chart-legend"><li style="--c:var(--color-chart-1)">Donor lama</li><li style="--c:var(--color-chart-2)">Donor baru</li></ul>
+    <div class="chart-plot">
+      <div class="chart-y" aria-hidden="true"><span>300</span><span>200</span><span>100</span><span>0</span></div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline style="stroke:var(--color-chart-1)" points="8.33,60 25,50 41.67,53.33 58.33,30 75,20 91.67,10"/>
+        <polyline style="stroke:var(--color-chart-2)" points="8.33,70 25,63.33 41.67,56.67 58.33,60 75,50 91.67,45"/>
+      </svg>
+      <div class="chart-hits">
+        <span tabindex="0" role="img" aria-label="Januari: donor lama 120, donor baru 90" data-tip="Januari: donor lama 120, donor baru 90" style="--a:60%;--b:70%"></span>
+        <span tabindex="0" role="img" aria-label="Februari: donor lama 150, donor baru 110" data-tip="Februari: donor lama 150, donor baru 110" style="--a:50%;--b:63.33%"></span>
+        <span tabindex="0" role="img" aria-label="Maret: donor lama 140, donor baru 130" data-tip="Maret: donor lama 140, donor baru 130" style="--a:53.33%;--b:56.67%"></span>
+        <span tabindex="0" role="img" aria-label="April: donor lama 210, donor baru 120" data-tip="April: donor lama 210, donor baru 120" style="--a:30%;--b:60%"></span>
+        <span tabindex="0" role="img" aria-label="Mei: donor lama 240, donor baru 150" data-tip="Mei: donor lama 240, donor baru 150" style="--a:20%;--b:50%"></span>
+        <span class="is-last" tabindex="0" role="img" aria-label="Juni: donor lama 270, donor baru 165" data-tip="Juni: donor lama 270, donor baru 165" style="--a:10%;--b:45%"></span>
+      </div>
+    </div>
+    <div class="chart-x" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mei</span><span>Jun</span></div>
+    <details class="chart-data">
+      <summary>Lihat sebagai tabel</summary>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Donor per bulan">
+        <table>
+          <thead><tr><th>Bulan</th><th>Donor lama</th><th>Donor baru</th></tr></thead>
+          <tbody>
+            <tr><td>Januari</td><td>120</td><td>90</td></tr>
+            <tr><td>Februari</td><td>150</td><td>110</td></tr>
+            <tr><td>Maret</td><td>140</td><td>130</td></tr>
+            <tr><td>April</td><td>210</td><td>120</td></tr>
+            <tr><td>Mei</td><td>240</td><td>150</td></tr>
+            <tr><td>Juni</td><td>270</td><td>165</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+  <figure class="card chart">
+    <figcaption><strong>Area: stok darah</strong><span>Jumlah kantong di akhir bulan</span></figcaption>
+    <div class="chart-plot">
+      <div class="chart-y" aria-hidden="true"><span>600</span><span>400</span><span>200</span><span>0</span></div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polygon style="fill:var(--color-chart-1)" points="8.33,100 8.33,46.67 25,31.67 41.67,36.67 58.33,51.67 75,25 91.67,13.33 91.67,100"/>
+        <polyline style="stroke:var(--color-chart-1)" points="8.33,46.67 25,31.67 41.67,36.67 58.33,51.67 75,25 91.67,13.33"/>
+      </svg>
+      <div class="chart-hits">
+        <span tabindex="0" role="img" aria-label="Januari: stok 320" data-tip="Januari: stok 320" style="--a:46.67%"></span>
+        <span tabindex="0" role="img" aria-label="Februari: stok 410" data-tip="Februari: stok 410" style="--a:31.67%"></span>
+        <span tabindex="0" role="img" aria-label="Maret: stok 380" data-tip="Maret: stok 380" style="--a:36.67%"></span>
+        <span tabindex="0" role="img" aria-label="April: stok 290" data-tip="April: stok 290" style="--a:51.67%"></span>
+        <span tabindex="0" role="img" aria-label="Mei: stok 450" data-tip="Mei: stok 450" style="--a:25%"></span>
+        <span class="is-last" tabindex="0" role="img" aria-label="Juni: stok 520" data-tip="Juni: stok 520" style="--a:13.33%"></span>
+      </div>
+    </div>
+    <div class="chart-x" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mei</span><span>Jun</span></div>
+  </figure>
+  <figure class="card chart">
+    <figcaption><strong>Kolom: April paling banyak kejadian</strong><span>Jumlah kejadian, Januari–Juni</span></figcaption>
+    <div class="chart-plot">
+      <div class="chart-y" aria-hidden="true"><span>30</span><span>20</span><span>10</span><span>0</span></div>
+      <div class="chart-hits chart-cols">
+        <span tabindex="0" role="img" aria-label="Januari: 12 kejadian" data-tip="Januari: 12 kejadian"><i style="--v:40%"></i></span>
+        <span tabindex="0" role="img" aria-label="Februari: 18 kejadian" data-tip="Februari: 18 kejadian"><i style="--v:60%"></i></span>
+        <span tabindex="0" role="img" aria-label="Maret: 15 kejadian" data-tip="Maret: 15 kejadian"><i style="--v:50%"></i></span>
+        <span class="is-focus" tabindex="0" role="img" aria-label="April: 27 kejadian" data-tip="April: 27 kejadian"><b>27</b><i style="--v:90%"></i></span>
+        <span tabindex="0" role="img" aria-label="Mei: 9 kejadian" data-tip="Mei: 9 kejadian"><i style="--v:30%"></i></span>
+        <span tabindex="0" role="img" aria-label="Juni: 6 kejadian" data-tip="Juni: 6 kejadian"><i style="--v:20%"></i></span>
+      </div>
+    </div>
+    <div class="chart-x" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mei</span><span>Jun</span></div>
+  </figure>
+  <figure class="card chart">
+    <figcaption><strong>Garis kecil: tren di bawah angka</strong><span>Dipakai di dalam kartu angka</span></figcaption>
+    <div class="kpis">
+      <div class="kpi"><strong>270</strong><span>Donor lama, Juni</span><svg class="spark" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Naik dari 120 pada Januari"><polyline points="0,95 20,77 40,83 60,41 80,23 100,5"/></svg></div>
+      <div class="kpi"><strong>6</strong><span>Kejadian, Juni</span><svg class="spark" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Turun dari 27 pada April"><polyline points="0,69.29 20,43.57 40,56.43 60,5 80,82.14 100,95"/></svg></div>
+    </div>
+  </figure>
+</div>
+```
+
+### Perbandingan
+
+```html
+<div class="chart-grid">
+  <figure class="card chart">
+    <figcaption><strong>Batang: Maros paling terdampak</strong><span>Jumlah warga, urut dari terbesar</span></figcaption>
+    <div class="bars">
+      <div class="bar is-focus"><span>Maros</span><i style="--v:100%"></i><b>260</b></div>
+      <div class="bar"><span>Gowa</span><i style="--v:73.08%"></i><b>190</b></div>
+      <div class="bar"><span>Pangkep</span><i style="--v:53.85%"></i><b>140</b></div>
+      <div class="bar"><span>Takalar</span><i style="--v:30.77%"></i><b>80</b></div>
+      <div class="bar"><span>Barru</span><i style="--v:11.54%"></i><b>30</b></div>
+    </div>
+  </figure>
+  <figure class="card chart">
+    <figcaption><strong>Kolom berkelompok: permintaan darah</strong><span>Jumlah kantong per wilayah</span></figcaption>
+    <ul class="chart-legend"><li style="--c:var(--color-chart-1)">Diminta</li><li style="--c:var(--color-chart-2)">Terpenuhi</li></ul>
+    <div class="chart-plot">
+      <div class="chart-y" aria-hidden="true"><span>120</span><span>80</span><span>40</span><span>0</span></div>
+      <div class="chart-hits chart-cols">
+        <span class="is-group" tabindex="0" role="img" aria-label="Maros: diminta 80, terpenuhi 60" data-tip="Maros: diminta 80, terpenuhi 60"><i style="--v:66.67%;--c:var(--color-chart-1)"></i><i style="--v:50%;--c:var(--color-chart-2)"></i></span>
+        <span class="is-group" tabindex="0" role="img" aria-label="Gowa: diminta 95, terpenuhi 70" data-tip="Gowa: diminta 95, terpenuhi 70"><i style="--v:79.17%;--c:var(--color-chart-1)"></i><i style="--v:58.33%;--c:var(--color-chart-2)"></i></span>
+        <span class="is-group" tabindex="0" role="img" aria-label="Takalar: diminta 45, terpenuhi 50" data-tip="Takalar: diminta 45, terpenuhi 50"><i style="--v:37.5%;--c:var(--color-chart-1)"></i><i style="--v:41.67%;--c:var(--color-chart-2)"></i></span>
+        <span class="is-group" tabindex="0" role="img" aria-label="Pangkep: diminta 60, terpenuhi 30" data-tip="Pangkep: diminta 60, terpenuhi 30"><i style="--v:50%;--c:var(--color-chart-1)"></i><i style="--v:25%;--c:var(--color-chart-2)"></i></span>
+      </div>
+    </div>
+    <div class="chart-x" aria-hidden="true"><span>Maros</span><span>Gowa</span><span>Takalar</span><span>Pangkep</span></div>
+  </figure>
+  <figure class="card chart">
+    <figcaption><strong>Target: barang yang sudah disalurkan</strong><span>Garis tegak menandai target</span></figcaption>
+    <div class="bars">
+      <div class="bar has-target"><span>Selimut</span><i style="--v:90%;--t:100%"></i><b>900 / 1.000</b></div>
+      <div class="bar has-target"><span>Terpal</span><i style="--v:42%;--t:80%"></i><b>420 / 800</b></div>
+      <div class="bar has-target"><span>Paket kebersihan</span><i style="--v:61%;--t:60%"></i><b>610 / 600</b></div>
+    </div>
+  </figure>
+  <figure class="card chart">
+    <figcaption><strong>Naik-turun: perubahan jumlah relawan</strong><span>Persen dibanding tahun lalu</span></figcaption>
+    <div class="diverge">
+      <div><span>Maros</span><i class="up" style="--v:40%"></i><b>+24%</b></div>
+      <div><span>Gowa</span><i class="up" style="--v:20%"></i><b>+12%</b></div>
+      <div><span>Pangkep</span><i class="down" style="--v:13.33%"></i><b>−8%</b></div>
+      <div><span>Takalar</span><i class="down" style="--v:30%"></i><b>−18%</b></div>
+    </div>
+  </figure>
+</div>
+```
+
+### Bagian dari keseluruhan
+
+```html
+<div class="chart-grid">
+  <figure class="card chart">
+    <figcaption><strong>Komposisi: golongan darah pendonor</strong><span>Persen dari 1.200 pendonor</span></figcaption>
+    <ul class="chart-legend"><li style="--c:var(--color-chart-1)">O 38%</li><li style="--c:var(--color-chart-2)">A 27%</li><li style="--c:var(--color-chart-3)">B 26%</li><li style="--c:var(--color-gray-500)">AB 9%</li></ul>
+    <div class="share" role="img" aria-label="O 38 persen, A 27 persen, B 26 persen, AB 9 persen"><i style="--v:38;--c:var(--color-chart-1)"></i><i style="--v:27;--c:var(--color-chart-2)"></i><i style="--v:26;--c:var(--color-chart-3)"></i><i style="--v:9;--c:var(--color-gray-500)"></i></div>
+  </figure>
+  <figure class="card chart">
+    <figcaption><strong>Donat: golongan darah pendonor</strong><span>Persen dari 1.200 pendonor</span></figcaption>
+    <ul class="chart-legend"><li style="--c:var(--color-chart-1)">O 38%</li><li style="--c:var(--color-chart-2)">A 27%</li><li style="--c:var(--color-chart-3)">B 26%</li><li style="--c:var(--color-gray-500)">AB 9%</li></ul>
+    <div class="donut">
+      <svg viewBox="0 0 42 42" role="img" aria-label="O 38 persen, A 27 persen, B 26 persen, AB 9 persen">
+        <circle cx="21" cy="21" r="15.915" style="stroke:var(--color-chart-1)" stroke-dasharray="37 63" stroke-dashoffset="25"/>
+        <circle cx="21" cy="21" r="15.915" style="stroke:var(--color-chart-2)" stroke-dasharray="26 74" stroke-dashoffset="-13"/>
+        <circle cx="21" cy="21" r="15.915" style="stroke:var(--color-chart-3)" stroke-dasharray="25 75" stroke-dashoffset="-40"/>
+        <circle cx="21" cy="21" r="15.915" style="stroke:var(--color-gray-500)" stroke-dasharray="8 92" stroke-dashoffset="-66"/>
+      </svg>
+      <p><strong>1.200</strong>pendonor</p>
+    </div>
+  </figure>
+  <figure class="card chart">
+    <figcaption><strong>Kolom bertumpuk: jenis bantuan</strong><span>Jumlah paket per wilayah</span></figcaption>
+    <ul class="chart-legend"><li style="--c:var(--color-chart-1)">Pangan</li><li style="--c:var(--color-chart-2)">Hunian</li><li style="--c:var(--color-chart-3)">Kesehatan</li></ul>
+    <div class="chart-plot">
+      <div class="chart-y" aria-hidden="true"><span>120</span><span>80</span><span>40</span><span>0</span></div>
+      <div class="chart-hits chart-cols">
+        <span class="is-stack" tabindex="0" role="img" aria-label="Maros: pangan 40, hunian 25, kesehatan 15" data-tip="Maros: pangan 40, hunian 25, kesehatan 15"><i style="--v:12.5%;--c:var(--color-chart-3)"></i><i style="--v:20.83%;--c:var(--color-chart-2)"></i><i style="--v:33.33%;--c:var(--color-chart-1)"></i></span>
+        <span class="is-stack" tabindex="0" role="img" aria-label="Gowa: pangan 55, hunian 30, kesehatan 10" data-tip="Gowa: pangan 55, hunian 30, kesehatan 10"><i style="--v:8.33%;--c:var(--color-chart-3)"></i><i style="--v:25%;--c:var(--color-chart-2)"></i><i style="--v:45.83%;--c:var(--color-chart-1)"></i></span>
+        <span class="is-stack" tabindex="0" role="img" aria-label="Takalar: pangan 20, hunian 15, kesehatan 10" data-tip="Takalar: pangan 20, hunian 15, kesehatan 10"><i style="--v:8.33%;--c:var(--color-chart-3)"></i><i style="--v:12.5%;--c:var(--color-chart-2)"></i><i style="--v:16.67%;--c:var(--color-chart-1)"></i></span>
+        <span class="is-stack" tabindex="0" role="img" aria-label="Pangkep: pangan 35, hunian 20, kesehatan 20" data-tip="Pangkep: pangan 35, hunian 20, kesehatan 20"><i style="--v:16.67%;--c:var(--color-chart-3)"></i><i style="--v:16.67%;--c:var(--color-chart-2)"></i><i style="--v:29.17%;--c:var(--color-chart-1)"></i></span>
+      </div>
+    </div>
+    <div class="chart-x" aria-hidden="true"><span>Maros</span><span>Gowa</span><span>Takalar</span><span>Pangkep</span></div>
+  </figure>
+  <figure class="card chart">
+    <figcaption><strong>Piramida penduduk: warga mengungsi</strong><span>Jumlah orang menurut usia</span></figcaption>
+    <ul class="chart-legend"><li style="--c:var(--color-chart-1)">Laki-laki</li><li style="--c:var(--color-chart-2)">Perempuan</li></ul>
+    <div class="pyramid">
+      <div tabindex="0" role="img" aria-label="Usia 60+: laki-laki 12, perempuan 18" data-tip="Usia 60+: laki-laki 12, perempuan 18"><i style="--v:20%"></i><span>60+</span><i style="--v:30%"></i></div>
+      <div tabindex="0" role="img" aria-label="Usia 40–59: laki-laki 30, perempuan 33" data-tip="Usia 40–59: laki-laki 30, perempuan 33"><i style="--v:50%"></i><span>40–59</span><i style="--v:55%"></i></div>
+      <div tabindex="0" role="img" aria-label="Usia 20–39: laki-laki 42, perempuan 48" data-tip="Usia 20–39: laki-laki 42, perempuan 48"><i style="--v:70%"></i><span>20–39</span><i style="--v:80%"></i></div>
+      <div tabindex="0" role="img" aria-label="Usia 5–19: laki-laki 54, perempuan 51" data-tip="Usia 5–19: laki-laki 54, perempuan 51"><i style="--v:90%"></i><span>5–19</span><i style="--v:85%"></i></div>
+      <div tabindex="0" role="img" aria-label="Usia 0–4: laki-laki 24, perempuan 27" data-tip="Usia 0–4: laki-laki 24, perempuan 27"><i style="--v:40%"></i><span>0–4</span><i style="--v:45%"></i></div>
+    </div>
+  </figure>
+</div>
+```
+
+### Sebaran dan jadwal
+
+```html
+<div class="chart-grid">
+  <figure class="card chart">
+    <figcaption><strong>Histogram: usia pendonor</strong><span>Jumlah orang per kelompok usia</span></figcaption>
+    <div class="chart-plot">
+      <div class="chart-y" aria-hidden="true"><span>30</span><span>20</span><span>10</span><span>0</span></div>
+      <div class="chart-hits chart-cols is-hist">
+        <span tabindex="0" role="img" aria-label="Usia 17–24: 4 orang" data-tip="Usia 17–24: 4 orang"><i style="--v:13.33%"></i></span>
+        <span tabindex="0" role="img" aria-label="Usia 25–31: 11 orang" data-tip="Usia 25–31: 11 orang"><i style="--v:36.67%"></i></span>
+        <span tabindex="0" role="img" aria-label="Usia 32–38: 23 orang" data-tip="Usia 32–38: 23 orang"><i style="--v:76.67%"></i></span>
+        <span tabindex="0" role="img" aria-label="Usia 39–45: 28 orang" data-tip="Usia 39–45: 28 orang"><i style="--v:93.33%"></i></span>
+        <span tabindex="0" role="img" aria-label="Usia 46–52: 17 orang" data-tip="Usia 46–52: 17 orang"><i style="--v:56.67%"></i></span>
+        <span tabindex="0" role="img" aria-label="Usia 53–59: 8 orang" data-tip="Usia 53–59: 8 orang"><i style="--v:26.67%"></i></span>
+        <span tabindex="0" role="img" aria-label="Usia 60+: 3 orang" data-tip="Usia 60+: 3 orang"><i style="--v:10%"></i></span>
+      </div>
+    </div>
+    <div class="chart-x" aria-hidden="true"><span>17–24</span><span>25–31</span><span>32–38</span><span>39–45</span><span>46–52</span><span>53–59</span><span>60+</span></div>
+  </figure>
+  <figure class="card chart">
+    <figcaption><strong>Sebar: curah hujan dan warga terdampak</strong><span>Mendatar: hujan (mm). Tegak: warga. Besar titik: rumah rusak</span></figcaption>
+    <div class="chart-plot">
+      <div class="chart-y" aria-hidden="true"><span>300</span><span>200</span><span>100</span><span>0</span></div>
+      <div class="chart-dots">
+        <span tabindex="0" role="img" aria-label="Barru: hujan 24 mm, 30 warga, 20 rumah rusak" data-tip="Barru: hujan 24 mm, 30 warga, 20 rumah rusak" style="--x:12%;--y:10%;--s:12px"></span>
+        <span tabindex="0" role="img" aria-label="Takalar: hujan 50 mm, 80 warga, 35 rumah rusak" data-tip="Takalar: hujan 50 mm, 80 warga, 35 rumah rusak" style="--x:25%;--y:26.67%;--s:15px"></span>
+        <span tabindex="0" role="img" aria-label="Pangkep: hujan 90 mm, 140 warga, 55 rumah rusak" data-tip="Pangkep: hujan 90 mm, 140 warga, 55 rumah rusak" style="--x:45%;--y:46.67%;--s:19px"></span>
+        <span tabindex="0" role="img" aria-label="Gowa: hujan 120 mm, 190 warga, 62 rumah rusak" data-tip="Gowa: hujan 120 mm, 190 warga, 62 rumah rusak" style="--x:60%;--y:63.33%;--s:20px"></span>
+        <span tabindex="0" role="img" aria-label="Maros: hujan 164 mm, 260 warga, 85 rumah rusak" data-tip="Maros: hujan 164 mm, 260 warga, 85 rumah rusak" style="--x:82%;--y:86.67%;--s:24px"></span>
+      </div>
+    </div>
+    <div class="chart-x is-scale" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span></div>
+  </figure>
+  <figure class="card chart">
+    <figcaption><strong>Peta panas: jam panggilan darurat</strong><span>Rata-rata jumlah panggilan</span></figcaption>
+    <table class="heat">
+      <thead><tr><th scope="col">Hari</th><th scope="col">00–06</th><th scope="col">06–12</th><th scope="col">12–18</th><th scope="col">18–24</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Senin</th><td data-seq="1">2</td><td data-seq="2">9</td><td data-seq="3">14</td><td data-seq="2">6</td></tr>
+        <tr><th scope="row">Rabu</th><td data-seq="1">1</td><td data-seq="3">12</td><td data-seq="4">17</td><td data-seq="2">8</td></tr>
+        <tr><th scope="row">Jumat</th><td data-seq="1">3</td><td data-seq="2">10</td><td data-seq="5">21</td><td data-seq="3">13</td></tr>
+        <tr><th scope="row">Minggu</th><td data-seq="1">5</td><td data-seq="4">16</td><td data-seq="5">24</td><td data-seq="3">11</td></tr>
+      </tbody>
+    </table>
+  </figure>
+  <figure class="card chart">
+    <figcaption><strong>Linimasa: tahapan operasi</strong><span>Lima minggu. Garis merah menandai hari ini</span></figcaption>
+    <div class="gantt" style="--now:0.46">
+      <div><span>Asesmen</span><i style="--x:0%;--v:20%" role="img" aria-label="Minggu 1"></i></div>
+      <div><span>Evakuasi</span><i style="--x:10%;--v:30%" role="img" aria-label="Pertengahan minggu 1 sampai minggu 2"></i></div>
+      <div><span>Distribusi</span><i style="--x:20%;--v:60%" role="img" aria-label="Minggu 2 sampai 4"></i></div>
+      <div><span>Pemulihan</span><i style="--x:60%;--v:40%" role="img" aria-label="Minggu 4 sampai 5"></i></div>
+    </div>
+    <div class="chart-x gantt-x" aria-hidden="true"><span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span></div>
+  </figure>
+</div>
+```
+
+### CSS dan skrip grafik
+
+```css
+.chart { position: relative; min-width: 0; margin: 0; }
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-3); }
+.chart figcaption { display: flex; flex-direction: column; margin-bottom: var(--space-3); font-size: var(--text-sm); color: var(--color-gray-500); }
+.chart figcaption strong { font-size: var(--text-lg); font-weight: 600; line-height: 1.35; color: var(--color-navy); }
+.chart-legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-bottom: var(--space-3); font-size: var(--text-sm); color: var(--color-gray-600); }
+.chart-legend li { display: flex; align-items: center; gap: var(--space-2); }
+.chart-legend li::before { content: ''; flex-shrink: 0; width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+/* Kerangka bersumbu: garis, area, kolom, histogram, sebar */
+.chart-plot { --y: 36px; position: relative; height: 200px; margin-top: var(--space-6); }
+.chart-y { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; font-size: var(--text-xs); font-variant-numeric: tabular-nums; color: var(--color-gray-500); }
+.chart-y span { display: flex; align-items: center; height: 0; }
+.chart-y span::after { content: ''; position: absolute; left: var(--y); right: 0; height: 1px; background: var(--color-gray-200); }
+.chart-plot > svg, .chart-hits, .chart-dots { position: absolute; inset: 0 0 0 var(--y); width: calc(100% - var(--y)); height: 100%; }
+.chart-plot > svg { overflow: visible; }
+.chart-plot polyline, .spark polyline { fill: none; stroke: var(--color-gray-500); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.chart-plot polygon { opacity: 0.12; }
+.chart-x { display: flex; margin: var(--space-2) 0 0 36px; font-size: var(--text-xs); text-align: center; color: var(--color-gray-500); }
+.chart-x span { flex: 1; min-width: 0; }
+.chart-x.is-scale { justify-content: space-between; } .chart-x.is-scale span { flex: none; display: flex; justify-content: center; width: 0; }
+/* Titik sorot pada garis */
+.chart-hits { display: flex; }
+.chart-hits > span { position: relative; flex: 1; min-width: 0; }
+.chart-hits > span:hover, .chart-hits > span:focus-visible { background: linear-gradient(var(--color-gray-300) 0 0) center / 1px 100% no-repeat; }
+.chart-hits > span[style*="--a"]::before, .chart-hits > span[style*="--b"]::after { content: ''; position: absolute; left: 50%; top: var(--a); width: 8px; height: 8px; border-radius: 50%; background: var(--color-chart-1); box-shadow: 0 0 0 2px var(--color-white); transform: translate(-50%, -50%); opacity: 0; }
+.chart-hits > span[style*="--b"]::after { top: var(--b); background: var(--color-chart-2); }
+.chart-hits > span:is(:hover, :focus-visible, .is-last)::before, .chart-hits > span:is(:hover, :focus-visible, .is-last)::after { opacity: 1; }
+/* Kolom */
+.chart-cols > span { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.chart-cols > span:is(:hover, :focus-visible) { background: var(--color-gray-100); }
+.chart-cols i { width: 60%; max-width: 24px; height: var(--v); flex-shrink: 0; border-radius: 4px 4px 0 0; background: var(--c, var(--color-gray-500)); }
+.chart-cols b { font-size: var(--text-sm); font-weight: 600; line-height: 1.4; color: var(--color-navy); }
+.chart-cols .is-focus i { background: var(--color-red); }
+.chart-cols .is-group { flex-direction: row; align-items: flex-end; justify-content: center; gap: 2px; }
+.chart-cols .is-group i { width: 30%; max-width: 20px; }
+.chart-cols .is-stack i + i { border-top: 2px solid var(--color-white); border-radius: 0; }
+.chart-cols.is-hist { gap: 2px; } .chart-cols.is-hist i { width: 100%; max-width: none; }
+.chart-dots > span { position: absolute; left: var(--x); bottom: var(--y); width: var(--s, 10px); height: var(--s, 10px); border: 1px solid var(--color-white); border-radius: 50%; background: var(--color-chart-1); transform: translate(-50%, 50%); }
+.chart-dots > span::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; }
+.spark { display: block; width: 100%; height: 32px; margin-top: var(--space-2); overflow: visible; }
+/* Batang: dasar .bar ada di bagian 19 */
+.bar.is-focus i { background-image: linear-gradient(var(--color-red) 0 0); }
+.bar.has-target i { position: relative; }
+.bar.has-target i::after { content: ''; position: absolute; left: var(--t); top: -4px; bottom: -4px; width: 2px; background: var(--color-red); transform: translateX(-100%); }
+.diverge > div { display: grid; grid-template-columns: minmax(70px, 25%) 1fr 48px; align-items: center; gap: var(--space-3); min-height: 28px; font-size: var(--text-sm); color: var(--color-gray-600); }
+.diverge i { width: var(--v); height: 12px; background: var(--color-chart-1); }
+.diverge .up { margin-left: 50%; border-radius: 0 4px 4px 0; }
+.diverge .down { margin-left: calc(50% - var(--v)); border-radius: 4px 0 0 4px; background: var(--color-chart-2); }
+.diverge b { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; text-align: right; color: var(--color-navy); }
+/* Bagian dari keseluruhan */
+.share { display: flex; gap: 2px; height: 24px; }
+.share i { flex: var(--v) 0 0; border-radius: 4px; background: var(--c); }
+.donut { position: relative; width: 180px; max-width: 100%; margin: 0 auto; }
+.donut circle { fill: none; stroke-width: 5; }
+.donut p, .card .donut p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: var(--text-sm); line-height: 1.4; color: var(--color-gray-500); }
+.donut strong { font-size: var(--text-2xl); line-height: 1.1; color: var(--color-navy); }
+.pyramid > div { display: grid; grid-template-columns: 1fr 52px 1fr; align-items: center; min-height: 28px; font-size: var(--text-xs); text-align: center; color: var(--color-gray-600); }
+.pyramid > div:is(:hover, :focus-visible) { background: var(--color-gray-100); }
+.pyramid i { width: var(--v); height: 18px; border-radius: 0 4px 4px 0; background: var(--color-chart-2); }
+.pyramid i:first-child { justify-self: end; border-radius: 4px 0 0 4px; background: var(--color-chart-1); }
+/* Peta panas dan linimasa */
+.heat { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 2px; font-size: var(--text-xs); text-align: center; }
+.heat th { padding: var(--space-1) 0; font-weight: 500; color: var(--color-gray-500); }
+.heat th:first-child { text-align: left; }
+.heat td { height: 32px; border-radius: 4px; font-variant-numeric: tabular-nums; color: var(--color-navy); }
+.heat [data-seq="1"] { background: var(--color-seq-1); } .heat [data-seq="2"] { background: var(--color-seq-2); } .heat [data-seq="3"] { background: var(--color-seq-3); }
+.heat [data-seq="4"] { background: var(--color-seq-4); color: var(--color-white); } .heat [data-seq="5"] { background: var(--color-seq-5); color: var(--color-white); }
+.gantt { --label: 110px; position: relative; }
+.gantt > div { display: grid; grid-template-columns: var(--label) 1fr; align-items: center; min-height: 32px; font-size: var(--text-sm); line-height: 1.3; color: var(--color-gray-600); }
+.gantt i { width: var(--v); height: 14px; margin-left: var(--x); border-radius: 4px; background: var(--color-gray-500); }
+.gantt::after { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--label) + (100% - var(--label)) * var(--now, 0)); width: 2px; background: var(--color-red); }
+.chart-x.gantt-x { margin-left: 110px; }
+.chart-data { margin-top: var(--space-4); font-size: var(--text-sm); }
+.chart-data summary { min-height: 32px; cursor: pointer; color: var(--color-gray-600); }
+.tip { position: absolute; z-index: 10; max-width: 100%; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--color-navy); font-size: var(--text-sm); line-height: 1.5; color: var(--color-white); pointer-events: none; }
+```
+
+```js
+// Keterangan saat data di grafik disorot, disentuh, atau difokus dengan Tab
+document.querySelectorAll('.chart').forEach((root) => {
+  const tip = document.createElement('div');
+  tip.className = 'tip';
+  tip.hidden = true;
+  tip.setAttribute('aria-hidden', 'true'); // pembaca layar sudah mendapat aria-label
+  root.append(tip);
+  const hide = () => { tip.hidden = true; };
+  const show = (e) => {
+    const el = e.target.closest('[data-tip]');
+    if (!el) return hide();
+    tip.textContent = el.dataset.tip;
+    tip.hidden = false;
+    const r = root.getBoundingClientRect(), b = el.getBoundingClientRect();
+    tip.style.left = Math.max(0, Math.min(b.left - r.left + (b.width - tip.offsetWidth) / 2, r.width - tip.offsetWidth)) + 'px';
+    tip.style.top = b.top - r.top - tip.offsetHeight - 8 + 'px';
+  };
+  root.addEventListener('pointerover', show);
+  root.addEventListener('focusin', show);
+  root.addEventListener('pointerleave', hide);
+  root.addEventListener('focusout', hide);
+  root.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+});
+```
+
+Cara menghitung: posisi `y` pada `points`, `--a`, dan `--b` adalah `100 - nilai / maksimum * 100`. Tinggi kolom dan panjang batang `--v` adalah `nilai / maksimum * 100%`. Pada donat, angka pertama `stroke-dasharray` adalah persennya dikurangi 1 untuk celah.
+
+- Sumbu kolom, batang, dan area selalu mulai dari 0. Grafik garis boleh tidak, asal angka sumbunya terlihat.
+- Satu grafik satu sumbu nilai. Dua ukuran berbeda menjadi dua grafik, bukan sumbu kiri dan kanan.
+- Grafik garis paling banyak tiga seri. Selebihnya digabung menjadi "Lainnya" atau dipecah menjadi beberapa grafik kecil.
+- Donat paling banyak empat bagian, dan totalnya ditulis di tengah. Kalau nilainya mirip, pakai batang.
+- Dua seri atau lebih wajib punya legenda. Satu seri tidak perlu; judulnya sudah menjelaskan.
+- Tulis angka hanya di data yang penting. Sisanya muncul saat disorot, dan sediakan tabelnya seperti pada contoh garis.
+- Teks, angka, dan legenda memakai warna teks, bukan warna seri.
+- Jangan memakai grafik 3D, gradien, bayangan, radar, atau speedometer.
+- Kalau datanya kosong, tulis "Belum ada data" di tempat grafik. Data yang hilang memutus garis, jangan digambar sebagai 0.
+- Memakai Chart.js, ECharts, atau Recharts: ambil warna dari token, garis 2px, kolom paling lebar 24px, dan garis bantu 1px `--color-gray-200`.
+
+## 26. Peta
+
+Pakai [Leaflet](https://leafletjs.com/) 1.9.4 dengan peta dasar OpenStreetMap. Pasang di `<head>`, sebelum CSS panduan:
+
+```text
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+```
+
+### Tata letak
+
+| Bagian | Di desktop | Di ponsel |
+|---|---|---|
+| Judul, waktu pembaruan, saringan | Atas, selebar kartu | Atas, saringan turun ke bawah judul |
+| Daftar lokasi | Kiri, 300px, digulir sendiri | Di bawah peta |
+| Peta | Kanan, mengisi sisa lebar, tinggi 480px | Selebar kartu, tinggi 320px |
+| Tombol zoom | Kanan atas peta | Sama |
+| Skala | Kiri bawah peta | Sama |
+| Atribusi OpenStreetMap | Kanan bawah peta, wajib terlihat | Sama |
+| Legenda dan jumlah lokasi | Di bawah peta, tidak menutupinya | Paling bawah |
+
+Daftar dan peta selalu menampilkan lokasi yang sama. Memilih di daftar akan menggeser peta dan membuka keterangannya; memilih penanda akan menandai barisnya. Daftar ini juga menjadi pengganti peta untuk pengguna keyboard dan pembaca layar.
+
+```html
+<section class="card map-app" aria-label="Peta kejadian">
+  <header class="map-head">
+    <div><h3>Peta kejadian</h3><p>Data contoh, bukan kejadian sebenarnya. Diperbarui 1 Juni 2026, 09.00 WITA</p></div>
+    <form class="map-filter">
+      <label class="field">Status
+        <select name="status"><option value="">Semua</option><option value="aktif">Aktif</option><option value="siaga">Siaga</option><option value="fasilitas">Fasilitas</option></select>
+      </label>
+      <button type="reset" class="btn btn-ghost">Tampilkan semua</button>
+    </form>
+  </header>
+  <div class="map-body">
+    <ul class="map-list">
+      <li><button type="button" data-status="aktif" data-lat="-5.005" data-lng="119.572"><span class="map-dot"><i style="--icon:url('/icon/ui/humanitarian/flood.svg')"></i></span><span><strong>Banjir Maros</strong><small>Aktif, 260 warga terdampak</small></span></button></li>
+      <li><button type="button" data-status="aktif" data-lat="-5.135" data-lng="119.425"><span class="map-dot"><i style="--icon:url('/icon/ui/humanitarian/emergency.svg')"></i></span><span><strong>Kebakaran Makassar</strong><small>Aktif, 40 warga terdampak</small></span></button></li>
+      <li><button type="button" data-status="siaga" data-lat="-5.415" data-lng="119.445"><span class="map-dot"><i style="--icon:url('/icon/ui/humanitarian/tornado.svg')"></i></span><span><strong>Angin kencang Takalar</strong><small>Siaga, 80 warga berisiko</small></span></button></li>
+      <li><button type="button" data-status="siaga" data-lat="-5.25" data-lng="119.86"><span class="map-dot"><i style="--icon:url('/icon/ui/humanitarian/risks.svg')"></i></span><span><strong>Rawan longsor Malino</strong><small>Siaga, 120 warga berisiko</small></span></button></li>
+      <li><button type="button" data-status="fasilitas" data-lat="-5.215" data-lng="119.47"><span class="map-dot"><i style="--icon:url('/icon/ui/humanitarian/shelter.svg')"></i></span><span><strong>Pengungsian Gowa</strong><small>Fasilitas, daya tampung 300</small></span></button></li>
+      <li><button type="button" data-status="fasilitas" data-lat="-4.84" data-lng="119.55"><span class="map-dot"><i style="--icon:url('/icon/ui/humanitarian/stocks.svg')"></i></span><span><strong>Gudang Pangkep</strong><small>Fasilitas, 900 paket bantuan</small></span></button></li>
+    </ul>
+    <div class="map-view" role="region" aria-label="Peta"></div>
+  </div>
+  <footer class="map-foot">
+    <ul class="chart-legend"><li style="--c:var(--color-danger)">Aktif</li><li style="--c:var(--color-orange)">Siaga</li><li style="--c:var(--color-navy)">Fasilitas</li></ul>
+    <p class="map-status" role="status">6 lokasi ditampilkan</p>
+  </footer>
+</section>
+```
+
+```css
+.map-app, .card.map-app { padding: 0; overflow: hidden; }
+.map-head, .map-foot { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3) var(--space-6); padding: var(--space-4) var(--space-6); }
+.map-head > div { flex: 1 1 260px; }
+.map-head h3 { margin-bottom: var(--space-1); }
+.map-filter { display: flex; align-items: flex-end; gap: var(--space-3); }
+.map-filter select { min-width: 130px; }
+.map-body { display: grid; grid-template-columns: 300px minmax(0, 1fr); height: 480px; border-top: 1px solid var(--color-gray-200); border-bottom: 1px solid var(--color-gray-200); }
+.map-list { list-style: none; overflow-y: auto; border-right: 1px solid var(--color-gray-200); }
+.map-list li + li { border-top: 1px solid var(--color-gray-200); }
+.map-list button { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 64px; padding: var(--space-3) var(--space-4); border: none; background: transparent; text-align: left; cursor: pointer; }
+.map-list button:hover { background: var(--color-gray-50); }
+.map-list button[aria-pressed="true"] { background: var(--color-gray-100); box-shadow: inset 3px 0 0 var(--color-navy); }
+.map-list button:focus-visible { outline-offset: -2px; }
+.map-list strong { display: block; font-size: var(--text-base); font-weight: 600; line-height: 1.4; color: var(--color-navy); }
+.map-list small { display: block; font-size: var(--text-sm); line-height: 1.4; color: var(--color-gray-500); }
+/* isolation: lapisan Leaflet (z-index sampai 1000) tidak menutupi header dan menu */
+.map-view { isolation: isolate; min-width: 0; height: 100%; background: var(--color-gray-100); }
+.map-view.leaflet-container { font-family: var(--font-body); }
+.map-dot { flex-shrink: 0; width: 32px; height: 32px; display: grid; place-items: center; border: 2px solid var(--color-white); border-radius: var(--radius-full); background: var(--color-navy); color: var(--color-white); }
+[data-status="aktif"] .map-dot { background: var(--color-danger); color: var(--color-on-status); }
+[data-status="siaga"] .map-dot { background: var(--color-orange); color: var(--color-on-status); }
+.map-dot i { width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.map-view .map-dot { box-shadow: var(--shadow-md); }
+.map-view .is-active .map-dot { outline: 3px solid var(--color-navy); outline-offset: 1px; }
+.map-status, .card .map-status { font-size: var(--text-sm); color: var(--color-gray-500); }
+.map-foot .chart-legend { margin: 0; }
+/* Peta dasar dibuat lebih tenang supaya penanda menonjol; di mode gelap warnanya dibalik */
+.map-view .leaflet-tile-pane { filter: saturate(0.45) brightness(1.03); }
+[data-theme="dark"] .map-view .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(0.4) brightness(0.85) contrast(0.9); }
+.map-view .leaflet-bar { overflow: hidden; border: 1px solid var(--color-gray-300); border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
+.map-view .leaflet-bar a { width: 36px; height: 36px; line-height: 36px; border-color: var(--color-gray-200); background: var(--color-white); color: var(--color-navy); }
+.map-view .leaflet-bar a:hover { background: var(--color-gray-100); }
+.map-view .leaflet-bar a.leaflet-disabled { background: var(--color-gray-50); color: var(--color-gray-400); }
+.map-view .leaflet-popup-content-wrapper, .map-view .leaflet-popup-tip { background: var(--color-white); color: var(--color-gray-700); box-shadow: var(--shadow-lg); }
+.map-view .leaflet-popup-content-wrapper { border-radius: var(--radius-md); }
+.map-view .leaflet-popup-content { margin: var(--space-3) var(--space-8) var(--space-3) var(--space-4); font-size: var(--text-sm); line-height: 1.5; }
+.map-view .leaflet-popup-content strong { display: block; font-size: var(--text-base); font-weight: 600; color: var(--color-navy); }
+.map-view .leaflet-popup a.leaflet-popup-close-button { width: 32px; height: 32px; line-height: 32px; color: var(--color-gray-500); }
+.map-view .leaflet-control-attribution, .map-view .leaflet-control-scale-line { background: color-mix(in srgb, var(--color-white) 88%, transparent); color: var(--color-gray-600); }
+.map-view .leaflet-control-scale-line { border-color: var(--color-gray-500); text-shadow: none; }
+.map-view .leaflet-control-attribution a { color: var(--color-gray-700); text-decoration: underline; }
+/* Wilayah berwarna menurut nilai, dipasang lewat gayaWilayah() */
+.map-area { stroke: var(--color-white); fill: var(--color-gray-400); }
+.map-area.seq-1 { fill: var(--color-seq-1); } .map-area.seq-2 { fill: var(--color-seq-2); } .map-area.seq-3 { fill: var(--color-seq-3); }
+.map-area.seq-4 { fill: var(--color-seq-4); } .map-area.seq-5 { fill: var(--color-seq-5); }
+@media (max-width: 1024px) { .map-body { grid-template-columns: 240px minmax(0, 1fr); } }
+@media (max-width: 768px) {
+  .map-head, .map-foot { padding: var(--space-4); }
+  .map-filter { flex: 1 1 100%; flex-wrap: wrap; } .map-filter .field, .map-filter .btn { flex: 1 1 130px; }
+  .map-body { display: flex; flex-direction: column; height: auto; }
+  .map-view { order: -1; height: 320px; }
+  .map-list { max-height: 260px; border-right: none; border-top: 1px solid var(--color-gray-200); }
+}
+```
+
+```js
+// Membuat peta dari daftar .map-list, jadi lokasi cukup ditulis sekali. Panggil setelah Leaflet dimuat: buatPeta(document.querySelector('.map-app'))
+function buatPeta(app) {
+  const wadah = app.querySelector('.map-view'), form = app.querySelector('.map-filter'), status = app.querySelector('.map-status');
+  const peta = L.map(wadah, { zoomControl: false, scrollWheelZoom: false });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(peta);
+  L.control.zoom({ position: 'topright', zoomInTitle: 'Perbesar', zoomOutTitle: 'Perkecil' }).addTo(peta);
+  L.control.scale({ position: 'bottomleft', imperial: false }).addTo(peta);
+  // Roda mouse baru memperbesar peta setelah peta diklik, supaya halaman tetap bisa digulir
+  peta.on('click', () => peta.scrollWheelZoom.enable());
+  wadah.addEventListener('mouseleave', () => peta.scrollWheelZoom.disable());
+
+  const lokasi = [...app.querySelectorAll('.map-list button')].map((tombol) => {
+    const isi = document.createElement('div');
+    isi.append(tombol.querySelector('strong').cloneNode(true), tombol.querySelector('small').textContent);
+    const ikon = document.createElement('div');
+    ikon.dataset.status = tombol.dataset.status;
+    ikon.append(tombol.querySelector('.map-dot').cloneNode(true));
+    const penanda = L.marker([tombol.dataset.lat, tombol.dataset.lng], {
+      icon: L.divIcon({ html: ikon, className: '', iconSize: [32, 32], popupAnchor: [0, -14] }),
+      title: tombol.querySelector('strong').textContent, keyboard: false, // keyboard memakai daftar
+    }).bindPopup(isi);
+    penanda.on('popupopen popupclose', (e) => {
+      const aktif = e.type === 'popupopen';
+      tombol.setAttribute('aria-pressed', aktif);
+      penanda.getElement()?.classList.toggle('is-active', aktif);
+      const daftar = tombol.closest('.map-list'), baris = tombol.parentElement;
+      if (aktif) daftar.scrollTop = baris.offsetTop - daftar.offsetTop - (daftar.clientHeight - baris.offsetHeight) / 2;
+    });
+    tombol.setAttribute('aria-pressed', 'false');
+    tombol.addEventListener('click', () => { peta.setView(penanda.getLatLng(), Math.max(peta.getZoom(), 12)); penanda.openPopup(); });
+    return { tombol, penanda };
+  });
+
+  const saring = () => {
+    peta.closePopup();
+    const pilih = form.elements.status.value;
+    const tampil = lokasi.filter(({ tombol, penanda }) => {
+      const cocok = !pilih || tombol.dataset.status === pilih;
+      tombol.parentElement.hidden = !cocok;
+      if (cocok) penanda.addTo(peta); else penanda.remove();
+      return cocok;
+    });
+    status.textContent = tampil.length ? `${tampil.length} lokasi ditampilkan` : 'Tidak ada lokasi yang cocok';
+    if (tampil.length) peta.fitBounds(L.latLngBounds(tampil.map(({ penanda }) => penanda.getLatLng())), { padding: [40, 40], maxZoom: 13 });
+  };
+  form.addEventListener('change', saring);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('reset', () => setTimeout(saring)); // nilai form baru kosong setelah event ini
+  new ResizeObserver(() => peta.invalidateSize()).observe(wadah);
+  saring();
+  return peta;
+}
+
+// Peta wilayah: L.geoJSON(data, { style: (f) => gayaWilayah(f.properties.nilai, [50, 100, 150, 200]) }).addTo(peta)
+function gayaWilayah(nilai, batas) {
+  const kelas = nilai == null ? '' : ` seq-${batas.filter((b) => nilai > b).length + 1}`;
+  return { className: `map-area${kelas}`, weight: 1.5, opacity: 1, fillOpacity: 0.75 };
+}
+```
+
+### Aturan peta
+
+- **Penanda** dibedakan lewat ikon dan warna sekaligus. Ambil ikonnya dari `icon/ui/humanitarian/`. Merah untuk kejadian aktif, oranye untuk siaga, navy untuk fasilitas.
+- **Banyak penanda:** mulai sekitar 50 titik, gabungkan dengan plugin `Leaflet.markercluster`.
+- **Peta wilayah:** paling banyak lima kelas, batasnya ditulis di legenda, dan wilayah tanpa data ikut diberi keterangan. Pakai rasio, misalnya per 1.000 penduduk, kalau jumlah penduduknya jauh berbeda.
+- **Batas wilayah** diambil dari sumber resmi, misalnya Badan Informasi Geospasial. Jangan menggambar sendiri.
+- **Lambang** palang merah dan bulan sabit merah tidak dipakai sebagai penanda, kecuali lokasi itu memang milik Perhimpunan Nasional.
+- **Data pribadi:** jangan menampilkan titik rumah, nama, atau kontak penerima bantuan. Gabungkan per desa atau kecamatan.
+- **Server OpenStreetMap** cocok untuk pemakaian ringan dan tidak ada jaminan layanan. Untuk aplikasi ramai atau tanggap darurat, pakai penyedia ubin lain atau server sendiri; cukup ganti alamat di `L.tileLayer`.
+- **Peta bertuliskan "Access blocked"** berarti browser tidak mengirim alamat halaman. Jangan memakai `Referrer-Policy: no-referrer`, dan buka lewat server web, bukan `file://`.

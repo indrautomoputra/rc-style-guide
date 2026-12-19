@@ -327,6 +327,14 @@ const pmi = {
   'equipment/Blood-pressure-monitor': { merah: r(65, 285, 210, 140), garis: c(345, 155, 92) + c(345, 155, 10) + p('M345 155l38-42M275 155h15M400 155h15M345 247v63a55 55 0 0 1-55 55h-30M50 315h210M150 265v-55') + r(50, 265, 210, 140) + '<ellipse cx="150" cy="160" rx="40" ry="52"/>' },
   'equipment/Infrared-thermometer': { merah: p('M165 240h80l-28 200H140Z'), garis: p('M90 90h265v125H235l-30 225H115l25-225H90ZM220 280h50a30 30 0 0 0 30-30v-35M355 115h30v70h-30') + r(130, 120, 110, 60), aksen: p('M410 150h60M405 110l45-25M405 190l45 25') },
   'equipment/Body-bag': { merah: '<rect x="75" y="200" width="380" height="160" rx="75"/>', garis: '<rect x="55" y="180" width="390" height="165" rx="78"/>' + p('M130 262h240M130 180v-40h75v40M295 180v-40h75v40M130 345v40h75v-40M295 345v40h75v-40') },
+  // Tujuh prinsip dasar, versi kedua. Versi IFRC tetap dipakai; busur merah menyamakan keduanya sebagai satu seri.
+  'principles/Humanity-v2': { merah: orang(264, 164, 36, 297), garis: orang(250, 150, 36, 285) + p(telapak), aksen: busur },
+  'principles/Impartiality-v2': { merah: r(215, 385, 100, 60) + r(350, 325, 100, 120), garis: [[115, 430], [250, 370], [385, 310]].map(([x, y]) => c(x, 150, 26) + p(`M${x - 32} ${y}V227a32 32 0 0 1 64 0V${y}Z`) + (y < 430 ? r(x - 50, y, 100, 430 - y) : '')).join('') + p('M45 430h410'), aksen: busur },
+  'principles/Neutrality-v2': { merah: orang(264, 229, 38, 442), garis: orang(250, 215, 38, 430) + p('M45 130h120v85h-55l-30 30v-30H45ZM455 130H335v85h55l30 30v-30h35ZM72 172h66M362 172h66'), aksen: busur },
+  'principles/Independence-v2': { merah: '<rect x="60" y="230" width="150" height="110" rx="55"/><rect x="320" y="230" width="150" height="110" rx="55"/>', garis: '<rect x="45" y="215" width="150" height="110" rx="55"/><rect x="305" y="215" width="150" height="110" rx="55"/>' + p('M120 270h105M275 270h105'), aksen: busur + p('M250 205v-50M212 215l-28-42M288 215l28-42M250 335v50M212 325l-28 42M288 325l28 42') },
+  'principles/Voluntary-service-v2': { merah: hati(284, 352, 40), garis: p('M170 440V330l-70-68a27 27 0 0 1 40-36l30 30V160a25 25 0 0 1 50 0v75M220 235V135a25 25 0 0 1 50 0v100M270 235V150a25 25 0 0 1 50 0v90M320 240v-55a25 25 0 0 1 50 0v255H162') + hati(272, 340, 40), aksen: busur },
+  'principles/Unity-v2': { merah: p('M70 248 264 135l192 113Z'), garis: p('M45 230 250 115l205 115ZM85 230v210h330V230') + orang(155, 310, 20, 440) + orang(250, 290, 24, 440) + orang(345, 310, 20, 440), aksen: busur },
+  'principles/Universality-v2': { merah: c(264, 357, 92), garis: c(250, 345, 92) + '<ellipse cx="250" cy="345" rx="40" ry="92"/>' + p('M158 345h184') + [-54, 0, 54].map((s) => `<g transform="rotate(${s} 250 345)">${c(250, 158, 20) + p('M212 231a38 38 0 0 1 76 0Z')}</g>`).join(''), aksen: busur },
 };
 
 const tulis = (file, isi) => {

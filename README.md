@@ -9,9 +9,22 @@ Paket ini berisi semua yang dibutuhkan AI (Claude, Cursor, Copilot, dan lain-lai
 | [`01-fondasi.md`](01-fondasi.md) | Warna, font, spasi, radius, bayangan, grid, mode gelap, CSS dasar |
 | [`02-komponen.md`](02-komponen.md) | HTML dan CSS siap salin untuk setiap komponen |
 | [`icon/`](icon) | Ikon SVG: `ui/` untuk antarmuka dan DevOps, `humanitarian/` untuk layanan kemanusiaan; keduanya dibagi per kategori |
-| [`demo.html`](demo.html) | Panduan gaya yang bisa dilihat di browser: aturan, token, dan semua komponen beserta kodenya. Dibuat otomatis, jangan diedit |
-| `build-demo.mjs` | Jalankan `node build-demo.mjs` setelah mengubah file `.md` |
+| [`demo.html`](demo.html) | Panduan gaya yang bisa dilihat di browser: aturan, token, semua komponen beserta kodenya, dan pustaka semua ikon. Dibuat otomatis, jangan diedit |
+| `build-demo.mjs` | Jalankan `node build-demo.mjs` setelah mengubah file `.md` atau isi `icon/` |
+| `demo-aset/` | Potret peta untuk `demo.html` saat dibuka tanpa server web |
 | `build-icons.mjs` | Membuat ikon tambahan DevOps dan layanan PMI di `icon/`. Jalankan `node build-icons.mjs` setelah mengubah gambarnya |
+
+## Contoh ikon
+
+Ini sebagian kecil saja. Semua ikon bisa dicari di bagian "Semua ikon" pada `demo.html`: unduh repo ini, lalu buka filenya di browser.
+
+**Layanan kemanusiaan** (`icon/humanitarian/`), tersedia berwarna, hitam, dan putih:
+
+![Contoh ikon layanan kemanusiaan](icon/contoh-humanitarian.svg)
+
+**Antarmuka dan DevOps** (`icon/ui/`), warnanya mengikuti warna teks:
+
+![Contoh ikon antarmuka dan DevOps](icon/contoh-ui.svg)
 
 ## Cara pakai
 
@@ -54,14 +67,14 @@ nilai sekarang, nilai yang benar. Periksa mode terang, mode gelap, dan lebar 375
 ## Karakter gaya dalam lima kalimat
 
 1. Latar putih hangat, teks abu hangat, judul navy yang tebal dan rapat.
-2. Satu warna aksen, dipakai sedikit: menu aktif, penekanan, peringatan.
+2. Satu warna aksen, dipakai sedikit: menu aktif, penekanan, garis fokus. Salah dan peringatan memakai `--color-danger`, bukan aksen.
 3. Kartu dipisahkan garis tipis 1px, bukan bayangan. Bayangan baru muncul saat hover.
 4. Tombol berbentuk pil, nomor dan label kecil memakai font mono.
-5. Banyak ruang kosong, tidak ada hiasan tanpa fungsi.
+5. Ruang kosong secukupnya, tidak ada hiasan tanpa fungsi.
 
 ## Aturan wajib
 
-1. **Pakai token, jangan nilai langsung.** Warna, font, radius, bayangan, dan spasi 4px ke atas diambil dari `01-fondasi.md`. Yang boleh ditulis langsung: garis 1–3px, jarak mikro 1–3px, ukuran tetap komponen yang tertulis di `02-komponen.md`, dan warna merek pihak ketiga.
+1. **Pakai token, jangan nilai langsung.** Warna, font, radius, bayangan, dan spasi 4px ke atas diambil dari `01-fondasi.md`. Yang boleh ditulis langsung: garis 1–3px, jarak mikro 1–3px, ukuran tetap komponen yang tertulis di `02-komponen.md`, warna footer dan blok kode di sana, dan warna merek pihak ketiga.
 2. **Nama token adalah peran, bukan warna.** `--color-white` berarti "permukaan kartu" dan menjadi hampir hitam di mode gelap. `--color-navy` berarti "tinta utama" dan menjadi hampir putih. Jangan membuat aturan mode gelap per komponen kalau tokennya sudah cukup.
 3. **Tombol utama navy, bukan warna aksen.** Aksen hanya untuk penanda.
 4. **Teks di atas aksen memakai `--color-on-accent`, di atas danger atau hijau memakai `--color-on-status`,** bukan `#FFFFFF`. Di mode gelap teks itu harus gelap.
@@ -75,7 +88,8 @@ nilai sekarang, nilai yang benar. Periksa mode terang, mode gelap, dan lebar 375
 - Gradien, efek kaca (kecuali header), bayangan tebal, atau garis tepi berwarna pada kartu biasa.
 - Lebih dari satu tombol utama dalam satu kelompok.
 - Judul huruf kapital semua. Kapital hanya untuk label kecil 12px dan header tabel.
-- Emoji sebagai ikon. Pakai SVG dari `icon/` atau karakter → ↓ ✓.
+- Garis atau tanda hubung sebagai hiasan di depan judul, dan garis pemisah di setiap section. Jarak dan ukuran judul sudah cukup memisahkan.
+- Emoji sebagai ikon. Pakai SVG dari `icon/` atau karakter → ← ↓ ✓ ✗.
 - Font ketiga, atau ketebalan di atas 700.
 - Animasi selain transisi hover 150–300ms.
 - Menyalin logo PMI/IFRC, nama, atau foto situs asal ke project lain. Yang ditiru gayanya, bukan identitasnya.
@@ -135,7 +149,7 @@ Turunkan dari resep ini, jangan mengarang gaya baru:
 
 ## Checklist selesai
 
-- [ ] Tidak ada kode warna langsung di CSS komponen selain warna merek pihak ketiga.
+- [ ] Tidak ada kode warna langsung di CSS komponen selain warna footer, blok kode, dan merek pihak ketiga.
 - [ ] Padding, margin, dan gap memakai `--space-*` (kecuali 1–3px dan ukuran yang tertulis di panduan).
 - [ ] Semua `var(--...)` yang dipakai memang didefinisikan.
 - [ ] Hanya satu tombol utama per kelompok, warnanya navy.

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 208" role="img" aria-label="Contoh ikon antarmuka dan DevOps">
+<rect width="100%" height="100%" rx="12" fill="#FFFFFF"/>
+<g font-family="system-ui, sans-serif" font-size="11" fill="#374151" text-anchor="middle">
+<svg x="26" y="18" width="52" height="52" viewBox="0 0 24 24" fill="#011E41"><g clip-path="url(#search-line_svg__a)">
+        <path d="m18.031 16.617 4.283 4.282-1.415 1.415-4.282-4.283A8.96 8.96 0 0 1 11 20c-4.968 0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9a8.96 8.96 0 0 1-1.969 5.617Zm-2.006-.742A6.977 6.977 0 0 0 18 11c0-3.868-3.133-7-7-7-3.868 0-7 3.132-7 7 0 3.867 3.132 7 7 7a6.977 6.977 0 0 0 4.875-1.975l.15-.15Z"/>
+    </g>
+    <defs>
+        <clipPath id="search-line_svg__a">
+            <path d="M0 0h24v24H0z"/>
+        </clipPath>
+    </defs></svg>
+<text x="52" y="88">search</text>
+<svg x="130" y="18" width="52" height="52" viewBox="0 0 24 24" fill="#011E41"><path fill-rule="evenodd" d="M15.363 11.11a.231.231 0 0 0-.317-.001l-2.38 2.277V6.583c0-.33-.266-.583-.611-.583-.346 0-.639.254-.639.583v6.856l-2.435-2.33a.232.232 0 0 0-.317 0l-.47.45a.318.318 0 0 0 0 .434l3.591 3.436.059.04c.132.063.288.063.396-.039l3.594-3.437a.318.318 0 0 0-.001-.435l-.47-.449Zm1.003 5.478h-8.73c-.36 0-.636.264-.636.575v.286c0 .311.276.55.635.55h8.73c.332 0 .635-.238.635-.55v-.287c0-.31-.303-.574-.634-.574Z" clip-rule="evenodd"/></svg>
+<text x="156" y="88">download</text>
+<svg x="234" y="18" width="52" height="52" viewBox="0 0 24 24" fill="#011E41"><path fill-rule="evenodd" d="M16.37 7.647v-.029l-1.504-1.506A.42.42 0 0 0 14.56 6c-.14 0-.252.028-.335.112l-7.298 7.34a.609.609 0 0 0-.14.223l-.78 3.823a.496.496 0 0 0 .112.39c.084.084.195.112.334.112h.084l3.789-.782c.082-.028.167-.055.223-.111l7.326-7.34a.439.439 0 0 0 0-.614L16.37 7.647Z" clip-rule="evenodd"/></svg>
+<text x="260" y="88">edit</text>
+<svg x="338" y="18" width="52" height="52" viewBox="0 0 24 24" fill="#011E41"><g clip-path="url(#alert-line_svg__a)">
+        <path d="m12.866 3 9.526 16.5a1 1 0 0 1-.866 1.5H2.474a1 1 0 0 1-.866-1.5L11.134 3a1 1 0 0 1 1.732 0Zm-8.66 16h15.588L12 5.5 4.206 19ZM11 16h2v2h-2v-2Zm0-7h2v5h-2V9Z"/>
+    </g>
+    <defs>
+        <clipPath id="alert-line_svg__a">
+            <path d="M0 0h24v24H0z"/>
+        </clipPath>
+    </defs></svg>
+<text x="364" y="88">alert</text>
+<svg x="442" y="18" width="52" height="52" viewBox="0 0 24 24" fill="#011E41"><g clip-path="url(#menu-line_svg__a)">
+        <path d="M3 4h18v2H3V4Zm0 7h18v2H3v-2Zm0 7h18v2H3v-2Z"/>
+    </g>
+    <defs>
+        <clipPath id="menu-line_svg__a">
+            <path d="M0 0h24v24H0z"/>
+        </clipPath>
+    </defs></svg>
+<text x="468" y="88">menu</text>
+<svg x="546" y="18" width="52" height="52" viewBox="0 0 24 24" fill="#011E41"><g clip-path="url(#settings-line_svg__a)">
+        <path d="m12 1 9.5 5.5v11L12 23l-9.5-5.5v-11L12 1Zm0 2.311L4.5 7.653v8.694l7.5 4.342 7.5-4.342V7.653L12 3.311ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+    </g>
+    <defs>
+        <clipPath id="settings-line_svg__a">
+            <path d="M0 0h24v24H0z"/>
+        </clipPath>
+    </defs></svg>
+<text x="572" y="88">settings</text>
+<svg x="650" y="18" width="52" height="52" viewBox="0 0 24 24" fill="#011E41"><g clip-path="url(#lock-line_svg__a)">
+        <path d="M19 10h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1V9a7 7 0 0 1 14 0v1ZM5 12v8h14v-8H5Zm6 2h2v4h-2v-4Zm6-4V9A5 5 0 0 0 7 9v1h10Z"/>
+    </g>
+    <defs>
+        <clipPath id="lock-line_svg__a">
+            <path d="M0 0h24v24H0z"/>
+        </clipPath>
+    </defs></svg>
+<text x="676" y="88">lock</text>
+<svg x="754" y="18" width="52" height="52" viewBox="0 0 24 24" fill="#011E41"><path fill-rule="evenodd" d="M16.8 18H7.2c-.662 0-1.2-.54-1.2-1.2V8c0-.662.449-1.2 1-1.2h.6v.8H7c-.069 0-.2.156-.2.4v8.8c0 .22.18.4.4.4h9.6a.4.4 0 0 0 .4-.4V8c0-.244-.131-.4-.2-.4h-.6v-.8h.6c.551 0 1 .538 1 1.2v8.8c0 .661-.538 1.2-1.2 1.2Z" clip-rule="evenodd"/>
+    <path fill-rule="evenodd" d="M8.8 8.4a.4.4 0 0 1-.4-.4V6.4a.4.4 0 0 1 .8 0V8a.4.4 0 0 1-.4.4Zm6.4 0a.4.4 0 0 1-.4-.4V6.4a.4.4 0 0 1 .8 0V8a.4.4 0 0 1-.4.4ZM10 6.8h4v.8h-4v-.8ZM6.8 9.2h10.4v.8H6.8v-.8Zm8.8 1.6h.8v.8h-.8v-.8Zm-1.6 0h.8v.8H14v-.8Zm-1.6 0h.8v.8h-.8v-.8Zm-1.6 0h.8v.8h-.8v-.8Zm-1.6 0h.8v.8h-.8v-.8Zm6.4 1.6h.8v.8h-.8v-.8Zm-1.6 0h.8v.8H14v-.8Zm-1.6 0h.8v.8h-.8v-.8Zm-1.6 0h.8v.8h-.8v-.8Zm-1.6 0h.8v.8h-.8v-.8Zm-1.6 0h.8v.8h-.8v-.8Zm8 1.6h.8v.8h-.8V14ZM14 14h.8v.8H14V14Zm-1.6 0h.8v.8h-.8V14Zm-1.6 0h.8v.8h-.8V14Zm-1.6 0h.8v.8h-.8V14Zm-1.6 0h.8v.8h-.8V14Zm6.4 1.6h.8v.8H14v-.8Zm-1.6 0h.8v.8h-.8v-.8Zm-1.6 0h.8v.8h-.8v-.8Zm-1.6 0h.8v.8h-.8v-.8Zm-1.6 0h.8v.8h-.8v-.8Z" clip-rule="evenodd"/></svg>
+<text x="780" y="88">calendar</text>
+<svg x="26" y="122" width="52" height="52" viewBox="0 0 24 24" fill="#011E41"><g fill="none" stroke="#011E41" stroke-width="2" stroke-linejoin="round"><path d="M3 3h18v7H3V3ZM3 14h18v7H3v-7ZM6 6.5h3M6 17.5h3"/></g></svg>
+<text x="52" y="192">server</text>
+<svg x="130" y="122" width="52" height="52" viewBox="0 0 24 24" fill="#011E41"><g fill="none" stroke="#011E41" stroke-width="2" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></svg>
+<text x="156" y="192">database</text>
+<svg x="234" y="122" width="52" height="52" viewBox="0 0 24 24" fill="#011E41"><g fill="none" stroke="#011E41" stroke-width="2" stroke-linejoin="round"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M6 7.5v9M18 9.5a4 4 0 0 1-4 3.5h-4a4 4 0 0 0-4 3.5"/></g></svg>
+<text x="260" y="192">git-branch</text>
+<svg x="338" y="122" width="52" height="52" viewBox="0 0 24 24" fill="#011E41"><g fill="none" stroke="#011E41" stroke-width="2" stroke-linejoin="round"><path d="M2 4h6v6H2V4ZM16 14h6v6h-6v-6ZM8 7h11v7M5 10v7h7M9.5 14l3 3-3 3"/></g></svg>
+<text x="364" y="192">pipeline</text>
+<svg x="442" y="122" width="52" height="52" viewBox="0 0 24 24" fill="#011E41"><g fill="none" stroke="#011E41" stroke-width="2" stroke-linejoin="round"><path d="M12 2c4 3 5 7 5 11v3H7v-3c0-4 1-8 5-11ZM7 12l-4 4v4l4-4M17 12l4 4v4l-4-4M12 19v4"/><circle cx="12" cy="10" r="1"/></g></svg>
+<text x="468" y="192">rocket</text>
+<svg x="546" y="122" width="52" height="52" viewBox="0 0 24 24" fill="#011E41"><g fill="none" stroke="#011E41" stroke-width="2" stroke-linejoin="round"><path d="M3 4h18v16H3V4ZM3 9.300h18M3 14.700h18M9 4v5.300M15 4v5.300M12 9.300v5.400M9 14.700V20M15 14.700V20"/></g></svg>
+<text x="572" y="192">firewall</text>
+<svg x="650" y="122" width="52" height="52" viewBox="0 0 24 24" fill="#011E41"><g fill="none" stroke="#011E41" stroke-width="2" stroke-linejoin="round"><path d="M3 12h4v8H3v-8ZM10 4h4v16h-4V4ZM17 8h4v12h-4V8Z"/></g></svg>
+<text x="676" y="192">bar-chart</text>
+<svg x="754" y="122" width="52" height="52" viewBox="0 0 24 24" fill="#011E41"><g fill="none" stroke="#011E41" stroke-width="2" stroke-linejoin="round"><path d="M4 4h16v12H4V4ZM1 20h22"/></g></svg>
+<text x="780" y="192">laptop</text>
+</g>
+</svg>
