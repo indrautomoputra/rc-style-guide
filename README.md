@@ -2,6 +2,13 @@
 
 Paket ini berisi semua yang dibutuhkan AI (Claude, Cursor, Copilot, dan lain-lain) untuk meniru gaya situs elearning-im di project lain. Salin `README.md`, `01-fondasi.md`, dan `02-komponen.md` ke project tujuan. AI tidak perlu melihat repo asalnya.
 
+- **Demo:** [indrautomoputra.github.io/rc-style-guide](https://indrautomoputra.github.io/rc-style-guide/)
+- **Repo:** [github.com/indrautomoputra/rc-style-guide](https://github.com/indrautomoputra/rc-style-guide)
+
+```text
+git clone https://github.com/indrautomoputra/rc-style-guide.git
+```
+
 | File | Isi |
 |---|---|
 | `README.md` | Cara pakai, aturan wajib, langkah kerja, checklist |
@@ -162,3 +169,40 @@ Turunkan dari resep ini, jangan mengarang gaya baru:
 - [ ] Ada skip-link, satu `<h1>`, dan urutan judul tidak melompat.
 - [ ] Transisi mati saat `prefers-reduced-motion` aktif.
 - [ ] Identitas situs asal (logo, nama, foto) tidak ikut tersalin.
+
+## Sumber
+
+### Warna dan ikon
+
+| Sumber | Dipakai untuk |
+|---|---|
+| [IFRC Brand System: Colour](https://brand.ifrc.org/ifrc-brand-system/basics/colour) | Palet warna, lihat [`01-fondasi.md`](01-fondasi.md) bagian 10 |
+| [IFRC Brand System: Icons](https://brand.ifrc.org/ifrc-brand-system/basics/icons) | Ikon resmi IFRC, berawalan `IFRC-icons-` dan `additional-icons_` |
+| [SIMS Learning: Logos and Icons](https://learn-sims.org/style-guidance/logos-and-icons/) | Ikon resmi IFRC dan panduan pemakaian logo serta lambang |
+| [IFRCGo/go-icons](https://github.com/IFRCGo/go-icons) | Ikon antarmuka di `icon/ui/`, lisensi MIT |
+
+Ikon berawalan `PMI-icons-` dan ikon yang tercantum di `build-icons.mjs` dibuat untuk panduan ini, bukan ikon resmi IFRC atau PMI.
+
+### Acuan ikon layanan dan barang bantuan
+
+| Sumber | Dipakai untuk |
+|---|---|
+| [Palang Merah Indonesia](https://pmi.or.id/) | Layanan PMI |
+| [ICRC: What we do for detainees](https://www.icrc.org/en/document/what-we-do-detainees) | Layanan kunjungan tahanan |
+| [IFRC: Early warning, early action](https://www.ifrc.org/early-warning-early-action) | Aksi antisipatif |
+| Laporan operasi IFRC [MDRID028](https://go-api.ifrc.org/api/DownloadFile/93885/MDRID028do) dan [MDRID029](https://go-api.ifrc.org/api/DownloadFile/96494/MDRID029do) | Barang bantuan banjir Sumatra dan gempa Flores |
+| [Antara: bantuan PMI untuk gempa NTT](https://en.antaranews.com/news/428249/indonesian-red-cross-sends-33947-relief-items-to-quake-hit-ntt) | Barang bantuan dan peralatan |
+| [PMI: paket sekolah di Sumatra](https://pmi.or.id/news/press-release/ribuan-paket-sekolah-untuk-pemulihan-pendidikan-di-sumatera) | Perlengkapan sekolah |
+| [Liputan6: bantuan PMI untuk gempa Palu](https://www.liputan6.com/health/read/3658077/pmi-kirim-70-ton-bantuan-logistik-untuk-korban-gempa-palu) | Tenda dan perlengkapan medis |
+
+### Font dan peta
+
+| Sumber | Dipakai untuk |
+|---|---|
+| [Inter](https://rsms.me/inter/) dan [JetBrains Mono](https://www.jetbrains.com/lp/mono/) | Font teks dan font kode, dimuat dari Google Fonts |
+| [Leaflet](https://leafletjs.com/) | Peta interaktif |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Peta dasar, © kontributor OpenStreetMap |
+
+### Panduan ini
+
+Kode sumber dan dokumentasinya ada di [github.com/indrautomoputra/rc-style-guide](https://github.com/indrautomoputra/rc-style-guide).

@@ -28,6 +28,14 @@ const inline = (s) => esc(s).split(/(`[^`]+`)/).map((p) => (p.startsWith('`') ? 
   .replace(/\[(.+?)\]\((.+?)\)/g, (_, teks, url) => `<a href="${url.replace(/^0[12]-\w+\.md(?=#)/, '')}">${teks}</a>`);
 const baris = (l) => l.split('|').slice(1, -1).map((c) => inline(c.trim()));
 
+// Tabel palet tampil sebagai kartu warna. HEX dan RGB di tabel harus sama dengan token di :root.
+const palet = (l) => `<div class="demo-tokens demo-palet">${l.map((x) => {
+  const [nama, token, hex, rgb, cmyk] = x.split('|').slice(1, -1).map((c) => c.trim().replaceAll('`', ''));
+  assert(fondasi.includes(`${token}: ${hex};`), `Warna ${token} di tabel palet berbeda dari :root`);
+  assert.equal(rgb, hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(', '), `RGB ${token} tidak cocok dengan ${hex}`);
+  return `<div><i class="demo-box" style="background:var(${token})"></i><strong>${esc(nama)}</strong><code>${token}</code><small>HEX ${hex}<br>RGB ${rgb}<br>CMYK ${cmyk}</small></div>`;
+}).join('')}</div>`;
+
 function teks(md) {
   return md.trim().split(/\n{2,}/).filter(Boolean).map((b) => {
     const l = b.split('\n');
@@ -35,6 +43,7 @@ function teks(md) {
     if (b.startsWith('- [ ] ')) return `<ul class="checklist">${l.map((x) => `<li><label><input type="checkbox"> <span>${inline(x.slice(6))}</span></label></li>`).join('')}</ul>`;
     if (b.startsWith('- ')) return `<ul>${l.map((x) => `<li>${inline(x.slice(2))}</li>`).join('')}</ul>`;
     if (/^\d+\. /.test(b)) return `<ol>${l.map((x) => `<li>${inline(x.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>`;
+    if (b.startsWith('| Warna | Token | HEX')) return palet(l.slice(2));
     if (b.startsWith('|')) {
       return `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr>${baris(l[0]).map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${l.slice(2).map((r) => `<tr>${baris(r).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     }
@@ -162,7 +171,7 @@ lembar('contoh-ui.svg', 'Contoh ikon antarmuka dan DevOps', [
 
 const aturan = sections(readme).filter((s) => ['Aturan wajib', 'Jangan', 'Membuat komponen baru', 'Checklist selesai'].includes(s.judul));
 assert.equal(aturan.length, 4, 'Bagian aturan di README.md berubah nama');
-const grup = [['Aturan', aturan, false], ['Fondasi', sections(fondasi), false], ['Komponen', sections(komponen), true], ['Pustaka', [{ judul: 'Semua ikon', isi: '' }], false]];
+const grup = [['Aturan', aturan, false], ['Fondasi', sections(fondasi), false], ['Komponen', sections(komponen), true], ['Pustaka', [{ judul: 'Semua ikon', isi: '' }, sections(readme).find((s) => s.judul === 'Sumber')], false]];
 
 const menu = grup.map(([nama, isi]) => `<li class="sep">${nama}</li>\n` + isi.map(({ judul }) => {
   const [, no, label] = judul.match(/^(?:(\d+)\. )?(.+)/);
@@ -184,7 +193,7 @@ const hero = tanam(`<section class="hero">
 <p class="eyebrow-pill">Panduan UI modern minimalis</p>
 <h1><em>RC</em> Style Guide</h1>
 <p class="lead">Token, komponen siap salin, dan pustaka ikon supaya tampilan setiap aplikasi seragam.</p>
-<div class="actions"><a href="#1-tombol" class="btn btn-primary">Lihat komponen</a><a href="#semua-ikon" class="btn btn-ghost">Cari ikon</a></div>
+<div class="actions"><a href="#1-tombol" class="btn btn-primary">Lihat komponen</a><a href="#semua-ikon" class="btn btn-ghost">Cari ikon</a><a href="https://github.com/indrautomoputra/rc-style-guide" class="btn btn-ghost">GitHub</a></div>
 <dl class="stats"><div><dt>Komponen</dt><dd>${sections(komponen).length}</dd></div><div><dt>Ikon</dt><dd>${jumlahIkon.toLocaleString('id-ID')}</dd></div><div><dt>Jenis grafik</dt><dd>${komponen.split('<figure class="card chart">').length - 1}</dd></div></dl>
 </div>
 <div class="hero-media demo-hero" role="img" aria-label="Contoh ikon kemanusiaan">${ikonHero}</div>
@@ -235,6 +244,12 @@ ${css}
 .demo-tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: var(--space-4); }
 .demo-tokens code, .demo-type code { display: block; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-gray-700); overflow-wrap: anywhere; }
 .demo-tokens small { display: block; font-size: var(--text-xs); line-height: 1.5; color: var(--color-gray-500); }
+.demo-palet { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); margin: var(--space-4) 0; }
+@media (min-width: 769px) { .demo-palet { grid-template-columns: repeat(4, 1fr); } }
+.demo-palet .demo-box { height: 120px; }
+.demo-palet strong { display: block; font-size: var(--text-base); line-height: 1.5; color: var(--color-navy); }
+.prose .demo-palet code { padding: 0; background: none; }
+.demo-palet small { margin-top: var(--space-1); }
 .demo-box { display: block; height: 64px; margin-bottom: var(--space-2); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-white); }
 .demo-type > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-gray-200); line-height: 1.2; color: var(--color-navy); }
 .demo-bar { height: 16px; border-radius: 2px; background: var(--color-navy); }

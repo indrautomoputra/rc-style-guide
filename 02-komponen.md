@@ -823,7 +823,7 @@ Selalu gelap di kedua tema, dengan garis atas aksen 3px. Warnanya sengaja dituli
 ```
 
 ```css
-.site-footer { --f-bg: #0B1220; --f-fg: #F5F5F4; --f-muted: #9CA3AF; --f-line: rgba(255, 255, 255, 0.1); padding: var(--space-8) 0 var(--space-6); background: var(--f-bg); border-top: 3px solid var(--color-red); font-size: var(--text-sm); color: var(--f-muted); }
+.site-footer { --f-bg: #011E41; --f-fg: #F5F5F4; --f-muted: #9CA3AF; --f-line: rgba(255, 255, 255, 0.1); padding: var(--space-8) 0 var(--space-6); background: var(--f-bg); border-top: 3px solid var(--color-red); font-size: var(--text-sm); color: var(--f-muted); }
 [data-theme="dark"] .site-footer { --f-bg: #000000; }
 .footer-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-6); padding-bottom: var(--space-6); }
 .footer-title { font-size: var(--text-md); font-weight: 700; }

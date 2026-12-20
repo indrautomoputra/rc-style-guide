@@ -26,15 +26,15 @@ Salin utuh. Semua komponen bergantung pada nama-nama ini.
 :root {
   color-scheme: light;
   /* Brand & netral */
-  --color-red: #D52B1E;
-  --color-red-soft: rgba(213, 43, 30, 0.08);
-  --color-navy: #0B1220;
+  --color-red: #D22730;
+  --color-red-soft: rgba(210, 39, 48, 0.08);
+  --color-navy: #011E41;
   --color-white: #FFFFFF;
   --color-bg: #FAFAF9;
   --color-on-accent: #FFFFFF; /* teks di atas aksen */
   /* Status: tidak ikut berubah saat aksen diganti */
-  --color-danger: #D52B1E;
-  --color-danger-soft: rgba(213, 43, 30, 0.08);
+  --color-danger: #D22730;
+  --color-danger-soft: rgba(210, 39, 48, 0.08);
   --color-on-status: #FFFFFF; /* teks di atas danger/hijau */
   --color-gray-50: #F5F5F4;
   --color-gray-100: #EFEFED;
@@ -49,10 +49,16 @@ Salin utuh. Semua komponen bergantung pada nama-nama ini.
   --color-green-soft: rgba(22, 101, 52, 0.1);
   --color-orange: #B45309;
   /* Callout */
-  --color-callout-critical-bg: rgba(213, 43, 30, 0.07);
+  --color-callout-critical-bg: rgba(210, 39, 48, 0.07);
   /* Grafik: seri setara (urutannya tetap), lalu nilai sedikit ke banyak */
   --color-chart-1: #2A78D6; --color-chart-2: #E0602C; --color-chart-3: #12A071;
   --color-seq-1: #B6D5F8; --color-seq-2: #84B9F3; --color-seq-3: #519CED; --color-seq-4: #2370CD; --color-seq-5: #0F4A96;
+  /* Palet merek IFRC: nilainya tetap di kedua tema, lihat bagian 10 */
+  --ifrc-red: #EE2435; --ifrc-red-dark: #D22730; --ifrc-navy: #011E41; --ifrc-black: #000000; --ifrc-white: #FFFFFF;
+  --ifrc-green-dark: #009775; --ifrc-green: #00AB84; --ifrc-green-light: #47D7AC;
+  --ifrc-blue-dark: #0F3A50; --ifrc-blue: #8DCDE2; --ifrc-blue-light: #CCF5FC;
+  --ifrc-orange: #FF8200; --ifrc-orange-light: #FFB25B;
+  --ifrc-purple-dark: #2E1A47; --ifrc-purple: #512D6D; --ifrc-purple-light: #958DBE;
   /* Tipografi */
   --font-heading: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -111,8 +117,8 @@ html *, html *::before, html *::after { transition: background-color var(--trans
 /* Dark mode - override token values */
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-red: #F25C50;
-  --color-red-soft: rgba(242, 92, 80, 0.12);
+  --color-red: #F45D6A;
+  --color-red-soft: rgba(244, 93, 106, 0.12);
   --color-navy: #F5F5F4;
   --color-white: #121212;
   --color-bg: #0C0C0C;
@@ -126,13 +132,13 @@ html *, html *::before, html *::after { transition: background-color var(--trans
   --color-gray-700: #D0D0D0;
   --color-gray-800: #E8E8E8;
   --color-on-accent: #0C0C0C;
-  --color-danger: #F25C50;
-  --color-danger-soft: rgba(242, 92, 80, 0.12);
+  --color-danger: #F45D6A;
+  --color-danger-soft: rgba(244, 93, 106, 0.12);
   --color-on-status: #0C0C0C;
   --color-green: #4ADE80;
   --color-green-soft: rgba(74, 222, 128, 0.12);
   --color-orange: #FBBF24;
-  --color-callout-critical-bg: rgba(242, 92, 80, 0.1);
+  --color-callout-critical-bg: rgba(244, 93, 106, 0.1);
   --color-chart-1: #3987E5; --color-chart-2: #D95926; --color-chart-3: #199E70;
   --color-seq-1: #0E3D7E; --color-seq-2: #1757AC; --color-seq-3: #1F66C0; --color-seq-4: #6AABF1; --color-seq-5: #B6D5F8;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -371,3 +377,83 @@ Komponen yang memakai token otomatis benar. Yang perlu diurus sendiri:
 - Ikon hiasan diberi `aria-hidden="true"`. Tombol yang hanya berisi ikon wajib punya `aria-label`.
 - Foto: satu foto besar di hero, boleh duotone (aksen + navy). Jangan memakai foto kecil di dalam kartu.
 - Grafik dan peta: warna netral untuk data biasa, aksen hanya untuk data yang ditonjolkan. Lihat [`02-komponen.md`](02-komponen.md#25-grafik) bagian 25 dan 26.
+
+## 10. Palet IFRC
+
+Warna resmi dari [IFRC Brand System](https://brand.ifrc.org/ifrc-brand-system/basics/colour), terdiri dari satu kelompok warna utama dan lima kelompok warna sekunder menurut tema isi. RGB dan HEX untuk layar, CMYK untuk cetak.
+
+### Primary colours
+
+Warna utama. Kalau ragu, pakai kelompok ini.
+
+| Warna | Token | HEX | RGB | CMYK (%) |
+|---|---|---|---|---|
+| IFRC red | `--ifrc-red` | `#EE2435` | 238, 36, 53 | 0, 98, 85, 0 |
+| Black | `--ifrc-black` | `#000000` | 0, 0, 0 | 50, 50, 50, 100 |
+| White | `--ifrc-white` | `#FFFFFF` | 255, 255, 255 | 0, 0, 0, 0 |
+| IFRC dark blue | `--ifrc-navy` | `#011E41` | 1, 30, 65 | 100, 87, 42, 52 |
+
+### Secondary colours: Climate and environment
+
+Untuk materi iklim dan lingkungan.
+
+| Warna | Token | HEX | RGB | CMYK (%) |
+|---|---|---|---|---|
+| Dark green | `--ifrc-green-dark` | `#009775` | 0, 151, 117 | 100, 0, 68, 1 |
+| Medium green | `--ifrc-green` | `#00AB84` | 0, 171, 132 | 96, 0, 68, 0 |
+| Light green | `--ifrc-green-light` | `#47D7AC` | 71, 215, 172 | 55, 0, 45, 0 |
+
+### Secondary colours: Health and wellbeing
+
+Untuk materi kesehatan dan kesejahteraan.
+
+| Warna | Token | HEX | RGB | CMYK (%) |
+|---|---|---|---|---|
+| Dark blue | `--ifrc-blue-dark` | `#0F3A50` | 15, 58, 80 | 81, 28, 0, 69 |
+| Medium blue | `--ifrc-blue` | `#8DCDE2` | 141, 205, 226 | 38, 9, 0, 11 |
+| Light blue | `--ifrc-blue-light` | `#CCF5FC` | 204, 245, 252 | 19, 3, 0, 1 |
+
+### Secondary colours: Migration and identity
+
+Untuk materi migrasi dan identitas.
+
+| Warna | Token | HEX | RGB | CMYK (%) |
+|---|---|---|---|---|
+| Medium orange | `--ifrc-orange` | `#FF8200` | 255, 130, 0 | 0, 49, 100, 0 |
+| Light orange | `--ifrc-orange-light` | `#FFB25B` | 255, 178, 91 | 0, 30, 64, 0 |
+| IFRC dark blue | `--ifrc-navy` | `#011E41` | 1, 30, 65 | 100, 87, 42, 52 |
+
+### Secondary colours: Values, power and inclusion
+
+Untuk materi nilai, kekuasaan, dan inklusi.
+
+| Warna | Token | HEX | RGB | CMYK (%) |
+|---|---|---|---|---|
+| Dark purple | `--ifrc-purple-dark` | `#2E1A47` | 46, 26, 71 | 25, 63, 0, 27 |
+| Medium purple | `--ifrc-purple` | `#512D6D` | 81, 45, 109 | 76, 100, 0, 18 |
+| Light purple | `--ifrc-purple-light` | `#958DBE` | 149, 141, 190 | 50, 46, 0, 0 |
+
+### Secondary colours: Disasters and crises
+
+Untuk materi bencana dan krisis.
+
+| Warna | Token | HEX | RGB | CMYK (%) |
+|---|---|---|---|---|
+| IFRC dark blue | `--ifrc-navy` | `#011E41` | 1, 30, 65 | 100, 87, 42, 52 |
+| Dark red | `--ifrc-red-dark` | `#D22730` | 210, 39, 48 | 0, 96, 82, 1 |
+| IFRC red | `--ifrc-red` | `#EE2435` | 238, 36, 53 | 0, 98, 85, 0 |
+
+### Memakai palet di antarmuka
+
+Antarmuka sudah memakainya lewat token biasa: `--color-navy` adalah navy IFRC, sedangkan `--color-red` dan `--color-danger` adalah merah tua IFRC. Merah utama `#EE2435` kontrasnya hanya 4.25:1 di atas putih, jadi tidak dipakai untuk teks kecil. Di mode gelap, token biasa berganti ke versi yang lebih terang, sedangkan `--ifrc-*` tetap.
+
+| Latar | Warna teks di atasnya |
+|---|---|
+| `--ifrc-red-dark`, `--ifrc-navy`, `--ifrc-blue-dark`, `--ifrc-purple-dark`, `--ifrc-purple`, `--ifrc-black` | `--ifrc-white` |
+| `--ifrc-red` | Putih, hanya untuk teks 24px ke atas |
+| `--ifrc-green`, `--ifrc-green-light`, `--ifrc-blue`, `--ifrc-blue-light`, `--ifrc-orange`, `--ifrc-orange-light`, `--ifrc-purple-light`, `--ifrc-white` | `--ifrc-navy` |
+| `--ifrc-green-dark` | `--ifrc-navy`, hanya untuk teks 24px ke atas |
+
+- `--ifrc-*` dipakai untuk bidang warna: sampul, blok pembuka, ilustrasi, dan materi cetak. Tombol, menu, teks, dan status tetap memakai `--color-*`.
+- Satu halaman memakai satu tema, jangan mencampur beberapa tema.
+- Grafik dengan beberapa seri tetap memakai `--color-chart-*`, karena warna itu sudah diuji untuk buta warna. Grafik satu seri boleh memakai warna tema yang kontrasnya minimal 3:1 terhadap latar.
