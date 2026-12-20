@@ -11,6 +11,7 @@ Paket ini berisi semua yang dibutuhkan AI (Claude, Cursor, Copilot, dan lain-lai
 | [`icon/`](icon) | Ikon SVG: `ui/` untuk antarmuka dan DevOps, `humanitarian/` untuk layanan kemanusiaan; keduanya dibagi per kategori |
 | [`demo.html`](demo.html) | Panduan gaya yang bisa dilihat di browser: aturan, token, semua komponen beserta kodenya, dan pustaka semua ikon. Dibuat otomatis, jangan diedit |
 | `build-demo.mjs` | Jalankan `node build-demo.mjs` setelah mengubah file `.md` atau isi `icon/` |
+| `index.html` | Halaman depan GitHub Pages, langsung membuka `demo.html` |
 | `demo-aset/` | Potret peta untuk `demo.html` saat dibuka tanpa server web |
 | `build-icons.mjs` | Membuat ikon tambahan DevOps dan layanan PMI di `icon/`. Jalankan `node build-icons.mjs` setelah mengubah gambarnya |
 
