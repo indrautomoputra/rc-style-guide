@@ -35,17 +35,6 @@ Ini sebagian kecil saja. Semua ikon bisa dicari di bagian "Semua ikon" pada `dem
 
 ![Contoh ikon antarmuka dan DevOps](icon/contoh-ui.svg)
 
-### Menambah ikon
-
-Mau menyumbang ikon baru? Ikuti [`CONTRIBUTING.md`](CONTRIBUTING.md). Ringkasnya:
-
-| | Layanan kemanusiaan | Antarmuka |
-|---|---|---|
-| Kanvas | 500 × 500 | 24 × 24 |
-| Tebal garis | 16 | 2 |
-| Warna utama | Navy `#011E41` | Mengikuti warna teks |
-| Warna kedua | Merah `#F5333F` | Tidak ada |
-
 ## Cara pakai
 
 1. Salin `README.md`, `01-fondasi.md`, dan `02-komponen.md` ke `docs/ui-style/` di project tujuan.
@@ -181,6 +170,17 @@ Turunkan dari resep ini, jangan mengarang gaya baru:
 - [ ] Ada skip-link, satu `<h1>`, dan urutan judul tidak melompat.
 - [ ] Transisi dan animasi mati saat `prefers-reduced-motion` aktif.
 - [ ] Identitas situs asal (logo, nama, foto) tidak ikut tersalin.
+
+## Kontribusi
+
+Mau menyumbang ikon baru? Ikuti [`CONTRIBUTING.md`](CONTRIBUTING.md). Ringkasnya:
+
+| | Layanan kemanusiaan | Antarmuka |
+|---|---|---|
+| Kanvas | 500 × 500 | 24 × 24 |
+| Tebal garis | 16 | 2 |
+| Warna utama | Navy `#011E41` | Mengikuti warna teks |
+| Warna kedua | Merah `#F5333F` | Tidak ada |
 
 ## Sumber
 
