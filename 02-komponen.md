@@ -10,12 +10,11 @@ Urutan: [Tombol](#1-tombol) · [Header](#2-header) · [Pencarian](#3-pencarian) 
 |---|---|
 | `btn-primary` | Aksi utama, satu per kelompok |
 | `btn-ghost` | Aksi kedua |
-| `btn-arrow` | Tambahan untuk tombol yang membawa ke halaman lain |
 | `btn-icon` | Tombol ikon di header |
 
 ```html
 <div class="actions">
-  <a href="#" class="btn btn-primary btn-arrow">Aksi utama</a>
+  <a href="#" class="btn btn-primary">Aksi utama</a>
   <button type="button" class="btn btn-ghost">Aksi kedua</button>
   <button type="button" class="btn btn-primary" disabled>Nonaktif</button>
 </div>
@@ -35,8 +34,6 @@ Urutan: [Tombol](#1-tombol) · [Header](#2-header) · [Pencarian](#3-pencarian) 
 .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-lg); }
 .btn-ghost, .btn-ghost:hover { background: transparent; color: var(--color-navy); border-color: var(--color-gray-300); }
 .btn-ghost:hover { background: var(--color-gray-100); }
-.btn-arrow::after { content: '\2192'; transition: transform var(--transition-fast); }
-.btn-arrow:hover::after { transform: translateX(3px); }
 .btn-icon {
   display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0;
   border: none; border-radius: var(--radius-full); background: transparent; color: var(--color-gray-600); cursor: pointer;
@@ -240,7 +237,7 @@ Teks di kiri, satu foto di kanan. Di ponsel foto naik ke atas.
       <h1><em>Frasa penting</em> di judul hero.</h1>
       <p class="lead">Satu kalimat pengantar tentang manfaat utama halaman ini.</p>
       <div class="actions">
-        <a href="#" class="btn btn-primary btn-arrow">Aksi utama</a>
+        <a href="#" class="btn btn-primary">Aksi utama</a>
         <a href="#" class="btn btn-ghost">Aksi kedua</a>
       </div>
       <dl class="stats">

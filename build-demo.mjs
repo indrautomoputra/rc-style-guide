@@ -175,6 +175,22 @@ const potret = (tema) => `url(data:image/jpeg;base64,${readFileSync(new URL(`dem
 const header = blocks(sections(komponen).find((s) => s.judul === '2. Header').isi, 'html')[0]
   .replace(/ *<div class="search">[\s\S]*?<\/div>\n/, '').replace('NamaProject', 'RC Style Guide');
 
+// Hero memakai komponen bagian 6; sisi fotonya diisi ikon buatan sendiri karena repo ini tidak punya foto
+const ikonHero = ['disasters/Flash-flood', 'transport/Rescue-boat', 'disasters/Victim-evacuation', 'health/Blood-stock', 'equipment/Family-tent', 'relief/Rice', 'transport/Mobile-kitchen', 'relief/Hygiene-kit', 'transport/Water-tanker', 'equipment/Satellite-phone', 'relief/School-bag', 'transport/Excavator']
+  .map((i) => `<span><img src="/icon/humanitarian/${i.replace('/', '/colour/PMI-icons-colour_')}.svg" alt=""></span>`).join('');
+const hero = tanam(`<section class="hero">
+<div class="hero-grid">
+<div class="hero-text">
+<p class="eyebrow-pill">Panduan UI modern minimalis</p>
+<h1><em>RC</em> Style Guide</h1>
+<p class="lead">Token, komponen siap salin, dan pustaka ikon supaya tampilan setiap aplikasi seragam.</p>
+<div class="actions"><a href="#1-tombol" class="btn btn-primary">Lihat komponen</a><a href="#semua-ikon" class="btn btn-ghost">Cari ikon</a></div>
+<dl class="stats"><div><dt>Komponen</dt><dd>${sections(komponen).length}</dd></div><div><dt>Ikon</dt><dd>${jumlahIkon.toLocaleString('id-ID')}</dd></div><div><dt>Jenis grafik</dt><dd>${komponen.split('<figure class="card chart">').length - 1}</dd></div></dl>
+</div>
+<div class="hero-media demo-hero" role="img" aria-label="Contoh ikon kemanusiaan">${ikonHero}</div>
+</div>
+</section>`);
+
 writeFileSync(new URL('demo.html', import.meta.url), `<!DOCTYPE html>
 <!-- Dibuat oleh build-demo.mjs. Jangan diedit langsung. -->
 <html lang="id">
@@ -184,7 +200,12 @@ ${head}<title>RC Style Guide</title>
 ${css}
 /* Hanya untuk halaman demo */
 .demo-group { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-gray-200); font-size: var(--text-3xl); letter-spacing: -0.04em; }
-.page-head + .demo-group { margin-top: 0; }
+.main > .hero { padding-top: 0; }
+.demo-hero { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); padding: var(--space-4); }
+/* Warna ikon tetap, jadi latarnya juga tetap di kedua tema */
+.demo-hero span { display: grid; place-items: center; border-radius: var(--radius-lg); background: #FFFFFF; }
+.demo-hero img { width: 100%; max-width: 64px; padding: var(--space-1); }
+@media (max-width: 768px) { .demo-hero { grid-template-columns: repeat(4, 1fr); gap: var(--space-2); padding: var(--space-3); } .demo-hero span:nth-child(n+9) { display: none; } .demo-hero img { max-width: 56px; } }
 .demo-sec { padding-top: var(--space-8); }
 .demo-group + .demo-sec { padding-top: var(--space-4); }
 .demo-sec > h3 { margin-bottom: var(--space-3); font-size: var(--text-2xl); font-weight: 650; letter-spacing: -0.03em; }
@@ -240,10 +261,7 @@ ${header}<aside id="sidebar" class="sidebar"><nav aria-label="Isi panduan"><ul c
 ${menu}
 </ul></nav></aside>
 <main id="main" class="main with-sidebar">
-<header class="page-head">
-<h1>RC Style Guide</h1>
-<p class="page-lead">Panduan UI modern minimalis: aturan, fondasi, semua komponen beserta kodenya, dan pustaka ikon. Ganti tema lewat tombol di kanan atas.</p>
-</header>
+${hero}
 ${grup.map(([nama, isi, hidup]) => `<h2 class="demo-group">${nama}</h2>\n${isi.map((s) => bagian(s, hidup)).join('\n')}`).join('\n')}
 </main>
 <script type="application/json" id="isi-ikon">${isiIkon}</script>
