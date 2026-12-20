@@ -1,4 +1,4 @@
-// Merakit demo.html dari README.md, 01-fondasi.md, 02-komponen.md, dan isi icon/, supaya demo tidak pernah beda dari panduan.
+// Merakit demo.html dari README.md, 01-fondasi.md, 02-komponen.md, CONTRIBUTING.md, dan isi icon/, supaya demo tidak pernah beda dari panduan.
 // Juga membuat icon/contoh-*.svg, lembar contoh yang tampil di README.md.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
@@ -25,7 +25,7 @@ const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll
 const slug = (s) => s.toLowerCase().replace(/[^\p{L}\p{N} -]/gu, '').trim().replaceAll(' ', '-');
 const inline = (s) => esc(s).split(/(`[^`]+`)/).map((p) => (p.startsWith('`') ? `<code>${p.slice(1, -1)}</code>` : p)).join('')
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-  .replace(/\[(.+?)\]\((.+?)\)/g, (_, teks, url) => `<a href="${url.replace(/^0[12]-\w+\.md(?=#)/, '')}">${teks}</a>`);
+  .replace(/\[(.+?)\]\((.+?)\)/g, (_, teks, url) => `<a href="${url.replace(/^0[12]-\w+\.md(?=#)/, '').replace(/^https.*\/CONTRIBUTING\.md$/, '#kontribusi-ikon')}">${teks}</a>`);
 const baris = (l) => l.split('|').slice(1, -1).map((c) => inline(c.trim()));
 
 // Tabel palet tampil sebagai kartu warna. HEX dan RGB di tabel harus sama dengan token di :root.
@@ -192,7 +192,9 @@ lembar('contoh-ui.svg', 'Contoh ikon antarmuka dan DevOps', [
 
 const aturan = sections(readme).filter((s) => ['Aturan wajib', 'Jangan', 'Membuat komponen baru', 'Checklist selesai'].includes(s.judul));
 assert.equal(aturan.length, 4, 'Bagian aturan di README.md berubah nama');
-const grup = [['Aturan', aturan, false], ['Fondasi', sections(fondasi), false], ['Komponen', sections(komponen), true], ['Pustaka', [{ judul: 'Semua ikon', isi: '' }, sections(readme).find((s) => s.judul === 'Sumber')], false]];
+// Satu bagian di demo, jadi judulnya turun satu tingkat
+const kontribusi = { judul: 'Kontribusi ikon', isi: read('CONTRIBUTING.md').replace(/^# .*\n/, '').replace(/^## /gm, '### ') };
+const grup = [['Aturan', aturan, false], ['Fondasi', sections(fondasi), false], ['Komponen', sections(komponen), true], ['Pustaka', [{ judul: 'Semua ikon', isi: '' }, kontribusi, sections(readme).find((s) => s.judul === 'Sumber')], false]];
 
 const menu = grup.map(([nama, isi]) => `<li class="sep">${nama}</li>\n` + isi.map(({ judul }) => {
   const [, no, label] = judul.match(/^(?:(\d+)\. )?(.+)/);

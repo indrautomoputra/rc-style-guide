@@ -2,8 +2,7 @@
 
 Paket ini berisi semua yang dibutuhkan AI (Claude, Cursor, Copilot, dan lain-lain) untuk meniru gaya situs elearning-im di project lain. Salin `README.md`, `01-fondasi.md`, dan `02-komponen.md` ke project tujuan. AI tidak perlu melihat repo asalnya.
 
-- **Demo:** [indrautomoputra.github.io/rc-style-guide](https://indrautomoputra.github.io/rc-style-guide/)
-- **Repo:** [github.com/indrautomoputra/rc-style-guide](https://github.com/indrautomoputra/rc-style-guide)
+**Demo:** [indrautomoputra.github.io/rc-style-guide](https://indrautomoputra.github.io/rc-style-guide/)
 
 ```text
 git clone https://github.com/indrautomoputra/rc-style-guide.git
@@ -16,6 +15,7 @@ git clone https://github.com/indrautomoputra/rc-style-guide.git
 | [`01-fondasi.md`](01-fondasi.md) | Warna, font, spasi, radius, bayangan, grid, mode gelap, CSS dasar |
 | [`02-komponen.md`](02-komponen.md) | HTML dan CSS siap salin untuk setiap komponen |
 | [`icon/`](icon) | Ikon SVG: `ui/` untuk antarmuka dan DevOps, `humanitarian/` untuk layanan kemanusiaan; keduanya dibagi per kategori |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Aturan menambah ikon: kanvas, tebal garis, warna, nama, dan cara mengirim |
 | [`demo.html`](demo.html) | Panduan gaya yang bisa dilihat di browser: aturan, token, semua komponen beserta kodenya, dan pustaka semua ikon. Dibuat otomatis, jangan diedit |
 | `build-demo.mjs` | Jalankan `node build-demo.mjs` setelah mengubah file `.md` atau isi `icon/` |
 | `index.html` | Halaman depan GitHub Pages, langsung membuka `demo.html` |
@@ -34,6 +34,17 @@ Ini sebagian kecil saja. Semua ikon bisa dicari di bagian "Semua ikon" pada `dem
 **Antarmuka dan DevOps** (`icon/ui/`), warnanya mengikuti warna teks:
 
 ![Contoh ikon antarmuka dan DevOps](icon/contoh-ui.svg)
+
+### Menambah ikon
+
+Mau menyumbang ikon baru? Ikuti [`CONTRIBUTING.md`](CONTRIBUTING.md). Ringkasnya:
+
+| | Layanan kemanusiaan | Antarmuka |
+|---|---|---|
+| Kanvas | 500 × 500 | 24 × 24 |
+| Tebal garis | 16 | 2 |
+| Warna utama | Navy `#011E41` | Mengikuti warna teks |
+| Warna kedua | Merah `#F5333F` | Tidak ada |
 
 ## Cara pakai
 
