@@ -19,6 +19,7 @@ git clone https://github.com/indrautomoputra/rc-style-guide.git
 | [`demo.html`](demo.html) | Panduan gaya yang bisa dilihat di browser: aturan, token, semua komponen beserta kodenya, dan pustaka semua ikon. Dibuat otomatis, jangan diedit |
 | `build-demo.mjs` | Jalankan `node build-demo.mjs` setelah mengubah file `.md` atau isi `icon/` |
 | `index.html` | Halaman depan GitHub Pages, langsung membuka `demo.html` |
+| [`icon/rc-style-guide.svg`](icon/rc-style-guide.svg) | Ikon panduan ini, dipakai di header dan tab browser |
 | `demo-aset/` | Potret peta untuk `demo.html` saat dibuka tanpa server web |
 | `build-icons.mjs` | Membuat ikon tambahan DevOps dan layanan PMI di `icon/`. Jalankan `node build-icons.mjs` setelah mengubah gambarnya |
 

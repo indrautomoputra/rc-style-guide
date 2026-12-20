@@ -63,6 +63,9 @@ const tampilan = {
   '4. Spasi': `<div class="demo-type">${token('--space-').map((k) => `<div><i class="demo-bar" style="width:var(${k})"></i><code>${k} · ${terang[k]}</code></div>`).join('')}</div>`,
   '5. Radius, bayangan, gerak': daftar('--radius-', (k) => `<i class="demo-box" style="border-radius:var(${k})"></i>`) + daftar('--shadow-', (k) => `<i class="demo-box" style="box-shadow:var(${k})"></i>`),
 };
+// Palet IFRC ikut tampil di bagian Token; isinya diambil dari bagian 10 supaya hanya ditulis sekali
+const isiPalet = sections(fondasi).find((s) => s.judul === '10. Palet IFRC').isi.match(/### Primary colours[\s\S]*?(?=\n### Memakai)/)[0];
+tampilan['2. Token'] = `<div class="prose"><h4>Token antarmuka</h4></div>${tampilan['2. Token']}<div class="prose">${teks(isiPalet)}</div>`;
 for (const j of Object.keys(tampilan)) assert(fondasi.includes(`\n## ${j}\n`), `Bagian "${j}" tidak ada di 01-fondasi.md`);
 
 // --- Contoh hidup
@@ -181,8 +184,8 @@ const menu = grup.map(([nama, isi]) => `<li class="sep">${nama}</li>\n` + isi.ma
 // Alamat dan hash Leaflet diambil dari panduan supaya hanya ditulis sekali
 const leaflet = (atribut) => komponen.match(new RegExp(`${atribut}="(https://unpkg.com/leaflet[^"]+)" integrity="([^"]+)"`)).slice(1).map((v, i) => `${[atribut, 'integrity'][i]}: '${v}'`).join(', ');
 const potret = (tema) => `url(data:image/jpeg;base64,${readFileSync(new URL(`demo-aset/peta-${tema}.jpg`, import.meta.url)).toString('base64')}) center / cover`;
-const header = blocks(sections(komponen).find((s) => s.judul === '2. Header').isi, 'html')[0]
-  .replace(/ *<div class="search">[\s\S]*?<\/div>\n/, '').replace('NamaProject', 'RC Style Guide');
+const header = tanam(blocks(sections(komponen).find((s) => s.judul === '2. Header').isi, 'html')[0]
+  .replace(/ *<div class="search">[\s\S]*?<\/div>\n/, '').replace('NamaProject', '<img src="/icon/rc-style-guide.svg" alt="">RC Style Guide'));
 
 // Hero memakai komponen bagian 6; sisi fotonya diisi ikon buatan sendiri karena repo ini tidak punya foto
 const ikonHero = ['disasters/Flash-flood', 'transport/Rescue-boat', 'disasters/Victim-evacuation', 'health/Blood-stock', 'equipment/Family-tent', 'relief/Rice', 'transport/Mobile-kitchen', 'relief/Hygiene-kit', 'transport/Water-tanker', 'equipment/Satellite-phone', 'relief/School-bag', 'transport/Excavator']
@@ -194,7 +197,7 @@ const hero = tanam(`<section class="hero">
 <h1><em>RC</em> Style Guide</h1>
 <p class="lead">Token, komponen siap salin, dan pustaka ikon supaya tampilan setiap aplikasi seragam.</p>
 <div class="actions"><a href="#1-tombol" class="btn btn-primary">Lihat komponen</a><a href="#semua-ikon" class="btn btn-ghost">Cari ikon</a><a href="https://github.com/indrautomoputra/rc-style-guide" class="btn btn-ghost">GitHub</a></div>
-<dl class="stats"><div><dt>Komponen</dt><dd>${sections(komponen).length}</dd></div><div><dt>Ikon</dt><dd>${jumlahIkon.toLocaleString('id-ID')}</dd></div><div><dt>Jenis grafik</dt><dd>${komponen.split('<figure class="card chart">').length - 1}</dd></div></dl>
+<div class="kpis"><div class="kpi"><strong>${sections(komponen).length}</strong><span>Komponen</span></div><div class="kpi"><strong>${jumlahIkon.toLocaleString('id-ID')}</strong><span>Ikon</span></div><div class="kpi"><strong>${komponen.split('<figure class="card chart">').length - 1}</strong><span>Grafik</span></div></div>
 </div>
 <div class="hero-media demo-hero" role="img" aria-label="Contoh ikon kemanusiaan">${ikonHero}</div>
 </div>
@@ -205,6 +208,7 @@ writeFileSync(new URL('demo.html', import.meta.url), `<!DOCTYPE html>
 <html lang="id">
 <head>
 ${head}<title>RC Style Guide</title>
+${tanam('<link rel="icon" type="image/svg+xml" href="/icon/rc-style-guide.svg">')}
 <style>
 ${css}
 /* Hanya untuk halaman demo */
@@ -241,11 +245,11 @@ ${css}
 .demo-code summary::after { border-color: #A0A0A0; }
 .demo-code :focus-visible { outline-color: #FFFFFF; outline-offset: -3px; }
 .demo-code pre { max-height: 420px; border-radius: 0; }
-.demo-tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: var(--space-4); }
+.demo-tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: var(--space-4); }
+@media (min-width: 769px) { .demo-tokens { grid-template-columns: repeat(4, 1fr); } }
 .demo-tokens code, .demo-type code { display: block; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-gray-700); overflow-wrap: anywhere; }
 .demo-tokens small { display: block; font-size: var(--text-xs); line-height: 1.5; color: var(--color-gray-500); }
-.demo-palet { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); margin: var(--space-4) 0; }
-@media (min-width: 769px) { .demo-palet { grid-template-columns: repeat(4, 1fr); } }
+.demo-palet { margin: var(--space-4) 0; }
 .demo-palet .demo-box { height: 120px; }
 .demo-palet strong { display: block; font-size: var(--text-base); line-height: 1.5; color: var(--color-navy); }
 .prose .demo-palet code { padding: 0; background: none; }

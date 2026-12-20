@@ -76,8 +76,10 @@ Tetap di atas, tembus pandang dengan blur. Ini satu-satunya tempat efek blur dip
   -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid var(--color-gray-200);
 }
+/* ikon di kiri nama: <img src="..." alt=""> sebelum teks */
+.site-logo { display: inline-flex; align-items: center; gap: var(--space-2); }
 .site-logo, .site-logo:hover { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.03em; color: var(--color-navy); }
-.site-logo img { height: 32px; width: auto; display: block; }
+.site-logo img { height: 24px; width: auto; display: block; } /* logo tanpa teks: 32px */
 .site-tools { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; min-width: 0; }
 .nav-toggle { display: none; }
 @media (max-width: 768px) {
@@ -227,7 +229,7 @@ Menu aktif punya tiga tanda sekaligus: latar `red-soft`, batang 3px di tepi kiri
 
 ## 6. Hero halaman depan
 
-Teks di kiri, satu foto di kanan. Di ponsel foto naik ke atas.
+Teks di kiri, satu foto di kanan. Di ponsel foto naik ke atas. Angka memakai kartu `kpi` dari bagian 19, paling banyak tiga. Hapus kalau tidak ada angka yang penting.
 
 ```html
 <section class="hero">
@@ -240,11 +242,11 @@ Teks di kiri, satu foto di kanan. Di ponsel foto naik ke atas.
         <a href="#" class="btn btn-primary">Aksi utama</a>
         <a href="#" class="btn btn-ghost">Aksi kedua</a>
       </div>
-      <dl class="stats">
-        <div><dt>Angka satu</dt><dd>8</dd></div>
-        <div><dt>Angka dua</dt><dd>4</dd></div>
-        <div><dt>Angka tiga</dt><dd>40</dd></div>
-      </dl>
+      <div class="kpis">
+        <div class="kpi"><strong>8</strong><span>Angka satu</span></div>
+        <div class="kpi"><strong>4</strong><span>Angka dua</span></div>
+        <div class="kpi"><strong>40</strong><span>Angka tiga</span></div>
+      </div>
     </div>
     <div class="hero-media" role="img" aria-label="Deskripsi foto"></div>
   </div>
@@ -259,11 +261,7 @@ Teks di kiri, satu foto di kanan. Di ponsel foto naik ke atas.
 .hero h1 { margin-bottom: var(--space-4); font-size: clamp(var(--text-3xl), 4.4vw, 3.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.045em; }
 .hero h1 em { font-style: normal; color: var(--color-red); }
 .lead { max-width: 44ch; margin-bottom: var(--space-6); font-size: var(--text-xl); line-height: 1.6; color: var(--color-gray-500); }
-.stats { display: flex; margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--color-gray-200); }
-.stats > div { flex: 1; display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-right: var(--space-4); }
-.stats > div + div { padding-left: var(--space-6); border-left: 1px solid var(--color-gray-200); }
-.stats dd { font-size: var(--text-2xl); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; color: var(--color-navy); }
-.stats dt { margin-top: 2px; font-size: var(--text-sm); color: var(--color-gray-500); }
+.hero .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-8); } /* dasar .kpi ada di bagian 19 */
 /* ganti latar ini dengan: url('foto.jpg') center / cover no-repeat */
 .hero-media { min-height: 400px; border-radius: 24px; background: var(--color-gray-200); }
 @media (max-width: 1024px) { .hero-grid { gap: var(--space-8); } }
@@ -725,12 +723,14 @@ Untuk kuis, opsi tunggal, atau pilihan paket. Setelah dijawab, semua tombol dino
 .progress progress::-webkit-progress-bar { background: var(--color-gray-200); }
 .progress progress::-webkit-progress-value { background: var(--color-green); }
 .progress progress::-moz-progress-bar { background: var(--color-green); }
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--space-2); }
-.kpi { padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-gray-50); border-bottom: 3px solid var(--color-navy); }
-.kpi strong { display: block; font-size: var(--text-2xl); line-height: 1.1; color: var(--color-navy); }
-.kpi span { font-size: var(--text-xs); color: var(--color-gray-500); }
-.kpi.is-bad { border-color: var(--color-danger); } .kpi.is-bad strong { color: var(--color-danger); }
-.kpi.is-good { border-color: var(--color-green); }
+/* Kartu angka mengikuti kartu di bagian 8; di dalam kartu lain menjadi kotak abu tanpa garis */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--space-3); }
+.kpi { padding: var(--space-4); border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); background: var(--color-white); }
+.card .kpi { border: none; border-radius: var(--radius-md); background: var(--color-gray-50); }
+.kpi strong { display: block; margin-bottom: var(--space-1); font-size: var(--text-2xl); line-height: 1.1; color: var(--color-navy); }
+.kpi span { display: block; font-size: var(--text-sm); line-height: 1.4; color: var(--color-gray-500); }
+.kpi.is-bad strong { color: var(--color-danger); } .kpi.is-good strong { color: var(--color-green); }
+@media (max-width: 768px) { .kpi { padding: var(--space-3); } }
 /* subgrid: semua baris memakai lebar kolom yang sama, jadi panjang batang bisa dibandingkan */
 .bars { display: grid; grid-template-columns: minmax(90px, 32%) 1fr auto; gap: var(--space-2) var(--space-3); }
 .bar { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; font-size: var(--text-sm); color: var(--color-gray-600); }

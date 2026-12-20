@@ -171,6 +171,7 @@ html *, html *::before, html *::after { transition: background-color var(--trans
 | `--color-green`, `--color-green-soft` | Benar, selesai, kemajuan | Hiasan |
 | `--color-orange` | Prioritas sedang, perhatian | Hiasan |
 | `--color-chart-*`, `--color-seq-*` | Grafik dan peta, lihat [`02-komponen.md`](02-komponen.md#25-grafik) bagian 25 | Teks, tombol, status |
+| `--ifrc-*` | Bidang warna menurut tema: lima palet sekunder IFRC, lihat bagian 10 | Teks, tombol, status |
 
 Perkiraan porsi warna di satu layar: 90% netral, 8% navy, 2% aksen.
 
@@ -245,7 +246,7 @@ Skala 4, 8, 12, 16, 24, 32, 48, 64px. Tidak ada 20px dan 40px.
 
 - Hover kartu yang bisa diklik: garis `gray-300`, `shadow-md`, `translateY(-2px)`.
 - Saat ditekan: tombol `scale(0.97)`, kartu `scale(0.99)`, tombol ikon `scale(0.94)`.
-- Panah di tombol dan nomor di kartu bergeser 3px ke kanan saat hover.
+- Nomor di kartu bergeser 3px ke kanan saat hover.
 - Durasi: warna 150ms, posisi dan bayangan 220ms, ganti tema 300ms.
 
 ## 6. CSS dasar
