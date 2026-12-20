@@ -2,7 +2,7 @@
 
 Setiap komponen punya HTML dan CSS yang bisa langsung disalin. Semuanya membutuhkan token dan CSS dasar dari [`01-fondasi.md`](01-fondasi.md). Salin hanya yang dipakai.
 
-Urutan: [Tombol](#1-tombol) · [Header](#2-header) · [Pencarian](#3-pencarian) · [Sidebar](#4-sidebar) · [Breadcrumb](#5-breadcrumb) · [Hero](#6-hero-halaman-depan) · [Kepala halaman](#7-kepala-halaman-isi) · [Kartu](#8-kartu) · [Chip](#9-chip-dan-badge) · [Section bacaan](#10-section-bacaan) · [Teks bacaan](#11-teks-bacaan) · [Daftar isi](#12-daftar-isi-dan-lipatan) · [Langkah](#13-langkah-bernomor) · [Checklist](#14-checklist) · [Tabel](#15-tabel) · [Form](#16-form) · [Pilihan](#17-pilihan-jawaban) · [Pesan](#18-pesan-dan-hasil) · [Kemajuan](#19-kemajuan-dan-angka) · [Alur langkah](#20-alur-langkah) · [Unduhan](#21-kartu-unduhan) · [Navigasi bawah](#22-sebelumnya-dan-berikutnya) · [Footer](#23-footer) · [Ikon](#24-ikon) · [Grafik](#25-grafik) · [Peta](#26-peta)
+Urutan: [Tombol](#1-tombol) · [Header](#2-header) · [Pencarian](#3-pencarian) · [Sidebar](#4-sidebar) · [Breadcrumb](#5-breadcrumb) · [Hero](#6-hero-halaman-depan) · [Kepala halaman](#7-kepala-halaman-isi) · [Kartu](#8-kartu) · [Chip](#9-chip-dan-badge) · [Section bacaan](#10-section-bacaan) · [Teks bacaan](#11-teks-bacaan) · [Daftar isi](#12-daftar-isi-dan-lipatan) · [Langkah](#13-langkah-bernomor) · [Checklist](#14-checklist) · [Tabel](#15-tabel) · [Form](#16-form) · [Pilihan](#17-pilihan-jawaban) · [Pesan](#18-pesan-dan-hasil) · [Kemajuan](#19-kemajuan-dan-angka) · [Alur langkah](#20-alur-langkah) · [Unduhan](#21-kartu-unduhan) · [Navigasi bawah](#22-sebelumnya-dan-berikutnya) · [Footer](#23-footer) · [Ikon](#24-ikon) · [Grafik](#25-grafik) · [Peta](#26-peta) · [Gerak](#27-gerak)
 
 ## 1. Tombol
 
@@ -95,9 +95,17 @@ Halaman tanpa sidebar tidak memerlukan `nav-toggle`.
 const themeBtn = document.getElementById('theme-toggle');
 themeBtn?.addEventListener('click', () => {
   const root = document.documentElement;
-  const dark = root.getAttribute('data-theme') !== 'dark';
-  if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+  const apply = () => {
+    const dark = root.getAttribute('data-theme') !== 'dark';
+    root.classList.add('theme-switching');
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    root.offsetWidth; // paksa warna baru dihitung selagi transisi dimatikan
+    root.classList.remove('theme-switching');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+  };
+  // Browser tanpa View Transitions langsung berganti tanpa memudar
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply).ready.catch(() => {}); // klik cepat membatalkan pudaran sebelumnya
+  else apply();
 });
 
 const navBtn = document.getElementById('nav-toggle');
@@ -444,7 +452,7 @@ Bungkus isi artikel atau hasil Markdown dengan `.prose`. Tautan di dalam bacaan 
 .prose a:hover { color: var(--color-red); text-decoration-color: currentColor; }
 .prose blockquote { margin: var(--space-6) 0; padding: var(--space-1) 0 var(--space-1) var(--space-6); border-left: 2px solid var(--color-red); font-size: var(--text-xl); line-height: 1.6; color: var(--color-gray-600); }
 .prose blockquote p:last-child { margin-bottom: 0; }
-.prose code { font-family: var(--font-mono); font-size: 0.875em; }
+.prose code { overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 0.875em; }
 .prose :not(pre) > code { padding: 2px var(--space-2); border-radius: 4px; background: var(--color-gray-100); color: var(--color-gray-800); }
 .prose pre { margin: var(--space-6) 0; padding: var(--space-4) var(--space-6); overflow-x: auto; border-radius: var(--radius-md); background: var(--color-red-soft); font-size: var(--text-md); line-height: 1.6; color: var(--color-navy); }
 .prose img { margin: var(--space-6) 0; border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); }
@@ -1293,7 +1301,7 @@ Tentukan dulu pertanyaan yang dijawab, baru bentuknya. Judul menyebut isinya, ke
 .chart-x.gantt-x { margin-left: 110px; }
 .chart-data { margin-top: var(--space-4); font-size: var(--text-sm); }
 .chart-data summary { min-height: 32px; cursor: pointer; color: var(--color-gray-600); }
-.tip { position: absolute; z-index: 10; max-width: 100%; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--color-navy); font-size: var(--text-sm); line-height: 1.5; color: var(--color-white); pointer-events: none; }
+.tip { position: absolute; z-index: 10; max-width: 100%; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--color-navy); font-size: var(--text-sm); line-height: 1.5; color: var(--color-white); pointer-events: none; transition: opacity var(--transition-fast); }
 ```
 
 ```js
@@ -1516,3 +1524,68 @@ function gayaWilayah(nilai, batas) {
 - **Data pribadi:** jangan menampilkan titik rumah, nama, atau kontak penerima bantuan. Gabungkan per desa atau kecamatan.
 - **Server OpenStreetMap** cocok untuk pemakaian ringan dan tidak ada jaminan layanan. Untuk aplikasi ramai atau tanggap darurat, pakai penyedia ubin lain atau server sendiri; cukup ganti alamat di `L.tileLayer`.
 - **Peta bertuliskan "Access blocked"** berarti browser tidak mengirim alamat halaman. Jangan memakai `Referrer-Policy: no-referrer`, dan buka lewat server web, bukan `file://`.
+
+## 27. Gerak
+
+Gerak menunjukkan isi yang baru muncul, bukan hiasan. Yang sudah berjalan tanpa kelas tambahan: teks hero naik bergantian saat halaman dibuka, grafik tumbuh sekali saat digulir, lipatan membuka halus, dan tema memudar. Untuk kartu atau gambar, tambahkan kelas `reveal`.
+
+```html
+<div class="grid" style="--cols:3">
+  <div class="card reveal"><h3>Pertama</h3><p>Muncul lebih dulu.</p></div>
+  <div class="card reveal"><h3>Kedua</h3><p>Menyusul 60ms kemudian.</p></div>
+  <div class="card reveal"><h3>Ketiga</h3><p>Menyusul 120ms kemudian.</p></div>
+</div>
+```
+
+```css
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.hero-text > *, .hero-media { animation: rise var(--transition-enter) backwards; }
+.hero-text > :nth-child(2) { animation-delay: 60ms; }
+.hero-text > :nth-child(3), .hero-media { animation-delay: 120ms; }
+.hero-text > :nth-child(4) { animation-delay: 180ms; }
+.hero-text > :nth-child(5) { animation-delay: 240ms; }
+/* Kotak yang muncul di atas halaman */
+@starting-style { .tip, .search-results { opacity: 0; } }
+.search-results { transition: opacity var(--transition-fast); }
+```
+
+```js
+// Isi muncul dan grafik tumbuh sekali saat terlihat. Tanpa JS, semuanya langsung tampil.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const waiting = new Set();
+  const enter = (selector, from, threshold, step = 0) => {
+    const groups = new Map();
+    const seen = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach(({ target }, i) => {
+        seen.unobserve(target);
+        for (const anim of groups.get(target)) {
+          anim.effect.updateTiming({ delay: Math.min(i, 5) * step });
+          anim.play();
+          waiting.delete(anim);
+        }
+      });
+    }, { threshold });
+    document.querySelectorAll(selector).forEach((el) => {
+      const anim = el.animate(from, { duration: 500, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'backwards' });
+      anim.pause();
+      waiting.add(anim);
+      const box = from.clipPath ? el.parentElement : el; // elemen yang terpotong habis tidak pernah dianggap terlihat
+      groups.set(box, [...(groups.get(box) ?? []), anim]);
+      seen.observe(box);
+    });
+  };
+  const full = 'inset(-24px)';
+  enter('.reveal', { opacity: [0, 1], transform: ['translateY(16px)', 'none'] }, 0, 60);
+  enter('.chart-cols', { clipPath: ['inset(100% -24px -24px)', full] }, 0.3);
+  enter('.chart-plot > svg, .chart-hits:not(.chart-cols), .chart-dots, .spark, .bar i, .gantt i, .pyramid i + i', { clipPath: ['inset(-24px 100% -24px -24px)', full] }, 0.3);
+  enter('.pyramid i:first-child', { clipPath: ['inset(-24px -24px -24px 100%)', full] }, 0.3);
+  enter('.donut svg, .heat', { opacity: [0, 1], transform: ['scale(0.94)', 'none'] }, 0.3);
+  addEventListener('beforeprint', () => waiting.forEach((anim) => anim.finish())); // isi yang belum digulir tetap tercetak
+}
+```
+
+- Setiap isi bergerak sekali saja, tidak mengulang saat digulir naik turun.
+- Yang digerakkan hanya `opacity`, `transform`, dan `clip-path`, supaya tata letak tidak ikut dihitung ulang.
+- Jangan memberi `reveal` pada teks bacaan, form, tabel, dan pesan galat. Pembaca tidak boleh menunggu isinya.
+- Jangan memakai gerak yang berulang terus, memantul, berputar, atau paralaks.
+- Pengguna yang mengaktifkan pengurangan gerak di perangkatnya langsung melihat hasil akhir.

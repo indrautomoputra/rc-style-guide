@@ -73,7 +73,7 @@ for (const j of Object.keys(tampilan)) assert(fondasi.includes(`\n## ${j}\n`), `
 const tanam = (s) => s.replace(/(?<=['"])\/(icon\/[^'"]+\.svg)/g, (_, p) => `data:image/svg+xml;base64,${readFileSync(new URL(p, import.meta.url)).toString('base64')}`);
 const tanpaId = (s) => s.replace(/ (id|aria-controls)="(nav-toggle|theme-toggle|sidebar)"/g, '').replace(/^<a [^>]*skip-link.*\n/m, '');
 const bingkai = { '2. Header': 'demo-frame demo-frame-header', '4. Sidebar': 'demo-frame demo-frame-sidebar', '3. Pencarian': 'demo-stage-search' };
-const panggung = (judul, html) => `<div class="demo-stage ${bingkai[judul] ?? ''}">\n${tanam(tanpaId(html))}</div>`;
+const panggung = (judul, html) => `<div class="demo-stage ${bingkai[judul] ?? (html.includes('reveal') ? '' : 'reveal')}">\n${tanam(tanpaId(html))}</div>`;
 // Pewarna kode. shortcut: regex untuk contoh di panduan ini saja, ganti dengan Shiki kalau butuh bahasa atau sintaks lain.
 const POLA = {
   css: /(?<com>\/\*[\s\S]*?\*\/)|(?<key>@[\w-]+)|(?<sel>(?<=^|[{}]\s*|\*\/\s*)[^\s{}@/;][^{};]*(?=\s*\{))|(?<str>'[^'\n]*'|"[^"\n]*")|(?<attr>--[\w-]+|[\w-]+(?=:\s))|(?<num>#[\da-f]{3,8}\b|(?<![\w-])-?\d*\.?\d+(?:[a-z]+|%)?)|(?<fn>[\w-]+(?=\())/gi,
@@ -132,6 +132,24 @@ tampilan['Semua ikon'] = `<div class="demo-pustaka">
 <p id="ikon-status" role="status"></p>
 </form>
 ${Object.entries(pustaka).map(([kategori, isi], i) => `<details class="fold demo-kategori"${i ? '' : ' open'} data-kategori="${kategori.replace(/[-/]/g, ' ')}"><summary>${kategori} <small></small></summary><div class="demo-rak">${Object.values(isi).map(kotak).join('\n')}</div></details>`).join('\n')}
+</div>
+`;
+
+// Contoh gerak yang diulang terus, hanya di demo. Durasinya sama dengan token; sisanya jeda supaya mudah diamati.
+const temaMini = (nilai, kelas) => `<div class="demo-mini ${kelas}" style="${['bg', 'white', 'navy', 'gray-200', 'gray-500'].map((k) => `--color-${k}:${nilai[`--color-${k}`] ?? terang[`--color-${k}`]}`).join(';')}"><div class="card"><strong>Judul</strong><span>Isi kartu</span></div></div>`;
+const garisBantu = '<div class="chart-y"><span></span><span></span><span></span></div>';
+tampilan['27. Gerak'] = `<div class="demo-gerak">
+<div class="demo-gerak-atas"><p>Contoh di bagian ini diulang terus supaya mudah diamati. Di aplikasi, setiap gerak cukup berjalan sekali.</p><button type="button" class="btn btn-ghost" id="gerak-tombol">Jalankan</button></div>
+<div class="grid" style="--cols:3">
+${[
+  ['Disorot', 'Kartu terangkat, 220ms', '<div class="card demo-g-sorot"><strong>Kartu</strong></div>'],
+  ['Ganti tema', 'Halaman memudar, 300ms', temaMini(terang, '') + temaMini(gelap, 'demo-g-tema')],
+  ['Lipatan', 'Isi membuka, 300ms', '<div class="card demo-g-lipat"><strong>Daftar isi<i></i></strong><div><span>Bagian pertama</span><span>Bagian kedua</span></div></div>'],
+  ['Menu geser', 'Masuk dari kiri, 220ms', '<div class="demo-g-menu"><span>Beranda</span><span>Panduan</span><span>Kontak</span></div>'],
+  ['Grafik garis', 'Tergambar dari kiri, 500ms', `<div class="chart-plot">${garisBantu}<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="demo-g-garis"><polyline points="0,75 25,50 50,62 75,28 100,12"/></svg></div>`],
+  ['Grafik kolom', 'Tumbuh dari bawah, 500ms', `<div class="chart-plot">${garisBantu}<div class="chart-hits chart-cols demo-g-kolom">${[45, 70, 55, 90, 35].map((v) => `<span><i style="--v:${v}%"></i></span>`).join('')}</div></div>`],
+].map(([nama, ket, isi]) => `<figure class="card"><div class="demo-layar" aria-hidden="true">${isi}</div><figcaption><strong>${nama}</strong><span>${ket}</span></figcaption></figure>`).join('\n')}
+</div>
 </div>
 `;
 
@@ -212,6 +230,7 @@ ${tanam('<link rel="icon" type="image/svg+xml" href="/icon/rc-style-guide.svg">'
 <style>
 ${css}
 /* Hanya untuk halaman demo */
+@media (prefers-reduced-motion: no-preference) { .sidebar { scroll-behavior: smooth; } }
 .demo-group { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-gray-200); font-size: var(--text-3xl); letter-spacing: -0.04em; }
 .main > .hero { padding-top: 0; }
 .demo-hero { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); padding: var(--space-4); }
@@ -265,6 +284,8 @@ ${css}
 .demo-rak { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--space-2); padding: var(--space-4); }
 .demo-ikon { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); min-width: 0; padding: var(--space-2); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-white); font-size: var(--text-xs); line-height: 1.3; color: var(--color-gray-600); cursor: pointer; }
 .demo-ikon:hover { border-color: var(--color-navy); }
+.demo-ikon img { transition: transform var(--transition-normal); }
+.demo-ikon:hover img { transform: scale(1.06); }
 .demo-ikon span { max-width: 100%; overflow-wrap: anywhere; }
 .demo-ikon img { display: block; width: 100%; height: 72px; object-fit: contain; border-radius: var(--radius-sm); }
 /* Warna ikon tetap, jadi latarnya juga tetap di kedua tema */
@@ -272,6 +293,44 @@ ${css}
 .demo-ikon img[data-v="white"] { padding: var(--space-1); background: #011E41; }
 .demo-ikon img[data-v="mono"] { padding: var(--space-6) 0; }
 [data-theme="dark"] .demo-ikon img[data-v="mono"] { filter: invert(1); }
+/* Bagian 27. Satu putaran 3 detik: 500ms = 16.67%, 300ms = 10%, 220ms = 7.33%. Tanpa .is-jalan yang tampil adalah hasil akhir. */
+.demo-gerak-atas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+.demo-gerak-atas p { flex: 1 1 280px; color: var(--color-gray-600); }
+.demo-gerak figure { margin: 0; }
+.demo-gerak figcaption { display: flex; flex-direction: column; margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-gray-500); }
+.demo-gerak figcaption strong { font-size: var(--text-lg); font-weight: 600; color: var(--color-navy); }
+.demo-layar { position: relative; display: grid; align-items: center; height: 152px; padding: var(--space-4); overflow: hidden; border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-gray-50); font-size: var(--text-sm); color: var(--color-gray-500); }
+.demo-layar .card { padding: var(--space-4); }
+.demo-layar .card > strong { display: flex; align-items: center; justify-content: space-between; font-size: var(--text-md); color: var(--color-navy); }
+.demo-layar .chart-plot { --y: 0px; height: 104px; margin: 0; }
+.demo-layar polyline { stroke: var(--color-chart-1); }
+.demo-mini { position: absolute; inset: 0; display: grid; align-items: center; padding: var(--space-4); background: var(--color-bg); color: var(--color-gray-500); }
+.demo-g-tema { opacity: 0; }
+.demo-g-lipat { align-self: start; }
+.demo-g-lipat > div { height: 56px; overflow: hidden; }
+.demo-g-lipat span { display: block; padding-top: var(--space-2); line-height: 20px; }
+.demo-g-lipat i { width: 8px; height: 8px; border: solid var(--color-gray-500); border-width: 0 1.5px 1.5px 0; transform: translateY(2px) rotate(-135deg); }
+.demo-g-menu { position: absolute; inset: 0 40% 0 0; padding: var(--space-4); background: var(--color-white); border-right: 1px solid var(--color-gray-200); box-shadow: var(--shadow-lg); color: var(--color-gray-700); }
+.demo-g-menu span { display: block; line-height: 36px; }
+/* !important: tombol Jalankan tetap berfungsi walau perangkat meminta pengurangan gerak */
+.is-jalan .reveal { animation: putar-muncul 3s infinite both !important; }
+.is-jalan .reveal:nth-child(2) { animation-delay: 60ms !important; }
+.is-jalan .reveal:nth-child(3) { animation-delay: 120ms !important; }
+.is-jalan .demo-g-sorot { animation: putar-sorot 3s ease infinite !important; }
+.is-jalan .demo-g-tema { animation: putar-tema 3s cubic-bezier(0.4, 0, 0.2, 1) infinite !important; }
+.is-jalan .demo-g-lipat > div { animation: putar-lipat 3s cubic-bezier(0.4, 0, 0.2, 1) infinite !important; }
+.is-jalan .demo-g-lipat i { animation: putar-panah 3s ease infinite !important; }
+.is-jalan .demo-g-menu { animation: putar-menu 3s ease infinite !important; }
+.is-jalan .demo-g-garis { animation: putar-garis 3s cubic-bezier(0.2, 0, 0, 1) infinite !important; }
+.is-jalan .demo-g-kolom { animation: putar-kolom 3s cubic-bezier(0.2, 0, 0, 1) infinite !important; }
+@keyframes putar-muncul { 0% { opacity: 0; transform: translateY(16px); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); } 16.67%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: none; } }
+@keyframes putar-sorot { 0%, 20%, 77.33%, 100% { transform: none; border-color: var(--color-gray-200); box-shadow: none; } 27.33%, 70% { transform: translateY(-2px); border-color: var(--color-gray-300); box-shadow: var(--shadow-md); } }
+@keyframes putar-tema { 0%, 20%, 80%, 100% { opacity: 0; } 30%, 70% { opacity: 1; } }
+@keyframes putar-lipat { 0%, 15%, 85%, 100% { height: 0; opacity: 0; } 25%, 75% { height: 56px; opacity: 1; } }
+@keyframes putar-panah { 0%, 15%, 82.33%, 100% { transform: translateY(-2px) rotate(45deg); } 22.33%, 75% { transform: translateY(2px) rotate(-135deg); } }
+@keyframes putar-menu { 0%, 15%, 82.33%, 100% { transform: translateX(-110%); } 22.33%, 75% { transform: none; } }
+@keyframes putar-garis { 0%, 5% { opacity: 1; clip-path: inset(-24px 100% -24px -24px); } 21.67%, 88% { opacity: 1; clip-path: inset(-24px); } 95%, 100% { opacity: 0; clip-path: inset(-24px); } }
+@keyframes putar-kolom { 0%, 5% { opacity: 1; clip-path: inset(100% -24px -24px); } 21.67%, 88% { opacity: 1; clip-path: inset(-24px); } 95%, 100% { opacity: 0; clip-path: inset(-24px); } }
 .demo-ikon[hidden], .demo-kategori[hidden] { display: none; }
 </style>
 </head>
@@ -309,6 +368,11 @@ if (location.protocol.startsWith('http')) {
   css.onload = () => document.head.append(js);
   document.head.prepend(css);
 }
+// Bagian 27: contoh gerak berputar terus sampai dihentikan; pengguna yang mengurangi gerak memulainya sendiri
+const contohGerak = document.getElementById('27-gerak'), tombolGerak = document.getElementById('gerak-tombol');
+const aturGerak = (jalan) => { contohGerak.classList.toggle('is-jalan', jalan); tombolGerak.textContent = jalan ? 'Hentikan' : 'Jalankan'; };
+tombolGerak.addEventListener('click', () => aturGerak(!contohGerak.classList.contains('is-jalan')));
+aturGerak(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 // Pustaka ikon: saring menurut nama, kategori, dan warna; klik untuk menyalin letak file
 const pustaka = document.querySelector('.demo-pustaka');
 const kategoriIkon = [...pustaka.querySelectorAll('.demo-kategori')];

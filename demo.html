@@ -89,18 +89,21 @@
   --transition-fast: 150ms ease;
   --transition-normal: 220ms ease;
   --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-enter: 500ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 @media (max-width: 768px) {
   :root { --section-gap: var(--space-6); --gutter: var(--space-4); }
 }
 
-/* Smooth transition untuk theme switch */
-html { transition: background var(--transition-slow), color var(--transition-slow); }
-html *, html *::before, html *::after { transition: background-color var(--transition-slow), border-color var(--transition-slow); }
+/* Ganti tema: browser memudarkan satu potret halaman (lihat JS di 02-komponen.md bagian 2).
+   Jangan memberi transisi warna pada semua elemen; ribuan transisi sekaligus membuat layar tersendat. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 300ms; }
+.theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   html, html *, html *::before, html *::after { transition: none !important; animation: none !important; }
+  details::details-content { transition: none !important; }
 }
 
 /* Dark mode - override token values */
@@ -146,6 +149,11 @@ a { color: var(--color-red); text-decoration: none; transition: color var(--tran
 a:hover { color: var(--color-navy); }
 img { max-width: 100%; height: auto; }
 button { font: inherit; }
+button, summary, input, select, textarea, tr { transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast); }
+/* Lipatan membuka halus; browser yang belum mendukung langsung membukanya */
+details { interpolate-size: allow-keywords; }
+details::details-content { height: 0; opacity: 0; overflow: clip; transition: height var(--transition-slow), opacity var(--transition-slow), content-visibility var(--transition-slow) allow-discrete; }
+details[open]::details-content { height: auto; opacity: 1; }
 h1, h2, h3, h4 { text-wrap: balance; color: var(--color-navy); letter-spacing: -0.02em; }
 h2 { font-size: var(--text-2xl); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
 h3 { font-size: var(--text-lg); font-weight: 600; line-height: 1.35; }
@@ -374,7 +382,7 @@ h3 { font-size: var(--text-lg); font-weight: 600; line-height: 1.35; }
 .prose a:hover { color: var(--color-red); text-decoration-color: currentColor; }
 .prose blockquote { margin: var(--space-6) 0; padding: var(--space-1) 0 var(--space-1) var(--space-6); border-left: 2px solid var(--color-red); font-size: var(--text-xl); line-height: 1.6; color: var(--color-gray-600); }
 .prose blockquote p:last-child { margin-bottom: 0; }
-.prose code { font-family: var(--font-mono); font-size: 0.875em; }
+.prose code { overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 0.875em; }
 .prose :not(pre) > code { padding: 2px var(--space-2); border-radius: 4px; background: var(--color-gray-100); color: var(--color-gray-800); }
 .prose pre { margin: var(--space-6) 0; padding: var(--space-4) var(--space-6); overflow-x: auto; border-radius: var(--radius-md); background: var(--color-red-soft); font-size: var(--text-md); line-height: 1.6; color: var(--color-navy); }
 .prose img { margin: var(--space-6) 0; border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); }
@@ -619,7 +627,7 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 .chart-x.gantt-x { margin-left: 110px; }
 .chart-data { margin-top: var(--space-4); font-size: var(--text-sm); }
 .chart-data summary { min-height: 32px; cursor: pointer; color: var(--color-gray-600); }
-.tip { position: absolute; z-index: 10; max-width: 100%; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--color-navy); font-size: var(--text-sm); line-height: 1.5; color: var(--color-white); pointer-events: none; }
+.tip { position: absolute; z-index: 10; max-width: 100%; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--color-navy); font-size: var(--text-sm); line-height: 1.5; color: var(--color-white); pointer-events: none; transition: opacity var(--transition-fast); }
 
 .map-app, .card.map-app { padding: 0; overflow: hidden; }
 .map-head, .map-foot { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3) var(--space-6); padding: var(--space-4) var(--space-6); }
@@ -675,7 +683,18 @@ input[type="checkbox"]:active { transform: scale(0.9); }
   .map-list { max-height: 260px; border-right: none; border-top: 1px solid var(--color-gray-200); }
 }
 
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.hero-text > *, .hero-media { animation: rise var(--transition-enter) backwards; }
+.hero-text > :nth-child(2) { animation-delay: 60ms; }
+.hero-text > :nth-child(3), .hero-media { animation-delay: 120ms; }
+.hero-text > :nth-child(4) { animation-delay: 180ms; }
+.hero-text > :nth-child(5) { animation-delay: 240ms; }
+/* Kotak yang muncul di atas halaman */
+@starting-style { .tip, .search-results { opacity: 0; } }
+.search-results { transition: opacity var(--transition-fast); }
+
 /* Hanya untuk halaman demo */
+@media (prefers-reduced-motion: no-preference) { .sidebar { scroll-behavior: smooth; } }
 .demo-group { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-gray-200); font-size: var(--text-3xl); letter-spacing: -0.04em; }
 .main > .hero { padding-top: 0; }
 .demo-hero { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); padding: var(--space-4); }
@@ -729,6 +748,8 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 .demo-rak { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--space-2); padding: var(--space-4); }
 .demo-ikon { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); min-width: 0; padding: var(--space-2); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-white); font-size: var(--text-xs); line-height: 1.3; color: var(--color-gray-600); cursor: pointer; }
 .demo-ikon:hover { border-color: var(--color-navy); }
+.demo-ikon img { transition: transform var(--transition-normal); }
+.demo-ikon:hover img { transform: scale(1.06); }
 .demo-ikon span { max-width: 100%; overflow-wrap: anywhere; }
 .demo-ikon img { display: block; width: 100%; height: 72px; object-fit: contain; border-radius: var(--radius-sm); }
 /* Warna ikon tetap, jadi latarnya juga tetap di kedua tema */
@@ -736,6 +757,44 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 .demo-ikon img[data-v="white"] { padding: var(--space-1); background: #011E41; }
 .demo-ikon img[data-v="mono"] { padding: var(--space-6) 0; }
 [data-theme="dark"] .demo-ikon img[data-v="mono"] { filter: invert(1); }
+/* Bagian 27. Satu putaran 3 detik: 500ms = 16.67%, 300ms = 10%, 220ms = 7.33%. Tanpa .is-jalan yang tampil adalah hasil akhir. */
+.demo-gerak-atas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+.demo-gerak-atas p { flex: 1 1 280px; color: var(--color-gray-600); }
+.demo-gerak figure { margin: 0; }
+.demo-gerak figcaption { display: flex; flex-direction: column; margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-gray-500); }
+.demo-gerak figcaption strong { font-size: var(--text-lg); font-weight: 600; color: var(--color-navy); }
+.demo-layar { position: relative; display: grid; align-items: center; height: 152px; padding: var(--space-4); overflow: hidden; border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-gray-50); font-size: var(--text-sm); color: var(--color-gray-500); }
+.demo-layar .card { padding: var(--space-4); }
+.demo-layar .card > strong { display: flex; align-items: center; justify-content: space-between; font-size: var(--text-md); color: var(--color-navy); }
+.demo-layar .chart-plot { --y: 0px; height: 104px; margin: 0; }
+.demo-layar polyline { stroke: var(--color-chart-1); }
+.demo-mini { position: absolute; inset: 0; display: grid; align-items: center; padding: var(--space-4); background: var(--color-bg); color: var(--color-gray-500); }
+.demo-g-tema { opacity: 0; }
+.demo-g-lipat { align-self: start; }
+.demo-g-lipat > div { height: 56px; overflow: hidden; }
+.demo-g-lipat span { display: block; padding-top: var(--space-2); line-height: 20px; }
+.demo-g-lipat i { width: 8px; height: 8px; border: solid var(--color-gray-500); border-width: 0 1.5px 1.5px 0; transform: translateY(2px) rotate(-135deg); }
+.demo-g-menu { position: absolute; inset: 0 40% 0 0; padding: var(--space-4); background: var(--color-white); border-right: 1px solid var(--color-gray-200); box-shadow: var(--shadow-lg); color: var(--color-gray-700); }
+.demo-g-menu span { display: block; line-height: 36px; }
+/* !important: tombol Jalankan tetap berfungsi walau perangkat meminta pengurangan gerak */
+.is-jalan .reveal { animation: putar-muncul 3s infinite both !important; }
+.is-jalan .reveal:nth-child(2) { animation-delay: 60ms !important; }
+.is-jalan .reveal:nth-child(3) { animation-delay: 120ms !important; }
+.is-jalan .demo-g-sorot { animation: putar-sorot 3s ease infinite !important; }
+.is-jalan .demo-g-tema { animation: putar-tema 3s cubic-bezier(0.4, 0, 0.2, 1) infinite !important; }
+.is-jalan .demo-g-lipat > div { animation: putar-lipat 3s cubic-bezier(0.4, 0, 0.2, 1) infinite !important; }
+.is-jalan .demo-g-lipat i { animation: putar-panah 3s ease infinite !important; }
+.is-jalan .demo-g-menu { animation: putar-menu 3s ease infinite !important; }
+.is-jalan .demo-g-garis { animation: putar-garis 3s cubic-bezier(0.2, 0, 0, 1) infinite !important; }
+.is-jalan .demo-g-kolom { animation: putar-kolom 3s cubic-bezier(0.2, 0, 0, 1) infinite !important; }
+@keyframes putar-muncul { 0% { opacity: 0; transform: translateY(16px); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); } 16.67%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: none; } }
+@keyframes putar-sorot { 0%, 20%, 77.33%, 100% { transform: none; border-color: var(--color-gray-200); box-shadow: none; } 27.33%, 70% { transform: translateY(-2px); border-color: var(--color-gray-300); box-shadow: var(--shadow-md); } }
+@keyframes putar-tema { 0%, 20%, 80%, 100% { opacity: 0; } 30%, 70% { opacity: 1; } }
+@keyframes putar-lipat { 0%, 15%, 85%, 100% { height: 0; opacity: 0; } 25%, 75% { height: 56px; opacity: 1; } }
+@keyframes putar-panah { 0%, 15%, 82.33%, 100% { transform: translateY(-2px) rotate(45deg); } 22.33%, 75% { transform: translateY(2px) rotate(-135deg); } }
+@keyframes putar-menu { 0%, 15%, 82.33%, 100% { transform: translateX(-110%); } 22.33%, 75% { transform: none; } }
+@keyframes putar-garis { 0%, 5% { opacity: 1; clip-path: inset(-24px 100% -24px -24px); } 21.67%, 88% { opacity: 1; clip-path: inset(-24px); } 95%, 100% { opacity: 0; clip-path: inset(-24px); } }
+@keyframes putar-kolom { 0%, 5% { opacity: 1; clip-path: inset(100% -24px -24px); } 21.67%, 88% { opacity: 1; clip-path: inset(-24px); } 95%, 100% { opacity: 0; clip-path: inset(-24px); } }
 .demo-ikon[hidden], .demo-kategori[hidden] { display: none; }
 </style>
 </head>
@@ -796,6 +855,7 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 <li><a href="#24-ikon"><span class="num">24</span>Ikon</a></li>
 <li><a href="#25-grafik"><span class="num">25</span>Grafik</a></li>
 <li><a href="#26-peta"><span class="num">26</span>Peta</a></li>
+<li><a href="#27-gerak"><span class="num">27</span>Gerak</a></li>
 <li class="sep">Pustaka</li>
 <li><a href="#semua-ikon">Semua ikon</a></li>
 <li><a href="#sumber">Sumber</a></li>
@@ -808,7 +868,7 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 <h1><em>RC</em> Style Guide</h1>
 <p class="lead">Token, komponen siap salin, dan pustaka ikon supaya tampilan setiap aplikasi seragam.</p>
 <div class="actions"><a href="#1-tombol" class="btn btn-primary">Lihat komponen</a><a href="#semua-ikon" class="btn btn-ghost">Cari ikon</a><a href="https://github.com/indrautomoputra/rc-style-guide" class="btn btn-ghost">GitHub</a></div>
-<div class="kpis"><div class="kpi"><strong>26</strong><span>Komponen</span></div><div class="kpi"><strong>1.123</strong><span>Ikon</span></div><div class="kpi"><strong>16</strong><span>Grafik</span></div></div>
+<div class="kpis"><div class="kpi"><strong>27</strong><span>Komponen</span></div><div class="kpi"><strong>1.123</strong><span>Ikon</span></div><div class="kpi"><strong>16</strong><span>Grafik</span></div></div>
 </div>
 <div class="hero-media demo-hero" role="img" aria-label="Contoh ikon kemanusiaan"><span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIj4KICAgIDxnIGZpbGw9IiNGNTMzM0YiPjxyZWN0IHg9IjIwMCIgeT0iMjYwIiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjUwIiByeD0iMjUiLz48L2c+CiAgICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwMTFFNDEiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCI+PHBhdGggZD0iTTQ1IDI1MCAxNjUgODBsNzUgMTA1IDU1LTY1IDE2MCAxMzBNMjQwIDE4NWwtMjUgNDVNMjUwIDI0NWwtMjUtNDBNMzAwIDI0NWwzMC0zNSIvPjxyZWN0IHg9IjE4MCIgeT0iMjQ1IiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjUwIiByeD0iMjUiLz48cGF0aCBkPSJNNTAgMzQwcTIwLTI0IDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDAiLz48cGF0aCBkPSJNNTAgMzkwcTIwLTI0IDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDAiLz48cGF0aCBkPSJNNTAgNDQwcTIwLTI0IDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDAiLz48L2c+Cjwvc3ZnPgo=" alt=""></span><span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIj4KICAgIDxnIGZpbGw9IiNGNTMzM0YiPjxwYXRoIGQ9Ik0xMDAgMzAwaDM1MGwtNDUgNzBIMTQwWiIvPjwvZz4KICAgIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAxMUU0MSIgc3Ryb2tlLXdpZHRoPSIxNiIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIj48cGF0aCBkPSJNNzUgMjg1aDM2NWwtNDUgODBIMTIwWk03NSAyODV2LTUwSDQwdjEwMGg2MiIvPjxjaXJjbGUgY3g9IjE5MCIgY3k9IjE1MCIgcj0iMzAiLz48cGF0aCBkPSJNMTQ1IDI4NXYtMzVhNDUgNDUgMCAwIDEgOTAgMHYzNSIvPjxjaXJjbGUgY3g9IjMwNSIgY3k9IjE1MCIgcj0iMzAiLz48cGF0aCBkPSJNMjYwIDI4NXYtMzVhNDUgNDUgMCAwIDEgOTAgMHYzNSIvPjxwYXRoIGQ9Ik01MCA0MTBxMjAtMjQgNDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMCIvPjxwYXRoIGQ9Ik05MCA0NTBxMjAtMjQgNDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwIi8+PC9nPgo8L3N2Zz4K" alt=""></span><span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIj4KICAgIDxnIGZpbGw9IiNGNTMzM0YiPjxwYXRoIGQ9Ik0yMjUgMzAwdi0yNWEzMCAzMCAwIDAgMSAzMC0zMGgxMDV2NTVaIi8+PC9nPgogICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDExRTQxIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiPjxjaXJjbGUgY3g9Ijk1IiBjeT0iMTIwIiByPSIzMCIvPjxjaXJjbGUgY3g9IjQwNSIgY3k9IjEyMCIgcj0iMzAiLz48cGF0aCBkPSJNOTUgMTY1djEzNWwtMzUgMTM1TTk1IDMwMGwzNSAxMzVNOTUgMjAwbDUwIDg1TTQwNSAxNjV2MTM1bC0zNSAxMzVNNDA1IDMwMGwzNSAxMzVNNDA1IDIwMGwtNTAgODVNMTMwIDI4NWgyNDBNMjE1IDI4NXYtMjVhMzAgMzAgMCAwIDEgMzAtMzBoOTV2NTUiLz48Y2lyY2xlIGN4PSIxODAiIGN5PSIyNTAiIHI9IjIyIi8+PC9nPgo8L3N2Zz4K" alt=""></span><span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIj4KICAgIDxnIGZpbGw9IiNGNTMzM0YiPjxyZWN0IHg9IjE0MCIgeT0iNzAiIHdpZHRoPSIyNjAiIGhlaWdodD0iMzUwIi8+PC9nPgogICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDExRTQxIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiPjxyZWN0IHg9IjEyMCIgeT0iNjAiIHdpZHRoPSIyNjAiIGhlaWdodD0iMzUwIi8+PHBhdGggZD0iTTEyMCAyMzVoMjYwTTE1NSA0MTB2MzVNMzQ1IDQxMHYzNSIvPjxwYXRoIGQ9Ik0xNjIgMTcwQzE2MiAxNTAuNCAxOTAgMTE2LjgwMDAwMDAwMDAwMDAxIDE5MCAxMTYuODAwMDAwMDAwMDAwMDFTMjE4IDE1MC40IDIxOCAxNzBBMjggMjggMCAwIDEgMTYyIDE3MFoiLz48cGF0aCBkPSJNMTYyIDM0NUMxNjIgMzI1LjQgMTkwIDI5MS44IDE5MCAyOTEuOFMyMTggMzI1LjQgMjE4IDM0NUEyOCAyOCAwIDAgMSAxNjIgMzQ1WiIvPjxwYXRoIGQ9Ik0yODIgMTcwQzI4MiAxNTAuNCAzMTAgMTE2LjgwMDAwMDAwMDAwMDAxIDMxMCAxMTYuODAwMDAwMDAwMDAwMDFTMzM4IDE1MC40IDMzOCAxNzBBMjggMjggMCAwIDEgMjgyIDE3MFoiLz48cGF0aCBkPSJNMjgyIDM0NUMyODIgMzI1LjQgMzEwIDI5MS44IDMxMCAyOTEuOFMzMzggMzI1LjQgMzM4IDM0NUEyOCAyOCAwIDAgMSAyODIgMzQ1WiIvPjwvZz4KPC9zdmc+Cg==" alt=""></span><span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIj4KICAgIDxnIGZpbGw9IiNGNTMzM0YiPjxwYXRoIGQ9Ik0xNjUgMTcwaDE5MGw5NSAyNzBINzVaIi8+PC9nPgogICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDExRTQxIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiPjxwYXRoIGQ9Ik00NSA0MjAgMTUwIDE1MGgyMDBsMTA1IDI3MFpNMjUwIDE1MGwtNzUgMjcwTTI1MCAxNTBsNzUgMjcwTTI1MCAxNTB2LTY1TTE1MCAxNTAgNjAgMjAwTTM1MCAxNTBsOTAgNTAiLz48L2c+Cjwvc3ZnPgo=" alt=""></span><span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIj4KICAgIDxnIGZpbGw9IiNGNTMzM0YiPjxwYXRoIGQ9Ik0xNjUgMTUwYy02MCA5MC03MCAyMDUtMzAgMzAwaDI2MGM0MC05NSAzMC0yMTAtMzAtMzAwWiIvPjwvZz4KICAgIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAxMUU0MSIgc3Ryb2tlLXdpZHRoPSIxNiIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIj48cGF0aCBkPSJNMTUwIDEzMGMtNjAgOTAtNzAgMjEwLTMwIDMwNWgyNjBjNDAtOTUgMzAtMjE1LTMwLTMwNVpNMTUwIDEzMGwtMzUtNjVoMjcwbC0zNSA2NSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSIyNjUiIHJ4PSIxNSIgcnk9IjMyIiB0cmFuc2Zvcm09InJvdGF0ZSgwIDI1MCAyNjUpIi8+PGVsbGlwc2UgY3g9IjIwNSIgY3k9IjMwNSIgcng9IjE1IiByeT0iMzIiIHRyYW5zZm9ybT0icm90YXRlKC00MCAyMDUgMzA1KSIvPjxlbGxpcHNlIGN4PSIyOTUiIGN5PSIzMDUiIHJ4PSIxNSIgcnk9IjMyIiB0cmFuc2Zvcm09InJvdGF0ZSg0MCAyOTUgMzA1KSIvPjwvZz4KPC9zdmc+Cg==" alt=""></span><span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIj4KICAgIDxnIGZpbGw9IiNGNTMzM0YiPjxwYXRoIGQ9Ik04MCAxNTBoMjUwdjE5MEg4MFoiLz48L2c+CiAgICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwMTFFNDEiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCI+PHBhdGggZD0iTTEwMCAzNjBINjBWMTQwaDI1MHYyMjBNMTg0IDM2MGgxMzRNMzEwIDE5NWg3NWw1NSA4MHY4NWgtMzhNMzQ1IDIzMGgyMmwzMiA0OGgtNTRaIi8+PGNpcmNsZSBjeD0iMTQyIiBjeT0iMzYwIiByPSIzNCIvPjxjaXJjbGUgY3g9IjE0MiIgY3k9IjM2MCIgcj0iOCIvPjxjaXJjbGUgY3g9IjM2MCIgY3k9IjM2MCIgcj0iMzQiLz48Y2lyY2xlIGN4PSIzNjAiIGN5PSIzNjAiIHI9IjgiLz48cGF0aCBkPSJNMTEwIDIzNWgxNTB2NDVhMjIgMjIgMCAwIDEtMjIgMjJIMTMyYTIyIDIyIDAgMCAxLTIyLTIyWk05MiAyMzVoMTg2TTE2MCAyMDhjLTEwLTEyIDEwLTIwIDAtMzRNMjEwIDIwOGMtMTAtMTIgMTAtMjAgMC0zNCIvPjwvZz4KPC9zdmc+Cg==" alt=""></span><span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIj4KICAgIDxnIGZpbGw9IiNGNTMzM0YiPjxwYXRoIGQ9Ik05NSAyMDVoMzQwdjI0MEg5NVoiLz48L2c+CiAgICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwMTFFNDEiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCI+PHBhdGggZD0iTTgwIDE5MGgzNDB2MjQwSDgwWk04MCAxOTBsNDUtNzVoMjUwbDQ1IDc1TTI1MCAxMTV2NzUiLz48cmVjdCB4PSIxNDUiIHk9IjMxNSIgd2lkdGg9IjEyMCIgaGVpZ2h0PSI3MCIgcng9IjIyIi8+PGNpcmNsZSBjeD0iMTcwIiBjeT0iMjcwIiByPSIxNCIvPjxjaXJjbGUgY3g9IjIyMCIgY3k9IjI1NSIgcj0iMTgiLz48cGF0aCBkPSJNMzI1IDM5NVYyNDBoMzV2NTVoLTM1Ii8+PC9nPgo8L3N2Zz4K" alt=""></span><span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIj4KICAgIDxnIGZpbGw9IiNGNTMzM0YiPjxyZWN0IHg9IjcwIiB5PSIxNjUiIHdpZHRoPSIyNTAiIGhlaWdodD0iMTQ1IiByeD0iNTUiLz48L2c+CiAgICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwMTFFNDEiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCI+PHJlY3QgeD0iNTAiIHk9IjE1MCIgd2lkdGg9IjI0NSIgaGVpZ2h0PSIxNDUiIHJ4PSI1NSIvPjxwYXRoIGQ9Ik0xMDAgMzYwSDYwdi0zMGgyNTBNMzEwIDM2MFYyMDVoNzVsNTUgNzV2ODBoLTM4TTM0NSAyNDBoMjJsMjggNDBoLTUwWk0xODQgMzYwaDEzNE0xNDUgMTUwdi0zNWg1NXYzNSIvPjxwYXRoIGQ9Ik0xNDQgMjM4QzE0NCAyMTguNCAxNzIgMTg0LjggMTcyIDE4NC44UzIwMCAyMTguNCAyMDAgMjM4QTI4IDI4IDAgMCAxIDE0NCAyMzhaIi8+PGNpcmNsZSBjeD0iMTQyIiBjeT0iMzYwIiByPSIzNCIvPjxjaXJjbGUgY3g9IjE0MiIgY3k9IjM2MCIgcj0iOCIvPjxjaXJjbGUgY3g9IjM2MCIgY3k9IjM2MCIgcj0iMzQiLz48Y2lyY2xlIGN4PSIzNjAiIGN5PSIzNjAiIHI9IjgiLz48L2c+Cjwvc3ZnPgo=" alt=""></span><span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIj4KICAgIDxnIGZpbGw9IiNGNTMzM0YiPjxyZWN0IHg9IjEyNSIgeT0iMjEwIiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjI0MCIvPjwvZz4KICAgIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAxMUU0MSIgc3Ryb2tlLXdpZHRoPSIxNiIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIj48cmVjdCB4PSIxMDUiIHk9IjE5MCIgd2lkdGg9IjE3MCIgaGVpZ2h0PSIyNDUiLz48cmVjdCB4PSIxMDUiIHk9IjUwIiB3aWR0aD0iNTAiIGhlaWdodD0iMTQwIiByeD0iMjUiLz48cmVjdCB4PSIxMzciIHk9IjIyMiIgd2lkdGg9IjEwNiIgaGVpZ2h0PSI2MCIvPjxwYXRoIGQ9Ik0xNDAgMzI1aDIwTTE4MCAzMjVoMjBNMjIwIDMyNWgyMCIvPjxwYXRoIGQ9Ik0xNDAgMzYwaDIwTTE4MCAzNjBoMjBNMjIwIDM2MGgyMCIvPjxwYXRoIGQ9Ik0xNDAgMzk1aDIwTTE4MCAzOTVoMjBNMjIwIDM5NWgyMCIvPjwvZz4KICAgIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y1MzMzRiIgc3Ryb2tlLXdpZHRoPSIxNiIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIj48cGF0aCBkPSJNMjE1IDEzMGE3NSA3NSAwIDAgMSA2MCA2ME0yMjUgODBhMTI1IDEyNSAwIDAgMSAxMDUgMTA1TTIzNSAzMGExNzUgMTc1IDAgMCAxIDE0NSAxNTAiLz48L2c+Cjwvc3ZnPgo=" alt=""></span><span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIj4KICAgIDxnIGZpbGw9IiNGNTMzM0YiPjxwYXRoIGQ9Ik0xNTAgNDUwVjIzMGExMjAgMTIwIDAgMCAxIDI0MCAwdjIyMFoiLz48L2c+CiAgICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwMTFFNDEiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCI+PHBhdGggZD0iTTEzMCA0MzBWMjEwYTEyMCAxMjAgMCAwIDEgMjQwIDB2MjIwWk0yMDUgOThWNTJoOTB2NDZNMTMwIDI0NWg5NU0yNzUgMjQ1aDk1TTIyNSAyMjJoNTB2NTBoLTUwWk0xNzAgMzIwaDE2MHYxMTBIMTcwWk0xMzAgMzAwSDkydjk1aDM4TTM3MCAzMDBoMzh2OTVoLTM4Ii8+PC9nPgo8L3N2Zz4K" alt=""></span><span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIj4KICAgIDxnIGZpbGw9IiNGNTMzM0YiPjxwYXRoIGQ9Ik0xMDAgMzUwVjIzMGgxMTBsNTAgNjVoNDV2NTVaIi8+PC9nPgogICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDExRTQxIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiPjxwYXRoIGQ9Ik04MCAzNDBWMjEwaDExNWw1NSA3MGg0NXY2ME0yMjUgMjUwIDI5MCAxMDBsMTI1IDcwLTIwIDEwNU0zNDUgMjc1aDEwNWwtMjUgODBoLTU1Wk0xMTAgMjQwaDY1djQ1aC02NVoiLz48cmVjdCB4PSI1MCIgeT0iMzQwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9Ijg1IiByeD0iNDIiLz48Y2lyY2xlIGN4PSIxMDUiIGN5PSIzODIiIHI9IjkiLz48Y2lyY2xlIGN4PSIxNTUiIGN5PSIzODIiIHI9IjkiLz48Y2lyY2xlIGN4PSIyMDUiIGN5PSIzODIiIHI9IjkiLz48Y2lyY2xlIGN4PSIyNTUiIGN5PSIzODIiIHI9IjkiLz48L2c+Cjwvc3ZnPgo=" alt=""></span></div>
 </div>
@@ -820,7 +880,7 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 </section>
 <section class="demo-sec" id="jangan">
 <h3>Jangan</h3>
-<div class="prose"><ul><li>Gradien, efek kaca (kecuali header), bayangan tebal, atau garis tepi berwarna pada kartu biasa.</li><li>Lebih dari satu tombol utama dalam satu kelompok.</li><li>Judul huruf kapital semua. Kapital hanya untuk label kecil 12px dan header tabel.</li><li>Garis atau tanda hubung sebagai hiasan di depan judul, dan garis pemisah di setiap section. Jarak dan ukuran judul sudah cukup memisahkan.</li><li>Emoji sebagai ikon. Pakai SVG dari <code>icon/</code> atau karakter → ← ↓ ✓ ✗.</li><li>Font ketiga, atau ketebalan di atas 700.</li><li>Animasi selain transisi hover 150–300ms.</li><li>Menyalin logo PMI/IFRC, nama, atau foto situs asal ke project lain. Yang ditiru gayanya, bukan identitasnya.</li></ul></div>
+<div class="prose"><ul><li>Gradien, efek kaca (kecuali header), bayangan tebal, atau garis tepi berwarna pada kartu biasa.</li><li>Lebih dari satu tombol utama dalam satu kelompok.</li><li>Judul huruf kapital semua. Kapital hanya untuk label kecil 12px dan header tabel.</li><li>Garis atau tanda hubung sebagai hiasan di depan judul, dan garis pemisah di setiap section. Jarak dan ukuran judul sudah cukup memisahkan.</li><li>Emoji sebagai ikon. Pakai SVG dari <code>icon/</code> atau karakter → ← ↓ ✓ ✗.</li><li>Font ketiga, atau ketebalan di atas 700.</li><li>Animasi yang berulang, memantul, atau berputar. Gerak hanya untuk hover, ganti tema, lipatan, dan isi yang baru muncul, paling lama 500ms (lihat <a href="#27-gerak"><code>02-komponen.md</code></a> bagian 27).</li><li>Menyalin logo PMI/IFRC, nama, atau foto situs asal ke project lain. Yang ditiru gayanya, bukan identitasnya.</li></ul></div>
 </section>
 <section class="demo-sec" id="membuat-komponen-baru">
 <h3>Membuat komponen baru</h3>
@@ -829,7 +889,7 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 </section>
 <section class="demo-sec" id="checklist-selesai">
 <h3>Checklist selesai</h3>
-<div class="prose"><ul class="checklist"><li><label><input type="checkbox"> <span>Tidak ada kode warna langsung di CSS komponen selain warna footer, blok kode, dan merek pihak ketiga.</span></label></li><li><label><input type="checkbox"> <span>Padding, margin, dan gap memakai <code>--space-*</code> (kecuali 1–3px dan ukuran yang tertulis di panduan).</span></label></li><li><label><input type="checkbox"> <span>Semua <code>var(--...)</code> yang dipakai memang didefinisikan.</span></label></li><li><label><input type="checkbox"> <span>Hanya satu tombol utama per kelompok, warnanya navy.</span></label></li><li><label><input type="checkbox"> <span>Mode terang dan gelap sama-sama dicek di browser; tidak ada kedip putih saat memuat.</span></label></li><li><label><input type="checkbox"> <span>Kontras teks minimal 4.5:1 (3:1 untuk teks 24px ke atas) di kedua mode.</span></label></li><li><label><input type="checkbox"> <span>Lebar 375px, 768px, dan 1280px: halaman tidak bisa digeser ke samping.</span></label></li><li><label><input type="checkbox"> <span>Semua aksi bisa dijangkau dengan Tab dan fokusnya terlihat.</span></label></li><li><label><input type="checkbox"> <span>Target sentuh utama minimal 44px; kontrol sekunder minimal 32px.</span></label></li><li><label><input type="checkbox"> <span>Ada skip-link, satu <code>&lt;h1&gt;</code>, dan urutan judul tidak melompat.</span></label></li><li><label><input type="checkbox"> <span>Transisi mati saat <code>prefers-reduced-motion</code> aktif.</span></label></li><li><label><input type="checkbox"> <span>Identitas situs asal (logo, nama, foto) tidak ikut tersalin.</span></label></li></ul></div>
+<div class="prose"><ul class="checklist"><li><label><input type="checkbox"> <span>Tidak ada kode warna langsung di CSS komponen selain warna footer, blok kode, dan merek pihak ketiga.</span></label></li><li><label><input type="checkbox"> <span>Padding, margin, dan gap memakai <code>--space-*</code> (kecuali 1–3px dan ukuran yang tertulis di panduan).</span></label></li><li><label><input type="checkbox"> <span>Semua <code>var(--...)</code> yang dipakai memang didefinisikan.</span></label></li><li><label><input type="checkbox"> <span>Hanya satu tombol utama per kelompok, warnanya navy.</span></label></li><li><label><input type="checkbox"> <span>Mode terang dan gelap sama-sama dicek di browser; tidak ada kedip putih saat memuat.</span></label></li><li><label><input type="checkbox"> <span>Kontras teks minimal 4.5:1 (3:1 untuk teks 24px ke atas) di kedua mode.</span></label></li><li><label><input type="checkbox"> <span>Lebar 375px, 768px, dan 1280px: halaman tidak bisa digeser ke samping.</span></label></li><li><label><input type="checkbox"> <span>Semua aksi bisa dijangkau dengan Tab dan fokusnya terlihat.</span></label></li><li><label><input type="checkbox"> <span>Target sentuh utama minimal 44px; kontrol sekunder minimal 32px.</span></label></li><li><label><input type="checkbox"> <span>Ada skip-link, satu <code>&lt;h1&gt;</code>, dan urutan judul tidak melompat.</span></label></li><li><label><input type="checkbox"> <span>Transisi dan animasi mati saat <code>prefers-reduced-motion</code> aktif.</span></label></li><li><label><input type="checkbox"> <span>Identitas situs asal (logo, nama, foto) tidak ikut tersalin.</span></label></li></ul></div>
 </section>
 <h2 class="demo-group">Fondasi</h2>
 <section class="demo-sec" id="1-bagian-head">
@@ -942,18 +1002,21 @@ input[type="checkbox"]:active { transform: scale(0.9); }
   <span class="c-attr">--transition-fast</span>: <span class="c-num">150ms</span> ease;
   <span class="c-attr">--transition-normal</span>: <span class="c-num">220ms</span> ease;
   <span class="c-attr">--transition-slow</span>: <span class="c-num">300ms</span> <span class="c-fn">cubic-bezier</span>(<span class="c-num">0.4</span>, <span class="c-num">0</span>, <span class="c-num">0.2</span>, <span class="c-num">1</span>);
+  <span class="c-attr">--transition-enter</span>: <span class="c-num">500ms</span> <span class="c-fn">cubic-bezier</span>(<span class="c-num">0.2</span>, <span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">1</span>);
 }
 
 <span class="c-key">@media</span> (<span class="c-attr">max-width</span>: <span class="c-num">768px</span>) {
   <span class="c-sel">:root </span>{ <span class="c-attr">--section-gap</span>: <span class="c-fn">var</span>(<span class="c-attr">--space-6</span>); <span class="c-attr">--gutter</span>: <span class="c-fn">var</span>(<span class="c-attr">--space-4</span>); }
 }
 
-<span class="c-com">/* Smooth transition untuk theme switch */</span>
-<span class="c-sel">html </span>{ <span class="c-attr">transition</span>: background <span class="c-fn">var</span>(<span class="c-attr">--transition-slow</span>), color <span class="c-fn">var</span>(<span class="c-attr">--transition-slow</span>); }
-<span class="c-sel">html *, html *::before, html *::after </span>{ <span class="c-attr">transition</span>: background-color <span class="c-fn">var</span>(<span class="c-attr">--transition-slow</span>), border-color <span class="c-fn">var</span>(<span class="c-attr">--transition-slow</span>); }
+<span class="c-com">/* Ganti tema: browser memudarkan satu potret halaman (lihat JS di 02-komponen.md bagian 2).
+   Jangan memberi transisi warna pada semua elemen; ribuan transisi sekaligus membuat layar tersendat. */</span>
+<span class="c-sel">::view-transition-old(root), ::view-transition-new(root) </span>{ <span class="c-attr">animation-duration</span>: <span class="c-num">300ms</span>; }
+<span class="c-sel">.theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after </span>{ <span class="c-attr">transition</span>: none !important; }
 <span class="c-key">@media</span> (<span class="c-attr">prefers-reduced-motion</span>: reduce) {
   <span class="c-sel">html </span>{ <span class="c-attr">scroll-behavior</span>: auto !important; }
   <span class="c-sel">html, html *, html *::before, html *::after </span>{ <span class="c-attr">transition</span>: none !important; <span class="c-attr">animation</span>: none !important; }
+  <span class="c-sel">details::details-content </span>{ <span class="c-attr">transition</span>: none !important; }
 }
 
 <span class="c-com">/* Dark mode - override token values */</span>
@@ -1011,7 +1074,9 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 <h3>5. Radius, bayangan, gerak</h3>
 <div class="demo-tokens"><div><i class="demo-box" style="border-radius:var(--radius-sm)"></i><code>--radius-sm</code><small>6px</small></div><div><i class="demo-box" style="border-radius:var(--radius-md)"></i><code>--radius-md</code><small>10px</small></div><div><i class="demo-box" style="border-radius:var(--radius-lg)"></i><code>--radius-lg</code><small>14px</small></div><div><i class="demo-box" style="border-radius:var(--radius-full)"></i><code>--radius-full</code><small>999px</small></div></div><div class="demo-tokens"><div><i class="demo-box" style="box-shadow:var(--shadow-sm)"></i><code>--shadow-sm</code><small>0 1px 2px rgba(12, 10, 9, 0.04)</small></div><div><i class="demo-box" style="box-shadow:var(--shadow-md)"></i><code>--shadow-md</code><small>0 4px 16px -4px rgba(12, 10, 9, 0.08)</small></div><div><i class="demo-box" style="box-shadow:var(--shadow-lg)"></i><code>--shadow-lg</code><small>0 16px 40px -12px rgba(12, 10, 9, 0.18)</small></div></div><div class="prose"><div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Radius</th><th>Untuk</th></tr></thead><tbody><tr><td>4–5px (langsung)</td><td>Kode dalam teks, chip nomor, checkbox</td></tr><tr><td><code>--radius-sm</code> 6px</td><td>Menu, sel kecil, badge kotak</td></tr><tr><td><code>--radius-md</code> 10px</td><td>Input, tabel, pilihan jawaban, kotak di dalam kartu</td></tr><tr><td><code>--radius-lg</code> 14px</td><td>Kartu</td></tr><tr><td><code>--radius-full</code></td><td>Tombol, chip, pencarian</td></tr><tr><td>24px (ponsel 18px)</td><td>Foto hero saja</td></tr></tbody></table></div>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Bayangan</th><th>Untuk</th></tr></thead><tbody><tr><td>tanpa bayangan</td><td>Kartu saat diam</td></tr><tr><td><code>--shadow-md</code></td><td>Kartu saat hover</td></tr><tr><td><code>--shadow-lg</code></td><td>Popover, menu geser di ponsel, hover tombol utama</td></tr></tbody></table></div>
-<ul><li>Hover kartu yang bisa diklik: garis <code>gray-300</code>, <code>shadow-md</code>, <code>translateY(-2px)</code>.</li><li>Saat ditekan: tombol <code>scale(0.97)</code>, kartu <code>scale(0.99)</code>, tombol ikon <code>scale(0.94)</code>.</li><li>Nomor di kartu bergeser 3px ke kanan saat hover.</li><li>Durasi: warna 150ms, posisi dan bayangan 220ms, ganti tema 300ms.</li></ul></div>
+<ul><li>Hover kartu yang bisa diklik: garis <code>gray-300</code>, <code>shadow-md</code>, <code>translateY(-2px)</code>.</li><li>Saat ditekan: tombol <code>scale(0.97)</code>, kartu <code>scale(0.99)</code>, tombol ikon <code>scale(0.94)</code>.</li><li>Nomor di kartu bergeser 3px ke kanan saat hover.</li></ul>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Gerak</th><th>Durasi</th><th>Token</th></tr></thead><tbody><tr><td>Warna saat hover dan fokus</td><td>150ms</td><td><code>--transition-fast</code></td></tr><tr><td>Posisi dan bayangan, menu geser</td><td>220ms</td><td><code>--transition-normal</code></td></tr><tr><td>Ganti tema, buka lipatan</td><td>300ms</td><td><code>--transition-slow</code></td></tr><tr><td>Isi yang baru muncul, grafik yang tumbuh</td><td>500ms</td><td><code>--transition-enter</code></td></tr></tbody></table></div>
+<p>Cara memakai gerak saat isi muncul ada di <a href="#27-gerak"><code>02-komponen.md</code></a> bagian 27.</p></div>
 </section>
 <section class="demo-sec" id="6-css-dasar">
 <h3>6. CSS dasar</h3>
@@ -1027,6 +1092,11 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 <span class="c-sel">a:hover </span>{ <span class="c-attr">color</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-navy</span>); }
 <span class="c-sel">img </span>{ <span class="c-attr">max-width</span>: <span class="c-num">100%</span>; <span class="c-attr">height</span>: auto; }
 <span class="c-sel">button </span>{ <span class="c-attr">font</span>: inherit; }
+<span class="c-sel">button, summary, input, select, textarea, tr </span>{ <span class="c-attr">transition</span>: color <span class="c-fn">var</span>(<span class="c-attr">--transition-fast</span>), background-color <span class="c-fn">var</span>(<span class="c-attr">--transition-fast</span>), border-color <span class="c-fn">var</span>(<span class="c-attr">--transition-fast</span>); }
+<span class="c-com">/* Lipatan membuka halus; browser yang belum mendukung langsung membukanya */</span>
+<span class="c-sel">details </span>{ <span class="c-attr">interpolate-size</span>: allow-keywords; }
+<span class="c-sel">details::details-content </span>{ <span class="c-attr">height</span>: <span class="c-num">0</span>; <span class="c-attr">opacity</span>: <span class="c-num">0</span>; <span class="c-attr">overflow</span>: clip; <span class="c-attr">transition</span>: height <span class="c-fn">var</span>(<span class="c-attr">--transition-slow</span>), opacity <span class="c-fn">var</span>(<span class="c-attr">--transition-slow</span>), content-visibility <span class="c-fn">var</span>(<span class="c-attr">--transition-slow</span>) allow-discrete; }
+<span class="c-sel">details[open]::details-content </span>{ <span class="c-attr">height</span>: auto; <span class="c-attr">opacity</span>: <span class="c-num">1</span>; }
 <span class="c-sel">h1, h2, h3, h4 </span>{ <span class="c-attr">text-wrap</span>: balance; <span class="c-attr">color</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-navy</span>); <span class="c-attr">letter-spacing</span>: <span class="c-num">-0.02em</span>; }
 <span class="c-sel">h2 </span>{ <span class="c-attr">font-size</span>: <span class="c-fn">var</span>(<span class="c-attr">--text-2xl</span>); <span class="c-attr">font-weight</span>: <span class="c-num">700</span>; <span class="c-attr">line-height</span>: <span class="c-num">1.2</span>; <span class="c-attr">letter-spacing</span>: <span class="c-num">-0.03em</span>; }
 <span class="c-sel">h3 </span>{ <span class="c-attr">font-size</span>: <span class="c-fn">var</span>(<span class="c-attr">--text-lg</span>); <span class="c-attr">font-weight</span>: <span class="c-num">600</span>; <span class="c-attr">line-height</span>: <span class="c-num">1.35</span>; }
@@ -1148,7 +1218,7 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 <section class="demo-sec" id="1-tombol">
 <h3>1. Tombol</h3>
 <div class="prose"><div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Varian</th><th>Kapan</th></tr></thead><tbody><tr><td><code>btn-primary</code></td><td>Aksi utama, satu per kelompok</td></tr><tr><td><code>btn-ghost</code></td><td>Aksi kedua</td></tr><tr><td><code>btn-icon</code></td><td>Tombol ikon di header</td></tr></tbody></table></div></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <div class="actions">
   <a href="#" class="btn btn-primary">Aksi utama</a>
   <button type="button" class="btn btn-ghost">Aksi kedua</button>
@@ -1241,9 +1311,17 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 <details class="fold demo-code"><summary>Kode JavaScript</summary><pre class="code" tabindex="0"><code><span class="c-key">const</span> themeBtn = document.<span class="c-fn">getElementById</span>(<span class="c-str">'theme-toggle'</span>);
 themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'</span>, () =&gt; {
   <span class="c-key">const</span> root = document.documentElement;
-  <span class="c-key">const</span> dark = root.<span class="c-fn">getAttribute</span>(<span class="c-str">'data-theme'</span>) !== <span class="c-str">'dark'</span>;
-  <span class="c-key">if</span> (dark) root.<span class="c-fn">setAttribute</span>(<span class="c-str">'data-theme'</span>, <span class="c-str">'dark'</span>); <span class="c-key">else</span> root.<span class="c-fn">removeAttribute</span>(<span class="c-str">'data-theme'</span>);
-  <span class="c-key">try</span> { localStorage.<span class="c-fn">setItem</span>(<span class="c-str">'theme'</span>, dark ? <span class="c-str">'dark'</span> : <span class="c-str">'light'</span>); } <span class="c-key">catch</span> {}
+  <span class="c-key">const</span> apply = () =&gt; {
+    <span class="c-key">const</span> dark = root.<span class="c-fn">getAttribute</span>(<span class="c-str">'data-theme'</span>) !== <span class="c-str">'dark'</span>;
+    root.classList.<span class="c-fn">add</span>(<span class="c-str">'theme-switching'</span>);
+    <span class="c-key">if</span> (dark) root.<span class="c-fn">setAttribute</span>(<span class="c-str">'data-theme'</span>, <span class="c-str">'dark'</span>); <span class="c-key">else</span> root.<span class="c-fn">removeAttribute</span>(<span class="c-str">'data-theme'</span>);
+    root.offsetWidth; <span class="c-com">// paksa warna baru dihitung selagi transisi dimatikan</span>
+    root.classList.<span class="c-fn">remove</span>(<span class="c-str">'theme-switching'</span>);
+    <span class="c-key">try</span> { localStorage.<span class="c-fn">setItem</span>(<span class="c-str">'theme'</span>, dark ? <span class="c-str">'dark'</span> : <span class="c-str">'light'</span>); } <span class="c-key">catch</span> {}
+  };
+  <span class="c-com">// Browser tanpa View Transitions langsung berganti tanpa memudar</span>
+  <span class="c-key">if</span> (document.startViewTransition &amp;&amp; !<span class="c-fn">matchMedia</span>(<span class="c-str">'(prefers-reduced-motion: reduce)'</span>).matches) document.<span class="c-fn">startViewTransition</span>(apply).ready.<span class="c-key">catch</span>(() =&gt; {}); <span class="c-com">// klik cepat membatalkan pudaran sebelumnya</span>
+  <span class="c-key">else</span> <span class="c-fn">apply</span>();
 });
 
 <span class="c-key">const</span> navBtn = document.<span class="c-fn">getElementById</span>(<span class="c-str">'nav-toggle'</span>);
@@ -1373,7 +1451,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 </section>
 <section class="demo-sec" id="5-breadcrumb">
 <h3>5. Breadcrumb</h3>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <nav class="breadcrumb" aria-label="Breadcrumb">
   <a href="#">Beranda</a><span class="slash" aria-hidden="true">/</span><span aria-current="page">Halaman ini</span>
 </nav>
@@ -1391,7 +1469,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <section class="demo-sec" id="6-hero-halaman-depan">
 <h3>6. Hero halaman depan</h3>
 <div class="prose"><p>Teks di kiri, satu foto di kanan. Di ponsel foto naik ke atas. Angka memakai kartu <code>kpi</code> dari bagian 19, paling banyak tiga. Hapus kalau tidak ada angka yang penting.</p></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
@@ -1453,7 +1531,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <section class="demo-sec" id="7-kepala-halaman-isi">
 <h3>7. Kepala halaman isi</h3>
 <div class="prose"><p><code>eyebrow</code> hanya keterangan posisi di atas <code>&lt;h1&gt;</code>, misalnya "Modul 02 / 08". Jangan dipakai sebagai judul bagian, dan hapus kalau tidak memberi informasi baru.</p></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <header class="page-head">
   <p class="eyebrow">Label 02 / 08</p>
   <h1>Judul halaman isi</h1>
@@ -1477,7 +1555,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <section class="demo-sec" id="8-kartu">
 <h3>8. Kartu</h3>
 <div class="prose"><p>Kartu yang bisa diklik adalah satu <code>&lt;a&gt;</code> utuh, jangan menaruh link atau tombol lain di dalamnya. Kartu yang tidak bisa diklik tidak boleh punya efek hover.</p></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <div class="grid" style="--cols:2">
   <a href="#" class="card card-link card-topic">
     <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>
@@ -1525,7 +1603,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <section class="demo-sec" id="9-chip-dan-badge">
 <h3>9. Chip dan badge</h3>
 <div class="prose"><p><code>level</code> menunjukkan tingkat 1–3 lewat jumlah batang yang terisi. Teksnya wajib ada.</p></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <p class="tags">
   <span class="chip">Netral</span>
   <span class="chip chip-done">✓ Selesai</span>
@@ -1549,7 +1627,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <h3>10. Section bacaan</h3>
 <div class="prose"><p>Satu section punya nomor, judul, dan isi. Mulai 1200px judul pindah ke kolom kiri dan menempel saat digulir. Tambahkan <code>data-kind</code> hanya kalau isinya memang khusus.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th><code>data-kind</code></th><th>Tampilan</th><th>Untuk</th></tr></thead><tbody><tr><td>(kosong)</td><td>Tanpa kotak</td><td>Isi biasa</td></tr><tr><td><code>example</code></td><td>Kotak putih</td><td>Contoh, tugas</td></tr><tr><td><code>warning</code></td><td>Kotak merah muda</td><td>Kapan harus berhenti atau minta bantuan</td></tr><tr><td><code>summary</code></td><td>Kotak navy</td><td>Ringkasan, sekali per halaman</td></tr><tr><td><code>aside</code></td><td>Garis putus-putus</td><td>Catatan untuk pembaca tertentu</td></tr></tbody></table></div></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <section class="sec">
   <div class="sec-head"><span class="sec-num">01</span><h2>Section biasa</h2></div>
   <div class="sec-body prose">
@@ -1623,7 +1701,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <section class="demo-sec" id="11-teks-bacaan">
 <h3>11. Teks bacaan</h3>
 <div class="prose"><p>Bungkus isi artikel atau hasil Markdown dengan <code>.prose</code>. Tautan di dalam bacaan berwarna navy dan bergaris bawah, supaya halaman tidak penuh warna aksen.</p></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <article class="prose">
   <p>Paragraf pembuka dengan <strong>teks penting</strong>, <a href="#">tautan</a>, dan <code>kode</code>.</p>
   <h3>Subjudul</h3>
@@ -1653,13 +1731,13 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <span class="c-sel">.prose a:hover </span>{ <span class="c-attr">color</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-red</span>); <span class="c-attr">text-decoration-color</span>: currentColor; }
 <span class="c-sel">.prose blockquote </span>{ <span class="c-attr">margin</span>: <span class="c-fn">var</span>(<span class="c-attr">--space-6</span>) <span class="c-num">0</span>; <span class="c-attr">padding</span>: <span class="c-fn">var</span>(<span class="c-attr">--space-1</span>) <span class="c-num">0</span> <span class="c-fn">var</span>(<span class="c-attr">--space-1</span>) <span class="c-fn">var</span>(<span class="c-attr">--space-6</span>); <span class="c-attr">border-left</span>: <span class="c-num">2px</span> solid <span class="c-fn">var</span>(<span class="c-attr">--color-red</span>); <span class="c-attr">font-size</span>: <span class="c-fn">var</span>(<span class="c-attr">--text-xl</span>); <span class="c-attr">line-height</span>: <span class="c-num">1.6</span>; <span class="c-attr">color</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-gray-600</span>); }
 <span class="c-sel">.prose blockquote p:last-child </span>{ <span class="c-attr">margin-bottom</span>: <span class="c-num">0</span>; }
-<span class="c-sel">.prose code </span>{ <span class="c-attr">font-family</span>: <span class="c-fn">var</span>(<span class="c-attr">--font-mono</span>); <span class="c-attr">font-size</span>: <span class="c-num">0.875em</span>; }
+<span class="c-sel">.prose code </span>{ <span class="c-attr">overflow-wrap</span>: anywhere; <span class="c-attr">font-family</span>: <span class="c-fn">var</span>(<span class="c-attr">--font-mono</span>); <span class="c-attr">font-size</span>: <span class="c-num">0.875em</span>; }
 <span class="c-sel">.prose :not(pre) &gt; code </span>{ <span class="c-attr">padding</span>: <span class="c-num">2px</span> <span class="c-fn">var</span>(<span class="c-attr">--space-2</span>); <span class="c-attr">border-radius</span>: <span class="c-num">4px</span>; <span class="c-attr">background</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-gray-100</span>); <span class="c-attr">color</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-gray-800</span>); }
 <span class="c-sel">.prose pre </span>{ <span class="c-attr">margin</span>: <span class="c-fn">var</span>(<span class="c-attr">--space-6</span>) <span class="c-num">0</span>; <span class="c-attr">padding</span>: <span class="c-fn">var</span>(<span class="c-attr">--space-4</span>) <span class="c-fn">var</span>(<span class="c-attr">--space-6</span>); <span class="c-attr">overflow-x</span>: auto; <span class="c-attr">border-radius</span>: <span class="c-fn">var</span>(<span class="c-attr">--radius-md</span>); <span class="c-attr">background</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-red-soft</span>); <span class="c-attr">font-size</span>: <span class="c-fn">var</span>(<span class="c-attr">--text-md</span>); <span class="c-attr">line-height</span>: <span class="c-num">1.6</span>; <span class="c-attr">color</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-navy</span>); }
 <span class="c-sel">.prose img </span>{ <span class="c-attr">margin</span>: <span class="c-fn">var</span>(<span class="c-attr">--space-6</span>) <span class="c-num">0</span>; <span class="c-attr">border</span>: <span class="c-num">1px</span> solid <span class="c-fn">var</span>(<span class="c-attr">--color-gray-200</span>); <span class="c-attr">border-radius</span>: <span class="c-fn">var</span>(<span class="c-attr">--radius-md</span>); }
 </code></pre></details>
 <div class="prose"><p><code>pre</code> biasa berlatar merah muda, hanya untuk rumus. Kode program memakai <code>&lt;pre class="code"&gt;</code>, yang tampil seperti code editor: latar gelap di kedua tema.</p></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <pre class="code" tabindex="0"><code><span class="c-com">// Hitung persentase</span>
 <span class="c-key">const</span> hasil = <span class="c-fn">hitung</span>(<span class="c-num">3</span>, <span class="c-str">'selesai'</span>);</code></pre>
 </div><details class="fold demo-code"><summary>Kode HTML</summary><pre class="code" tabindex="0"><code><span class="c-tag">&lt;pre</span> <span class="c-attr">class</span>=<span class="c-str">"code"</span> <span class="c-attr">tabindex</span>=<span class="c-str">"0"</span><span class="c-tag">&gt;</span><span class="c-tag">&lt;code</span><span class="c-tag">&gt;</span><span class="c-tag">&lt;span</span> <span class="c-attr">class</span>=<span class="c-str">"c-com"</span><span class="c-tag">&gt;</span>// Hitung persentase<span class="c-tag">&lt;/span</span><span class="c-tag">&gt;</span>
@@ -1680,7 +1758,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <section class="demo-sec" id="12-daftar-isi-dan-lipatan">
 <h3>12. Daftar isi dan lipatan</h3>
 <div class="prose"><p>Pakai <code>&lt;details&gt;</code> untuk semua isi yang bisa dilipat.</p></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <details class="fold" open>
   <summary>Daftar isi <small>4 bagian</small></summary>
   <ol class="toc">
@@ -1718,7 +1796,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <section class="demo-sec" id="13-langkah-bernomor">
 <h3>13. Langkah bernomor</h3>
 <div class="prose"><p>Nomor dalam lingkaran, dihubungkan garis tipis.</p></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <ol class="steps">
   <li><strong>Langkah pertama</strong> dengan penjelasan singkat.</li>
   <li><strong>Langkah kedua</strong> dengan penjelasan singkat.</li>
@@ -1741,7 +1819,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <section class="demo-sec" id="14-checklist">
 <h3>14. Checklist</h3>
 <div class="prose"><p>Baris dalam satu kartu. Seluruh baris bisa diklik karena memakai <code>&lt;label&gt;</code>.</p></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <ul class="checklist">
   <li><label><input type="checkbox" checked> Butir yang sudah selesai</label></li>
   <li><label><input type="checkbox"> Butir yang belum selesai</label></li>
@@ -1775,7 +1853,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <section class="demo-sec" id="15-tabel">
 <h3>15. Tabel</h3>
 <div class="prose"><p>Pembungkus yang digulir, bukan halamannya. <code>tabindex="0"</code> membuatnya bisa digulir dengan keyboard.</p></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <div class="table-wrap" tabindex="0" role="region" aria-label="Contoh tabel">
   <table>
     <thead><tr><th>Nama</th><th>Jumlah</th><th>Prioritas</th></tr></thead>
@@ -1812,7 +1890,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <section class="demo-sec" id="16-form">
 <h3>16. Form</h3>
 <div class="prose"><p>Label selalu di atas isian. Pesan salah ada di bawahnya dan dihubungkan dengan <code>aria-describedby</code>.</p></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <form class="card">
   <div class="form-grid">
     <label class="field">Isian teks <input type="text" placeholder="Contoh isian"></label>
@@ -1864,7 +1942,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <section class="demo-sec" id="17-pilihan-jawaban">
 <h3>17. Pilihan jawaban</h3>
 <div class="prose"><p>Untuk kuis, opsi tunggal, atau pilihan paket. Setelah dijawab, semua tombol dinonaktifkan lalu diberi kelas status.</p></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <div class="card">
   <p class="question"><small>Pertanyaan 1</small>Teks pertanyaan ditulis di sini?</p>
   <div class="options" role="group" aria-label="Pilihan jawaban">
@@ -1909,7 +1987,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <section class="demo-sec" id="18-pesan-dan-hasil">
 <h3>18. Pesan dan hasil</h3>
 <div class="prose"><div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Kelas</th><th>Untuk</th></tr></thead><tbody><tr><td><code>note</code></td><td>Penjelasan netral</td></tr><tr><td><code>note note-bad</code> / <code>note note-good</code></td><td>Hasil atau peringatan</td></tr><tr><td><code>note note-strong</code></td><td>Rekomendasi akhir, satu per layar</td></tr></tbody></table></div></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <div class="stack">
   <p class="note"><strong>Catatan.</strong> Penjelasan netral untuk pembaca.</p>
   <p class="note note-good" role="status"><strong>Berhasil.</strong> Perubahan sudah disimpan.</p>
@@ -1935,7 +2013,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 </section>
 <section class="demo-sec" id="19-kemajuan-dan-angka">
 <h3>19. Kemajuan dan angka</h3>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <div class="stack">
   <div class="progress"><span>Kemajuan: <strong>3 dari 8</strong> selesai</span><progress value="3" max="8">3 dari 8</progress></div>
   <div class="kpis">
@@ -1986,7 +2064,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <section class="demo-sec" id="20-alur-langkah">
 <h3>20. Alur langkah</h3>
 <div class="prose"><p>Untuk proses bertahap seperti simulasi, pendaftaran, atau pembayaran. Di ponsel daftarnya digeser ke samping.</p></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <ol class="flow">
   <li class="ok"><span class="n">✓</span>Langkah selesai</li>
   <li class="on" aria-current="step"><span class="n">2</span>Langkah aktif</li>
@@ -2013,7 +2091,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 </section>
 <section class="demo-sec" id="21-kartu-unduhan">
 <h3>21. Kartu unduhan</h3>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <a href="#" class="card card-link download" download>
   <span class="file-type">PDF</span>
   <span class="download-text"><strong>Nama file</strong><small>2 halaman, 120 KB</small></span>
@@ -2035,7 +2113,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 </section>
 <section class="demo-sec" id="22-sebelumnya-dan-berikutnya">
 <h3>22. Sebelumnya dan berikutnya</h3>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <nav class="pager" aria-label="Halaman sebelum dan sesudah">
   <a href="#"><small>Sebelumnya</small>← Halaman sebelumnya</a>
   <a href="#" class="next"><small>Berikutnya</small>Halaman berikutnya →</a>
@@ -2056,7 +2134,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <section class="demo-sec" id="23-footer">
 <h3>23. Footer</h3>
 <div class="prose"><p>Selalu gelap di kedua tema, dengan garis atas aksen 3px. Warnanya sengaja ditulis langsung karena tidak ikut tema.</p></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
@@ -2099,7 +2177,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Kategori</th><th>Isi</th></tr></thead><tbody><tr><td><strong><code>ui/</code></strong></td><td></td></tr><tr><td><code>navigation/</code>, <code>actions/</code>, <code>status/</code></td><td>Panah dan menu; tambah, ubah, hapus, cari, unduh; peringatan, centang, notifikasi</td></tr><tr><td><code>forms/</code>, <code>layout/</code>, <code>settings/</code>, <code>files/</code></td><td>Checkbox dan kalender; tabel dan dashboard; pengaturan; file, folder, gambar</td></tr><tr><td><code>account-security/</code>, <code>design/</code>, <code>media/</code>, <code>devops/</code></td><td>Login, pengguna, kunci; alat gambar dan mode terang/gelap; play, pause, volume, video; server, database, git, pipeline, backup, firewall</td></tr><tr><td><code>charts/</code>, <code>devices/</code></td><td>Grafik batang, garis, lingkaran; laptop, ponsel, wifi, QR code</td></tr><tr><td><code>communication/</code></td><td>Telepon, email, media sosial</td></tr><tr><td><code>humanitarian/</code></td><td>Versi kecil dan padat untuk topik kemanusiaan: label peta, menu, filter. Jangan dicampur dengan ikon bergaya IFRC</td></tr><tr><td><strong><code>humanitarian/</code></strong></td><td></td></tr><tr><td><code>disasters/</code>, <code>environment/</code></td><td>Bencana dan cuaca; polusi dan lingkungan</td></tr><tr><td><code>health/</code>, <code>relief/</code></td><td>Kesehatan dan donor darah; pangan, air, hunian, perlindungan</td></tr><tr><td><code>people/</code>, <code>volunteers/</code>, <code>transport/</code>, <code>equipment/</code></td><td>Kelompok orang; relawan dan pelatihan; kendaraan dan logistik; peralatan lapangan</td></tr><tr><td><code>communication/</code>, <code>operations/</code>, <code>finance/</code></td><td>Wawancara, pengeras suara, siaran pers; rencana, analisis, koordinasi; dana dan donasi</td></tr><tr><td><code>principles/</code>, <code>movement/</code></td><td>Tujuh prinsip dasar; Perhimpunan Nasional, wilayah, lambang</td></tr></tbody></table></div>
 <p>Padanan layanan PMI dan Gerakan. Semua ada dalam <code>black/</code>, <code>colour/</code>, dan <code>white/</code>; nama yang diawali <code>*</code> adalah ikon IFRC, sisanya <code>PMI-icons-</code>.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Layanan</th><th>Ikon</th></tr></thead><tbody><tr><td>Tujuh prinsip dasar</td><td><code>principles/Seven-fundamental-principles</code>, <code>principles/*Humanity</code>, <code>principles/*Impartiality</code>, <code>principles/*Neutrality</code>, <code>principles/*Independence</code>, <code>principles/*Voluntary-service</code>, <code>principles/*Unity</code>, <code>principles/*Universality</code>, dan versi kedua: <code>principles/Humanity-v2</code>, <code>principles/Impartiality-v2</code>, <code>principles/Neutrality-v2</code>, <code>principles/Independence-v2</code>, <code>principles/Voluntary-service-v2</code>, <code>principles/Unity-v2</code>, <code>principles/Universality-v2</code>. Bawaannya versi IFRC (<code>*</code>); pakai <code>-v2</code> kalau ikon di sekitarnya berisian merah. Jangan mencampur keduanya dalam satu tampilan</td></tr><tr><td>Pengembangan PMR dan relawan, pelatihan</td><td><code>volunteers/Youth-and-volunteer-development</code>, <code>volunteers/Training</code>, <code>volunteers/Youth-volunteer-PMR</code>, <code>volunteers/Volunteer-corps-KSR</code>, <code>volunteers/Skilled-volunteer-TSR</code>, <code>volunteers/Community-action-team-SIBAT</code>, <code>volunteers/PMR-Mula</code>, <code>volunteers/PMR-Madya</code>, <code>volunteers/PMR-Wira</code></td></tr><tr><td>Kegiatan dan kelengkapan organisasi</td><td><code>volunteers/Jumbara</code>, <code>volunteers/Temu-Karya</code>, <code>volunteers/Member-card</code>, <code>volunteers/Certificate</code>, <code>volunteers/Uniform</code>, <code>movement/General-assembly</code>, <code>movement/Headquarters</code>, <code>finance/Fundraising-month</code></td></tr><tr><td>Diseminasi, humas, umpan balik masyarakat</td><td><code>communication/Dissemination</code>, <code>communication/Public-relations</code>, <code>communication/Community-feedback</code></td></tr><tr><td>Pelayanan darah/UDD</td><td><code>health/Blood-center</code>, <code>health/Blood-stock</code>, <code>health/Blood-type</code>, <code>health/*Blood-donation</code>, <code>transport/Blood-mobile-unit</code></td></tr><tr><td>Golongan dan proses donor darah</td><td><code>health/Blood-type-B</code>, <code>health/Blood-type-AB</code>, <code>health/Blood-type-O</code>, <code>health/Blood-rhesus</code>, <code>health/Platelets-and-plasma</code>, <code>health/Apheresis</code>, <code>health/Hemoglobin-check</code>, <code>health/Donor-chair</code>, <code>health/Blood-cooler-box</code>, <code>health/Donor-card</code></td></tr><tr><td>Pelayanan kesehatan, rumah sakit, wabah</td><td><code>health/Health-service</code>, <code>health/Hospital</code>, <code>health/Epidemic-preparedness</code>, <code>health/Dengue</code>, <code>health/Diarrhoea-cholera</code>, <code>health/Rabies</code></td></tr><tr><td>Kesehatan masyarakat dan alat bantu</td><td><code>health/Maternal-child-health</code>, <code>health/Nutrition</code>, <code>health/Elderly-home-care</code>, <code>health/Wheelchair</code>, <code>health/Oxygen-cylinder</code></td></tr><tr><td>WASH dan promosi kebersihan</td><td><code>relief/*Water-and-sanitation-WASH</code>, <code>relief/Hygiene-promotion</code></td></tr><tr><td>Barang bantuan</td><td><code>relief/Hygiene-kit</code>, <code>relief/Family-kit</code>, <code>relief/Baby-kit</code>, <code>relief/School-kit</code>, <code>relief/Kitchen-set</code>, <code>relief/Tarpaulin</code>, <code>relief/Jerrycan</code>, <code>relief/Mosquito-net</code>, <code>relief/Sleeping-mat</code>, <code>relief/Foldable-jerrycan</code>, <code>relief/Floor-mat</code></td></tr><tr><td>Sandang dan perlengkapan diri</td><td><code>relief/Clothing</code>, <code>relief/Underwear</code>, <code>relief/Sarong</code>, <code>relief/Towel</code>, <code>relief/Footwear</code>, <code>relief/Holy-book</code>, <code>relief/Face-mask</code>, <code>relief/Diapers</code>, <code>relief/School-bag</code></td></tr><tr><td>Bantuan pangan</td><td><code>relief/Food-package</code>, <code>relief/Rice</code>, <code>relief/Instant-noodles</code>, <code>relief/Biscuits</code>, <code>relief/Salted-eggs</code>, <code>relief/Shredded-meat-abon</code>, <code>relief/Canned-food</code>, <code>relief/Cooking-oil</code>, <code>relief/Ready-to-eat-meal</code>, <code>relief/Infant-formula</code></td></tr><tr><td>Perlengkapan rumah tangga</td><td><code>relief/Folding-bed</code>, <code>relief/Gas-stove</code>, <code>relief/Bucket</code>, <code>relief/Water-filter</code>, <code>relief/Solar-lamp</code>, <code>relief/Portable-radio</code></td></tr><tr><td>Alat kebersihan</td><td><code>relief/Cleaning-kit</code>, <code>relief/Broom-and-mop</code>, <code>relief/Brush-and-dustpan</code>, <code>relief/Floor-squeegee</code>, <code>relief/Disinfectant-liquid</code></td></tr><tr><td>Perbaikan rumah dan mata pencaharian</td><td><code>relief/Shelter-tool-kit</code>, <code>relief/Roofing-sheet</code>, <code>relief/Plywood</code>, <code>relief/Cement</code>, <code>relief/Nails</code>, <code>relief/Paint</code>, <code>relief/Seedlings</code>, <code>relief/Fertilizer</code>, <code>relief/Voucher</code></td></tr><tr><td>Relief, RFL, shelter, dapur umum</td><td><code>relief/Relief-distribution</code>, <code>relief/Restoring-family-links</code>, <code>relief/I-am-safe</code>, <code>relief/I-am-searching</code>, <code>relief/*Shelter</code>, <code>relief/Public-kitchen</code></td></tr><tr><td>Dukungan psikososial (PSP)</td><td><code>health/*PSS-psychosocial-support</code>, <code>relief/Trauma-healing</code></td></tr><tr><td>IM, posko, pusat data dan informasi</td><td><code>operations/Information-management</code>, <code>operations/Command-post</code>, <code>operations/Data-information-center</code></td></tr><tr><td>Logistik, asesmen, pemetaan</td><td><code>transport/*Logistics</code>, <code>operations/Warehouse</code>, <code>operations/Assessment</code>, <code>operations/Mapping</code></td></tr><tr><td>Mobil</td><td><code>transport/Double-cabin-pickup</code>, <code>transport/Water-tanker</code>, <code>transport/Relief-truck</code>, <code>transport/Tracked-vehicle-Hagglunds</code>, <code>transport/Mobile-kitchen</code>, <code>transport/Mobile-clinic</code></td></tr><tr><td>Alat berat dan angkut</td><td><code>transport/Excavator</code>, <code>transport/Forklift</code>, <code>transport/Trailer</code></td></tr><tr><td>Ambulans darurat, transportasi, jenazah</td><td><code>transport/Ambulance</code>, <code>transport/Patient-transport-ambulance</code>, <code>transport/Hearse</code></td></tr><tr><td>Motor, motor roda tiga, perahu</td><td><code>transport/Scooter</code>, <code>transport/Motorcycle</code>, <code>transport/Cargo-tricycle</code>, <code>transport/Rescue-boat</code></td></tr><tr><td>Peralatan</td><td><code>equipment/Water-pump</code>, <code>equipment/Water-treatment</code>, <code>equipment/Generator</code>, <code>equipment/Handheld-radio</code>, <code>equipment/Disinfectant-sprayer</code>, <code>equipment/Emergency-go-bag</code>, <code>equipment/Mud-pump</code>, <code>equipment/High-pressure-washer</code>, <code>equipment/Fogging-machine</code>, <code>equipment/Water-bladder</code>, <code>equipment/Tap-stand</code>, <code>equipment/Water-hose</code></td></tr><tr><td>Alat kerja</td><td><code>equipment/Hand-saw</code>, <code>equipment/Hammer</code>, <code>equipment/Hoe-and-shovel</code>, <code>equipment/Wheelbarrow</code>, <code>equipment/Tin-snips</code>, <code>equipment/Measuring-tape</code>, <code>equipment/Axe</code>, <code>equipment/Crowbar</code>, <code>equipment/Ladder</code>, <code>equipment/Toolbox</code></td></tr><tr><td>Alat pelindung diri</td><td><code>equipment/Safety-gloves</code>, <code>equipment/Safety-boots</code>, <code>equipment/Safety-goggles</code>, <code>equipment/Hazmat-suit</code></td></tr><tr><td>Listrik dan komunikasi</td><td><code>equipment/Floodlight</code>, <code>equipment/Solar-panel</code>, <code>equipment/Cable-reel</code>, <code>equipment/Satellite-phone</code>, <code>equipment/Satellite-internet</code>, <code>equipment/Radio-tower</code>, <code>equipment/GPS-device</code>, <code>equipment/Drone</code></td></tr><tr><td>Sarana lapangan</td><td><code>equipment/Platoon-tent</code>, <code>equipment/Family-tent</code>, <code>equipment/Field-kitchen-unit</code>, <code>equipment/Portable-toilet</code>, <code>equipment/Folding-table-and-chair</code></td></tr><tr><td>Alat medis lapangan</td><td><code>equipment/Spinal-board</code>, <code>equipment/Neck-collar</code>, <code>equipment/Splint</code>, <code>equipment/AED</code>, <code>equipment/Blood-pressure-monitor</code>, <code>equipment/Infrared-thermometer</code>, <code>equipment/Body-bag</code></td></tr><tr><td>Pencarian dan penyelamatan</td><td><code>equipment/Life-jacket</code>, <code>equipment/Rescue-rope</code>, <code>equipment/Chainsaw</code>, <code>equipment/Safety-helmet</code>, <code>equipment/Flashlight</code>, <code>equipment/Safety-harness</code>, <code>equipment/Carabiner</code>, <code>equipment/Hydraulic-cutter</code>, <code>equipment/Fire-extinguisher</code>, <code>equipment/Paddle</code>, <code>equipment/Outboard-motor</code>, <code>equipment/Diving-gear</code></td></tr><tr><td>Prabencana</td><td><code>disasters/Mitigation</code>, <code>disasters/*Disaster-Preparedness</code>, <code>disasters/Early-warning-system</code>, <code>disasters/Anticipatory-action</code>, <code>disasters/Risk-awareness</code>, <code>environment/Tree-planting</code></td></tr><tr><td>Jenis bencana tambahan</td><td><code>disasters/Coastal-erosion</code>, <code>disasters/Flash-flood</code>, <code>disasters/Liquefaction</code>, <code>disasters/Settlement-fire</code>, <code>disasters/Transport-accident</code>, <code>disasters/Civil-unrest</code>, <code>disasters/Technological-failure</code></td></tr><tr><td>Saat bencana</td><td><code>disasters/Victim-evacuation</code>, <code>health/*First-aid-CPR</code>, <code>relief/*Tent</code>, <code>relief/*Water-tank</code></td></tr><tr><td>Pascabencana</td><td><code>relief/Public-facility-rehabilitation</code>, <code>relief/Housing-reconstruction</code>, <code>relief/Reconstruction</code>, <code>relief/New-start</code>, <code>relief/*Livelihoods</code></td></tr><tr><td>Perlindungan dan layanan ICRC</td><td><code>people/Safeguarding</code>, <code>people/Detention-visit</code>, <code>disasters/Weapon-contamination</code>, <code>movement/International-humanitarian-law</code>, <code>health/Physical-rehabilitation</code>, <code>health/Dead-body-management</code></td></tr></tbody></table></div></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <div class="stack">
   <p class="tags">
     <svg class="icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
@@ -2160,7 +2238,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Pertanyaan</th><th>Bentuk</th></tr></thead><tbody><tr><td>Berapa sekarang?</td><td>Satu angka (<code>kpi</code>, bagian 19), boleh dengan garis kecil</td></tr><tr><td>Bagaimana perubahannya?</td><td>Garis; area untuk satu jumlah seperti stok; kolom kalau periodenya sedikit</td></tr><tr><td>Mana yang paling besar?</td><td>Batang mendatar, urut dari terbesar</td></tr><tr><td>Bagaimana dua hal dibandingkan per wilayah?</td><td>Kolom berkelompok</td></tr><tr><td>Sudah mencapai target?</td><td>Batang dengan garis target, atau <code>progress</code> (bagian 19)</td></tr><tr><td>Naik atau turun?</td><td>Naik-turun</td></tr><tr><td>Berapa bagiannya?</td><td>Komposisi; kolom bertumpuk untuk beberapa wilayah; donat untuk satu jumlah</td></tr><tr><td>Bagaimana usia dan jenis kelaminnya?</td><td>Piramida penduduk</td></tr><tr><td>Bagaimana sebarannya?</td><td>Histogram</td></tr><tr><td>Apakah dua ukuran berhubungan?</td><td>Sebar</td></tr><tr><td>Kapan paling ramai?</td><td>Peta panas</td></tr><tr><td>Kapan tiap tahap berjalan?</td><td>Linimasa</td></tr><tr><td>Berapa yang tersisa di tiap tahap?</td><td>Batang mendatar, urut menurut tahap</td></tr><tr><td>Di mana?</td><td>Peta (bagian 26)</td></tr></tbody></table></div>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Warna</th><th>Untuk</th></tr></thead><tbody><tr><td><code>--color-gray-500</code> dan satu <code>--color-red</code></td><td>Bawaan: satu data ditonjolkan, sisanya netral</td></tr><tr><td><code>--color-chart-1</code>, <code>-2</code>, <code>-3</code></td><td>Dua atau tiga seri yang setara. Pakai berurutan, dan satu seri tetap satu warna di semua grafik. Bagian keempat memakai <code>--color-gray-500</code></td></tr><tr><td><code>--color-seq-1</code> sampai <code>-5</code></td><td>Nilai sedikit ke banyak: peta panas dan peta wilayah</td></tr><tr><td><code>--color-danger</code>, <code>--color-orange</code>, <code>--color-green</code></td><td>Hanya kalau artinya memang buruk, perhatian, atau baik</td></tr></tbody></table></div>
 <h4>Perubahan waktu</h4></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <div class="chart-grid">
   <figure class="card chart">
     <figcaption><strong>Garis: donor per bulan</strong><span>Jumlah orang, Januari–Juni</span></figcaption>
@@ -2321,7 +2399,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <span class="c-tag">&lt;/div</span><span class="c-tag">&gt;</span>
 </code></pre></details>
 <div class="prose"><h4>Perbandingan</h4></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <div class="chart-grid">
   <figure class="card chart">
     <figcaption><strong>Batang: Maros paling terdampak</strong><span>Jumlah warga, urut dari terbesar</span></figcaption>
@@ -2410,7 +2488,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <span class="c-tag">&lt;/div</span><span class="c-tag">&gt;</span>
 </code></pre></details>
 <div class="prose"><h4>Bagian dari keseluruhan</h4></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <div class="chart-grid">
   <figure class="card chart">
     <figcaption><strong>Komposisi: golongan darah pendonor</strong><span>Persen dari 1.200 pendonor</span></figcaption>
@@ -2503,7 +2581,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <span class="c-tag">&lt;/div</span><span class="c-tag">&gt;</span>
 </code></pre></details>
 <div class="prose"><h4>Sebaran dan jadwal</h4></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <div class="chart-grid">
   <figure class="card chart">
     <figcaption><strong>Histogram: usia pendonor</strong><span>Jumlah orang per kelompok usia</span></figcaption>
@@ -2687,7 +2765,7 @@ themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'
 <span class="c-sel">.chart-x.gantt-x </span>{ <span class="c-attr">margin-left</span>: <span class="c-num">110px</span>; }
 <span class="c-sel">.chart-data </span>{ <span class="c-attr">margin-top</span>: <span class="c-fn">var</span>(<span class="c-attr">--space-4</span>); <span class="c-attr">font-size</span>: <span class="c-fn">var</span>(<span class="c-attr">--text-sm</span>); }
 <span class="c-sel">.chart-data summary </span>{ <span class="c-attr">min-height</span>: <span class="c-num">32px</span>; <span class="c-attr">cursor</span>: pointer; <span class="c-attr">color</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-gray-600</span>); }
-<span class="c-sel">.tip </span>{ <span class="c-attr">position</span>: absolute; <span class="c-attr">z-index</span>: <span class="c-num">10</span>; <span class="c-attr">max-width</span>: <span class="c-num">100%</span>; <span class="c-attr">padding</span>: <span class="c-fn">var</span>(<span class="c-attr">--space-2</span>) <span class="c-fn">var</span>(<span class="c-attr">--space-3</span>); <span class="c-attr">border-radius</span>: <span class="c-fn">var</span>(<span class="c-attr">--radius-sm</span>); <span class="c-attr">background</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-navy</span>); <span class="c-attr">font-size</span>: <span class="c-fn">var</span>(<span class="c-attr">--text-sm</span>); <span class="c-attr">line-height</span>: <span class="c-num">1.5</span>; <span class="c-attr">color</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-white</span>); <span class="c-attr">pointer-events</span>: none; }
+<span class="c-sel">.tip </span>{ <span class="c-attr">position</span>: absolute; <span class="c-attr">z-index</span>: <span class="c-num">10</span>; <span class="c-attr">max-width</span>: <span class="c-num">100%</span>; <span class="c-attr">padding</span>: <span class="c-fn">var</span>(<span class="c-attr">--space-2</span>) <span class="c-fn">var</span>(<span class="c-attr">--space-3</span>); <span class="c-attr">border-radius</span>: <span class="c-fn">var</span>(<span class="c-attr">--radius-sm</span>); <span class="c-attr">background</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-navy</span>); <span class="c-attr">font-size</span>: <span class="c-fn">var</span>(<span class="c-attr">--text-sm</span>); <span class="c-attr">line-height</span>: <span class="c-num">1.5</span>; <span class="c-attr">color</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-white</span>); <span class="c-attr">pointer-events</span>: none; <span class="c-attr">transition</span>: opacity <span class="c-fn">var</span>(<span class="c-attr">--transition-fast</span>); }
 </code></pre></details>
 <details class="fold demo-code"><summary>Kode JavaScript</summary><pre class="code" tabindex="0"><code><span class="c-com">// Keterangan saat data di grafik disorot, disentuh, atau difokus dengan Tab</span>
 document.<span class="c-fn">querySelectorAll</span>(<span class="c-str">'.chart'</span>).<span class="c-fn">forEach</span>((root) =&gt; {
@@ -2725,7 +2803,7 @@ document.<span class="c-fn">querySelectorAll</span>(<span class="c-str">'.chart'
 <div class="prose"><h4>Tata letak</h4>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Bagian</th><th>Di desktop</th><th>Di ponsel</th></tr></thead><tbody><tr><td>Judul, waktu pembaruan, saringan</td><td>Atas, selebar kartu</td><td>Atas, saringan turun ke bawah judul</td></tr><tr><td>Daftar lokasi</td><td>Kiri, 300px, digulir sendiri</td><td>Di bawah peta</td></tr><tr><td>Peta</td><td>Kanan, mengisi sisa lebar, tinggi 480px</td><td>Selebar kartu, tinggi 320px</td></tr><tr><td>Tombol zoom</td><td>Kanan atas peta</td><td>Sama</td></tr><tr><td>Skala</td><td>Kiri bawah peta</td><td>Sama</td></tr><tr><td>Atribusi OpenStreetMap</td><td>Kanan bawah peta, wajib terlihat</td><td>Sama</td></tr><tr><td>Legenda dan jumlah lokasi</td><td>Di bawah peta, tidak menutupinya</td><td>Paling bawah</td></tr></tbody></table></div>
 <p>Daftar dan peta selalu menampilkan lokasi yang sama. Memilih di daftar akan menggeser peta dan membuka keterangannya; memilih penanda akan menandai barisnya. Daftar ini juga menjadi pengganti peta untuk pengguna keyboard dan pembaca layar.</p></div>
-<div class="demo-stage ">
+<div class="demo-stage reveal">
 <section class="card map-app" aria-label="Peta kejadian">
   <header class="map-head">
     <div><h3>Peta kejadian</h3><p>Data contoh, bukan kejadian sebenarnya. Diperbarui 1 Juni 2026, 09.00 WITA</p></div>
@@ -2896,6 +2974,77 @@ document.<span class="c-fn">querySelectorAll</span>(<span class="c-str">'.chart'
 </code></pre></details>
 <div class="prose"><h4>Aturan peta</h4>
 <ul><li><strong>Penanda</strong> dibedakan lewat ikon dan warna sekaligus. Ambil ikonnya dari <code>icon/ui/humanitarian/</code>. Merah untuk kejadian aktif, oranye untuk siaga, navy untuk fasilitas.</li><li><strong>Banyak penanda:</strong> mulai sekitar 50 titik, gabungkan dengan plugin <code>Leaflet.markercluster</code>.</li><li><strong>Peta wilayah:</strong> paling banyak lima kelas, batasnya ditulis di legenda, dan wilayah tanpa data ikut diberi keterangan. Pakai rasio, misalnya per 1.000 penduduk, kalau jumlah penduduknya jauh berbeda.</li><li><strong>Batas wilayah</strong> diambil dari sumber resmi, misalnya Badan Informasi Geospasial. Jangan menggambar sendiri.</li><li><strong>Lambang</strong> palang merah dan bulan sabit merah tidak dipakai sebagai penanda, kecuali lokasi itu memang milik Perhimpunan Nasional.</li><li><strong>Data pribadi:</strong> jangan menampilkan titik rumah, nama, atau kontak penerima bantuan. Gabungkan per desa atau kecamatan.</li><li><strong>Server OpenStreetMap</strong> cocok untuk pemakaian ringan dan tidak ada jaminan layanan. Untuk aplikasi ramai atau tanggap darurat, pakai penyedia ubin lain atau server sendiri; cukup ganti alamat di <code>L.tileLayer</code>.</li><li><strong>Peta bertuliskan "Access blocked"</strong> berarti browser tidak mengirim alamat halaman. Jangan memakai <code>Referrer-Policy: no-referrer</code>, dan buka lewat server web, bukan <code>file://</code>.</li></ul></div>
+</section>
+<section class="demo-sec" id="27-gerak">
+<h3>27. Gerak</h3>
+<div class="demo-gerak">
+<div class="demo-gerak-atas"><p>Contoh di bagian ini diulang terus supaya mudah diamati. Di aplikasi, setiap gerak cukup berjalan sekali.</p><button type="button" class="btn btn-ghost" id="gerak-tombol">Jalankan</button></div>
+<div class="grid" style="--cols:3">
+<figure class="card"><div class="demo-layar" aria-hidden="true"><div class="card demo-g-sorot"><strong>Kartu</strong></div></div><figcaption><strong>Disorot</strong><span>Kartu terangkat, 220ms</span></figcaption></figure>
+<figure class="card"><div class="demo-layar" aria-hidden="true"><div class="demo-mini " style="--color-bg:#FAFAF9;--color-white:#FFFFFF;--color-navy:#011E41;--color-gray-200:#E7E5E4;--color-gray-500:#706964"><div class="card"><strong>Judul</strong><span>Isi kartu</span></div></div><div class="demo-mini demo-g-tema" style="--color-bg:#0C0C0C;--color-white:#121212;--color-navy:#F5F5F4;--color-gray-200:#2A2A2A;--color-gray-500:#9A9A9A"><div class="card"><strong>Judul</strong><span>Isi kartu</span></div></div></div><figcaption><strong>Ganti tema</strong><span>Halaman memudar, 300ms</span></figcaption></figure>
+<figure class="card"><div class="demo-layar" aria-hidden="true"><div class="card demo-g-lipat"><strong>Daftar isi<i></i></strong><div><span>Bagian pertama</span><span>Bagian kedua</span></div></div></div><figcaption><strong>Lipatan</strong><span>Isi membuka, 300ms</span></figcaption></figure>
+<figure class="card"><div class="demo-layar" aria-hidden="true"><div class="demo-g-menu"><span>Beranda</span><span>Panduan</span><span>Kontak</span></div></div><figcaption><strong>Menu geser</strong><span>Masuk dari kiri, 220ms</span></figcaption></figure>
+<figure class="card"><div class="demo-layar" aria-hidden="true"><div class="chart-plot"><div class="chart-y"><span></span><span></span><span></span></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" class="demo-g-garis"><polyline points="0,75 25,50 50,62 75,28 100,12"/></svg></div></div><figcaption><strong>Grafik garis</strong><span>Tergambar dari kiri, 500ms</span></figcaption></figure>
+<figure class="card"><div class="demo-layar" aria-hidden="true"><div class="chart-plot"><div class="chart-y"><span></span><span></span><span></span></div><div class="chart-hits chart-cols demo-g-kolom"><span><i style="--v:45%"></i></span><span><i style="--v:70%"></i></span><span><i style="--v:55%"></i></span><span><i style="--v:90%"></i></span><span><i style="--v:35%"></i></span></div></div></div><figcaption><strong>Grafik kolom</strong><span>Tumbuh dari bawah, 500ms</span></figcaption></figure>
+</div>
+</div>
+<div class="prose"><p>Gerak menunjukkan isi yang baru muncul, bukan hiasan. Yang sudah berjalan tanpa kelas tambahan: teks hero naik bergantian saat halaman dibuka, grafik tumbuh sekali saat digulir, lipatan membuka halus, dan tema memudar. Untuk kartu atau gambar, tambahkan kelas <code>reveal</code>.</p></div>
+<div class="demo-stage ">
+<div class="grid" style="--cols:3">
+  <div class="card reveal"><h3>Pertama</h3><p>Muncul lebih dulu.</p></div>
+  <div class="card reveal"><h3>Kedua</h3><p>Menyusul 60ms kemudian.</p></div>
+  <div class="card reveal"><h3>Ketiga</h3><p>Menyusul 120ms kemudian.</p></div>
+</div>
+</div><details class="fold demo-code"><summary>Kode HTML</summary><pre class="code" tabindex="0"><code><span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"grid"</span> <span class="c-attr">style</span>=<span class="c-str">"--cols:3"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"card reveal"</span><span class="c-tag">&gt;</span><span class="c-tag">&lt;h3</span><span class="c-tag">&gt;</span>Pertama<span class="c-tag">&lt;/h3</span><span class="c-tag">&gt;</span><span class="c-tag">&lt;p</span><span class="c-tag">&gt;</span>Muncul lebih dulu.<span class="c-tag">&lt;/p</span><span class="c-tag">&gt;</span><span class="c-tag">&lt;/div</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"card reveal"</span><span class="c-tag">&gt;</span><span class="c-tag">&lt;h3</span><span class="c-tag">&gt;</span>Kedua<span class="c-tag">&lt;/h3</span><span class="c-tag">&gt;</span><span class="c-tag">&lt;p</span><span class="c-tag">&gt;</span>Menyusul 60ms kemudian.<span class="c-tag">&lt;/p</span><span class="c-tag">&gt;</span><span class="c-tag">&lt;/div</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"card reveal"</span><span class="c-tag">&gt;</span><span class="c-tag">&lt;h3</span><span class="c-tag">&gt;</span>Ketiga<span class="c-tag">&lt;/h3</span><span class="c-tag">&gt;</span><span class="c-tag">&lt;p</span><span class="c-tag">&gt;</span>Menyusul 120ms kemudian.<span class="c-tag">&lt;/p</span><span class="c-tag">&gt;</span><span class="c-tag">&lt;/div</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;/div</span><span class="c-tag">&gt;</span>
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode CSS</summary><pre class="code" tabindex="0"><code><span class="c-key">@keyframes</span> rise { <span class="c-sel">from </span>{ <span class="c-attr">opacity</span>: <span class="c-num">0</span>; <span class="c-attr">transform</span>: <span class="c-fn">translateY</span>(<span class="c-num">16px</span>); } }
+<span class="c-sel">.hero-text &gt; *, .hero-media </span>{ <span class="c-attr">animation</span>: rise <span class="c-fn">var</span>(<span class="c-attr">--transition-enter</span>) backwards; }
+<span class="c-sel">.hero-text &gt; :nth-child(2) </span>{ <span class="c-attr">animation-delay</span>: <span class="c-num">60ms</span>; }
+<span class="c-sel">.hero-text &gt; :nth-child(3), .hero-media </span>{ <span class="c-attr">animation-delay</span>: <span class="c-num">120ms</span>; }
+<span class="c-sel">.hero-text &gt; :nth-child(4) </span>{ <span class="c-attr">animation-delay</span>: <span class="c-num">180ms</span>; }
+<span class="c-sel">.hero-text &gt; :nth-child(5) </span>{ <span class="c-attr">animation-delay</span>: <span class="c-num">240ms</span>; }
+<span class="c-com">/* Kotak yang muncul di atas halaman */</span>
+<span class="c-key">@starting-style</span> { <span class="c-sel">.tip, .search-results </span>{ <span class="c-attr">opacity</span>: <span class="c-num">0</span>; } }
+<span class="c-sel">.search-results </span>{ <span class="c-attr">transition</span>: opacity <span class="c-fn">var</span>(<span class="c-attr">--transition-fast</span>); }
+</code></pre></details>
+<details class="fold demo-code"><summary>Kode JavaScript</summary><pre class="code" tabindex="0"><code><span class="c-com">// Isi muncul dan grafik tumbuh sekali saat terlihat. Tanpa JS, semuanya langsung tampil.</span>
+<span class="c-key">if</span> (!<span class="c-fn">matchMedia</span>(<span class="c-str">'(prefers-reduced-motion: reduce)'</span>).matches) {
+  <span class="c-key">const</span> waiting = <span class="c-key">new</span> <span class="c-fn">Set</span>();
+  <span class="c-key">const</span> enter = (selector, from, threshold, step = <span class="c-num">0</span>) =&gt; {
+    <span class="c-key">const</span> groups = <span class="c-key">new</span> <span class="c-fn">Map</span>();
+    <span class="c-key">const</span> seen = <span class="c-key">new</span> <span class="c-fn">IntersectionObserver</span>((entries) =&gt; {
+      entries.<span class="c-fn">filter</span>((e) =&gt; e.isIntersecting).<span class="c-fn">forEach</span>(({ target }, i) =&gt; {
+        seen.<span class="c-fn">unobserve</span>(target);
+        <span class="c-key">for</span> (<span class="c-key">const</span> anim <span class="c-key">of</span> groups.<span class="c-fn">get</span>(target)) {
+          anim.effect.<span class="c-fn">updateTiming</span>({ delay: Math.<span class="c-fn">min</span>(i, <span class="c-num">5</span>) * step });
+          anim.<span class="c-fn">play</span>();
+          waiting.<span class="c-fn">delete</span>(anim);
+        }
+      });
+    }, { threshold });
+    document.<span class="c-fn">querySelectorAll</span>(selector).<span class="c-fn">forEach</span>((el) =&gt; {
+      <span class="c-key">const</span> anim = el.<span class="c-fn">animate</span>(from, { duration: <span class="c-num">500</span>, easing: <span class="c-str">'cubic-bezier(0.2, 0, 0, 1)'</span>, fill: <span class="c-str">'backwards'</span> });
+      anim.<span class="c-fn">pause</span>();
+      waiting.<span class="c-fn">add</span>(anim);
+      <span class="c-key">const</span> box = from.clipPath ? el.parentElement : el; <span class="c-com">// elemen yang terpotong habis tidak pernah dianggap terlihat</span>
+      groups.<span class="c-fn">set</span>(box, [...(groups.<span class="c-fn">get</span>(box) ?? []), anim]);
+      seen.<span class="c-fn">observe</span>(box);
+    });
+  };
+  <span class="c-key">const</span> full = <span class="c-str">'inset(-24px)'</span>;
+  <span class="c-fn">enter</span>(<span class="c-str">'.reveal'</span>, { opacity: [<span class="c-num">0</span>, <span class="c-num">1</span>], transform: [<span class="c-str">'translateY(16px)'</span>, <span class="c-str">'none'</span>] }, <span class="c-num">0</span>, <span class="c-num">60</span>);
+  <span class="c-fn">enter</span>(<span class="c-str">'.chart-cols'</span>, { clipPath: [<span class="c-str">'inset(100% -24px -24px)'</span>, full] }, <span class="c-num">0</span>.<span class="c-num">3</span>);
+  <span class="c-fn">enter</span>(<span class="c-str">'.chart-plot &gt; svg, .chart-hits:not(.chart-cols), .chart-dots, .spark, .bar i, .gantt i, .pyramid i + i'</span>, { clipPath: [<span class="c-str">'inset(-24px 100% -24px -24px)'</span>, full] }, <span class="c-num">0</span>.<span class="c-num">3</span>);
+  <span class="c-fn">enter</span>(<span class="c-str">'.pyramid i:first-child'</span>, { clipPath: [<span class="c-str">'inset(-24px -24px -24px 100%)'</span>, full] }, <span class="c-num">0</span>.<span class="c-num">3</span>);
+  <span class="c-fn">enter</span>(<span class="c-str">'.donut svg, .heat'</span>, { opacity: [<span class="c-num">0</span>, <span class="c-num">1</span>], transform: [<span class="c-str">'scale(0.94)'</span>, <span class="c-str">'none'</span>] }, <span class="c-num">0</span>.<span class="c-num">3</span>);
+  <span class="c-fn">addEventListener</span>(<span class="c-str">'beforeprint'</span>, () =&gt; waiting.<span class="c-fn">forEach</span>((anim) =&gt; anim.<span class="c-fn">finish</span>())); <span class="c-com">// isi yang belum digulir tetap tercetak</span>
+}
+</code></pre></details>
+<div class="prose"><ul><li>Setiap isi bergerak sekali saja, tidak mengulang saat digulir naik turun.</li><li>Yang digerakkan hanya <code>opacity</code>, <code>transform</code>, dan <code>clip-path</code>, supaya tata letak tidak ikut dihitung ulang.</li><li>Jangan memberi <code>reveal</code> pada teks bacaan, form, tabel, dan pesan galat. Pembaca tidak boleh menunggu isinya.</li><li>Jangan memakai gerak yang berulang terus, memantul, berputar, atau paralaks.</li><li>Pengguna yang mengaktifkan pengurangan gerak di perangkatnya langsung melihat hasil akhir.</li></ul></div>
 </section>
 <h2 class="demo-group">Pustaka</h2>
 <section class="demo-sec" id="semua-ikon">
@@ -4051,9 +4200,17 @@ document.<span class="c-fn">querySelectorAll</span>(<span class="c-str">'.chart'
 const themeBtn = document.getElementById('theme-toggle');
 themeBtn?.addEventListener('click', () => {
   const root = document.documentElement;
-  const dark = root.getAttribute('data-theme') !== 'dark';
-  if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+  const apply = () => {
+    const dark = root.getAttribute('data-theme') !== 'dark';
+    root.classList.add('theme-switching');
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    root.offsetWidth; // paksa warna baru dihitung selagi transisi dimatikan
+    root.classList.remove('theme-switching');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+  };
+  // Browser tanpa View Transitions langsung berganti tanpa memudar
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply).ready.catch(() => {}); // klik cepat membatalkan pudaran sebelumnya
+  else apply();
 });
 
 const navBtn = document.getElementById('nav-toggle');
@@ -4157,6 +4314,39 @@ function gayaWilayah(nilai, batas) {
   return { className: `map-area${kelas}`, weight: 1.5, opacity: 1, fillOpacity: 0.75 };
 }
 
+// Isi muncul dan grafik tumbuh sekali saat terlihat. Tanpa JS, semuanya langsung tampil.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const waiting = new Set();
+  const enter = (selector, from, threshold, step = 0) => {
+    const groups = new Map();
+    const seen = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach(({ target }, i) => {
+        seen.unobserve(target);
+        for (const anim of groups.get(target)) {
+          anim.effect.updateTiming({ delay: Math.min(i, 5) * step });
+          anim.play();
+          waiting.delete(anim);
+        }
+      });
+    }, { threshold });
+    document.querySelectorAll(selector).forEach((el) => {
+      const anim = el.animate(from, { duration: 500, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'backwards' });
+      anim.pause();
+      waiting.add(anim);
+      const box = from.clipPath ? el.parentElement : el; // elemen yang terpotong habis tidak pernah dianggap terlihat
+      groups.set(box, [...(groups.get(box) ?? []), anim]);
+      seen.observe(box);
+    });
+  };
+  const full = 'inset(-24px)';
+  enter('.reveal', { opacity: [0, 1], transform: ['translateY(16px)', 'none'] }, 0, 60);
+  enter('.chart-cols', { clipPath: ['inset(100% -24px -24px)', full] }, 0.3);
+  enter('.chart-plot > svg, .chart-hits:not(.chart-cols), .chart-dots, .spark, .bar i, .gantt i, .pyramid i + i', { clipPath: ['inset(-24px 100% -24px -24px)', full] }, 0.3);
+  enter('.pyramid i:first-child', { clipPath: ['inset(-24px -24px -24px 100%)', full] }, 0.3);
+  enter('.donut svg, .heat', { opacity: [0, 1], transform: ['scale(0.94)', 'none'] }, 0.3);
+  addEventListener('beforeprint', () => waiting.forEach((anim) => anim.finish())); // isi yang belum digulir tetap tercetak
+}
+
 // Hanya untuk halaman demo: tautan contoh tidak ke mana-mana, menu mengikuti posisi gulir
 document.addEventListener('click', (e) => {
   if (e.target.closest('.demo-stage a')) e.preventDefault();
@@ -4180,6 +4370,11 @@ if (location.protocol.startsWith('http')) {
   css.onload = () => document.head.append(js);
   document.head.prepend(css);
 }
+// Bagian 27: contoh gerak berputar terus sampai dihentikan; pengguna yang mengurangi gerak memulainya sendiri
+const contohGerak = document.getElementById('27-gerak'), tombolGerak = document.getElementById('gerak-tombol');
+const aturGerak = (jalan) => { contohGerak.classList.toggle('is-jalan', jalan); tombolGerak.textContent = jalan ? 'Hentikan' : 'Jalankan'; };
+tombolGerak.addEventListener('click', () => aturGerak(!contohGerak.classList.contains('is-jalan')));
+aturGerak(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 // Pustaka ikon: saring menurut nama, kategori, dan warna; klik untuk menyalin letak file
 const pustaka = document.querySelector('.demo-pustaka');
 const kategoriIkon = [...pustaka.querySelectorAll('.demo-kategori')];

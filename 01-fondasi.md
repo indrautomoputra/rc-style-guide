@@ -100,18 +100,21 @@ Salin utuh. Semua komponen bergantung pada nama-nama ini.
   --transition-fast: 150ms ease;
   --transition-normal: 220ms ease;
   --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-enter: 500ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 @media (max-width: 768px) {
   :root { --section-gap: var(--space-6); --gutter: var(--space-4); }
 }
 
-/* Smooth transition untuk theme switch */
-html { transition: background var(--transition-slow), color var(--transition-slow); }
-html *, html *::before, html *::after { transition: background-color var(--transition-slow), border-color var(--transition-slow); }
+/* Ganti tema: browser memudarkan satu potret halaman (lihat JS di 02-komponen.md bagian 2).
+   Jangan memberi transisi warna pada semua elemen; ribuan transisi sekaligus membuat layar tersendat. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 300ms; }
+.theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   html, html *, html *::before, html *::after { transition: none !important; animation: none !important; }
+  details::details-content { transition: none !important; }
 }
 
 /* Dark mode - override token values */
@@ -247,7 +250,15 @@ Skala 4, 8, 12, 16, 24, 32, 48, 64px. Tidak ada 20px dan 40px.
 - Hover kartu yang bisa diklik: garis `gray-300`, `shadow-md`, `translateY(-2px)`.
 - Saat ditekan: tombol `scale(0.97)`, kartu `scale(0.99)`, tombol ikon `scale(0.94)`.
 - Nomor di kartu bergeser 3px ke kanan saat hover.
-- Durasi: warna 150ms, posisi dan bayangan 220ms, ganti tema 300ms.
+
+| Gerak | Durasi | Token |
+|---|---|---|
+| Warna saat hover dan fokus | 150ms | `--transition-fast` |
+| Posisi dan bayangan, menu geser | 220ms | `--transition-normal` |
+| Ganti tema, buka lipatan | 300ms | `--transition-slow` |
+| Isi yang baru muncul, grafik yang tumbuh | 500ms | `--transition-enter` |
+
+Cara memakai gerak saat isi muncul ada di [`02-komponen.md`](02-komponen.md#27-gerak) bagian 27.
 
 ## 6. CSS dasar
 
@@ -265,6 +276,11 @@ a { color: var(--color-red); text-decoration: none; transition: color var(--tran
 a:hover { color: var(--color-navy); }
 img { max-width: 100%; height: auto; }
 button { font: inherit; }
+button, summary, input, select, textarea, tr { transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast); }
+/* Lipatan membuka halus; browser yang belum mendukung langsung membukanya */
+details { interpolate-size: allow-keywords; }
+details::details-content { height: 0; opacity: 0; overflow: clip; transition: height var(--transition-slow), opacity var(--transition-slow), content-visibility var(--transition-slow) allow-discrete; }
+details[open]::details-content { height: auto; opacity: 1; }
 h1, h2, h3, h4 { text-wrap: balance; color: var(--color-navy); letter-spacing: -0.02em; }
 h2 { font-size: var(--text-2xl); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
 h3 { font-size: var(--text-lg); font-weight: 600; line-height: 1.35; }

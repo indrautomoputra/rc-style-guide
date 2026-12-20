@@ -100,7 +100,7 @@ nilai sekarang, nilai yang benar. Periksa mode terang, mode gelap, dan lebar 375
 - Garis atau tanda hubung sebagai hiasan di depan judul, dan garis pemisah di setiap section. Jarak dan ukuran judul sudah cukup memisahkan.
 - Emoji sebagai ikon. Pakai SVG dari `icon/` atau karakter → ← ↓ ✓ ✗.
 - Font ketiga, atau ketebalan di atas 700.
-- Animasi selain transisi hover 150–300ms.
+- Animasi yang berulang, memantul, atau berputar. Gerak hanya untuk hover, ganti tema, lipatan, dan isi yang baru muncul, paling lama 500ms (lihat [`02-komponen.md`](02-komponen.md#27-gerak) bagian 27).
 - Menyalin logo PMI/IFRC, nama, atau foto situs asal ke project lain. Yang ditiru gayanya, bukan identitasnya.
 
 ## Langkah kerja
@@ -168,7 +168,7 @@ Turunkan dari resep ini, jangan mengarang gaya baru:
 - [ ] Semua aksi bisa dijangkau dengan Tab dan fokusnya terlihat.
 - [ ] Target sentuh utama minimal 44px; kontrol sekunder minimal 32px.
 - [ ] Ada skip-link, satu `<h1>`, dan urutan judul tidak melompat.
-- [ ] Transisi mati saat `prefers-reduced-motion` aktif.
+- [ ] Transisi dan animasi mati saat `prefers-reduced-motion` aktif.
 - [ ] Identitas situs asal (logo, nama, foto) tidak ikut tersalin.
 
 ## Sumber
