@@ -614,8 +614,8 @@ Pembungkus yang digulir, bukan halamannya. `tabindex="0"` membuatnya bisa diguli
 ```
 
 ```css
-.table-wrap { overflow-x: auto; background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); }
-.table-wrap table { width: 100%; border-collapse: collapse; font-size: var(--text-base); }
+.table-wrap { width: fit-content; max-width: 100%; overflow-x: auto; background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); }
+.table-wrap table { width: auto; border-collapse: collapse; font-size: var(--text-base); }
 .table-wrap th { padding: var(--space-3) var(--space-4); text-align: left; white-space: nowrap; background: var(--color-gray-50); border-bottom: 1px solid var(--color-gray-200); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-gray-500); }
 .table-wrap td { padding: var(--space-3) var(--space-4); vertical-align: top; border-bottom: 1px solid var(--color-gray-200); }
 .table-wrap tr:last-child td { border-bottom: none; }

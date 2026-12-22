@@ -360,7 +360,7 @@ ${css}
 .demo-ikon img:is([data-v="colour"], [data-v="black"]) { padding: var(--space-1); background: #FFFFFF; }
 .demo-ikon img[data-v="white"] { padding: var(--space-1); background: #011E41; }
 .demo-ikon img[data-v="mono"] { padding: var(--space-6) 0; }
-[data-theme="dark"] .demo-ikon img[data-v="mono"] { filter: invert(1); }
+[data-theme="dark"] .demo-ikon img[data-v="mono"], [data-theme="dark"] .demo-cari-pratinjau img.mono { filter: invert(1); }
 /* Bagian 27. Satu putaran 3 detik: 500ms = 16.67%, 300ms = 10%, 220ms = 7.33%. Tanpa .is-jalan yang tampil adalah hasil akhir. */
 .demo-gerak-atas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
 .demo-gerak-atas p { flex: 1 1 280px; color: var(--color-gray-600); }
@@ -447,7 +447,7 @@ function tampilCari() {
     });
     const pratinjau = document.createElement('span');
     pratinjau.className = 'demo-cari-pratinjau';
-    for (const t of cocok.slice(0, 8)) pratinjau.append(Object.assign(new Image(), { alt: '', src: 'data:image/svg+xml,' + encodeURIComponent(isiIkon[t.dataset[t.dataset.mono ? 'mono' : 'colour']]) }));
+    for (const t of cocok.slice(0, 8)) pratinjau.append(Object.assign(new Image(), { alt: '', className: t.dataset.mono ? 'mono' : '', src: 'data:image/svg+xml,' + encodeURIComponent(isiIkon[t.dataset[t.dataset.mono ? 'mono' : 'colour']]) }));
     item.append(pratinjau);
     kotak.append(item);
   }

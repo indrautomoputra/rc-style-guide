@@ -438,8 +438,8 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 .checklist label:has(:checked) { color: var(--color-gray-500); text-decoration: line-through; text-decoration-color: var(--color-gray-300); }
 .checklist input:focus-visible { outline-offset: 1px; }
 
-.table-wrap { overflow-x: auto; background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); }
-.table-wrap table { width: 100%; border-collapse: collapse; font-size: var(--text-base); }
+.table-wrap { width: fit-content; max-width: 100%; overflow-x: auto; background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); }
+.table-wrap table { width: auto; border-collapse: collapse; font-size: var(--text-base); }
 .table-wrap th { padding: var(--space-3) var(--space-4); text-align: left; white-space: nowrap; background: var(--color-gray-50); border-bottom: 1px solid var(--color-gray-200); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-gray-500); }
 .table-wrap td { padding: var(--space-3) var(--space-4); vertical-align: top; border-bottom: 1px solid var(--color-gray-200); }
 .table-wrap tr:last-child td { border-bottom: none; }
@@ -765,7 +765,7 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 .demo-ikon img:is([data-v="colour"], [data-v="black"]) { padding: var(--space-1); background: #FFFFFF; }
 .demo-ikon img[data-v="white"] { padding: var(--space-1); background: #011E41; }
 .demo-ikon img[data-v="mono"] { padding: var(--space-6) 0; }
-[data-theme="dark"] .demo-ikon img[data-v="mono"] { filter: invert(1); }
+[data-theme="dark"] .demo-ikon img[data-v="mono"], [data-theme="dark"] .demo-cari-pratinjau img.mono { filter: invert(1); }
 /* Bagian 27. Satu putaran 3 detik: 500ms = 16.67%, 300ms = 10%, 220ms = 7.33%. Tanpa .is-jalan yang tampil adalah hasil akhir. */
 .demo-gerak-atas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
 .demo-gerak-atas p { flex: 1 1 280px; color: var(--color-gray-600); }
@@ -1919,8 +1919,8 @@ langBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'<
   <span class="c-tag">&lt;/table</span><span class="c-tag">&gt;</span>
 <span class="c-tag">&lt;/div</span><span class="c-tag">&gt;</span>
 </code></pre></details>
-<details class="fold demo-code"><summary>Kode CSS</summary><pre class="code" tabindex="0"><code><span class="c-sel">.table-wrap </span>{ <span class="c-attr">overflow-x</span>: auto; <span class="c-attr">background</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-white</span>); <span class="c-attr">border</span>: <span class="c-num">1px</span> solid <span class="c-fn">var</span>(<span class="c-attr">--color-gray-200</span>); <span class="c-attr">border-radius</span>: <span class="c-fn">var</span>(<span class="c-attr">--radius-md</span>); }
-<span class="c-sel">.table-wrap table </span>{ <span class="c-attr">width</span>: <span class="c-num">100%</span>; <span class="c-attr">border-collapse</span>: collapse; <span class="c-attr">font-size</span>: <span class="c-fn">var</span>(<span class="c-attr">--text-base</span>); }
+<details class="fold demo-code"><summary>Kode CSS</summary><pre class="code" tabindex="0"><code><span class="c-sel">.table-wrap </span>{ <span class="c-attr">width</span>: fit-content; <span class="c-attr">max-width</span>: <span class="c-num">100%</span>; <span class="c-attr">overflow-x</span>: auto; <span class="c-attr">background</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-white</span>); <span class="c-attr">border</span>: <span class="c-num">1px</span> solid <span class="c-fn">var</span>(<span class="c-attr">--color-gray-200</span>); <span class="c-attr">border-radius</span>: <span class="c-fn">var</span>(<span class="c-attr">--radius-md</span>); }
+<span class="c-sel">.table-wrap table </span>{ <span class="c-attr">width</span>: auto; <span class="c-attr">border-collapse</span>: collapse; <span class="c-attr">font-size</span>: <span class="c-fn">var</span>(<span class="c-attr">--text-base</span>); }
 <span class="c-sel">.table-wrap th </span>{ <span class="c-attr">padding</span>: <span class="c-fn">var</span>(<span class="c-attr">--space-3</span>) <span class="c-fn">var</span>(<span class="c-attr">--space-4</span>); <span class="c-attr">text-align</span>: left; <span class="c-attr">white-space</span>: nowrap; <span class="c-attr">background</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-gray-50</span>); <span class="c-attr">border-bottom</span>: <span class="c-num">1px</span> solid <span class="c-fn">var</span>(<span class="c-attr">--color-gray-200</span>); <span class="c-attr">font-size</span>: <span class="c-fn">var</span>(<span class="c-attr">--text-xs</span>); <span class="c-attr">font-weight</span>: <span class="c-num">600</span>; <span class="c-attr">letter-spacing</span>: <span class="c-num">0.04em</span>; <span class="c-attr">text-transform</span>: uppercase; <span class="c-attr">color</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-gray-500</span>); }
 <span class="c-sel">.table-wrap td </span>{ <span class="c-attr">padding</span>: <span class="c-fn">var</span>(<span class="c-attr">--space-3</span>) <span class="c-fn">var</span>(<span class="c-attr">--space-4</span>); <span class="c-attr">vertical-align</span>: top; <span class="c-attr">border-bottom</span>: <span class="c-num">1px</span> solid <span class="c-fn">var</span>(<span class="c-attr">--color-gray-200</span>); }
 <span class="c-sel">.table-wrap tr:last-child td </span>{ <span class="c-attr">border-bottom</span>: none; }
@@ -4522,7 +4522,7 @@ function tampilCari() {
     });
     const pratinjau = document.createElement('span');
     pratinjau.className = 'demo-cari-pratinjau';
-    for (const t of cocok.slice(0, 8)) pratinjau.append(Object.assign(new Image(), { alt: '', src: 'data:image/svg+xml,' + encodeURIComponent(isiIkon[t.dataset[t.dataset.mono ? 'mono' : 'colour']]) }));
+    for (const t of cocok.slice(0, 8)) pratinjau.append(Object.assign(new Image(), { alt: '', className: t.dataset.mono ? 'mono' : '', src: 'data:image/svg+xml,' + encodeURIComponent(isiIkon[t.dataset[t.dataset.mono ? 'mono' : 'colour']]) }));
     item.append(pratinjau);
     kotak.append(item);
   }
