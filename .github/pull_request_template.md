@@ -11,7 +11,7 @@
 **Kalau menambah ikon / If adding an icon**
 
 - [ ] Belum ada ikon lain dengan arti yang sama. / No other icon has the same meaning.
-- [ ] Kanvas, tebal garis, dan warna sesuai [CONTRIBUTING](../blob/main/CONTRIBUTING.md). / Canvas, stroke, and colours follow CONTRIBUTING.
+- [ ] Kanvas, tebal garis, dan warna sesuai [CONTRIBUTING](https://github.com/indrautomoputra/rc-style-guide/blob/main/CONTRIBUTING.md). / Canvas, stroke, and colours follow CONTRIBUTING.
 - [ ] Nama Indonesia dan topik sudah diisi di `nama-ikon-id.json`. / Indonesian name and topic are in `nama-ikon-id.json`.
 - [ ] Terbaca di 40px, di mode terang dan gelap. / Readable at 40px, in light and dark mode.
 - [ ] Tidak memuat atau menyerupai lambang yang dilindungi. / Does not contain or resemble a protected emblem.

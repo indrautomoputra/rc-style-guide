@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Terima kasih! Tidak perlu memakai Git: cukup isi formulir ini. File SVG bisa diseret ke kolom "File". Aturan gambar ada di [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md).
-        Thank you! No Git needed: just fill in this form. You can drag an SVG file into the "File" field. Drawing rules are in [CONTRIBUTING.en.md](../blob/main/CONTRIBUTING.en.md).
+        Terima kasih! Tidak perlu memakai Git: cukup isi formulir ini. File SVG bisa diseret ke kolom "File". Aturan gambar ada di [CONTRIBUTING.md](https://github.com/indrautomoputra/rc-style-guide/blob/main/CONTRIBUTING.md).
+        Thank you! No Git needed: just fill in this form. You can drag an SVG file into the "File" field. Drawing rules are in [CONTRIBUTING.en.md](https://github.com/indrautomoputra/rc-style-guide/blob/main/CONTRIBUTING.en.md).
   - type: input
     id: nama
     attributes:
