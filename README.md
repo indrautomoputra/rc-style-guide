@@ -1,13 +1,10 @@
 # RC Style Guide
 
 <p align="center">
-  <a href="https://github.com/indrautomoputra/rc-style-guide/releases/latest"><img src="https://img.shields.io/github/v/release/indrautomoputra/rc-style-guide?label=Versi&color=011E41&display_name=tag" alt="Versi"></a>
-  <a href="https://hits.sh/github.com/indrautomoputra/rc-style-guide/"><img src="https://hits.sh/github.com/indrautomoputra/rc-style-guide.svg?label=Kunjungan&color=F5333F" alt="Kunjungan"></a>
-  <a href="https://github.com/indrautomoputra/rc-style-guide/graphs/contributors"><img src="https://img.shields.io/github/contributors/indrautomoputra/rc-style-guide?label=Kontributor&color=011E41" alt="Kontributor"></a>
-  <a href="https://github.com/indrautomoputra/rc-style-guide/stargazers"><img src="https://img.shields.io/github/stars/indrautomoputra/rc-style-guide?label=Stars&color=011E41" alt="Stars"></a>
-</p>
-<p align="center">
-  <a href="https://github.com/indrautomoputra/rc-style-guide/graphs/contributors"><img src="https://contrib.rocks/image?repo=indrautomoputra/rc-style-guide" alt="Kontributor"></a>
+  <a href="https://github.com/indrautomoputra/rc-style-guide/releases/latest"><img src="https://img.shields.io/github/v/release/indrautomoputra/rc-style-guide?label=Versi&style=for-the-badge&color=EE2435&display_name=tag" alt="Versi"></a>
+  <a href="https://hits.sh/github.com/indrautomoputra/rc-style-guide/"><img src="https://hits.sh/github.com/indrautomoputra/rc-style-guide.svg?label=Kunjungan&style=for-the-badge&color=FF8200" alt="Kunjungan"></a>
+  <a href="https://github.com/indrautomoputra/rc-style-guide/graphs/contributors"><img src="https://img.shields.io/github/contributors/indrautomoputra/rc-style-guide?label=Kontributor&style=for-the-badge&color=00AB84" alt="Kontributor"></a>
+  <a href="https://github.com/indrautomoputra/rc-style-guide/stargazers"><img src="https://img.shields.io/github/stars/indrautomoputra/rc-style-guide?label=Stars&style=for-the-badge&color=8DCDE2" alt="Stars"></a>
 </p>
 
 [Panduan kontribusi](CONTRIBUTING.md) · [Kode etik](CODE_OF_CONDUCT.md)
@@ -222,3 +219,8 @@ Ikon di `icon/pmi/` dan `icon/ui/` dibuat untuk panduan ini, bukan ikon resmi IF
 ### Panduan ini
 
 Kode sumber dan dokumentasinya ada di [github.com/indrautomoputra/rc-style-guide](https://github.com/indrautomoputra/rc-style-guide).
+
+<p align="center">
+  <strong>Kontributor</strong><br>
+  <a href="https://github.com/indrautomoputra/rc-style-guide/graphs/contributors"><img src="https://contrib.rocks/image?repo=indrautomoputra/rc-style-guide" alt="Kontributor"></a>
+</p>

@@ -3,7 +3,8 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
-const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+// Blok HTML lencana dan avatar di README hanya untuk GitHub
+const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8').replaceAll('\r\n', '\n').replace(/\n*<p align="center">[\s\S]*?<\/p>\n*/g, '\n\n');
 const blocks = (md, lang) => [...md.matchAll(new RegExp('^```' + lang + '\\n([\\s\\S]*?)^```$', 'gm'))].map((m) => m[1]);
 const sections = (md) => md.split(/^## /m).slice(1).map((s) => {
   const [judul, ...isi] = s.split('\n');

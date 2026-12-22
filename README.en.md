@@ -1,13 +1,10 @@
 # RC Style Guide
 
 <p align="center">
-  <a href="https://github.com/indrautomoputra/rc-style-guide/releases/latest"><img src="https://img.shields.io/github/v/release/indrautomoputra/rc-style-guide?label=Version&color=011E41&display_name=tag" alt="Version"></a>
-  <a href="https://hits.sh/github.com/indrautomoputra/rc-style-guide/"><img src="https://hits.sh/github.com/indrautomoputra/rc-style-guide.svg?label=Visits&color=F5333F" alt="Visits"></a>
-  <a href="https://github.com/indrautomoputra/rc-style-guide/graphs/contributors"><img src="https://img.shields.io/github/contributors/indrautomoputra/rc-style-guide?label=Contributors&color=011E41" alt="Contributors"></a>
-  <a href="https://github.com/indrautomoputra/rc-style-guide/stargazers"><img src="https://img.shields.io/github/stars/indrautomoputra/rc-style-guide?label=Stars&color=011E41" alt="Stars"></a>
-</p>
-<p align="center">
-  <a href="https://github.com/indrautomoputra/rc-style-guide/graphs/contributors"><img src="https://contrib.rocks/image?repo=indrautomoputra/rc-style-guide" alt="Contributors"></a>
+  <a href="https://github.com/indrautomoputra/rc-style-guide/releases/latest"><img src="https://img.shields.io/github/v/release/indrautomoputra/rc-style-guide?label=Version&style=for-the-badge&color=EE2435&display_name=tag" alt="Version"></a>
+  <a href="https://hits.sh/github.com/indrautomoputra/rc-style-guide/"><img src="https://hits.sh/github.com/indrautomoputra/rc-style-guide.svg?label=Visits&style=for-the-badge&color=FF8200" alt="Visits"></a>
+  <a href="https://github.com/indrautomoputra/rc-style-guide/graphs/contributors"><img src="https://img.shields.io/github/contributors/indrautomoputra/rc-style-guide?label=Contributors&style=for-the-badge&color=00AB84" alt="Contributors"></a>
+  <a href="https://github.com/indrautomoputra/rc-style-guide/stargazers"><img src="https://img.shields.io/github/stars/indrautomoputra/rc-style-guide?label=Stars&style=for-the-badge&color=8DCDE2" alt="Stars"></a>
 </p>
 
 [Contributing guide](CONTRIBUTING.en.md) · [Code of conduct](CODE_OF_CONDUCT.en.md)
@@ -222,3 +219,8 @@ The icons in `icon/pmi/` and `icon/ui/` were made for this guide; they are not o
 ### This guide
 
 The source code and documentation are at [github.com/indrautomoputra/rc-style-guide](https://github.com/indrautomoputra/rc-style-guide).
+
+<p align="center">
+  <strong>Contributors</strong><br>
+  <a href="https://github.com/indrautomoputra/rc-style-guide/graphs/contributors"><img src="https://contrib.rocks/image?repo=indrautomoputra/rc-style-guide" alt="Contributors"></a>
+</p>
