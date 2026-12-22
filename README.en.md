@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/indrautomoputra/rc-style-guide/releases/latest"><img src="https://img.shields.io/github/v/release/indrautomoputra/rc-style-guide?label=Latest%20release&color=011E41" alt="Latest release"></a>
+  <a href="https://github.com/indrautomoputra/rc-style-guide/commits/main"><img src="https://img.shields.io/github/last-commit/indrautomoputra/rc-style-guide?label=Last%20commit&color=011E41" alt="Last commit"></a>
   <a href="https://hits.sh/github.com/indrautomoputra/rc-style-guide/"><img src="https://hits.sh/github.com/indrautomoputra/rc-style-guide.svg?label=Visits&color=F5333F" alt="Visits"></a>
   <a href="https://github.com/indrautomoputra/rc-style-guide/graphs/contributors"><img src="https://img.shields.io/github/contributors/indrautomoputra/rc-style-guide?label=Contributors&color=011E41" alt="Contributors"></a>
   <a href="https://github.com/indrautomoputra/rc-style-guide/stargazers"><img src="https://img.shields.io/github/stars/indrautomoputra/rc-style-guide?label=Stars&color=011E41" alt="Stars"></a>
