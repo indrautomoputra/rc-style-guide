@@ -1,8 +1,7 @@
 # RC Style Guide
 
 <p align="center">
-  <a href="https://github.com/indrautomoputra/rc-style-guide/releases/latest"><img src="https://img.shields.io/github/v/release/indrautomoputra/rc-style-guide?label=Latest%20release&color=011E41" alt="Latest release"></a>
-  <a href="https://github.com/indrautomoputra/rc-style-guide/commits/main"><img src="https://img.shields.io/github/last-commit/indrautomoputra/rc-style-guide?label=Commit%20terakhir&color=011E41" alt="Commit terakhir"></a>
+  <a href="https://github.com/indrautomoputra/rc-style-guide/releases/latest"><img src="https://img.shields.io/github/v/release/indrautomoputra/rc-style-guide?label=Versi&color=011E41&display_name=tag" alt="Versi"></a>
   <a href="https://hits.sh/github.com/indrautomoputra/rc-style-guide/"><img src="https://hits.sh/github.com/indrautomoputra/rc-style-guide.svg?label=Kunjungan&color=F5333F" alt="Kunjungan"></a>
   <a href="https://github.com/indrautomoputra/rc-style-guide/graphs/contributors"><img src="https://img.shields.io/github/contributors/indrautomoputra/rc-style-guide?label=Kontributor&color=011E41" alt="Kontributor"></a>
   <a href="https://github.com/indrautomoputra/rc-style-guide/stargazers"><img src="https://img.shields.io/github/stars/indrautomoputra/rc-style-guide?label=Stars&color=011E41" alt="Stars"></a>
