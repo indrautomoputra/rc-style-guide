@@ -178,14 +178,14 @@ const namaId = (nama, sumber) => {
   for (const [t, { ikon }] of Object.entries(kamusId.topik)) for (const n of ikon) assert(ada.has(n), `Topik ${t}: ikon "${n}" tidak ada di pustaka`); }
 // Topik dari kamus; nama yang tidak ada di pustaka dianggap salah ketik
 // Ikon layanan tanpa topik masuk "lainnya" supaya tidak ada yang hilang dari filter
-const topikIkon = (nama, sumber, versi) => sumber === 'go' || versi.mono ? '' : Object.keys(kamusId.topik).filter((t) => kamusId.topik[t].ikon.includes(nama)).join(' ') || 'lainnya';
+const topikIkon = (nama, sumber, versi) => Object.keys(kamusId.topik).filter((t) => kamusId.topik[t].ikon.includes(nama)).join(' ') || (sumber === 'go' || versi.mono ? 'antarmuka' : 'lainnya');
 const kotak = ({ nama, versi, sumber }) => `<button type="button" class="demo-ikon" data-sumber="${sumber}" data-topik="${topikIkon(nama, sumber, versi)}" title="Sumber: ${labelSumber[sumber]}" data-nama="${esc((nama + ' ' + namaId(nama, sumber)).toLowerCase().replace(/[-_]/g, ' '))}"${Object.entries(versi).map(([v, f]) => ` data-${v}="${esc(f)}"`).join('')}><span data-en="${esc(nama)}">${esc(namaId(nama, sumber))}</span><small class="demo-sumber-${sumber}">${labelSumber[sumber]}</small></button>`;
 tampilan['Semua ikon'] = `<div class="demo-pustaka">
 <p data-en="${jumlahIkon} icons from the icon/ folder. Open a category or search by name, then click an icon to copy its file path.">${jumlahIkon} ikon dari folder icon/. Buka kategori atau cari namanya, lalu klik ikon untuk menyalin letak filenya.</p>
 <form class="demo-saring">
 <label class="field"><span data-en="Search icons">Cari ikon</span><input type="search" id="ikon-cari" placeholder="Misalnya darah atau blood" data-en-placeholder="E.g. blood or darah" autocomplete="off"></label>
 <label class="field"><span data-en="Humanitarian icon colour">Warna ikon kemanusiaan</span><select id="ikon-warna"><option value="colour" data-en="Colour">Berwarna</option><option value="black" data-en="Black">Hitam</option><option value="white" data-en="White">Putih</option></select></label>
-<label class="field"><span data-en="Topic">Topik</span><select id="ikon-topik"><option value="" data-en="All">Semua</option>${Object.entries(kamusId.topik).map(([k, t]) => `<option value="${k}" data-en="${t.en}">${t.id}</option>`).join('')}</select></label>
+<label class="field"><span data-en="Topic">Topik</span><select id="ikon-topik"><option value="" data-en="All">Semua</option>${Object.entries(kamusId.topik).sort(([a, x], [b, y]) => (a === 'lainnya') - (b === 'lainnya') || x.id.localeCompare(y.id, 'id')).map(([k, t]) => `<option value="${k}" data-en="${t.en}">${t.id}</option>`).join('')}</select></label>
 <label class="field"><span data-en="Source">Sumber</span><select id="ikon-sumber"><option value="" data-en="All">Semua</option><option value="sims" data-en="SIMS (official IFRC icons)">SIMS (ikon resmi IFRC)</option><option value="go" data-en="GO (go-icons)">GO (go-icons)</option><option value="baru" data-en="PMI">PMI</option></select></label>
 <p id="ikon-status" role="status"></p>
 </form>
@@ -503,11 +503,17 @@ function pasang(kategori) {
 function saring() {
   const kata = cariIkon.value.toLowerCase().replace(/[-_/]/g, ' ').split(' ').filter(Boolean);
   let total = 0;
+  const adaTopik = new Set(), adaSumber = new Set();
   for (const kategori of kategoriIkon) {
     let n = 0;
     for (const t of kategori.querySelectorAll('.demo-ikon')) {
       const teks = kategori.dataset.kategori + ' ' + t.dataset.nama;
-      t.hidden = !((t.dataset.mono || t.dataset[warnaIkon.value]) && (!sumberIkon.value || t.dataset.sumber === sumberIkon.value) && (!topikIkon.value || t.dataset.topik.split(' ').includes(topikIkon.value)) && kata.every((k) => teks.includes(k)));
+      const dasar = (t.dataset.mono || t.dataset[warnaIkon.value]) && kata.every((k) => teks.includes(k));
+      const topik = t.dataset.topik.split(' '), okSumber = !sumberIkon.value || t.dataset.sumber === sumberIkon.value, okTopik = !topikIkon.value || topik.includes(topikIkon.value);
+      // hitung pilihan yang masih punya hasil, supaya filter saling terkait
+      if (dasar && okSumber) topik.forEach((x) => adaTopik.add(x));
+      if (dasar && okTopik) adaSumber.add(t.dataset.sumber);
+      t.hidden = !(dasar && okSumber && okTopik);
       if (!t.hidden) n++;
     }
     kategori.hidden = !n;
@@ -515,6 +521,8 @@ function saring() {
     total += n;
   }
   statusIkon.textContent = total ? total + (indo() ? ' ikon' + (kata.length ? ' cocok' : '') : ' icons' + (kata.length ? ' found' : '')) : indo() ? 'Tidak ada ikon yang cocok. Coba kata lain.' : 'No matching icons. Try another word.';
+  for (const o of topikIkon.options) o.disabled = !!o.value && !adaTopik.has(o.value);
+  for (const o of sumberIkon.options) o.disabled = !!o.value && !adaSumber.has(o.value);
   kategoriIkon.forEach(pasang);
   return kata.length || topikIkon.value ? total : 0;
 }

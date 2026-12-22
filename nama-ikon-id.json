@@ -493,7 +493,15 @@
     "Toilet-v2": "Toilet 2",
     "Displacement-v2": "Pengungsian 2",
     "Donate2-copy": "Donasi 3",
-    "Mobilization": "Mobilisasi"
+    "Mobilization": "Mobilisasi",
+    "Emblem-protection": "Perlindungan lambang",
+    "Safe-school": "Sekolah/Madrasah aman bencana",
+    "Road-first-aid-post": "Pos pertolongan pertama mudik",
+    "Disaster-ready-village": "Desa siaga bencana",
+    "Social-service": "Pelayanan sosial",
+    "Call-center-24h": "Layanan 24 jam (call center)",
+    "PMER": "PMER (perencanaan, pemantauan, evaluasi, pelaporan)",
+    "Assets": "Aset dan sarana-prasarana"
   },
   "kata": {
     "line": "garis",
@@ -905,7 +913,18 @@
     "radio-button": "tombol radio",
     "printer-line": "printer",
     "global-line": "global",
-    "dns-line": "DNS"
+    "dns-line": "DNS",
+    "social-facebook": "Media sosial Facebook",
+    "social-instagram": "Media sosial Instagram",
+    "social-linkedin": "Media sosial LinkedIn",
+    "social-medium": "Media sosial Medium",
+    "social-twitter": "Media sosial Twitter",
+    "social-youtube": "Media sosial YouTube",
+    "social-threads": "Media sosial Threads",
+    "social-tiktok": "Media sosial TikTok",
+    "social-whatsapp": "Media sosial WhatsApp",
+    "social-telegram": "Media sosial Telegram",
+    "social-x": "Media sosial X"
   },
   "topik": {
     "tdb": {
@@ -1017,7 +1036,9 @@
         "Under-Table",
         "safe-communities",
         "vulnerabilities",
-        "vulnerabilities2"
+        "vulnerabilities2",
+        "Safe-school",
+        "Disaster-ready-village"
       ]
     },
     "bencana": {
@@ -1118,7 +1139,8 @@
         "Emergency-Medical-Services",
         "Blood-pressure-monitor",
         "Oxygen-cylinder",
-        "Medical-aid"
+        "Medical-aid",
+        "Road-first-aid-post"
       ]
     },
     "kesehatan": {
@@ -1428,7 +1450,8 @@
         "Headquarters",
         "General-assembly",
         "Partnership",
-        "Network"
+        "Network",
+        "Emblem-protection"
       ]
     },
     "logistik": {
@@ -1497,7 +1520,26 @@
         "Satellite-internet",
         "Satellite-phone",
         "GPS-device",
-        "Community-engagement"
+        "Community-engagement",
+        "Call-center-24h",
+        "social-facebook",
+        "social-facebook-two",
+        "social-instagram",
+        "social-linkedin",
+        "social-medium",
+        "social-twitter",
+        "social-twitter-two",
+        "social-youtube",
+        "social-youtube-two",
+        "social-facebook-line",
+        "social-instagram-line",
+        "social-linkedin-line",
+        "social-youtube-line",
+        "social-threads-line",
+        "social-x",
+        "social-tiktok",
+        "social-whatsapp",
+        "social-telegram"
       ]
     },
     "pendanaan": {
@@ -1536,6 +1578,48 @@
         "Trash",
         "Dirty-contaminated-water"
       ]
+    },
+    "sosial": {
+      "id": "Pelayanan sosial",
+      "en": "Social services",
+      "ikon": [
+        "Social-service",
+        "Elderly-home-care",
+        "Old-human",
+        "Single-parent",
+        "Detention-visit",
+        "Listening-ear",
+        "Family",
+        "Love-care",
+        "Road-first-aid-post"
+      ]
+    },
+    "organisasi": {
+      "id": "Organisasi (PMER, SDM, aset, humas, kemitraan)",
+      "en": "Organisation (PMER, HR, assets, PR, partnerships)",
+      "ikon": [
+        "PMER",
+        "Assets",
+        "Headquarters",
+        "General-assembly",
+        "Partnership",
+        "Network",
+        "Social-Media",
+        "Call-center-24h",
+        "Training",
+        "Member-card",
+        "Certificate",
+        "Emblem-protection",
+        "Dissemination",
+        "Information-management",
+        "Reporting-team",
+        "Uniform"
+      ]
+    },
+    "antarmuka": {
+      "id": "Antarmuka (tombol, menu, DevOps)",
+      "en": "Interface (buttons, menus, DevOps)",
+      "ikon": []
     },
     "lainnya": {
       "id": "Lainnya",
