@@ -1,0 +1,63 @@
+name: Usulan ikon baru / New icon request
+description: Usulkan ikon yang belum ada, atau kirim file SVG buatanmu. / Suggest a missing icon, or send your own SVG file.
+title: "[Ikon] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Terima kasih! Tidak perlu memakai Git: cukup isi formulir ini. File SVG bisa diseret ke kolom "File". Aturan gambar ada di [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md).
+        Thank you! No Git needed: just fill in this form. You can drag an SVG file into the "File" field. Drawing rules are in [CONTRIBUTING.en.md](../blob/main/CONTRIBUTING.en.md).
+  - type: input
+    id: nama
+    attributes:
+      label: Nama ikon (bahasa Indonesia) / Icon name (Indonesian)
+      placeholder: Cek tekanan darah
+    validations:
+      required: true
+  - type: input
+    id: nama-en
+    attributes:
+      label: Nama ikon (bahasa Inggris) / Icon name (English)
+      placeholder: Blood pressure check
+  - type: textarea
+    id: kegunaan
+    attributes:
+      label: Kegunaan / Purpose
+      description: Ikon ini dipakai untuk apa, dan di mana? / What is the icon for, and where will it be used?
+    validations:
+      required: true
+  - type: dropdown
+    id: kategori
+    attributes:
+      label: Kategori / Category
+      options:
+        - health
+        - disasters
+        - relief
+        - people
+        - operations
+        - communication
+        - environment
+        - equipment
+        - finance
+        - movement
+        - principles
+        - transport
+        - volunteers
+        - Tidak tahu / Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: File (opsional) / File (optional)
+      description: Seret file SVG versi berwarna ke sini, atau gambar acuan kalau belum ada SVG. / Drag the colour SVG here, or a reference image if there is no SVG yet.
+  - type: checkboxes
+    id: cek
+    attributes:
+      label: Pemeriksaan / Checks
+      options:
+        - label: Saya sudah mencari di "Semua ikon" dan belum ada ikon dengan arti yang sama. / I searched "All icons" and found no icon with the same meaning.
+          required: true
+        - label: Saya mengikuti kode etik proyek ini. / I follow this project's code of conduct.
+          required: true
