@@ -137,6 +137,16 @@ If something does not follow the rules, such as another colour or a guide layer 
 5. If the icon stands for a PMI service, add it to the mapping table in [`02-komponen.en.md`](02-komponen.en.md#24-icons-how-to-use) section 24, then run `node build-demo.mjs` again.
 6. Send a pull request with your changes and a screenshot of the icon.
 
+### Branches and pull requests
+
+Changes are not sent straight to `main`, because the site's demo is built from `main` and goes live right away.
+
+1. Fork the repo on GitHub, or create a new branch if you have write access.
+2. Name the branch after its content: `fitur/<topic>` for new icons or features, `perbaikan/<topic>` for fixes. Example: `fitur/ikon-cek-tekanan-darah`.
+3. Commit and push to that branch, then open a pull request to `main`.
+4. The maintainers review your pull request. If something needs changing, fix it on the same branch.
+5. Only the maintainers merge into `main`.
+
 ## Checklist
 
 - [ ] No other icon has the same meaning.

@@ -186,7 +186,7 @@ Turunkan dari resep ini, jangan mengarang gaya baru:
 
 ## Kontribusi
 
-Mau menyumbang ikon baru? Ikuti [`CONTRIBUTING.md`](CONTRIBUTING.md). Ringkasnya:
+Mau menyumbang ikon baru? Ikuti [`CONTRIBUTING.md`](CONTRIBUTING.md). Ikon bisa digambar di CorelDraw, Illustrator, Inkscape, atau Figma, atau ditulis sebagai kode. Kirim lewat pull request dari branch baru (`fitur/<topik>` atau `perbaikan/<topik>`), bukan langsung ke `main`; yang menggabungkan ke `main` hanya pengelola. Ringkasnya:
 
 | | Layanan kemanusiaan | Antarmuka |
 |---|---|---|
