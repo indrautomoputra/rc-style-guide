@@ -2,7 +2,7 @@
 
 Setiap komponen punya HTML dan CSS yang bisa langsung disalin. Semuanya membutuhkan token dan CSS dasar dari [`01-fondasi.md`](01-fondasi.md). Salin hanya yang dipakai.
 
-Urutan: [Tombol](#1-tombol) · [Header](#2-header) · [Pencarian](#3-pencarian) · [Sidebar](#4-sidebar) · [Breadcrumb](#5-breadcrumb) · [Hero](#6-hero-halaman-depan) · [Kepala halaman](#7-kepala-halaman-isi) · [Kartu](#8-kartu) · [Chip](#9-chip-dan-badge) · [Section bacaan](#10-section-bacaan) · [Teks bacaan](#11-teks-bacaan) · [Daftar isi](#12-daftar-isi-dan-lipatan) · [Langkah](#13-langkah-bernomor) · [Checklist](#14-checklist) · [Tabel](#15-tabel) · [Form](#16-form) · [Pilihan](#17-pilihan-jawaban) · [Pesan](#18-pesan-dan-hasil) · [Kemajuan](#19-kemajuan-dan-angka) · [Alur langkah](#20-alur-langkah) · [Unduhan](#21-kartu-unduhan) · [Navigasi bawah](#22-sebelumnya-dan-berikutnya) · [Footer](#23-footer) · [Ikon](#24-ikon) · [Grafik](#25-grafik) · [Peta](#26-peta) · [Gerak](#27-gerak)
+Urutan: [Tombol](#1-tombol) · [Header](#2-header) · [Pencarian](#3-pencarian) · [Sidebar](#4-sidebar) · [Breadcrumb](#5-breadcrumb) · [Hero](#6-hero-halaman-depan) · [Kepala halaman](#7-kepala-halaman-isi) · [Kartu](#8-kartu) · [Chip](#9-chip-dan-badge) · [Section bacaan](#10-section-bacaan) · [Teks bacaan](#11-teks-bacaan) · [Daftar isi](#12-daftar-isi-dan-lipatan) · [Langkah](#13-langkah-bernomor) · [Checklist](#14-checklist) · [Tabel](#15-tabel) · [Form](#16-form) · [Pilihan](#17-pilihan-jawaban) · [Pesan](#18-pesan-dan-hasil) · [Kemajuan](#19-kemajuan-dan-angka) · [Alur langkah](#20-alur-langkah) · [Unduhan](#21-kartu-unduhan) · [Navigasi bawah](#22-sebelumnya-dan-berikutnya) · [Footer](#23-footer) · [Ikon: cara pakai](#24-ikon-cara-pakai) · [Grafik](#25-grafik) · [Peta](#26-peta) · [Gerak](#27-gerak)
 
 ## 1. Tombol
 
@@ -51,7 +51,7 @@ Tombol yang merusak (hapus) memakai `btn-ghost` dengan teks `--color-danger`, bu
 Tetap di atas, tembus pandang dengan blur. Ini satu-satunya tempat efek blur dipakai.
 
 ```html
-<a href="#main" class="skip-link">Lompat ke konten utama</a>
+<a href="#main" class="skip-link" data-en="Skip to main content">Lompat ke konten utama</a>
 <header class="site-header">
   <button type="button" id="nav-toggle" class="btn-icon nav-toggle" aria-label="Buka atau tutup menu" aria-controls="sidebar" aria-expanded="false">
     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -61,9 +61,10 @@ Tetap di atas, tembus pandang dengan blur. Ini satu-satunya tempat efek blur dip
     <div class="search">
       <input type="search" placeholder="Cari..." aria-label="Cari" data-en-placeholder="Search..." data-en-label="Search">
     </div>
-    <button type="button" id="lang-toggle" class="btn-icon lang-toggle" aria-label="Ganti bahasa ke English" data-en-label="Switch language to Bahasa Indonesia">ID</button>
+    <button type="button" id="lang-toggle" class="btn-icon lang-toggle" aria-label="Ganti bahasa ke English" data-en-label="Switch language to Bahasa Indonesia"><span class="lang-flag" data-flag="id"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path fill="#CE1126" d="M0 0h3v1H0z"/><path fill="#fff" d="M0 1h3v1H0z"/></svg></span><span class="lang-flag" data-flag="en"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flag-uk"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="M0 0l60 30M60 0L0 30"/><path stroke="#C8102E" stroke-width="4" clip-path="url(#flag-uk)" d="M0 0l60 30M60 0L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#C8102E" stroke-width="6" d="M30 0v30M0 15h60"/></svg></span></button>
     <button type="button" id="theme-toggle" class="btn-icon" aria-label="Ganti mode terang atau gelap" data-en-label="Toggle light or dark mode">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
     </button>
   </div>
 </header>
@@ -83,10 +84,16 @@ Tetap di atas, tembus pandang dengan blur. Ini satu-satunya tempat efek blur dip
 .site-logo img, .site-logo svg { height: 20px; width: auto; display: block; } /* setinggi huruf kapital; logo tanpa teks: 32px */
 .site-tools { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; min-width: 0; }
 .nav-toggle { display: none; }
-.site-tools .search { margin-right: var(--space-2); } /* cari terpisah 12px, bahasa + tema berdekatan 4px */
-.lang-toggle { font-size: var(--text-lg); font-weight: 700; line-height: 1; letter-spacing: 0.02em; font-family: inherit; }
+/* tombol bahasa: bendera bahasa yang aktif, klik langsung berganti. Warna bendera boleh ditulis langsung, seperti logo */
+.flag { width: 21px; height: 14px; flex-shrink: 0; border-radius: 2px; box-shadow: 0 0 0 1px var(--color-gray-200); }
+.lang-flag { display: none; }
+html[lang="id"] .lang-flag[data-flag="id"], html[lang="en"] .lang-flag[data-flag="en"] { display: inline-flex; }
+/* tema: ikon menunjukkan mode yang aktif, seperti bendera bahasa: matahari di mode terang, bulan di mode gelap */
+.theme-moon, [data-theme="dark"] .theme-sun { display: none; }
+[data-theme="dark"] .theme-moon { display: block; }
 @media (max-width: 768px) {
   .site-header { padding: 0 var(--space-3); }
+  .site-logo, .site-logo:hover { font-size: var(--text-lg); } /* beri ruang untuk kotak cari di layar sempit */
   .site-tools { gap: var(--space-1); }
   .nav-toggle { display: inline-flex; }
 }
@@ -94,7 +101,7 @@ Tetap di atas, tembus pandang dengan blur. Ini satu-satunya tempat efek blur dip
 
 Halaman tanpa sidebar tidak memerlukan `nav-toggle`.
 
-Urutan alat di kanan: pencarian, lalu bahasa dan tema sebagai satu kelompok. Jarak pencarian ke kelompok 12px, jarak antar tombol 4px, dan kedua tombol berukuran 36×36px. Tombol bahasa menampilkan bahasa yang sedang aktif (`ID` atau `EN`) dan menyimpan pilihan di `localStorage`. Teks yang bisa diterjemahkan diberi terjemahan Inggris langsung di elemennya: `data-en` untuk isi teks, `data-en-label` untuk `aria-label`, dan `data-en-placeholder` untuk placeholder. Pasang `data-en` hanya pada elemen yang isinya teks saja, karena seluruh isinya diganti. Aplikasi satu bahasa boleh tidak memakai tombol ini.
+Urutan alat di kanan: pencarian, tombol bahasa, lalu tombol tema. Tombol bahasa menampilkan bendera bahasa yang aktif; sekali klik langsung berganti antara Indonesia dan English. Tombol tema menampilkan mode yang aktif: matahari di mode terang, bulan di mode gelap. Pilihan disimpan di `localStorage`. Teks yang bisa diterjemahkan diberi terjemahan Inggris langsung di elemennya: `data-en` untuk isi teks, `data-en-label` untuk `aria-label`, dan `data-en-placeholder` untuk placeholder. Pasang `data-en` hanya pada elemen yang isinya teks saja, karena seluruh isinya diganti. Aplikasi satu bahasa boleh tidak memakai tombol ini.
 
 ```js
 const themeBtn = document.getElementById('theme-toggle');
@@ -118,7 +125,6 @@ const langBtn = document.getElementById('lang-toggle');
 const setLang = (lang) => {
   const en = lang === 'en';
   document.documentElement.lang = lang;
-  if (langBtn) langBtn.textContent = lang.toUpperCase();
   for (const [kunci, ambil, pasang] of [
     ['', (el) => el.textContent, (el, v) => { el.textContent = v; }],
     ['Label', (el) => el.getAttribute('aria-label'), (el, v) => el.setAttribute('aria-label', v)],
@@ -874,7 +880,9 @@ Selalu gelap di kedua tema, dengan garis atas aksen 3px. Warnanya sengaja dituli
 }
 ```
 
-## 24. Ikon
+## 24. Ikon: cara pakai
+
+Daftar lengkap semua ikon, dengan pencarian dan filter, ada di Pustaka → [Semua ikon](demo.html#semua-ikon) pada demo. Bagian ini menjelaskan cara memakainya.
 
 Ambil dari folder [`icon/`](icon), jangan menggambar ikon baru kalau yang cocok sudah ada. Isinya empat folder besar menurut sumbernya: `go-ifrc/` (antarmuka, go-icons), `sims-ifrc/` (layanan kemanusiaan, ikon resmi IFRC), `pmi/` (layanan PMI buatan panduan ini, gaya sama dengan `sims-ifrc/`), dan `ui/` (antarmuka dan DevOps buatan panduan ini, gaya sama dengan `go-ifrc/`). Pilih kategorinya, atau cari lewat nama filenya (bahasa Inggris), misalnya `flood`, `water`, `download`.
 

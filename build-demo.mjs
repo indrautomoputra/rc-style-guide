@@ -13,6 +13,17 @@ const sections = (md) => md.split(/^## /m).slice(1).map((s) => {
 const readme = read('README.md');
 const fondasi = read('01-fondasi.md');
 const komponen = read('02-komponen.md');
+// Versi Inggris: bagian ke-n harus pasangan bagian ke-n versi Indonesia, dengan blok kode yang sama
+const slugEn = new Map(); // judul Inggris -> id bagian di demo (dari judul Indonesia), untuk tautan di teks Inggris
+const duaBahasa = (idMd, enMd, nama) => {
+  const a = sections(idMd), b = sections(enMd);
+  assert.equal(b.length, a.length, `Jumlah bagian ${nama}.en.md berbeda dari ${nama}.md`);
+  return a.map((s, i) => {
+    assert.deepEqual(blocks(b[i].isi, '\\w+'), blocks(s.isi, '\\w+'), `Blok kode bagian "${s.judul}" di ${nama}.en.md berbeda`);
+    slugEn.set(slug(b[i].judul), slug(s.judul));
+    return { ...s, isiEn: b[i].isi };
+  });
+};
 const css = [...blocks(fondasi, 'css'), ...blocks(komponen, 'css')].join('\n');
 const head = blocks(fondasi, 'text')[0];
 
@@ -25,7 +36,7 @@ const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll
 const slug = (s) => s.toLowerCase().replace(/[^\p{L}\p{N} -]/gu, '').trim().replaceAll(' ', '-');
 const inline = (s) => esc(s).split(/(`[^`]+`)/).map((p) => (p.startsWith('`') ? `<code>${p.slice(1, -1)}</code>` : p)).join('')
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-  .replace(/\[(.+?)\]\((.+?)\)/g, (_, teks, url) => `<a href="${url.replace(/^0[12]-\w+\.md(?=#)/, '').replace(/^https.*\/CONTRIBUTING\.md$/, '#kontribusi-ikon')}">${teks}</a>`);
+  .replace(/\[(.+?)\]\((.+?)\)/g, (_, teks, url) => `<a href="${url.replace(/^0[12]-\w+(\.en)?\.md(?=#)/, '').replace(/^(https.*\/)?CONTRIBUTING(\.en)?\.md$/, '#kontribusi-ikon').replace(/^#(.+)$/, (h, id) => '#' + (slugEn.get(id) ?? id))}">${teks}</a>`);
 const baris = (l) => l.split('|').slice(1, -1).map((c) => inline(c.trim()));
 
 // Tabel palet tampil sebagai kartu warna. HEX dan RGB di tabel harus sama dengan token di :root.
@@ -43,13 +54,16 @@ function teks(md) {
     if (b.startsWith('- [ ] ')) return `<ul class="checklist">${l.map((x) => `<li><label><input type="checkbox"> <span>${inline(x.slice(6))}</span></label></li>`).join('')}</ul>`;
     if (b.startsWith('- ')) return `<ul>${l.map((x) => `<li>${inline(x.slice(2))}</li>`).join('')}</ul>`;
     if (/^\d+\. /.test(b)) return `<ol>${l.map((x) => `<li>${inline(x.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>`;
-    if (b.startsWith('| Warna | Token | HEX')) return palet(l.slice(2));
+    if (/^\| (Warna|Colour) \| Token \| HEX/.test(b)) return palet(l.slice(2));
     if (b.startsWith('|')) {
       return `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr>${baris(l[0]).map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${l.slice(2).map((r) => `<tr>${baris(r).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     }
     return `<p>${inline(b)}</p>`;
   }).join('\n');
 }
+
+// Teks penjelasan tampil dalam dua bahasa; CSS menyembunyikan yang tidak aktif
+const prosa = (id, en) => (id.trim() ? `<div class="prose"${en == null ? '' : ' data-lang="id"'}>${teks(id)}</div>` : '') + (en?.trim() ? `<div class="prose" data-lang="en">${teks(en)}</div>` : '');
 
 // --- Tampilan token, dibaca dari blok CSS
 const nilai = (blok) => Object.fromEntries([...blok.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2]]));
@@ -58,14 +72,17 @@ const gelap = nilai(css.match(/\[data-theme="dark"\] \{[\s\S]*?\n\}/)[0]);
 const token = (awalan) => Object.keys(terang).filter((k) => k.startsWith(awalan));
 const daftar = (awalan, contoh) => `<div class="demo-tokens">${token(awalan).map((k) => `<div>${contoh(k)}<code>${k}</code><small>${terang[k]}</small></div>`).join('')}</div>`;
 const tampilan = {
-  '2. Token': `<div class="demo-tokens">${token('--color-').map((k) => `<div><i class="demo-box" style="background:var(${k})"></i><code>${k}</code><small>Terang ${terang[k]}<br>Gelap ${gelap[k] ?? terang[k]}</small></div>`).join('')}</div>`,
+  '2. Token': `<div class="demo-tokens">${token('--color-').map((k) => `<div><i class="demo-box" style="background:var(${k})"></i><code>${k}</code><small><span data-en="Light">Terang</span> ${terang[k]}<br><span data-en="Dark">Gelap</span> ${gelap[k] ?? terang[k]}</small></div>`).join('')}</div>`,
   '3. Tipografi': `<div class="demo-type">${token('--text-').reverse().map((k) => `<div><span style="font-size:var(${k})">Contoh teks</span><code>${k} · ${terang[k]}</code></div>`).join('')}<div><span style="font-family:var(--font-mono)">JetBrains Mono 0123</span><code>--font-mono</code></div></div>`,
   '4. Spasi': `<div class="demo-type">${token('--space-').map((k) => `<div><i class="demo-bar" style="width:var(${k})"></i><code>${k} · ${terang[k]}</code></div>`).join('')}</div>`,
   '5. Radius, bayangan, gerak': daftar('--radius-', (k) => `<i class="demo-box" style="border-radius:var(${k})"></i>`) + daftar('--shadow-', (k) => `<i class="demo-box" style="box-shadow:var(${k})"></i>`),
 };
 // Palet IFRC ikut tampil di bagian Token; isinya diambil dari bagian 10 supaya hanya ditulis sekali
-const isiPalet = sections(fondasi).find((s) => s.judul === '10. Palet IFRC').isi.match(/### Primary colours[\s\S]*?(?=\n### Memakai)/)[0];
-tampilan['2. Token'] = `<div class="prose"><h4>Token antarmuka</h4></div>${tampilan['2. Token']}<div class="prose">${teks(isiPalet)}</div>`;
+const readmeS = duaBahasa(readme, read('README.en.md'), 'README');
+const fondasiS = duaBahasa(fondasi, read('01-fondasi.en.md'), '01-fondasi');
+const komponenS = duaBahasa(komponen, read('02-komponen.en.md'), '02-komponen');
+const palet10 = fondasiS.find((s) => s.judul === '10. Palet IFRC'), ambilPalet = (t) => t.match(/### Primary colours[\s\S]*?(?=\n### (Memakai|Using))/)[0];
+tampilan['2. Token'] = `<div class="prose"><h4 data-en="Interface tokens">Token antarmuka</h4></div>${tampilan['2. Token']}${prosa(ambilPalet(palet10.isi), ambilPalet(palet10.isiEn))}`;
 for (const j of Object.keys(tampilan)) assert(fondasi.includes(`\n## ${j}\n`), `Bagian "${j}" tidak ada di 01-fondasi.md`);
 
 // --- Contoh hidup
@@ -91,10 +108,10 @@ function warnai(lang, s) {
   assert.equal(hasil.replace(/<\/?span[^>]*>/g, ''), esc(s), 'Pewarna mengubah isi kode');
   return hasil;
 }
-const NAMA = { html: 'Kode HTML', css: 'Kode CSS', js: 'Kode JavaScript' };
+const NAMA = { html: 'HTML', css: 'CSS', js: 'JavaScript' };
 const kode = (blok, isi) => {
   const lang = blok === 'text' ? 'html' : blok; // satu-satunya blok text yang tampil adalah isi <head>
-  return `<details class="fold demo-code"><summary>${NAMA[lang]}</summary><pre class="code" tabindex="0"><code>${warnai(lang, isi)}</code></pre></details>`;
+  return `<details class="fold demo-code"><summary><span data-en="${NAMA[lang]} code">Kode ${NAMA[lang]}</span></summary><pre class="code" tabindex="0"><code>${warnai(lang, isi)}</code></pre></details>`;
 };
 
 // Terjemahan Inggris untuk judul dan teks antarmuka demo. Isi panduan tetap berbahasa Indonesia.
@@ -105,7 +122,7 @@ const inggris = {
   'Kepala halaman isi': 'Page header', Kartu: 'Cards', 'Chip dan badge': 'Chips and badges', 'Section bacaan': 'Reading section', 'Teks bacaan': 'Body text',
   'Daftar isi dan lipatan': 'Contents and accordion', 'Langkah bernomor': 'Numbered steps', Checklist: 'Checklist', Tabel: 'Tables', Form: 'Forms',
   'Pilihan jawaban': 'Choices', 'Pesan dan hasil': 'Messages and results', 'Kemajuan dan angka': 'Progress and stats', 'Alur langkah': 'Step flow',
-  'Kartu unduhan': 'Download cards', 'Sebelumnya dan berikutnya': 'Previous and next', Footer: 'Footer', Ikon: 'Icons', Grafik: 'Charts', Peta: 'Maps', Gerak: 'Motion',
+  'Kartu unduhan': 'Download cards', 'Sebelumnya dan berikutnya': 'Previous and next', Footer: 'Footer', 'Ikon: cara pakai': 'Icons: how to use', Grafik: 'Charts', Peta: 'Maps', Gerak: 'Motion',
   'Aturan wajib': 'Required rules', Jangan: "Don't", 'Membuat komponen baru': 'Building new components', 'Checklist selesai': 'Done checklist',
   'Semua ikon': 'All icons', 'Kontribusi ikon': 'Contributing icons', Sumber: 'Sources',
   Aturan: 'Rules', Fondasi: 'Foundations', Komponen: 'Components', Pustaka: 'Library',
@@ -114,10 +131,12 @@ const en = (id) => { const v = inggris[id.replaceAll('`', '')]; assert(v, `Terje
 // Judul bernomor: nomornya tetap, labelnya diterjemahkan
 const enJudul = (judul) => { const [, no, label] = judul.match(/^(\d+\. )?(.+)/); return (no ?? '') + en(label); };
 
-function bagian({ judul, isi }, hidup) {
-  const badan = isi.split(/^(```\w+\n[\s\S]*?^```)$/m).map((p) => {
+const potong = (t) => t.split(/^(```\w+\n[\s\S]*?^```)$/m);
+function bagian({ judul, isi, isiEn }, hidup) {
+  const en = isiEn == null ? null : potong(isiEn);
+  const badan = potong(isi).map((p, i) => {
     const m = p.match(/^```(\w+)\n([\s\S]*?)```$/);
-    if (!m) return p.trim() && `<div class="prose">${teks(p)}</div>`;
+    if (!m) return prosa(p, en?.[i]);
     return (hidup && m[1] === 'html' ? panggung(judul, m[2]) : '') + kode(m[1], m[2]);
   }).filter(Boolean).join('\n');
   return `<section class="demo-sec" id="${slug(judul)}">\n<h3 data-en="${esc(enJudul(judul))}">${esc(judul.replaceAll("`", ""))}</h3>\n${tampilan[judul] ?? ''}${badan}\n</section>`;
@@ -194,19 +213,19 @@ ${grupIkon.map(([awal, judul, ket], g) => `<section class="demo-grup" data-grup=
 `;
 
 // Contoh gerak yang diulang terus, hanya di demo. Durasinya sama dengan token; sisanya jeda supaya mudah diamati.
-const temaMini = (nilai, kelas) => `<div class="demo-mini ${kelas}" style="${['bg', 'white', 'navy', 'gray-200', 'gray-500'].map((k) => `--color-${k}:${nilai[`--color-${k}`] ?? terang[`--color-${k}`]}`).join(';')}"><div class="card"><strong>Judul</strong><span>Isi kartu</span></div></div>`;
+const temaMini = (nilai, kelas) => `<div class="demo-mini ${kelas}" style="${['bg', 'white', 'navy', 'gray-200', 'gray-500'].map((k) => `--color-${k}:${nilai[`--color-${k}`] ?? terang[`--color-${k}`]}`).join(';')}"><div class="card"><strong data-en="Title">Judul</strong><span data-en="Card body">Isi kartu</span></div></div>`;
 const garisBantu = '<div class="chart-y"><span></span><span></span><span></span></div>';
 tampilan['27. Gerak'] = `<div class="demo-gerak">
-<div class="demo-gerak-atas"><p>Contoh di bagian ini diulang terus supaya mudah diamati. Di aplikasi, setiap gerak cukup berjalan sekali.</p><button type="button" class="btn btn-ghost" id="gerak-tombol">Jalankan</button></div>
+<div class="demo-gerak-atas"><p data-en="The examples here repeat so they are easy to watch. In an app, each motion runs once.">Contoh di bagian ini diulang terus supaya mudah diamati. Di aplikasi, setiap gerak cukup berjalan sekali.</p><button type="button" class="btn btn-ghost" id="gerak-tombol">Jalankan</button></div>
 <div class="grid" style="--cols:3">
 ${[
-  ['Disorot', 'Kartu terangkat, 220ms', '<div class="card demo-g-sorot"><strong>Kartu</strong></div>'],
-  ['Ganti tema', 'Halaman memudar, 300ms', temaMini(terang, '') + temaMini(gelap, 'demo-g-tema')],
-  ['Lipatan', 'Isi membuka, 300ms', '<div class="card demo-g-lipat"><strong>Daftar isi<i></i></strong><div><span>Bagian pertama</span><span>Bagian kedua</span></div></div>'],
-  ['Menu geser', 'Masuk dari kiri, 220ms', '<div class="demo-g-menu"><span>Beranda</span><span>Panduan</span><span>Kontak</span></div>'],
-  ['Grafik garis', 'Tergambar dari kiri, 500ms', `<div class="chart-plot">${garisBantu}<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="demo-g-garis"><polyline points="0,75 25,50 50,62 75,28 100,12"/></svg></div>`],
-  ['Grafik kolom', 'Tumbuh dari bawah, 500ms', `<div class="chart-plot">${garisBantu}<div class="chart-hits chart-cols demo-g-kolom">${[45, 70, 55, 90, 35].map((v) => `<span><i style="--v:${v}%"></i></span>`).join('')}</div></div>`],
-].map(([nama, ket, isi]) => `<figure class="card"><div class="demo-layar" aria-hidden="true">${isi}</div><figcaption><strong>${nama}</strong><span>${ket}</span></figcaption></figure>`).join('\n')}
+  ['Disorot|Hover', 'Kartu terangkat, 220ms|Card lifts, 220ms', '<div class="card demo-g-sorot"><strong data-en="Card">Kartu</strong></div>'],
+  ['Ganti tema|Theme switch', 'Halaman memudar, 300ms|Page fades, 300ms', temaMini(terang, '') + temaMini(gelap, 'demo-g-tema')],
+  ['Lipatan|Accordion', 'Isi membuka, 300ms|Content opens, 300ms', '<div class="card demo-g-lipat"><strong><span data-en="Contents">Daftar isi</span><i></i></strong><div><span data-en="First part">Bagian pertama</span><span data-en="Second part">Bagian kedua</span></div></div>'],
+  ['Menu geser|Slide-in menu', 'Masuk dari kiri, 220ms|Enters from the left, 220ms', '<div class="demo-g-menu"><span data-en="Home">Beranda</span><span data-en="Guide">Panduan</span><span data-en="Contact">Kontak</span></div>'],
+  ['Grafik garis|Line chart', 'Tergambar dari kiri, 500ms|Draws from the left, 500ms', `<div class="chart-plot">${garisBantu}<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="demo-g-garis"><polyline points="0,75 25,50 50,62 75,28 100,12"/></svg></div>`],
+  ['Grafik kolom|Column chart', 'Tumbuh dari bawah, 500ms|Grows from the bottom, 500ms', `<div class="chart-plot">${garisBantu}<div class="chart-hits chart-cols demo-g-kolom">${[45, 70, 55, 90, 35].map((v) => `<span><i style="--v:${v}%"></i></span>`).join('')}</div></div>`],
+].map(([nama, ket, isi]) => `<figure class="card"><div class="demo-layar" aria-hidden="true">${isi}</div><figcaption><strong data-en="${nama.split('|')[1]}">${nama.split('|')[0]}</strong><span data-en="${ket.split('|')[1]}">${ket.split('|')[0]}</span></figcaption></figure>`).join('\n')}
 </div>
 </div>
 `;
@@ -248,11 +267,11 @@ lembar('contoh-ui.svg', 'Contoh ikon antarmuka dan DevOps', [
   ['ui/devops/rocket-line', 'rocket'], ['ui/devops/firewall-line', 'firewall'], ['ui/charts/bar-chart-line', 'bar-chart'], ['ui/devices/laptop-line', 'laptop'],
 ]);
 
-const aturan = sections(readme).filter((s) => ['Aturan wajib', 'Jangan', 'Membuat komponen baru', 'Checklist selesai'].includes(s.judul));
+const aturan = readmeS.filter((s) => ['Aturan wajib', 'Jangan', 'Membuat komponen baru', 'Checklist selesai'].includes(s.judul));
 assert.equal(aturan.length, 4, 'Bagian aturan di README.md berubah nama');
 // Satu bagian di demo, jadi judulnya turun satu tingkat
-const kontribusi = { judul: 'Kontribusi ikon', isi: read('CONTRIBUTING.md').replace(/^# .*\n/, '').replace(/^## /gm, '### ') };
-const grup = [['Aturan', aturan, false], ['Fondasi', sections(fondasi), false], ['Komponen', sections(komponen), true], ['Pustaka', [{ judul: 'Semua ikon', isi: '' }, kontribusi, sections(readme).find((s) => s.judul === 'Sumber')], false]];
+const kontribusi = { judul: 'Kontribusi ikon', ...Object.fromEntries([['isi', 'CONTRIBUTING.md'], ['isiEn', 'CONTRIBUTING.en.md']].map(([k, f]) => [k, read(f).replace(/^# .*\n/, '').replace(/^## /gm, '### ')])) };
+const grup = [['Aturan', aturan, false], ['Fondasi', fondasiS, false], ['Komponen', komponenS, true], ['Pustaka', [{ judul: 'Semua ikon', isi: '' }, kontribusi, readmeS.find((s) => s.judul === 'Sumber')], false]];
 
 const menu = grup.map(([nama, isi]) => `<li class="sep" data-en="${en(nama)}">${nama}</li>\n` + isi.map(({ judul }) => {
   const [, no, label] = judul.match(/^(?:(\d+)\. )?(.+)/);
@@ -303,6 +322,7 @@ ${css}
 .demo-sec > h3 { margin-bottom: var(--space-3); font-size: var(--text-2xl); font-weight: 650; line-height: 1.25; letter-spacing: -0.03em; }
 .demo-sec > .prose h4, .demo-grup > h4 { font-size: var(--text-xl); font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; }
 .demo-sec > * + * { margin-top: var(--space-4); }
+html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="en"] { display: none; }
 .demo-sec > .prose { font-size: var(--text-lg); line-height: 1.75; color: var(--color-gray-700); }
 .demo-sec > .prose > :is(p, ul, ol) { max-width: 68ch; }
 .demo-sec > .prose .table-wrap, .demo-sec > .prose .checklist { margin: var(--space-4) 0; }
@@ -491,9 +511,10 @@ if (location.protocol.startsWith('http')) {
 }
 // Bagian 27: contoh gerak berputar terus sampai dihentikan; pengguna yang mengurangi gerak memulainya sendiri
 const contohGerak = document.getElementById('27-gerak'), tombolGerak = document.getElementById('gerak-tombol');
-const aturGerak = (jalan) => { contohGerak.classList.toggle('is-jalan', jalan); tombolGerak.textContent = jalan ? 'Hentikan' : 'Jalankan'; };
+const aturGerak = (jalan) => { contohGerak.classList.toggle('is-jalan', jalan); tombolGerak.textContent = document.documentElement.lang === 'en' ? (jalan ? 'Stop' : 'Play') : (jalan ? 'Hentikan' : 'Jalankan'); };
 tombolGerak.addEventListener('click', () => aturGerak(!contohGerak.classList.contains('is-jalan')));
 aturGerak(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.addEventListener('langchange', () => aturGerak(contohGerak.classList.contains('is-jalan')));
 // Pustaka ikon: saring menurut nama, kategori, dan warna; klik untuk menyalin letak file
 const pustaka = document.querySelector('.demo-pustaka');
 const kategoriIkon = [...pustaka.querySelectorAll('.demo-kategori')];
@@ -558,6 +579,10 @@ cariIkon.addEventListener('input', () => {
 });
 warnaIkon.addEventListener('change', saring);
 document.addEventListener('langchange', saring);
+// Urutkan topik menurut abjad bahasa yang aktif; Lainnya tetap paling bawah
+const urutTopik = () => { const pilih = document.getElementById('ikon-topik'); pilih.append(...[...pilih.options].slice(1).sort((a, b) => (a.value === 'lainnya') - (b.value === 'lainnya') || a.textContent.localeCompare(b.textContent))); };
+document.addEventListener('langchange', urutTopik);
+urutTopik(); // bahasa tersimpan sudah dipasang sebelum skrip ini berjalan
 sumberIkon.addEventListener('change', () => cariIkon.dispatchEvent(new Event('input')));
 topikIkon.addEventListener('change', () => cariIkon.dispatchEvent(new Event('input')));
 pustaka.addEventListener('toggle', (e) => { if (e.target.matches('.demo-kategori')) pasang(e.target); }, true);

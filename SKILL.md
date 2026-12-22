@@ -5,7 +5,7 @@ description: RC Style Guide, panduan UI "modern minimalis" berbahasa Indonesia, 
 
 # RC Style Guide
 
-Semua path di bawah relatif terhadap folder skill ini.
+Semua path di bawah relatif terhadap folder skill ini. Kalau pengguna memakai bahasa Inggris, baca versi `.en.md` dari setiap file (isinya sama).
 
 1. Baca [README.md](README.md) (aturan wajib, larangan, langkah kerja, checklist) dan [01-fondasi.md](01-fondasi.md) (token, CSS dasar, kerangka halaman) sampai selesai sebelum menulis kode. Lewati bagian "Cara pakai" di README; itu untuk pemakaian tanpa skill.
 2. Buka [02-komponen.md](02-komponen.md) hanya pada bagian komponen yang dibutuhkan. Daftar isinya ada di awal file, dan setiap komponen diawali `## nomor. Nama`.

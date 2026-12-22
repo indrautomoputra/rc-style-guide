@@ -83,7 +83,7 @@ Ikon antarmuka, di objek `ui`:
 2. Tambahkan nama Indonesianya di [`nama-ikon-id.json`](nama-ikon-id.json): bagian `utuh` untuk ikon layanan (wajib, build gagal kalau tidak ada), bagian `kata` untuk kata baru di nama ikon antarmuka. Masukkan juga namanya ke salah satu daftar di bagian `topik` (misalnya `darah`, `pp`, `bantuan`); ikon layanan yang tidak masuk daftar mana pun tampil di topik Lainnya, ikon antarmuka di topik Antarmuka. Ikon antarmuka juga boleh dimasukkan ke daftar topik, misalnya ikon media sosial di `komunikasi`.
 3. Jalankan `node build-icons.mjs`, lalu `node build-demo.mjs`.
 4. Buka `demo.html`, lalu cari ikonmu di "Semua ikon".
-5. Kalau ikonnya mewakili layanan PMI, tambahkan ke tabel padanan di [`02-komponen.md`](02-komponen.md#24-ikon) bagian 24, lalu jalankan `node build-demo.mjs` lagi.
+5. Kalau ikonnya mewakili layanan PMI, tambahkan ke tabel padanan di [`02-komponen.md`](02-komponen.md#24-ikon-cara-pakai) bagian 24, lalu jalankan `node build-demo.mjs` lagi.
 6. Kirim pull request berisi `build-icons.mjs`, `nama-ikon-id.json`, SVG baru, dan `demo.html`. Sertakan tangkapan layar ikonnya.
 
 ## Checklist

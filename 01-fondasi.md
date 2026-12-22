@@ -167,7 +167,7 @@ Salin utuh. Semua komponen bergantung pada nama-nama ini.
 | `--color-gray-200` | Garis tepi dan pemisah standar | |
 | `--color-gray-300` | Garis saat hover, garis tombol sekunder | Teks |
 | `--color-gray-400` | Garis pilihan saat hover, hiasan | Teks |
-| `--color-gray-500` | Teks paling pudar: keterangan, label, placeholder. Garis input dan checkbox (kontras minimal 3:1) | |
+| `--color-gray-500` | Teks paling pudar: keterangan, label, placeholder. Garis input dan checkbox (kontras minimal 3:1). Kotak cari di header boleh bergaris `gray-300` dan menjadi `gray-500` saat hover, karena sudah dikenali dari ikon kaca pembesar | |
 | `--color-gray-600` | Teks sekunder, menu | |
 | `--color-gray-700` | Teks isi | |
 | `--color-gray-800` | Teks input dan kode | |
@@ -309,7 +309,7 @@ Susunan `<body>` di bawah ini wajib diikuti. Isi header, sidebar, dan footer ada
 ```html
 <!-- A. Halaman depan -->
 <body>
-  <a href="#main" class="skip-link">Lompat ke konten utama</a>
+  <a href="#main" class="skip-link" data-en="Skip to main content">Lompat ke konten utama</a>
   <header class="site-header">...</header>
   <main id="main" class="main">
     <section class="hero">...</section>
@@ -325,7 +325,7 @@ Susunan `<body>` di bawah ini wajib diikuti. Isi header, sidebar, dan footer ada
 
 <!-- B. Halaman kerja atau bacaan -->
 <body>
-  <a href="#main" class="skip-link">Lompat ke konten utama</a>
+  <a href="#main" class="skip-link" data-en="Skip to main content">Lompat ke konten utama</a>
   <header class="site-header">...</header>
   <aside id="sidebar" class="sidebar">...</aside>
   <main id="main" class="main with-sidebar">
@@ -389,7 +389,7 @@ Komponen yang memakai token otomatis benar. Yang perlu diurus sendiri:
 
 ## 9. Ikon dan gambar
 
-- Ikon: ambil dari folder `icon/`, lihat [`02-komponen.md`](02-komponen.md#24-ikon) bagian 24. Ikon antarmuka tampil 18–20px (boleh sampai 32px), ikon kartu 40px.
+- Ikon: ambil dari folder `icon/`, lihat [`02-komponen.md`](02-komponen.md#24-ikon-cara-pakai) bagian 24. Ikon antarmuka tampil 18–20px (boleh sampai 32px), ikon kartu 40px.
 - Kalau tidak ada yang cocok, buat SVG garis: `viewBox="0 0 24 24"`, `stroke="currentColor"`, ujung bulat. `stroke-width="2"` untuk ukuran sampai 32px, `1.5` untuk ikon kartu 40px.
 - Ikon hiasan diberi `aria-hidden="true"`. Tombol yang hanya berisi ikon wajib punya `aria-label`.
 - Foto: satu foto besar di hero, boleh duotone (aksen + navy). Jangan memakai foto kecil di dalam kartu.

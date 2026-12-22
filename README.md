@@ -4,6 +4,8 @@ Paket ini berisi semua yang dibutuhkan AI (Claude, Cursor, Copilot, dan lain-lai
 
 **Demo:** [indrautomoputra.github.io/rc-style-guide](https://indrautomoputra.github.io/rc-style-guide/)
 
+Bahasa Indonesia · [English](README.en.md)
+
 ```text
 git clone https://github.com/indrautomoputra/rc-style-guide.git
 ```
@@ -17,6 +19,7 @@ git clone https://github.com/indrautomoputra/rc-style-guide.git
 | [`icon/`](icon) | Ikon SVG dalam empat folder besar, masing-masing dibagi per kategori: `go-ifrc/` (antarmuka dari go-icons), `sims-ifrc/` (layanan kemanusiaan, ikon resmi IFRC), `pmi/` (layanan PMI buatan panduan ini), dan `ui/` (antarmuka dan DevOps buatan panduan ini) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Aturan menambah ikon: kanvas, tebal garis, warna, nama, dan cara mengirim |
 | [`demo.html`](demo.html) | Panduan gaya yang bisa dilihat di browser: aturan, token, semua komponen beserta kodenya, dan pustaka semua ikon. Dibuat otomatis, jangan diedit |
+| `*.en.md` | Versi bahasa Inggris dari README, 01-fondasi, 02-komponen, dan CONTRIBUTING, dipakai demo saat bahasa EN aktif. Setiap perubahan isi ditulis di kedua versi; blok kodenya harus sama persis, dan build gagal kalau tidak |
 | `build-demo.mjs` | Jalankan `node build-demo.mjs` setelah mengubah file `.md` atau isi `icon/` |
 | `index.html` | Halaman depan GitHub Pages, langsung membuka `demo.html` |
 | [`icon/rc-style-guide.svg`](icon/rc-style-guide.svg) | Ikon panduan ini, dipakai di header dan tab browser |
@@ -101,7 +104,7 @@ nilai sekarang, nilai yang benar. Periksa mode terang, mode gelap, dan lebar 375
 - Garis atau tanda hubung sebagai hiasan di depan judul, dan garis pemisah di setiap section. Jarak dan ukuran judul sudah cukup memisahkan.
 - Emoji sebagai ikon. Pakai SVG dari `icon/` atau karakter → ← ↓ ✓ ✗.
 - Font ketiga, atau ketebalan di atas 700.
-- Animasi yang berulang, memantul, atau berputar. Gerak hanya untuk hover, ganti tema, lipatan, dan isi yang baru muncul, paling lama 500ms (lihat [`02-komponen.md`](02-komponen.md#27-gerak) bagian 27).
+- Animasi yang berulang, memantul, atau berputar. Gerak hanya untuk hover, ganti tema, lipatan, dan isi yang baru muncul, paling lama 500ms. Pengecualian: galeri ikon atau gambar di hero boleh berganti bersamaan tiap beberapa detik, asal berhenti saat tab tidak terlihat dan saat `prefers-reduced-motion` aktif (lihat [`02-komponen.md`](02-komponen.md#27-gerak) bagian 27).
 - Menyalin logo PMI/IFRC, nama, atau foto situs asal ke project lain. Yang ditiru gayanya, bukan identitasnya.
 
 ## Langkah kerja
@@ -153,7 +156,7 @@ Turunkan dari resep ini, jangan mengarang gaya baru:
 | Aktif/sedang berjalan | garis `red`, ditambah `box-shadow: 0 0 0 3px` `red-soft` |
 | Benar / salah | garis dan latar `green` + `green-soft` / `danger` + `danger-soft` |
 | Nonaktif | `opacity` 0.3–0.55, kursor `default` |
-| Label kecil | mono, `text-xs`, 500, `gray-500` |
+| Label kecil | `text-xs`, kapital, 600, spasi huruf 0.04em, `gray-500` (label sumber atau status boleh memakai latar `gray-100` atau `red-soft` seperti chip) |
 | Dialog atau popover | latar `white`, garis `gray-200`, radius `lg`, `shadow-lg` |
 | Kosong atau memuat | teks `gray-500`, rata tengah, padding `space-6`, tanpa ilustrasi |
 

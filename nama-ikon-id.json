@@ -929,7 +929,7 @@
   "topik": {
     "tdb": {
       "id": "TDB: status, alur, struktur",
-      "en": "Emergency response: status, flow, structure",
+      "en": "Disaster emergency response (TDB): status, flow, structure",
       "ikon": [
         "Emergency-alert",
         "Emergency-response",
@@ -1195,7 +1195,7 @@
     },
     "darah": {
       "id": "Donor dan pengolahan darah",
-      "en": "Blood donation and processing",
+      "en": "Blood donation and blood services",
       "ikon": [
         "Blood-donation",
         "Apheresis",
@@ -1216,7 +1216,7 @@
     },
     "rfl": {
       "id": "Pemulihan hubungan keluarga",
-      "en": "Restoring family links",
+      "en": "Restoring Family Links (RFL)",
       "ikon": [
         "Restoring-family-links",
         "I-am-safe",
@@ -1230,7 +1230,7 @@
     },
     "wash": {
       "id": "Air dan sanitasi",
-      "en": "Water and sanitation",
+      "en": "Water, sanitation and hygiene (WASH)",
       "ikon": [
         "Water-and-sanitation-WASH",
         "Clean-sfae-drinking-potable-water",
@@ -1354,7 +1354,7 @@
     },
     "pgi": {
       "id": "PGI (proteksi, gender, inklusi)",
-      "en": "PGI (protection, gender, inclusion)",
+      "en": "PGI (protection, gender and inclusion)",
       "ikon": [
         "PGI",
         "Protection",
@@ -1418,7 +1418,7 @@
     },
     "gerakan": {
       "id": "Gerakan Kepalangmerahan",
-      "en": "Red Cross Red Crescent Movement",
+      "en": "International Red Cross and Red Crescent Movement",
       "ikon": [
         "Seven-fundamental-principles",
         "Humanity",
@@ -1496,7 +1496,7 @@
     },
     "komunikasi": {
       "id": "Komunikasi dan pelibatan masyarakat",
-      "en": "Communication and community engagement",
+      "en": "Communication and community engagement (CEA)",
       "ikon": [
         "Community-feedback",
         "Dissemination",
