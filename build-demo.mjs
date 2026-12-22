@@ -236,7 +236,7 @@ ${[
 function lembar(file, judul, daftarIkon) {
   const kolom = 8, lebar = 104, tinggi = 104, baris = Math.ceil(daftarIkon.length / kolom);
   const isi = daftarIkon.map(([f, label], i) => {
-    const svg = readFileSync(new URL(`icon/${f}.svg`, import.meta.url), 'utf8');
+    const svg = read(`icon/${f}.svg`);
     const [, atribut, dalam] = svg.match(/<svg([^>]*)>([\s\S]*)<\/svg>/);
     const x = (i % kolom) * lebar, y = Math.floor(i / kolom) * tinggi;
     return `<svg x="${x + 26}" y="${y + 18}" width="52" height="52" viewBox="${atribut.match(/viewBox="([^"]+)"/)[1]}"${/fill="currentColor"/.test(atribut) ? ' fill="#011E41"' : ''}>${dalam.replace(/\bst(\d+)\b/g, `i${i}-$1`).replaceAll('currentColor', '#011E41').trim()}</svg>\n<text x="${x + lebar / 2}" y="${y + 88}">${esc(label)}</text>`;
