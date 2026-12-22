@@ -107,15 +107,19 @@ function bagian({ judul, isi }, hidup) {
 }
 
 // --- Pustaka ikon: satu kotak per ikon. Gambarnya baru dipasang saat kategori dibuka; ribuan <img> sekaligus membuat halaman macet.
-const berkas = ['humanitarian', 'ui'].flatMap((besar) => readdirSync(new URL(`icon/${besar}/`, import.meta.url), { recursive: true })
+const berkas = ['go-ifrc', 'sims-ifrc', 'pmi', 'ui'].flatMap((besar) => readdirSync(new URL(`icon/${besar}/`, import.meta.url), { recursive: true })
   .map((f) => `${besar}/${f.replaceAll('\\', '/')}`).filter((f) => f.endsWith('.svg') && !f.includes('/eps/')).sort((a, b) => a.localeCompare(b)));
+// Sumber ikon dari folder besarnya: go-ifrc, sims-ifrc, atau pmi dan ui (dibuat untuk panduan ini)
+const sumberIkon = (f) => ({ 'go-ifrc': 'go', 'sims-ifrc': 'sims' })[f.split('/')[0]] ?? 'baru';
+const labelSumber = { sims: 'SIMS', go: 'GO', baru: 'Baru' };
 const pustaka = {};
 for (const f of berkas) {
   const [, kategori, warna, berkasIkon] = f.match(/^(.+?\/.+?)\/(?:(black|white|colour)\/)?([^/]+)\.svg$/);
   assert(/^[\w./-]+$/.test(f), `Nama file ikon hanya boleh huruf biasa, angka, - dan _: ${f}`);
-  assert(warna || f.startsWith('ui/'), `Ikon padat harus di icon/ui/, bukan ${f}`);
+  assert(warna || /^(go-ifrc|ui)\//.test(f), `Ikon padat harus di icon/go-ifrc/ atau icon/ui/, bukan ${f}`);
+  assert(f.startsWith('pmi/') === berkasIkon.startsWith('PMI-'), `Awalan PMI-icons- hanya untuk icon/pmi/: ${f}`);
   const nama = berkasIkon.replace(/^(IFRC|PMI|additional)-icons(-(black|white|colour))?[-_ ]/, '').trim();
-  const ikon = ((pustaka[kategori] ??= {})[(berkasIkon.startsWith('PMI-') ? 'PMI ' : '') + nama] ??= { nama, versi: {} });
+  const ikon = ((pustaka[kategori] ??= {})[(berkasIkon.startsWith('PMI-') ? 'PMI ' : '') + nama] ??= { nama, versi: {}, sumber: sumberIkon(f) });
   assert(!ikon.versi[warna ?? 'mono'], `Nama ikon kembar: ${f}`);
   ikon.versi[warna ?? 'mono'] = f;
 }
@@ -123,12 +127,13 @@ for (const f of berkas) {
 const isiIkon = JSON.stringify(Object.fromEntries(berkas.map((f) => [f, readFileSync(new URL(`icon/${f}`, import.meta.url), 'utf8')
   .replace(/<\?xml[\s\S]*?\?>|<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ').replaceAll('> <', '><').trim()]))).replaceAll('</', '<\\/');
 const jumlahIkon = Object.values(pustaka).reduce((n, k) => n + Object.keys(k).length, 0);
-const kotak = ({ nama, versi }) => `<button type="button" class="demo-ikon" data-nama="${esc(nama.toLowerCase().replace(/[-_]/g, ' '))}"${Object.entries(versi).map(([v, f]) => ` data-${v}="${esc(f)}"`).join('')}><span>${esc(nama)}</span></button>`;
+const kotak = ({ nama, versi, sumber }) => `<button type="button" class="demo-ikon" data-sumber="${sumber}" title="Sumber: ${labelSumber[sumber]}" data-nama="${esc(nama.toLowerCase().replace(/[-_]/g, ' '))}"${Object.entries(versi).map(([v, f]) => ` data-${v}="${esc(f)}"`).join('')}><span>${esc(nama)}</span><small class="demo-sumber-${sumber}">${labelSumber[sumber]}</small></button>`;
 tampilan['Semua ikon'] = `<div class="demo-pustaka">
 <p>${jumlahIkon} ikon dari folder <code>icon/</code>. Buka kategori atau cari namanya, lalu klik ikon untuk menyalin letak filenya.</p>
 <form class="demo-saring">
 <label class="field">Cari ikon<input type="search" id="ikon-cari" placeholder="Nama Inggris, misalnya blood" autocomplete="off"></label>
 <label class="field">Warna ikon kemanusiaan<select id="ikon-warna"><option value="colour">Berwarna</option><option value="black">Hitam</option><option value="white">Putih</option></select></label>
+<label class="field">Sumber<select id="ikon-sumber"><option value="">Semua</option><option value="sims">SIMS (ikon resmi IFRC)</option><option value="go">GO (go-icons)</option><option value="baru">Baru (buatan panduan ini)</option></select></label>
 <p id="ikon-status" role="status"></p>
 </form>
 ${Object.entries(pustaka).map(([kategori, isi], i) => `<details class="fold demo-kategori"${i ? '' : ' open'} data-kategori="${kategori.replace(/[-/]/g, ' ')}"><summary>${kategori} <small></small></summary><div class="demo-rak">${Object.values(isi).map(kotak).join('\n')}</div></details>`).join('\n')}
@@ -164,7 +169,7 @@ function lembar(file, judul, daftarIkon) {
   }).join('\n');
   writeFileSync(new URL(`icon/${file}`, import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${kolom * lebar} ${baris * tinggi}" role="img" aria-label="${judul}">\n<rect width="100%" height="100%" rx="12" fill="#FFFFFF"/>\n<g font-family="system-ui, sans-serif" font-size="11" fill="#374151" text-anchor="middle">\n${isi}\n</g>\n</svg>\n`);
 }
-const warnaIkon = (asal, kategori, nama) => `humanitarian/${kategori}/colour/${asal}-icons-colour_${nama}`;
+const warnaIkon = (asal, kategori, nama) => `${asal === 'PMI' ? 'pmi' : 'sims-ifrc'}/${kategori}/colour/${asal}-icons-colour_${nama}`;
 lembar('contoh-humanitarian.svg', 'Contoh ikon kemanusiaan', [
   [warnaIkon('IFRC', 'disasters', 'Floods'), 'Banjir'],
   [warnaIkon('IFRC', 'disasters', 'Earthquake-destruction'), 'Gempa'],
@@ -184,8 +189,8 @@ lembar('contoh-humanitarian.svg', 'Contoh ikon kemanusiaan', [
   [warnaIkon('PMI', 'equipment', 'AED'), 'AED'],
 ]);
 lembar('contoh-ui.svg', 'Contoh ikon antarmuka dan DevOps', [
-  ['ui/actions/search-line', 'search'], ['ui/actions/download-line', 'download'], ['ui/actions/edit-line', 'edit'], ['ui/status/alert-line', 'alert'],
-  ['ui/navigation/menu-line', 'menu'], ['ui/settings/settings-line', 'settings'], ['ui/account-security/lock-line', 'lock'], ['ui/forms/calendar-line', 'calendar'],
+  ['go-ifrc/actions/search-line', 'search'], ['go-ifrc/actions/download-line', 'download'], ['go-ifrc/actions/edit-line', 'edit'], ['go-ifrc/status/alert-line', 'alert'],
+  ['go-ifrc/navigation/menu-line', 'menu'], ['go-ifrc/settings/settings-line', 'settings'], ['go-ifrc/account-security/lock-line', 'lock'], ['go-ifrc/forms/calendar-line', 'calendar'],
   ['ui/devops/server-line', 'server'], ['ui/devops/database-line', 'database'], ['ui/devops/git-branch-line', 'git-branch'], ['ui/devops/pipeline-line', 'pipeline'],
   ['ui/devops/rocket-line', 'rocket'], ['ui/devops/firewall-line', 'firewall'], ['ui/charts/bar-chart-line', 'bar-chart'], ['ui/devices/laptop-line', 'laptop'],
 ]);
@@ -209,7 +214,7 @@ const header = tanam(blocks(sections(komponen).find((s) => s.judul === '2. Heade
 
 // Hero memakai komponen bagian 6; sisi fotonya diisi ikon buatan sendiri karena repo ini tidak punya foto
 const ikonHero = ['disasters/Flash-flood', 'transport/Rescue-boat', 'disasters/Victim-evacuation', 'health/Blood-stock', 'equipment/Family-tent', 'relief/Rice', 'transport/Mobile-kitchen', 'relief/Hygiene-kit', 'transport/Water-tanker', 'equipment/Satellite-phone', 'relief/School-bag', 'transport/Excavator']
-  .map((i) => `<span><img src="/icon/humanitarian/${i.replace('/', '/colour/PMI-icons-colour_')}.svg" alt=""></span>`).join('');
+  .map((i) => `<span><img src="/icon/pmi/${i.replace('/', '/colour/PMI-icons-colour_')}.svg" alt=""></span>`).join('');
 const hero = tanam(`<section class="hero">
 <div class="hero-grid">
 <div class="hero-text">
@@ -333,6 +338,10 @@ ${css}
 @keyframes putar-menu { 0%, 15%, 82.33%, 100% { transform: translateX(-110%); } 22.33%, 75% { transform: none; } }
 @keyframes putar-garis { 0%, 5% { opacity: 1; clip-path: inset(-24px 100% -24px -24px); } 21.67%, 88% { opacity: 1; clip-path: inset(-24px); } 95%, 100% { opacity: 0; clip-path: inset(-24px); } }
 @keyframes putar-kolom { 0%, 5% { opacity: 1; clip-path: inset(100% -24px -24px); } 21.67%, 88% { opacity: 1; clip-path: inset(-24px); } 95%, 100% { opacity: 0; clip-path: inset(-24px); } }
+.demo-ikon small { padding: 0 var(--space-1); border-radius: var(--radius-sm); font-weight: 600; }
+.demo-sumber-sims { background: #FDE8E8; color: #A50E0E; }
+.demo-sumber-go { background: #E6EEF8; color: #011E41; }
+.demo-sumber-baru { background: #FFF4D6; color: #7A4B00; }
 .demo-ikon[hidden], .demo-kategori[hidden] { display: none; }
 </style>
 </head>
@@ -378,7 +387,7 @@ aturGerak(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 // Pustaka ikon: saring menurut nama, kategori, dan warna; klik untuk menyalin letak file
 const pustaka = document.querySelector('.demo-pustaka');
 const kategoriIkon = [...pustaka.querySelectorAll('.demo-kategori')];
-const cariIkon = document.getElementById('ikon-cari'), warnaIkon = document.getElementById('ikon-warna'), statusIkon = document.getElementById('ikon-status');
+const cariIkon = document.getElementById('ikon-cari'), warnaIkon = document.getElementById('ikon-warna'), statusIkon = document.getElementById('ikon-status'), sumberIkon = document.getElementById('ikon-sumber');
 const isiIkon = JSON.parse(document.getElementById('isi-ikon').textContent);
 function pasang(kategori) {
   if (!kategori.open) return;
@@ -398,7 +407,7 @@ function saring() {
     let n = 0;
     for (const t of kategori.querySelectorAll('.demo-ikon')) {
       const teks = kategori.dataset.kategori + ' ' + t.dataset.nama;
-      t.hidden = !((t.dataset.mono || t.dataset[warnaIkon.value]) && kata.every((k) => teks.includes(k)));
+      t.hidden = !((t.dataset.mono || t.dataset[warnaIkon.value]) && (!sumberIkon.value || t.dataset.sumber === sumberIkon.value) && kata.every((k) => teks.includes(k)));
       if (!t.hidden) n++;
     }
     kategori.hidden = !n;
@@ -415,6 +424,7 @@ cariIkon.addEventListener('input', () => {
   kategoriIkon.forEach((k, i) => { k.open = cocok ? cocok <= 150 && !k.hidden : i === 0; });
 });
 warnaIkon.addEventListener('change', saring);
+sumberIkon.addEventListener('change', () => cariIkon.dispatchEvent(new Event('input')));
 pustaka.addEventListener('toggle', (e) => { if (e.target.matches('.demo-kategori')) pasang(e.target); }, true);
 pustaka.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
 pustaka.addEventListener('click', async (e) => {

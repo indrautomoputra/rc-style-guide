@@ -1,6 +1,6 @@
 # Kontribusi ikon
 
-Aturan ini berlaku untuk ikon baru di panduan ini. Semua ikon baru digambar di [`build-icons.mjs`](build-icons.mjs), lalu skrip itu yang membuat file SVG-nya. Warna dan tebal garis diisi oleh skrip, jadi kamu cukup menulis bentuknya.
+Aturan ini berlaku untuk ikon baru di panduan ini. Semua ikon baru digambar di [`build-icons.mjs`](build-icons.mjs), lalu skrip itu yang membuat file SVG-nya di `icon/ui/` (antarmuka) atau `icon/pmi/` (layanan). Warna dan tebal garis diisi oleh skrip, jadi kamu cukup menulis bentuknya.
 
 ## Sebelum menggambar
 

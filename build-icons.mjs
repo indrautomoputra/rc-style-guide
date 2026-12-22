@@ -1,4 +1,4 @@
-// Membuat ikon tambahan: antarmuka di icon/ui/ (gaya go-icons) dan layanan PMI di icon/humanitarian/ (gaya ikon IFRC). Nama ditulis kategori/nama.
+// Membuat ikon tambahan: antarmuka di icon/ui/ (gaya go-icons) dan layanan PMI di icon/pmi/ (gaya ikon IFRC). Nama ditulis kategori/nama.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
@@ -106,7 +106,7 @@ const pmi = {
   'transport/Blood-mobile-unit': { merah: p('M80 215h330l50 60v65H80Z'), garis: p('M108 360H60V150h325l55 115v95h-46M176 360h148M60 265h110M330 265h110M335 150v115') + r(95, 185, 70, 45) + tetes(250, 290, 38) + roda(142, 360) },
   'health/Blood-center': { merah: r(195, 90, 150, 330), garis: p('M175 410V70h150v340M175 190H65v220h370V190H325M215 410v-95h70v95') + tetes(250, 220, 40) + [235, 320].map((y) => r(100, y, 40, 40) + r(360, y, 40, 40)).join('') },
   'transport/Ambulance': { merah: p('M80 150h250v190H80Z'), garis: p('M108 360H60V140h250v220M176 360h150M310 195h75l55 80v85h-44M345 230h22l32 48h-54ZM155 140v-35h60v35M185 190v100M142 215l86 50M228 215l-86 50') + roda(142, 360), aksen: p('M185 55v25M120 70l18 20M250 70l-18 20') },
-  'relief/Restoring-family-links': { garis: orang(110, 220, 34, 420) + orang(390, 220, 34, 420) + p('M200 310h95M270 280l30 30-30 30M300 375h-95M230 345l-30 30 30 30'), aksen: p('M110 140c70-85 210-85 280 0') },
+  'people/Restoring-family-links': { garis: orang(110, 220, 34, 420) + orang(390, 220, 34, 420) + p('M200 310h95M270 280l30 30-30 30M300 375h-95M230 345l-30 30 30 30'), aksen: p('M110 140c70-85 210-85 280 0') },
   'volunteers/Youth-volunteer-PMR': { merah: p('M180 305h140l-70 75Z'), garis: p(badan + 'M182 175v15a68 68 0 0 0 136 0v-15M182 175a68 78 0 0 1 136 0M165 175h205M180 305l70 75 70-75M250 380l-28 50M250 380l28 50') },
   'volunteers/Volunteer-corps-KSR': { merah: p('M190 160a80 80 0 0 1 160 0Z'), garis: p(badan + 'M182 170v20a68 68 0 0 0 136 0v-20M170 165a80 85 0 0 1 160 0M145 168h210M250 80v50M190 305l60 85 60-85M250 390v40M110 400h70M320 400h70') },
   'volunteers/Skilled-volunteer-TSR': { merah: r(260, 340, 165, 110), garis: c(220, 145, 68) + p('M240 430H80v-45a80 80 0 0 1 80-80h120M190 305l30 50 30-50') + r(245, 330, 180, 110) + p('M300 330v-35h70v35M245 380h180M335 365v30') },
@@ -150,7 +150,7 @@ const pmi = {
   'disasters/Victim-evacuation': { merah: p('M225 300v-25a30 30 0 0 1 30-30h105v55Z'), garis: c(95, 120, 30) + c(405, 120, 30) + p('M95 165v135l-35 135M95 300l35 135M95 200l50 85M405 165v135l-35 135M405 300l35 135M405 200l-50 85M130 285h240M215 285v-25a30 30 0 0 1 30-30h95v55') + c(180, 250, 22) },
   'disasters/Weapon-contamination': { merah: p('M125 345a140 95 0 0 1 280 0Z'), garis: p('M110 330a140 95 0 0 1 280 0M75 330h350v55H75ZM250 235v-45M205 190h90M40 430h420'), aksen: p('M130 185l-40-40M370 185l40-40M250 140V75') },
   // Pemulihan
-  'relief/Trauma-healing': { merah: hati(345, 150, 52), garis: orang(145, 170, 45, 430) + orang(355, 290, 34, 430) + hati(335, 140, 52) },
+  'health/Trauma-healing': { merah: hati(345, 150, 52), garis: orang(145, 170, 45, 430) + orang(355, 290, 34, 430) + hati(335, 140, 52) },
   'relief/Public-facility-rehabilitation': { merah: p('M70 200 215 105l145 95Z'), garis: p('M50 185 200 80l150 105ZM85 185v185M155 185v185M225 185v185M45 375h220M45 420h220M445 440 335 330M280 335l75-75 40 40-75 75Z') },
   'relief/Housing-reconstruction': { merah: r(120, 325, 290, 125), garis: p('M55 230 250 70l195 160M105 190v245h290V190M105 375h290M105 315h290M180 315v60M320 315v60M250 375v60M105 255h145v60') },
   'relief/Reconstruction': { merah: r(245, 315, 190, 125), garis: p('M130 440V70M75 440h370M50 130h390M130 70l-80 60M130 70l310 60M350 130v60M310 190h80v45h-80ZM230 440V300h190v140M130 220l40 50-40 50 40 50-40 50') + [270, 340].map((x) => r(x, 345, 38, 40)).join('') },
@@ -229,8 +229,8 @@ const pmi = {
   'volunteers/Uniform': { merah: p('M195 95l-110 60 35 100 50-20v220h190V235l50 20 35-100-110-60a70 55 0 0 1-140 0Z'), garis: p('M180 75 60 140l35 105 60-20v210h190V225l60 20 35-105-120-65a70 55 0 0 1-140 0ZM250 130v305M280 215h40v45h-40Z') },
   'movement/General-assembly': { merah: '<ellipse cx="265" cy="325" rx="195" ry="75"/>', garis: '<ellipse cx="250" cy="310" rx="195" ry="75"/>' + [[110, 165], [250, 120], [390, 165]].map(([x, y]) => c(x, y, 32)).join('') + p('M65 250v-5a45 45 0 0 1 90 0M200 215v-12a50 50 0 0 1 100 0v12M345 245a45 45 0 0 1 90 0v5M215 285h70v45h-70ZM250 385v50M150 435h200') },
   'finance/Fundraising-month': { merah: r(90, 120, 340, 320), garis: r(70, 100, 340, 320) + p('M70 180h340M155 65v70M325 65v70') + hati(240, 305, 62) },
-  'relief/I-am-safe': { merah: p('M285 95h180v130H285Z'), garis: orang(145, 190, 48, 430) + p('M265 75h185v135H345l-45 45v-45h-35ZM310 140l30 30 60-60') },
-  'relief/I-am-searching': { merah: p('M285 95h180v130H285Z'), garis: orang(145, 190, 48, 430) + p('M265 75h185v135H345l-45 45v-45h-35ZM372 152l32 32') + c(350, 130, 28) },
+  'people/I-am-safe': { merah: p('M285 95h180v130H285Z'), garis: orang(145, 190, 48, 430) + p('M265 75h185v135H345l-45 45v-45h-35ZM310 140l30 30 60-60') },
+  'people/I-am-searching': { merah: p('M285 95h180v130H285Z'), garis: orang(145, 190, 48, 430) + p('M265 75h185v135H345l-45 45v-45h-35ZM372 152l32 32') + c(350, 130, 28) },
   // Barang bantuan: sandang, alas tidur, pangan
   'relief/Clothing': { merah: p('M170 215h200v235H170Z'), garis: p('M190 70 65 125l40 105 45-20v220h200V210l45 20 40-105-125-55a60 50 0 0 1-120 0Z') },
   'relief/Underwear': { merah: p('M155 355h230v30c-45 5-75 30-80 70h-70c-5-40-35-65-80-70Z'), garis: p('M160 50h35c0 70 110 70 110 0h35v65c0 30 25 40 25 70v95H135v-95c0-30 25-40 25-70ZM135 335h230v30c-45 5-75 30-80 75h-70c-5-45-35-70-80-75Z') },
@@ -273,7 +273,7 @@ const pmi = {
   'relief/Seedlings': { merah: p('M180 310h180l-25 145H205Z'), garis: p('M160 290h180l-25 145H185ZM250 290V130M250 225c-70 0-105-45-105-100 70 0 105 40 105 100ZM250 190c0-60 40-110 110-110 0 70-45 110-110 110Z') },
   'relief/Fertilizer': karung(p('M250 375v-95M250 310c-50 0-72-30-72-65 47 0 72 25 72 65ZM250 285c0-42 28-72 75-72 0 47-30 72-75 72Z')),
   'relief/School-bag': { merah: p('M150 450V230a120 120 0 0 1 240 0v220Z'), garis: p('M130 430V210a120 120 0 0 1 240 0v220ZM205 98V52h90v46M130 245h95M275 245h95M225 222h50v50h-50ZM170 320h160v110H170ZM130 300H92v95h38M370 300h38v95h-38') },
-  'relief/Voucher': { merah: p('M70 165h400v60a40 40 0 0 0 0 80v60H70v-60a40 40 0 0 0 0-80Z'), garis: p('M50 145h400v60a40 40 0 0 0 0 80v60H50v-60a40 40 0 0 0 0-80ZM335 165v30M335 230v30M335 295v30M130 300V190h34a29 29 0 0 1 0 58h-34M162 248l30 52M225 340V228M225 256a27 27 0 1 1 0 38') },
+  'finance/Voucher': { merah: p('M70 165h400v60a40 40 0 0 0 0 80v60H70v-60a40 40 0 0 0 0-80Z'), garis: p('M50 145h400v60a40 40 0 0 0 0 80v60H50v-60a40 40 0 0 0 0-80ZM335 165v30M335 230v30M335 295v30M130 300V190h34a29 29 0 0 1 0 58h-34M162 248l30 52M225 340V228M225 256a27 27 0 1 1 0 38') },
   // Alat kerja
   'equipment/Hand-saw': { merah: p('M205 210l265 20v30L205 345Z'), garis: p('M185 180l270 25v35L185 330ZM185 165v185H105a60 60 0 0 1-60-60v-65a60 60 0 0 1 60-60ZM230 316v28M270 303v28M310 290v28M350 276v28M390 263v28M430 249v28') + '<rect x="90" y="215" width="50" height="85" rx="22"/>' },
   'equipment/Hammer': putar(35, p('M160 110h130c50 0 75 20 100 60h-75v40H160Z'), p('M145 90h130c50 0 75 20 100 60h-75v45H145ZM215 195h50v255h-50ZM190 90v105')),
@@ -352,7 +352,7 @@ const garis = (warna, isi) => (isi ? `\n    <g fill="none" stroke="${warna}" str
 const bungkus = (isi) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">${isi}\n</svg>`;
 for (const [kunci, { merah, garis: g, aksen }] of Object.entries(pmi)) {
   const [kategori, nama] = kunci.split('/');
-  for (const [folder, warna] of [['black', '#000000'], ['white', '#FFFFFF']]) tulis(`icon/humanitarian/${kategori}/${folder}/PMI-icons-${folder}_${nama}.svg`, bungkus(garis(warna, g + (aksen ?? ''))));
-  tulis(`icon/humanitarian/${kategori}/colour/PMI-icons-colour_${nama}.svg`, bungkus((merah ? `\n    <g fill="#F5333F">${merah}</g>` : '') + garis('#011E41', g) + garis('#F5333F', aksen)));
+  for (const [folder, warna] of [['black', '#000000'], ['white', '#FFFFFF']]) tulis(`icon/pmi/${kategori}/${folder}/PMI-icons-${folder}_${nama}.svg`, bungkus(garis(warna, g + (aksen ?? ''))));
+  tulis(`icon/pmi/${kategori}/colour/PMI-icons-colour_${nama}.svg`, bungkus((merah ? `\n    <g fill="#F5333F">${merah}</g>` : '') + garis('#011E41', g) + garis('#F5333F', aksen)));
 }
 console.log(`${Object.keys(ui).length} ikon ui, ${Object.keys(pmi).length} ikon pmi x 3 warna`);

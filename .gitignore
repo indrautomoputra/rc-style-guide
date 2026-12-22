@@ -3,5 +3,5 @@ icon/**
 !icon/**/
 !icon/**/*.svg
 !icon/LICENSE-go-icons
-# Salinan ganda dari icon/humanitarian/<kategori>/white/
-icon/humanitarian/*/white/eps/
+# Salinan ganda dari icon/sims-ifrc/<kategori>/white/
+icon/sims-ifrc/*/white/eps/

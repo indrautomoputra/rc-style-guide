@@ -14,24 +14,24 @@ git clone https://github.com/indrautomoputra/rc-style-guide.git
 | [`SKILL.md`](SKILL.md) | Pintu masuk kalau folder ini dipasang sebagai skill AI agent |
 | [`01-fondasi.md`](01-fondasi.md) | Warna, font, spasi, radius, bayangan, grid, mode gelap, CSS dasar |
 | [`02-komponen.md`](02-komponen.md) | HTML dan CSS siap salin untuk setiap komponen |
-| [`icon/`](icon) | Ikon SVG: `ui/` untuk antarmuka dan DevOps, `humanitarian/` untuk layanan kemanusiaan; keduanya dibagi per kategori |
+| [`icon/`](icon) | Ikon SVG dalam empat folder besar, masing-masing dibagi per kategori: `go-ifrc/` (antarmuka dari go-icons), `sims-ifrc/` (layanan kemanusiaan, ikon resmi IFRC), `pmi/` (layanan PMI buatan panduan ini), dan `ui/` (antarmuka dan DevOps buatan panduan ini) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Aturan menambah ikon: kanvas, tebal garis, warna, nama, dan cara mengirim |
 | [`demo.html`](demo.html) | Panduan gaya yang bisa dilihat di browser: aturan, token, semua komponen beserta kodenya, dan pustaka semua ikon. Dibuat otomatis, jangan diedit |
 | `build-demo.mjs` | Jalankan `node build-demo.mjs` setelah mengubah file `.md` atau isi `icon/` |
 | `index.html` | Halaman depan GitHub Pages, langsung membuka `demo.html` |
 | [`icon/rc-style-guide.svg`](icon/rc-style-guide.svg) | Ikon panduan ini, dipakai di header dan tab browser |
 | `demo-aset/` | Potret peta untuk `demo.html` saat dibuka tanpa server web |
-| `build-icons.mjs` | Membuat ikon tambahan DevOps dan layanan PMI di `icon/`. Jalankan `node build-icons.mjs` setelah mengubah gambarnya |
+| `build-icons.mjs` | Membuat ikon di `icon/pmi/` dan `icon/ui/`. Jalankan `node build-icons.mjs` setelah mengubah gambarnya |
 
 ## Contoh ikon
 
 Ini sebagian kecil saja. Semua ikon bisa dicari di bagian "Semua ikon" pada `demo.html`: unduh repo ini, lalu buka filenya di browser.
 
-**Layanan kemanusiaan** (`icon/humanitarian/`), tersedia berwarna, hitam, dan putih:
+**Layanan kemanusiaan** (`icon/sims-ifrc/` dan `icon/pmi/`), tersedia berwarna, hitam, dan putih:
 
 ![Contoh ikon layanan kemanusiaan](icon/contoh-humanitarian.svg)
 
-**Antarmuka dan DevOps** (`icon/ui/`), warnanya mengikuti warna teks:
+**Antarmuka dan DevOps** (`icon/go-ifrc/` dan `icon/ui/`), warnanya mengikuti warna teks:
 
 ![Contoh ikon antarmuka dan DevOps](icon/contoh-ui.svg)
 
@@ -191,9 +191,9 @@ Mau menyumbang ikon baru? Ikuti [`CONTRIBUTING.md`](CONTRIBUTING.md). Ringkasnya
 | [IFRC Brand System: Colour](https://brand.ifrc.org/ifrc-brand-system/basics/colour) | Palet warna, lihat [`01-fondasi.md`](01-fondasi.md) bagian 10 |
 | [IFRC Brand System: Icons](https://brand.ifrc.org/ifrc-brand-system/basics/icons) | Ikon resmi IFRC, berawalan `IFRC-icons-` dan `additional-icons_` |
 | [SIMS Learning: Logos and Icons](https://learn-sims.org/style-guidance/logos-and-icons/) | Ikon resmi IFRC dan panduan pemakaian logo serta lambang |
-| [IFRCGo/go-icons](https://github.com/IFRCGo/go-icons) | Ikon antarmuka di `icon/ui/`, lisensi MIT |
+| [IFRCGo/go-icons](https://github.com/IFRCGo/go-icons) | Ikon antarmuka di `icon/go-ifrc/`, lisensi MIT |
 
-Ikon berawalan `PMI-icons-` dan ikon yang tercantum di `build-icons.mjs` dibuat untuk panduan ini, bukan ikon resmi IFRC atau PMI.
+Ikon di `icon/pmi/` dan `icon/ui/` dibuat untuk panduan ini, bukan ikon resmi IFRC atau PMI.
 
 ### Acuan ikon layanan dan barang bantuan
 

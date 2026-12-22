@@ -848,34 +848,34 @@ Selalu gelap di kedua tema, dengan garis atas aksen 3px. Warnanya sengaja dituli
 
 ## 24. Ikon
 
-Ambil dari folder [`icon/`](icon), jangan menggambar ikon baru kalau yang cocok sudah ada. Isinya dua folder besar: `ui/` untuk antarmuka dan DevOps, `humanitarian/` untuk layanan kemanusiaan. Pilih kategorinya, atau cari lewat nama filenya (bahasa Inggris), misalnya `flood`, `water`, `download`.
+Ambil dari folder [`icon/`](icon), jangan menggambar ikon baru kalau yang cocok sudah ada. Isinya empat folder besar menurut sumbernya: `go-ifrc/` (antarmuka, go-icons), `sims-ifrc/` (layanan kemanusiaan, ikon resmi IFRC), `pmi/` (layanan PMI buatan panduan ini, gaya sama dengan `sims-ifrc/`), dan `ui/` (antarmuka dan DevOps buatan panduan ini, gaya sama dengan `go-ifrc/`). Pilih kategorinya, atau cari lewat nama filenya (bahasa Inggris), misalnya `flood`, `water`, `download`.
 
 | Letak file | Untuk | Cara pakai |
 |---|---|---|
-| `icon/ui/<kategori>/` | Ikon kecil, biasanya 18–20px: tombol, menu, status. Untuk 24–32px tetap pakai ikon ini dan ubah lebar serta tingginya. Pilih akhiran `-line`; `-fill` hanya untuk keadaan aktif. Ikon padat di `ui/humanitarian/` juga hanya untuk ukuran kecil | Tempel isi SVG langsung, tambahkan `class="icon"`. Di React boleh memakai paket `@ifrc-go/icons`, kecuali untuk ikon tambahan dari `build-icons.mjs` |
-| `icon/humanitarian/<kategori>/black/` | Ikon topik kemanusiaan 40px ke atas: kartu, bencana, layanan | Kelas `icon-ifrc`; warnanya mengikuti `color` dan mode gelap |
-| `icon/humanitarian/<kategori>/colour/` | Ilustrasi dua warna, paling banyak satu kelompok per halaman | `<img>` di mode terang, `icon-ifrc` di mode gelap |
-| `icon/humanitarian/<kategori>/white/` | Di luar web, misalnya slide berlatar gelap | Di web pakai `icon-ifrc` |
+| `icon/go-ifrc/<kategori>/`, `icon/ui/<kategori>/` | Ikon kecil, biasanya 18–20px: tombol, menu, status. Untuk 24–32px tetap pakai ikon ini dan ubah lebar serta tingginya. Pilih akhiran `-line`; `-fill` hanya untuk keadaan aktif. Ikon padat di `go-ifrc/humanitarian/` juga hanya untuk ukuran kecil | Tempel isi SVG langsung, tambahkan `class="icon"`. Di React boleh memakai paket `@ifrc-go/icons`, kecuali untuk ikon di `icon/ui/` |
+| `icon/sims-ifrc/<kategori>/black/`, `icon/pmi/<kategori>/black/` | Ikon topik kemanusiaan 40px ke atas: kartu, bencana, layanan | Kelas `icon-ifrc`; warnanya mengikuti `color` dan mode gelap |
+| `.../<kategori>/colour/` | Ilustrasi dua warna, paling banyak satu kelompok per halaman | `<img>` di mode terang, `icon-ifrc` di mode gelap |
+| `.../<kategori>/white/` | Di luar web, misalnya slide berlatar gelap | Di web pakai `icon-ifrc` |
 
-Di dalam `black/`, `colour/`, dan `white/`, awalan `IFRC-icons-` adalah ikon IFRC dan `PMI-icons-` adalah tambahan untuk layanan PMI; `additional-icons_` adalah tambahan IFRC yang hanya ada di `colour/`. Untuk rilis aplikasi pakai `ui/devops/rocket-line` dan untuk pemantauan sistem `ui/devops/pulse-line`; `ui/humanitarian/deploy` bergambar orang berangkat tugas.
+Di dalam `black/`, `colour/`, dan `white/`, awalan `IFRC-icons-` adalah ikon IFRC dan `PMI-icons-` (di `icon/pmi/`) adalah tambahan untuk layanan PMI; `additional-icons_` adalah tambahan IFRC yang hanya ada di `colour/`. Untuk rilis aplikasi pakai `ui/devops/rocket-line` dan untuk pemantauan sistem `ui/devops/pulse-line`; `go-ifrc/humanitarian/deploy` bergambar orang berangkat tugas.
 
 | Kategori | Isi |
 |---|---|
-| **`ui/`** | |
+| **`go-ifrc/`, `ui/`** | |
 | `navigation/`, `actions/`, `status/` | Panah dan menu; tambah, ubah, hapus, cari, unduh; peringatan, centang, notifikasi |
 | `forms/`, `layout/`, `settings/`, `files/` | Checkbox dan kalender; tabel dan dashboard; pengaturan; file, folder, gambar |
 | `account-security/`, `design/`, `media/`, `devops/` | Login, pengguna, kunci; alat gambar dan mode terang/gelap; play, pause, volume, video; server, database, git, pipeline, backup, firewall |
 | `charts/`, `devices/` | Grafik batang, garis, lingkaran; laptop, ponsel, wifi, QR code |
 | `communication/` | Telepon, email, media sosial |
 | `humanitarian/` | Versi kecil dan padat untuk topik kemanusiaan: label peta, menu, filter. Jangan dicampur dengan ikon bergaya IFRC |
-| **`humanitarian/`** | |
+| **`sims-ifrc/`, `pmi/`** | |
 | `disasters/`, `environment/` | Bencana dan cuaca; polusi dan lingkungan |
 | `health/`, `relief/` | Kesehatan dan donor darah; pangan, air, hunian, perlindungan |
 | `people/`, `volunteers/`, `transport/`, `equipment/` | Kelompok orang; relawan dan pelatihan; kendaraan dan logistik; peralatan lapangan |
 | `communication/`, `operations/`, `finance/` | Wawancara, pengeras suara, siaran pers; rencana, analisis, koordinasi; dana dan donasi |
 | `principles/`, `movement/` | Tujuh prinsip dasar; Perhimpunan Nasional, wilayah, lambang |
 
-Padanan layanan PMI dan Gerakan. Semua ada dalam `black/`, `colour/`, dan `white/`; nama yang diawali `*` adalah ikon IFRC, sisanya `PMI-icons-`.
+Padanan layanan PMI dan Gerakan. Semua ada dalam `black/`, `colour/`, dan `white/`; nama yang diawali `*` adalah ikon IFRC, sisanya `PMI-icons-` di `icon/pmi/`.
 
 | Layanan | Ikon |
 |---|---|
@@ -931,12 +931,12 @@ Padanan layanan PMI dan Gerakan. Semua ada dalam `black/`, `colour/`, dan `white
     Ikon antarmuka, 18px
   </p>
   <p class="tags">
-    <span class="icon-ifrc" style="--icon:url('/icon/humanitarian/disasters/black/IFRC-icons-black_Floods.svg')" aria-hidden="true"></span>
+    <span class="icon-ifrc" style="--icon:url('/icon/sims-ifrc/disasters/black/IFRC-icons-black_Floods.svg')" aria-hidden="true"></span>
     Ikon topik, 40px
   </p>
   <p class="tags">
-    <img class="icon-colour only-light" src="/icon/humanitarian/transport/colour/IFRC-icons-colour_Airdrop.svg" alt="">
-    <span class="icon-ifrc only-dark" style="--icon:url('/icon/humanitarian/transport/black/IFRC-icons-black_Airdrop.svg')" aria-hidden="true"></span>
+    <img class="icon-colour only-light" src="/icon/sims-ifrc/transport/colour/IFRC-icons-colour_Airdrop.svg" alt="">
+    <span class="icon-ifrc only-dark" style="--icon:url('/icon/sims-ifrc/transport/black/IFRC-icons-black_Airdrop.svg')" aria-hidden="true"></span>
     Ikon dua warna, 40px
   </p>
 </div>
@@ -950,11 +950,11 @@ Padanan layanan PMI dan Gerakan. Semua ada dalam `black/`, `colour/`, dan `white
 - Salin hanya file ikon yang dipakai ke project tujuan, lalu sesuaikan `/icon/...` dengan alamat folder aset di sana. Tulis dari akar situs.
 - `icon-ifrc` memerlukan server web. Kalau HTML dibuka langsung dari disk (`file://`), browser memblokir mask dan ikonnya tidak tampil.
 - Jangan menempelkan isi SVG berawalan `IFRC-icons-` atau `additional-icons_` ke HTML. Nama kelas di dalamnya (`.st0`, `.st1`) sama di semua file, sehingga warnanya saling menimpa.
-- Ikon berawalan `PMI-icons-` dan ikon antarmuka yang tercantum di `build-icons.mjs` dibuat untuk panduan ini, bukan ikon resmi IFRC atau PMI. Ubah gambarnya di `build-icons.mjs`, lalu jalankan `node build-icons.mjs`; jangan mengedit SVG-nya langsung. Aturan menambah ikon ada di [`CONTRIBUTING.md`](https://github.com/indrautomoputra/rc-style-guide/blob/main/CONTRIBUTING.md).
+- Ikon di `icon/pmi/` dibuat untuk panduan ini, bukan ikon resmi IFRC atau PMI. Ubah gambarnya di `build-icons.mjs`, lalu jalankan `node build-icons.mjs`; jangan mengedit SVG-nya langsung. Aturan menambah ikon ada di [`CONTRIBUTING.md`](https://github.com/indrautomoputra/rc-style-guide/blob/main/CONTRIBUTING.md).
 - Jangan memakai lambang palang merah, bulan sabit merah, atau logo IFRC sebagai ikon medis, hiasan, atau identitas project lain. Lambang itu dilindungi hukum.
-- Ikon yang memuat lambang itu: `humanitarian/movement/*Red-Cross-NS`, `humanitarian/movement/*Red-Crescent-NS`, `humanitarian/principles/*Independence`, serta `appeals`, `appeals-two`, `dref`, `sims`, dan `red-cross-national-society` di `ui/humanitarian/`. Pakai hanya untuk menyebut Gerakan atau Perhimpunan Nasional. `go-main` adalah logo IFRC GO, jadi hanya untuk menautkan ke sana.
-- Ikon medis yang memuat tanda tambah (`clinic`, `evac`, `emergency-response-unit`, `healthadvice`, `case-management`, `recovery` di `ui/humanitarian/`) jangan diberi warna merah di atas latar putih, karena akan menyerupai lambang palang merah.
-- Ikon antarmuka selain yang tercantum di `build-icons.mjs` berasal dari [IFRCGo/go-icons](https://github.com/IFRCGo/go-icons) versi 2.0.2 (commit `7e43947`), lisensi MIT. Sertakan [`LICENSE-go-icons`](icon/LICENSE-go-icons) kalau menyalinnya. Ikon berawalan `IFRC-icons-` dan `additional-icons_` tidak menyertakan lisensi; pastikan izinnya sebelum dipakai di luar IFRC/PMI.
+- Ikon yang memuat lambang itu: `sims-ifrc/movement/*Red-Cross-NS`, `sims-ifrc/movement/*Red-Crescent-NS`, `sims-ifrc/principles/*Independence`, serta `appeals`, `appeals-two`, `dref`, `sims`, dan `red-cross-national-society` di `go-ifrc/humanitarian/`. Pakai hanya untuk menyebut Gerakan atau Perhimpunan Nasional. `go-main` adalah logo IFRC GO, jadi hanya untuk menautkan ke sana.
+- Ikon medis yang memuat tanda tambah (`clinic`, `evac`, `emergency-response-unit`, `healthadvice`, `case-management`, `recovery` di `go-ifrc/humanitarian/`) jangan diberi warna merah di atas latar putih, karena akan menyerupai lambang palang merah.
+- Ikon di `icon/go-ifrc/` berasal dari [IFRCGo/go-icons](https://github.com/IFRCGo/go-icons) versi 2.0.2 (commit `7e43947`), lisensi MIT. Sertakan [`LICENSE-go-icons`](icon/LICENSE-go-icons) kalau menyalinnya. Ikon berawalan `IFRC-icons-` dan `additional-icons_` tidak menyertakan lisensi; pastikan izinnya sebelum dipakai di luar IFRC/PMI.
 
 ## 25. Grafik
 
@@ -1379,12 +1379,12 @@ Daftar dan peta selalu menampilkan lokasi yang sama. Memilih di daftar akan meng
   </header>
   <div class="map-body">
     <ul class="map-list">
-      <li><button type="button" data-status="aktif" data-lat="-5.005" data-lng="119.572"><span class="map-dot"><i style="--icon:url('/icon/ui/humanitarian/flood.svg')"></i></span><span><strong>Banjir Maros</strong><small>Aktif, 260 warga terdampak</small></span></button></li>
-      <li><button type="button" data-status="aktif" data-lat="-5.135" data-lng="119.425"><span class="map-dot"><i style="--icon:url('/icon/ui/humanitarian/emergency.svg')"></i></span><span><strong>Kebakaran Makassar</strong><small>Aktif, 40 warga terdampak</small></span></button></li>
-      <li><button type="button" data-status="siaga" data-lat="-5.415" data-lng="119.445"><span class="map-dot"><i style="--icon:url('/icon/ui/humanitarian/tornado.svg')"></i></span><span><strong>Angin kencang Takalar</strong><small>Siaga, 80 warga berisiko</small></span></button></li>
-      <li><button type="button" data-status="siaga" data-lat="-5.25" data-lng="119.86"><span class="map-dot"><i style="--icon:url('/icon/ui/humanitarian/risks.svg')"></i></span><span><strong>Rawan longsor Malino</strong><small>Siaga, 120 warga berisiko</small></span></button></li>
-      <li><button type="button" data-status="fasilitas" data-lat="-5.215" data-lng="119.47"><span class="map-dot"><i style="--icon:url('/icon/ui/humanitarian/shelter.svg')"></i></span><span><strong>Pengungsian Gowa</strong><small>Fasilitas, daya tampung 300</small></span></button></li>
-      <li><button type="button" data-status="fasilitas" data-lat="-4.84" data-lng="119.55"><span class="map-dot"><i style="--icon:url('/icon/ui/humanitarian/stocks.svg')"></i></span><span><strong>Gudang Pangkep</strong><small>Fasilitas, 900 paket bantuan</small></span></button></li>
+      <li><button type="button" data-status="aktif" data-lat="-5.005" data-lng="119.572"><span class="map-dot"><i style="--icon:url('/icon/go-ifrc/humanitarian/flood.svg')"></i></span><span><strong>Banjir Maros</strong><small>Aktif, 260 warga terdampak</small></span></button></li>
+      <li><button type="button" data-status="aktif" data-lat="-5.135" data-lng="119.425"><span class="map-dot"><i style="--icon:url('/icon/go-ifrc/humanitarian/emergency.svg')"></i></span><span><strong>Kebakaran Makassar</strong><small>Aktif, 40 warga terdampak</small></span></button></li>
+      <li><button type="button" data-status="siaga" data-lat="-5.415" data-lng="119.445"><span class="map-dot"><i style="--icon:url('/icon/go-ifrc/humanitarian/tornado.svg')"></i></span><span><strong>Angin kencang Takalar</strong><small>Siaga, 80 warga berisiko</small></span></button></li>
+      <li><button type="button" data-status="siaga" data-lat="-5.25" data-lng="119.86"><span class="map-dot"><i style="--icon:url('/icon/go-ifrc/humanitarian/risks.svg')"></i></span><span><strong>Rawan longsor Malino</strong><small>Siaga, 120 warga berisiko</small></span></button></li>
+      <li><button type="button" data-status="fasilitas" data-lat="-5.215" data-lng="119.47"><span class="map-dot"><i style="--icon:url('/icon/go-ifrc/humanitarian/shelter.svg')"></i></span><span><strong>Pengungsian Gowa</strong><small>Fasilitas, daya tampung 300</small></span></button></li>
+      <li><button type="button" data-status="fasilitas" data-lat="-4.84" data-lng="119.55"><span class="map-dot"><i style="--icon:url('/icon/go-ifrc/humanitarian/stocks.svg')"></i></span><span><strong>Gudang Pangkep</strong><small>Fasilitas, 900 paket bantuan</small></span></button></li>
     </ul>
     <div class="map-view" role="region" aria-label="Peta"></div>
   </div>
@@ -1516,7 +1516,7 @@ function gayaWilayah(nilai, batas) {
 
 ### Aturan peta
 
-- **Penanda** dibedakan lewat ikon dan warna sekaligus. Ambil ikonnya dari `icon/ui/humanitarian/`. Merah untuk kejadian aktif, oranye untuk siaga, navy untuk fasilitas.
+- **Penanda** dibedakan lewat ikon dan warna sekaligus. Ambil ikonnya dari `icon/go-ifrc/humanitarian/`. Merah untuk kejadian aktif, oranye untuk siaga, navy untuk fasilitas.
 - **Banyak penanda:** mulai sekitar 50 titik, gabungkan dengan plugin `Leaflet.markercluster`.
 - **Peta wilayah:** paling banyak lima kelas, batasnya ditulis di legenda, dan wilayah tanpa data ikut diberi keterangan. Pakai rasio, misalnya per 1.000 penduduk, kalau jumlah penduduknya jauh berbeda.
 - **Batas wilayah** diambil dari sumber resmi, misalnya Badan Informasi Geospasial. Jangan menggambar sendiri.
