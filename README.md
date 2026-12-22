@@ -196,18 +196,6 @@ Mau menyumbang ikon baru? Ikuti [`CONTRIBUTING.md`](CONTRIBUTING.md). Ringkasnya
 
 Ikon di `icon/pmi/` dan `icon/ui/` dibuat untuk panduan ini, bukan ikon resmi IFRC atau PMI.
 
-### Acuan ikon layanan dan barang bantuan
-
-| Sumber | Dipakai untuk |
-|---|---|
-| [Palang Merah Indonesia](https://pmi.or.id/) | Layanan PMI |
-| [ICRC: What we do for detainees](https://www.icrc.org/en/document/what-we-do-detainees) | Layanan kunjungan tahanan |
-| [IFRC: Early warning, early action](https://www.ifrc.org/early-warning-early-action) | Aksi antisipatif |
-| Laporan operasi IFRC [MDRID028](https://go-api.ifrc.org/api/DownloadFile/93885/MDRID028do) dan [MDRID029](https://go-api.ifrc.org/api/DownloadFile/96494/MDRID029do) | Barang bantuan banjir Sumatra dan gempa Flores |
-| [Antara: bantuan PMI untuk gempa NTT](https://en.antaranews.com/news/428249/indonesian-red-cross-sends-33947-relief-items-to-quake-hit-ntt) | Barang bantuan dan peralatan |
-| [PMI: paket sekolah di Sumatra](https://pmi.or.id/news/press-release/ribuan-paket-sekolah-untuk-pemulihan-pendidikan-di-sumatera) | Perlengkapan sekolah |
-| [Liputan6: bantuan PMI untuk gempa Palu](https://www.liputan6.com/health/read/3658077/pmi-kirim-70-ton-bantuan-logistik-untuk-korban-gempa-palu) | Tenda dan perlengkapan medis |
-
 ### Font dan peta
 
 | Sumber | Dipakai untuk |

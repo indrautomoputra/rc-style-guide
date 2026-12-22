@@ -713,6 +713,8 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 .demo-sec > .prose .checklist li { margin: 0; padding: 0; }
 .demo-stage { padding: var(--space-6); border: 1px dashed var(--color-gray-300); border-radius: var(--radius-lg); }
 /* transform membuat elemen position: fixed tetap di dalam bingkai */
+.demo-cari-pratinjau { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-1); }
+.demo-cari-pratinjau img { width: 28px; height: 28px; }
 .demo-stage-search { --header-height: 64px; min-height: 180px; transform: translateZ(0); }
 @media (min-width: 769px) { .demo-stage-search .search-results { right: auto; left: 0; } }
 /* Potret Leaflet untuk panel pratinjau dan file:// */
@@ -4310,8 +4312,6 @@ document.<span class="c-fn">querySelectorAll</span>(<span class="c-str">'.chart'
 <div class="prose"><h4>Warna dan ikon</h4>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Sumber</th><th>Dipakai untuk</th></tr></thead><tbody><tr><td><a href="https://brand.ifrc.org/ifrc-brand-system/basics/colour">IFRC Brand System: Colour</a></td><td>Palet warna, lihat <a href="01-fondasi.md"><code>01-fondasi.md</code></a> bagian 10</td></tr><tr><td><a href="https://brand.ifrc.org/ifrc-brand-system/basics/icons">IFRC Brand System: Icons</a></td><td>Ikon resmi IFRC, berawalan <code>IFRC-icons-</code> dan <code>additional-icons_</code></td></tr><tr><td><a href="https://learn-sims.org/style-guidance/logos-and-icons/">SIMS Learning: Logos and Icons</a></td><td>Ikon resmi IFRC dan panduan pemakaian logo serta lambang</td></tr><tr><td><a href="https://github.com/IFRCGo/go-icons">IFRCGo/go-icons</a></td><td>Ikon antarmuka di <code>icon/go-ifrc/</code>, lisensi MIT</td></tr></tbody></table></div>
 <p>Ikon di <code>icon/pmi/</code> dan <code>icon/ui/</code> dibuat untuk panduan ini, bukan ikon resmi IFRC atau PMI.</p>
-<h4>Acuan ikon layanan dan barang bantuan</h4>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Sumber</th><th>Dipakai untuk</th></tr></thead><tbody><tr><td><a href="https://pmi.or.id/">Palang Merah Indonesia</a></td><td>Layanan PMI</td></tr><tr><td><a href="https://www.icrc.org/en/document/what-we-do-detainees">ICRC: What we do for detainees</a></td><td>Layanan kunjungan tahanan</td></tr><tr><td><a href="https://www.ifrc.org/early-warning-early-action">IFRC: Early warning, early action</a></td><td>Aksi antisipatif</td></tr><tr><td>Laporan operasi IFRC <a href="https://go-api.ifrc.org/api/DownloadFile/93885/MDRID028do">MDRID028</a> dan <a href="https://go-api.ifrc.org/api/DownloadFile/96494/MDRID029do">MDRID029</a></td><td>Barang bantuan banjir Sumatra dan gempa Flores</td></tr><tr><td><a href="https://en.antaranews.com/news/428249/indonesian-red-cross-sends-33947-relief-items-to-quake-hit-ntt">Antara: bantuan PMI untuk gempa NTT</a></td><td>Barang bantuan dan peralatan</td></tr><tr><td><a href="https://pmi.or.id/news/press-release/ribuan-paket-sekolah-untuk-pemulihan-pendidikan-di-sumatera">PMI: paket sekolah di Sumatra</a></td><td>Perlengkapan sekolah</td></tr><tr><td><a href="https://www.liputan6.com/health/read/3658077/pmi-kirim-70-ton-bantuan-logistik-untuk-korban-gempa-palu">Liputan6: bantuan PMI untuk gempa Palu</a></td><td>Tenda dan perlengkapan medis</td></tr></tbody></table></div>
 <h4>Font dan peta</h4>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr><th>Sumber</th><th>Dipakai untuk</th></tr></thead><tbody><tr><td><a href="https://rsms.me/inter/">Inter</a> dan <a href="https://www.jetbrains.com/lp/mono/">JetBrains Mono</a></td><td>Font teks dan font kode, dimuat dari Google Fonts</td></tr><tr><td><a href="https://leafletjs.com/">Leaflet</a></td><td>Peta interaktif</td></tr><tr><td><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></td><td>Peta dasar, © kontributor OpenStreetMap</td></tr></tbody></table></div>
 <h4>Panduan ini</h4>
@@ -4507,7 +4507,26 @@ function tampilCari() {
     const item = Object.assign(document.createElement('a'), { className: 'search-item', href: a.getAttribute('href'), textContent: a.querySelector('[data-en]').textContent });
     kotak.append(item);
   }
-  if (!hasil.length) kotak.append(Object.assign(document.createElement('p'), { className: 'search-empty', textContent: indo() ? 'Tidak ditemukan' : 'Not found' }));
+  // ikon juga ikut dicari: satu baris hasil yang membuka pustaka ikon dengan kata yang sama
+  const kataIkon = kata.replace(/[-_/]/g, ' ').split(' ').filter(Boolean);
+  const cocok = [...document.querySelectorAll('.demo-ikon')].filter((t) => kataIkon.every((k) => t.dataset.nama.includes(k))), nIkon = cocok.length;
+  if (nIkon) {
+    const item = Object.assign(document.createElement('a'), { className: 'search-item', href: '#', textContent: (indo() ? 'Ikon: ' + nIkon + ' cocok' : 'Icons: ' + nIkon + ' found') });
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      const cari = document.getElementById('ikon-cari');
+      cari.value = inputCari.value.trim();
+      document.getElementById('ikon-topik').value = document.getElementById('ikon-sumber').value = '';
+      cari.dispatchEvent(new Event('input'));
+      document.querySelector('.demo-pustaka').scrollIntoView({ behavior: 'smooth' });
+    });
+    const pratinjau = document.createElement('span');
+    pratinjau.className = 'demo-cari-pratinjau';
+    for (const t of cocok.slice(0, 8)) pratinjau.append(Object.assign(new Image(), { alt: '', src: 'data:image/svg+xml,' + encodeURIComponent(isiIkon[t.dataset[t.dataset.mono ? 'mono' : 'colour']]) }));
+    item.append(pratinjau);
+    kotak.append(item);
+  }
+  if (!hasil.length && !nIkon) kotak.append(Object.assign(document.createElement('p'), { className: 'search-empty', textContent: indo() ? 'Tidak ditemukan' : 'Not found' }));
   kotakCari.append(kotak);
 }
 inputCari.addEventListener('input', tampilCari);

@@ -308,6 +308,8 @@ ${css}
 .demo-sec > .prose .checklist li { margin: 0; padding: 0; }
 .demo-stage { padding: var(--space-6); border: 1px dashed var(--color-gray-300); border-radius: var(--radius-lg); }
 /* transform membuat elemen position: fixed tetap di dalam bingkai */
+.demo-cari-pratinjau { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-1); }
+.demo-cari-pratinjau img { width: 28px; height: 28px; }
 .demo-stage-search { --header-height: 64px; min-height: 180px; transform: translateZ(0); }
 @media (min-width: 769px) { .demo-stage-search .search-results { right: auto; left: 0; } }
 /* Potret Leaflet untuk panel pratinjau dan file:// */
@@ -430,7 +432,26 @@ function tampilCari() {
     const item = Object.assign(document.createElement('a'), { className: 'search-item', href: a.getAttribute('href'), textContent: a.querySelector('[data-en]').textContent });
     kotak.append(item);
   }
-  if (!hasil.length) kotak.append(Object.assign(document.createElement('p'), { className: 'search-empty', textContent: indo() ? 'Tidak ditemukan' : 'Not found' }));
+  // ikon juga ikut dicari: satu baris hasil yang membuka pustaka ikon dengan kata yang sama
+  const kataIkon = kata.replace(/[-_/]/g, ' ').split(' ').filter(Boolean);
+  const cocok = [...document.querySelectorAll('.demo-ikon')].filter((t) => kataIkon.every((k) => t.dataset.nama.includes(k))), nIkon = cocok.length;
+  if (nIkon) {
+    const item = Object.assign(document.createElement('a'), { className: 'search-item', href: '#', textContent: (indo() ? 'Ikon: ' + nIkon + ' cocok' : 'Icons: ' + nIkon + ' found') });
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      const cari = document.getElementById('ikon-cari');
+      cari.value = inputCari.value.trim();
+      document.getElementById('ikon-topik').value = document.getElementById('ikon-sumber').value = '';
+      cari.dispatchEvent(new Event('input'));
+      document.querySelector('.demo-pustaka').scrollIntoView({ behavior: 'smooth' });
+    });
+    const pratinjau = document.createElement('span');
+    pratinjau.className = 'demo-cari-pratinjau';
+    for (const t of cocok.slice(0, 8)) pratinjau.append(Object.assign(new Image(), { alt: '', src: 'data:image/svg+xml,' + encodeURIComponent(isiIkon[t.dataset[t.dataset.mono ? 'mono' : 'colour']]) }));
+    item.append(pratinjau);
+    kotak.append(item);
+  }
+  if (!hasil.length && !nIkon) kotak.append(Object.assign(document.createElement('p'), { className: 'search-empty', textContent: indo() ? 'Tidak ditemukan' : 'Not found' }));
   kotakCari.append(kotak);
 }
 inputCari.addEventListener('input', tampilCari);
