@@ -132,14 +132,14 @@ const labelSumber = { sims: 'SIMS', go: 'GO', baru: 'PMI' };
 const pustaka = {};
 // Demo dikelompokkan menurut jenis pakai, bukan folder: ikon antarmuka GO dan buatan sendiri satu gaya, jadi kategorinya digabung
 const grupIkon = [
-  ['pmi', 'PMI', 'Ikon detail dan berwarna buatan panduan ini, gaya sama dengan SIMS. Untuk infografis, kartu, dan peta, 40px ke atas.'],
-  ['sims-ifrc', 'SIMS', 'Ikon resmi IFRC, detail dan berwarna. Untuk infografis, kartu, dan peta, 40px ke atas.'],
-  ['antarmuka', 'Antarmuka', 'Ikon sederhana untuk tombol, menu, status, DevOps, dan penanda peta (kategori humanitarian), 18–24px. Warnanya mengikuti teks.'],
+  ['pmi', 'PMI', 'Ikon layanan PMI, detail dan berwarna dengan gaya yang sama seperti SIMS. Untuk infografis, kartu, dan peta, ukuran 40px ke atas.'],
+  ['sims-ifrc', 'SIMS', 'Ikon resmi IFRC, detail dan berwarna. Untuk infografis, kartu, dan peta, ukuran 40px ke atas.'],
+  ['antarmuka', 'Antarmuka', 'Ikon garis sederhana untuk tombol, menu, status, DevOps, dan penanda peta, ukuran 18–24px. Warnanya mengikuti teks.'],
 ];
 const ketEn = [
-  'Detailed colour icons made for this guide, in the SIMS style. For infographics, cards, and maps, 40px and up.',
+  'PMI service icons, detailed and in colour, in the same style as SIMS. For infographics, cards, and maps, 40px and up.',
   'Official IFRC icons, detailed and in colour. For infographics, cards, and maps, 40px and up.',
-  'Simple icons for buttons, menus, status, DevOps, and map markers (humanitarian category), 18–24px. Colour follows the text.',
+  'Simple line icons for buttons, menus, status, DevOps, and map markers, 18–24px. Colour follows the text.',
 ];
 assert.equal(ketEn.length, grupIkon.length, 'Jumlah terjemahan keterangan grup ikon tidak sama dengan grupIkon');
 const kategoriDemo = (k) => k.replace(/^(go-ifrc|ui)\//, 'antarmuka/');
@@ -184,12 +184,12 @@ tampilan['Semua ikon'] = `<div class="demo-pustaka">
 <p data-en="${jumlahIkon} icons from the icon/ folder. Open a category or search by name, then click an icon to copy its file path.">${jumlahIkon} ikon dari folder icon/. Buka kategori atau cari namanya, lalu klik ikon untuk menyalin letak filenya.</p>
 <form class="demo-saring">
 <label class="field"><span data-en="Search icons">Cari ikon</span><input type="search" id="ikon-cari" placeholder="Misalnya darah atau blood" data-en-placeholder="E.g. blood or darah" autocomplete="off"></label>
-<label class="field"><span data-en="Humanitarian icon colour">Warna ikon kemanusiaan</span><select id="ikon-warna"><option value="colour" data-en="Colour">Berwarna</option><option value="black" data-en="Black">Hitam</option><option value="white" data-en="White">Putih</option></select></label>
+<label class="field"><span data-en="Colour">Warna</span><select id="ikon-warna"><option value="colour" data-en="Colour">Berwarna</option><option value="black" data-en="Black">Hitam</option><option value="white" data-en="White">Putih</option></select></label>
 <label class="field"><span data-en="Topic">Topik</span><select id="ikon-topik"><option value="" data-en="All">Semua</option>${Object.entries(kamusId.topik).sort(([a, x], [b, y]) => (a === 'lainnya') - (b === 'lainnya') || x.id.localeCompare(y.id, 'id')).map(([k, t]) => `<option value="${k}" data-en="${t.en}">${t.id}</option>`).join('')}</select></label>
 <label class="field"><span data-en="Source">Sumber</span><select id="ikon-sumber"><option value="" data-en="All">Semua</option><option value="sims" data-en="SIMS (official IFRC icons)">SIMS (ikon resmi IFRC)</option><option value="go" data-en="GO (go-icons)">GO (go-icons)</option><option value="baru" data-en="PMI">PMI</option></select></label>
 <p id="ikon-status" role="status"></p>
 </form>
-${grupIkon.map(([awal, judul, ket], g) => `<section class="demo-grup"><h4 data-en="${judul === 'Antarmuka' ? 'Interface' : judul}">${judul}</h4><p data-en="${esc(ketEn[g])}">${ket}</p>\n${Object.entries(pustaka).filter(([k]) => k === awal || k.startsWith(awal + '/')).sort(([a], [b]) => a.localeCompare(b)).map(([kategori, isi], i) => `<details class="fold demo-kategori"${g || i ? '' : ' open'} data-kategori="${kategori.replace(/[-/]/g, ' ')} ${(kamusId.kategori[kategori.split('/').pop()] ?? '').toLowerCase()}"><summary><span data-en="${kategori.split('/').pop()}">${kamusId.kategori[kategori.split('/').pop()] ?? kategori.split('/').pop()}</span> <small></small></summary><div class="demo-rak">${Object.values(isi).map(kotak).join('\n')}</div></details>`).join('\n')}</section>`).join('\n')}
+${grupIkon.map(([awal, judul, ket], g) => `<section class="demo-grup" data-grup="${awal}"><h4 data-en="${judul === 'Antarmuka' ? 'Interface' : judul}">${judul}</h4><p data-en="${esc(ketEn[g])}">${ket}</p>\n${Object.entries(pustaka).filter(([k]) => k === awal || k.startsWith(awal + '/')).sort(([a], [b]) => (kamusId.kategori[a.split('/').pop()] ?? a).localeCompare(kamusId.kategori[b.split('/').pop()] ?? b, 'id')).map(([kategori, isi], i) => `<details class="fold demo-kategori"${g || i ? '' : ' open'} data-kategori="${kategori.replace(/[-/]/g, ' ')} ${(kamusId.kategori[kategori.split('/').pop()] ?? '').toLowerCase()}"><summary><span data-en="${kategori.split('/').pop()}">${kamusId.kategori[kategori.split('/').pop()] ?? kategori.split('/').pop()}</span> <small></small></summary><div class="demo-rak">${Object.values(isi).map(kotak).join('\n')}</div></details>`).join('\n')}</section>`).join('\n')}
 </div>
 `;
 
@@ -263,7 +263,7 @@ const menu = grup.map(([nama, isi]) => `<li class="sep" data-en="${en(nama)}">${
 const leaflet = (atribut) => komponen.match(new RegExp(`${atribut}="(https://unpkg.com/leaflet[^"]+)" integrity="([^"]+)"`)).slice(1).map((v, i) => `${[atribut, 'integrity'][i]}: '${v}'`).join(', ');
 const potret = (tema) => `url(data:image/jpeg;base64,${readFileSync(new URL(`demo-aset/peta-${tema}.jpg`, import.meta.url)).toString('base64')}) center / cover`;
 const header = tanam(blocks(sections(komponen).find((s) => s.judul === '2. Header').isi, 'html')[0]
-  .replace('<div class="search">', '<div class="search" id="demo-cari">').replace('NamaProject', readFileSync(new URL('icon/rc-style-guide.svg', import.meta.url), 'utf8').replace('<svg ', '<svg aria-hidden="true" ').replace('fill="#011E41"', 'fill="var(--ifrc-navy)"').replace('fill="#FF8200"', 'fill="var(--ifrc-orange)"').replace('fill="#D22730"', 'fill="var(--color-red)"').replace(/\s+/g, ' ').trim() + 'RC Style Guide'));
+  .replace('<div class="search">', '<div class="search" id="demo-cari">').replace('NamaProject', readFileSync(new URL('icon/rc-style-guide.svg', import.meta.url), 'utf8').replace('<svg ', '<svg aria-hidden="true" ').replace('fill="#011E41"', 'fill="var(--color-navy)"').replace('fill="#FF8200"', 'fill="var(--ifrc-orange)"').replace('fill="#D22730"', 'fill="var(--color-red)"').replace(/\s+/g, ' ').trim() + 'RC Style Guide'));
 
 // Hero memakai komponen bagian 6; sisi fotonya diisi ikon buatan sendiri karena repo ini tidak punya foto
 const ikonHero = ['disasters/Flash-flood', 'transport/Rescue-boat', 'disasters/Victim-evacuation', 'health/Blood-stock', 'equipment/Family-tent', 'relief/Rice', 'transport/Mobile-kitchen', 'relief/Hygiene-kit', 'transport/Water-tanker', 'equipment/Satellite-phone', 'relief/School-bag', 'transport/Excavator']
@@ -291,7 +291,7 @@ ${tanam('<link rel="icon" type="image/svg+xml" href="/icon/rc-style-guide.svg">'
 ${css}
 /* Hanya untuk halaman demo */
 @media (prefers-reduced-motion: no-preference) { .sidebar { scroll-behavior: smooth; } }
-.demo-group { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-gray-200); font-size: var(--text-3xl); letter-spacing: -0.04em; }
+.demo-group { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-gray-200); font-size: clamp(2rem, 4vw, var(--text-4xl)); font-weight: 700; line-height: 1.08; letter-spacing: -0.04em; }
 .main > .hero { padding-top: 0; }
 .demo-hero { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); padding: var(--space-4); }
 /* Warna ikon tetap, jadi latarnya juga tetap di kedua tema */
@@ -300,10 +300,11 @@ ${css}
 @media (max-width: 768px) { .demo-hero { grid-template-columns: repeat(4, 1fr); gap: var(--space-2); padding: var(--space-3); } .demo-hero span:nth-child(n+9) { display: none; } .demo-hero img { max-width: 56px; } }
 .demo-sec { padding-top: var(--space-8); }
 .demo-group + .demo-sec { padding-top: var(--space-4); }
-.demo-sec > h3 { margin-bottom: var(--space-3); font-size: var(--text-2xl); font-weight: 650; letter-spacing: -0.03em; }
-.demo-sec > .prose h4 { font-size: var(--text-xl); }
+.demo-sec > h3 { margin-bottom: var(--space-3); font-size: var(--text-2xl); font-weight: 650; line-height: 1.25; letter-spacing: -0.03em; }
+.demo-sec > .prose h4, .demo-grup > h4 { font-size: var(--text-xl); font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; }
 .demo-sec > * + * { margin-top: var(--space-4); }
-.demo-sec > .prose { font-size: var(--text-lg); }
+.demo-sec > .prose { font-size: var(--text-lg); line-height: 1.75; color: var(--color-gray-700); }
+.demo-sec > .prose > :is(p, ul, ol) { max-width: 68ch; }
 .demo-sec > .prose .table-wrap, .demo-sec > .prose .checklist { margin: var(--space-4) 0; }
 .demo-sec > .prose .checklist li { margin: 0; padding: 0; }
 .demo-stage { padding: var(--space-6); border: 1px dashed var(--color-gray-300); border-radius: var(--radius-lg); }
@@ -341,6 +342,7 @@ ${css}
 .demo-saring { position: sticky; top: var(--header-height); z-index: 1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3) var(--space-4); margin-top: var(--space-4); padding: var(--space-4) 0; background: var(--color-bg); }
 .demo-saring .field { flex: 1 1 180px; min-width: 0; }
 .demo-saring .field:first-child { flex: 2 1 260px; }
+@media (max-width: 768px) { .demo-saring .field { flex-basis: 140px; } .demo-saring .field:first-child { flex-basis: 100%; } }
 .demo-saring select { width: 100%; }
 .demo-saring p { flex-basis: 100%; min-height: 1.6em; font-size: var(--text-sm); color: var(--color-gray-500); overflow-wrap: anywhere; }
 .demo-kategori { margin-top: var(--space-3); }
@@ -349,8 +351,9 @@ ${css}
 .demo-grup > p { margin: var(--space-1) 0 0; color: var(--color-gray-500); font-size: var(--text-sm); }
 .demo-grup:not(:has(.demo-kategori:not([hidden]))) { display: none; }
 .demo-kategori summary small { font-weight: 400; color: var(--color-gray-500); }
-.demo-rak { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--space-2); padding: var(--space-4); }
-.demo-ikon { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); min-width: 0; padding: var(--space-2); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-white); font-size: var(--text-xs); line-height: 1.3; color: var(--color-gray-600); cursor: pointer; }
+.demo-rak { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--space-2); padding: var(--space-4); }
+@media (max-width: 768px) { .demo-rak { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); padding: var(--space-3); } }
+.demo-ikon { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); min-width: 0; padding: var(--space-2); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-white); font-size: var(--text-sm); line-height: 1.35; color: var(--color-gray-600); cursor: pointer; }
 .demo-ikon:hover { border-color: var(--color-navy); }
 .demo-ikon img { transition: transform var(--transition-normal); }
 .demo-ikon:hover img { transform: scale(1.06); }
@@ -399,10 +402,11 @@ ${css}
 @keyframes putar-menu { 0%, 15%, 82.33%, 100% { transform: translateX(-110%); } 22.33%, 75% { transform: none; } }
 @keyframes putar-garis { 0%, 5% { opacity: 1; clip-path: inset(-24px 100% -24px -24px); } 21.67%, 88% { opacity: 1; clip-path: inset(-24px); } 95%, 100% { opacity: 0; clip-path: inset(-24px); } }
 @keyframes putar-kolom { 0%, 5% { opacity: 1; clip-path: inset(100% -24px -24px); } 21.67%, 88% { opacity: 1; clip-path: inset(-24px); } 95%, 100% { opacity: 0; clip-path: inset(-24px); } }
-.demo-ikon small { padding: 0 var(--space-1); border-radius: var(--radius-sm); font-weight: 600; }
-.demo-sumber-sims { background: #FDE8E8; color: #A50E0E; }
-.demo-sumber-go { background: #E6EEF8; color: #011E41; }
-.demo-sumber-baru { background: #FFF4D6; color: #7A4B00; }
+.demo-grup:not([data-grup="antarmuka"]) .demo-ikon small { display: none; } /* label sumber hanya perlu di Antarmuka yang campuran */
+.demo-ikon small { padding: 0 var(--space-1); border-radius: var(--radius-sm); font-size: var(--text-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.demo-sumber-sims { background: var(--color-gray-100); color: var(--color-navy); }
+.demo-sumber-go { box-shadow: inset 0 0 0 1px var(--color-gray-300); color: var(--color-gray-600); }
+.demo-sumber-baru { background: var(--color-red-soft); color: var(--color-red); }
 .demo-ikon[hidden], .demo-kategori[hidden] { display: none; }
 </style>
 </head>

@@ -61,10 +61,10 @@ Tetap di atas, tembus pandang dengan blur. Ini satu-satunya tempat efek blur dip
     <div class="search">
       <input type="search" placeholder="Cari..." aria-label="Cari" data-en-placeholder="Search..." data-en-label="Search">
     </div>
+    <button type="button" id="lang-toggle" class="btn-icon lang-toggle" aria-label="Ganti bahasa ke English" data-en-label="Switch language to Bahasa Indonesia">ID</button>
     <button type="button" id="theme-toggle" class="btn-icon" aria-label="Ganti mode terang atau gelap" data-en-label="Toggle light or dark mode">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
-    <button type="button" id="lang-toggle" class="btn-icon lang-toggle" aria-label="Ganti bahasa ke English" data-en-label="Switch language to Bahasa Indonesia">ID</button>
   </div>
 </header>
 ```
@@ -81,9 +81,10 @@ Tetap di atas, tembus pandang dengan blur. Ini satu-satunya tempat efek blur dip
 .site-logo { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; flex-shrink: 0; }
 .site-logo, .site-logo:hover { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.03em; color: var(--color-navy); }
 .site-logo img, .site-logo svg { height: 20px; width: auto; display: block; } /* setinggi huruf kapital; logo tanpa teks: 32px */
-.site-tools { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; min-width: 0; }
+.site-tools { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; min-width: 0; }
 .nav-toggle { display: none; }
-.lang-toggle { font-size: var(--text-sm); font-weight: 700; line-height: 1; letter-spacing: 0.02em; font-family: inherit; }
+.site-tools .search { margin-right: var(--space-2); } /* cari terpisah 12px, bahasa + tema berdekatan 4px */
+.lang-toggle { font-size: var(--text-lg); font-weight: 700; line-height: 1; letter-spacing: 0.02em; font-family: inherit; }
 @media (max-width: 768px) {
   .site-header { padding: 0 var(--space-3); }
   .site-tools { gap: var(--space-1); }
@@ -93,7 +94,7 @@ Tetap di atas, tembus pandang dengan blur. Ini satu-satunya tempat efek blur dip
 
 Halaman tanpa sidebar tidak memerlukan `nav-toggle`.
 
-Urutan alat di kanan: pencarian, tema, lalu bahasa. Tombol bahasa menampilkan bahasa yang sedang aktif (`ID` atau `EN`) dan menyimpan pilihan di `localStorage`. Teks yang bisa diterjemahkan diberi terjemahan Inggris langsung di elemennya: `data-en` untuk isi teks, `data-en-label` untuk `aria-label`, dan `data-en-placeholder` untuk placeholder. Pasang `data-en` hanya pada elemen yang isinya teks saja, karena seluruh isinya diganti. Aplikasi satu bahasa boleh tidak memakai tombol ini.
+Urutan alat di kanan: pencarian, lalu bahasa dan tema sebagai satu kelompok. Jarak pencarian ke kelompok 12px, jarak antar tombol 4px, dan kedua tombol berukuran 36×36px. Tombol bahasa menampilkan bahasa yang sedang aktif (`ID` atau `EN`) dan menyimpan pilihan di `localStorage`. Teks yang bisa diterjemahkan diberi terjemahan Inggris langsung di elemennya: `data-en` untuk isi teks, `data-en-label` untuk `aria-label`, dan `data-en-placeholder` untuk placeholder. Pasang `data-en` hanya pada elemen yang isinya teks saja, karena seluruh isinya diganti. Aplikasi satu bahasa boleh tidak memakai tombol ini.
 
 ```js
 const themeBtn = document.getElementById('theme-toggle');
@@ -169,13 +170,14 @@ Hasil tampil di dalam `.search` sebagai `<div class="search-results">` berisi `<
 .search { position: relative; width: 240px; min-width: 0; flex-shrink: 1; }
 .search input {
   width: 100%; height: 36px; padding: 0 var(--space-3) 0 36px;
-  border: 1px solid var(--color-gray-500); border-radius: var(--radius-full);
+  border: 1px solid var(--color-gray-300); border-radius: var(--radius-full);
   background: var(--color-white) no-repeat 12px center / 15px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
   font-family: inherit; font-size: var(--text-base); color: var(--color-gray-800);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 .search input::placeholder { color: var(--color-gray-500); opacity: 1; }
 .search input:focus-visible { outline-offset: 1px; border-radius: var(--radius-full); }
+.search input:hover { border-color: var(--color-gray-500); }
 .search-results {
   position: absolute; top: calc(100% + var(--space-2)); right: 0; z-index: 200; width: max(100%, 320px); max-height: 360px; overflow-y: auto;
   padding: var(--space-2); background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
@@ -185,7 +187,7 @@ Hasil tampil di dalam `.search` sebagai `<div class="search-results">` berisi `<
 .search-empty { padding: var(--space-6); text-align: center; font-size: var(--text-base); color: var(--color-gray-500); }
 @media (max-width: 768px) {
   .search { width: 140px; }
-  .search input { font-size: var(--text-lg); } /* 16px: iPhone tidak memperbesar layar */
+  .search input { font-size: var(--text-lg); padding: 0 var(--space-2) 0 32px; background-position: 10px center; } /* 16px: iPhone tidak memperbesar layar; padding kecil agar muat di layar sempit */
   .search-results { position: fixed; top: calc(var(--header-height) + var(--space-1)); left: var(--space-2); right: var(--space-2); width: auto; max-height: 60vh; }
 }
 ```
