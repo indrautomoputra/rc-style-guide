@@ -78,12 +78,12 @@ Tetap di atas, tembus pandang dengan blur. Ini satu-satunya tempat efek blur dip
   border-bottom: 1px solid var(--color-gray-200);
 }
 /* ikon di kiri nama: <img src="..." alt=""> sebelum teks */
-.site-logo { display: inline-flex; align-items: center; gap: var(--space-2); }
+.site-logo { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; flex-shrink: 0; }
 .site-logo, .site-logo:hover { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.03em; color: var(--color-navy); }
-.site-logo img { height: 24px; width: auto; display: block; } /* logo tanpa teks: 32px */
+.site-logo img, .site-logo svg { height: 20px; width: auto; display: block; } /* setinggi huruf kapital; logo tanpa teks: 32px */
 .site-tools { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; min-width: 0; }
 .nav-toggle { display: none; }
-.lang-toggle { font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.02em; }
+.lang-toggle { font-size: var(--text-sm); font-weight: 700; line-height: 1; letter-spacing: 0.02em; font-family: inherit; }
 @media (max-width: 768px) {
   .site-header { padding: 0 var(--space-3); }
   .site-tools { gap: var(--space-1); }

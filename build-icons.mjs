@@ -101,6 +101,19 @@ const pmr = (n) => ({ merah: p('M125 295h120l-60 70Z'), garis: c(185, 150, 60) +
 const karung = (isi) => ({ merah: p('M165 150c-60 90-70 205-30 300h260c40-95 30-210-30-300Z'), garis: p('M150 130c-60 90-70 210-30 305h260c40-95 30-215-30-305ZM150 130l-35-65h270l-35 65') + isi });
 const putar = (sudut, merah, garis) => ({ merah: `<g transform="rotate(${sudut} 250 250)">${merah}</g>`, garis: `<g transform="rotate(${sudut} 250 250)">${garis}</g>` });
 const geser = (d) => `<g transform="translate(15 15)">${p(d)}</g>`;
+// Huruf digambar sebagai garis, bukan <text>, supaya tidak bergantung pada fon perangkat (lebar 100, tinggi y170-330)
+const huruf = {
+  K: (x) => `M${x} 170v160M${x + 100} 170l-100 85M${x + 35} 225l65 105`,
+  E: (x) => `M${x + 90} 170H${x}v160h90M${x} 250h75`,
+  N: (x) => `M${x} 330V170l90 160V170`,
+  A: (x) => `M${x} 330l50-160 50 160M${x + 20} 270h60`,
+  1: (x) => `M${x + 30} 205l40-35v160`,
+  2: (x) => `M${x + 5} 210a45 42 0 1 1 85 15L${x + 5} 330h95`,
+  3: (x) => `M${x + 5} 170h90l-50 62a50 48 0 1 1-45 83`,
+  4: (x) => `M${x + 70} 330V170L${x} 285h100`,
+  5: (x) => `M${x + 90} 170H${x + 15}l-10 72a50 46 0 1 1-5 78`,
+};
+const label = (teks) => { const x0 = 250 - (teks.length * 130 - 30) / 2; return { merah: r(55, 125, 420, 280), garis: r(40, 110, 420, 280) + p([...teks].map((h, i) => huruf[h](x0 + i * 130)).join('')) }; };
 const pmi = {
   'health/Blood-type': { merah: tetes(270, 310, 125), garis: tetes(250, 310, 125) + p('M200 375l50-125 50 125M218 335h64') },
   'health/Blood-stock': { merah: r(140, 70, 260, 350), garis: r(120, 60, 260, 350) + p('M120 235h260M155 410v35M345 410v35') + [190, 310].map((x) => tetes(x, 170, 28) + tetes(x, 345, 28)).join('') },
@@ -150,11 +163,13 @@ const pmi = {
   'disasters/Disaster': { merah: p('M165 285h220v160H165Z'), garis: p('M80 300 250 160l170 140M125 265v175h250V265M255 175l-25 60 35 45-30 55 25 50 -15 55M40 440h420'), aksen: p('M405 45l-45 80h55l-45 85') },
   'disasters/Emergency-response': { merah: p('M185 290a85 85 0 0 1 170 0v65H185Z'), garis: p('M165 275a85 85 0 0 1 170 0v65H165ZM125 340h250v60H125ZM250 215v60M220 245h60M80 440h340'), aksen: p('M250 125V65M125 180l-42-38M375 180l42-38M100 275H45M400 275h55') },
   'disasters/Prevention': { merah: p('M210 260l55-48 55 48v100H210Z'), garis: p(perisai) + p('M165 265l85-75 85 75M190 245v115h120V245M235 360v-55h30v55') },
-  ...Object.fromEntries([1, 2, 3, 4, 5].map((n) => [`operations/Category-K${n}`, { merah: [...Array(n).keys()].map((i) => r(85 + i * 80, 380 - i * 70, 55, 65 + i * 70)).join(''), garis: [0, 1, 2, 3, 4].map((i) => r(70 + i * 80, 365 - i * 70, 55, 65 + i * 70)).join('') + p('M40 445h420') }])),
+  ...Object.fromEntries([1, 2, 3, 4, 5].map((n) => [`operations/Category-K${n}`, label('K' + n)])),
+  'operations/ENA': { merah: geser('M375 225l95 165H280Z'), garis: p('M140 90H70v340h240v-35M310 280V90h-70M140 60h100v55H140ZM110 180l18 18 32-34M195 180h80M110 260l18 18 32-34M195 260h80M110 340h80M360 215l95 165H265ZM360 275v50M360 345v12') },
   'disasters/Emergency-alert': { merah: geser('M150 340c0-130 20-200 100-200s100 70 100 200l35 40H115Z'), garis: p('M150 340c0-130 20-200 100-200s100 70 100 200l35 40H115ZM215 420a35 35 0 0 0 70 0M250 140v-40'), aksen: p('M95 180l-40-30M405 180l40-30M80 270H35M420 270h45') },
   'disasters/Transition-to-recovery': { merah: r(335, 300, 110, 100), garis: p('M50 400 130 260l80 140M130 260v140M215 330h70M260 305l25 25-25 25M300 300l75-65 75 65M320 285v115h110V285M40 400h420') },
   'operations/Initial-report': { merah: geser('M270 90h180v130H360l-45 45v-45h-45Z'), garis: r(80, 110, 150, 300) + p('M135 370h40M270 90h180v130H360l-45 45v-45h-45Z'), aksen: p('M360 115v50M360 185v12') },
   'operations/Monitoring': { merah: c(385, 345, 55), garis: r(60, 90, 320, 220) + p('M220 310v70M140 380h120M100 260l60-60 50 35 70-80M410 370l50 50') + c(370, 330, 55) },
+  'operations/Mobilization': { merah: geser('M330 220h70v-50l85 85-85 85v-50h-70Z'), garis: orang(120, 160, 40, 430) + orang(235, 160, 40, 430) + p('M330 220h70v-50l85 85-85 85v-50h-70Z') },
   'operations/Deactivation': { merah: c(265, 280, 110), garis: p('M190 145a140 140 0 1 0 120 0'), aksen: p('M250 70v170') },
   'people/Operation-director': { merah: c(265, 125, 38), garis: orang(250, 110, 38, 260) + p('M250 260v40M120 300h260M120 300v40M380 300v40M250 300v40') + r(70, 340, 100, 80) + r(200, 340, 100, 80) + r(330, 340, 100, 80) },
   'people/Person-in-charge': { merah: c(385, 365, 60), garis: orang(200, 170, 48, 430) + c(370, 350, 60), aksen: p('M340 350l22 22 40-42') },

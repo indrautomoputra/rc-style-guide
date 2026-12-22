@@ -128,7 +128,7 @@ const berkas = ['go-ifrc', 'sims-ifrc', 'pmi', 'ui'].flatMap((besar) => readdirS
   .map((f) => `${besar}/${f.replaceAll('\\', '/')}`).filter((f) => f.endsWith('.svg') && !f.includes('/eps/')).sort((a, b) => a.localeCompare(b)));
 // Sumber ikon dari folder besarnya: go-ifrc, sims-ifrc, atau pmi dan ui (dibuat untuk panduan ini)
 const sumberIkon = (f) => ({ 'go-ifrc': 'go', 'sims-ifrc': 'sims' })[f.split('/')[0]] ?? 'baru';
-const labelSumber = { sims: 'SIMS', go: 'GO', baru: 'Baru' };
+const labelSumber = { sims: 'SIMS', go: 'GO', baru: 'PMI' };
 const pustaka = {};
 // Demo dikelompokkan menurut jenis pakai, bukan folder: ikon antarmuka GO dan buatan sendiri satu gaya, jadi kategorinya digabung
 const grupIkon = [
@@ -186,7 +186,7 @@ tampilan['Semua ikon'] = `<div class="demo-pustaka">
 <label class="field"><span data-en="Search icons">Cari ikon</span><input type="search" id="ikon-cari" placeholder="Misalnya darah atau blood" data-en-placeholder="E.g. blood or darah" autocomplete="off"></label>
 <label class="field"><span data-en="Humanitarian icon colour">Warna ikon kemanusiaan</span><select id="ikon-warna"><option value="colour" data-en="Colour">Berwarna</option><option value="black" data-en="Black">Hitam</option><option value="white" data-en="White">Putih</option></select></label>
 <label class="field"><span data-en="Topic">Topik</span><select id="ikon-topik"><option value="" data-en="All">Semua</option>${Object.entries(kamusId.topik).map(([k, t]) => `<option value="${k}" data-en="${t.en}">${t.id}</option>`).join('')}</select></label>
-<label class="field"><span data-en="Source">Sumber</span><select id="ikon-sumber"><option value="" data-en="All">Semua</option><option value="sims" data-en="SIMS (official IFRC icons)">SIMS (ikon resmi IFRC)</option><option value="go" data-en="GO (go-icons)">GO (go-icons)</option><option value="baru" data-en="New (made for this guide)">Baru (buatan panduan ini)</option></select></label>
+<label class="field"><span data-en="Source">Sumber</span><select id="ikon-sumber"><option value="" data-en="All">Semua</option><option value="sims" data-en="SIMS (official IFRC icons)">SIMS (ikon resmi IFRC)</option><option value="go" data-en="GO (go-icons)">GO (go-icons)</option><option value="baru" data-en="PMI">PMI</option></select></label>
 <p id="ikon-status" role="status"></p>
 </form>
 ${grupIkon.map(([awal, judul, ket], g) => `<section class="demo-grup"><h4 data-en="${judul === 'Antarmuka' ? 'Interface' : judul}">${judul}</h4><p data-en="${esc(ketEn[g])}">${ket}</p>\n${Object.entries(pustaka).filter(([k]) => k === awal || k.startsWith(awal + '/')).sort(([a], [b]) => a.localeCompare(b)).map(([kategori, isi], i) => `<details class="fold demo-kategori"${g || i ? '' : ' open'} data-kategori="${kategori.replace(/[-/]/g, ' ')} ${(kamusId.kategori[kategori.split('/').pop()] ?? '').toLowerCase()}"><summary><span data-en="${kategori.split('/').pop()}">${kamusId.kategori[kategori.split('/').pop()] ?? kategori.split('/').pop()}</span> <small></small></summary><div class="demo-rak">${Object.values(isi).map(kotak).join('\n')}</div></details>`).join('\n')}</section>`).join('\n')}
@@ -263,11 +263,11 @@ const menu = grup.map(([nama, isi]) => `<li class="sep" data-en="${en(nama)}">${
 const leaflet = (atribut) => komponen.match(new RegExp(`${atribut}="(https://unpkg.com/leaflet[^"]+)" integrity="([^"]+)"`)).slice(1).map((v, i) => `${[atribut, 'integrity'][i]}: '${v}'`).join(', ');
 const potret = (tema) => `url(data:image/jpeg;base64,${readFileSync(new URL(`demo-aset/peta-${tema}.jpg`, import.meta.url)).toString('base64')}) center / cover`;
 const header = tanam(blocks(sections(komponen).find((s) => s.judul === '2. Header').isi, 'html')[0]
-  .replace('<div class="search">', '<div class="search" id="demo-cari">').replace('NamaProject', '<img src="/icon/rc-style-guide.svg" alt="">RC Style Guide'));
+  .replace('<div class="search">', '<div class="search" id="demo-cari">').replace('NamaProject', readFileSync(new URL('icon/rc-style-guide.svg', import.meta.url), 'utf8').replace('<svg ', '<svg aria-hidden="true" ').replace('fill="#011E41"', 'fill="var(--ifrc-navy)"').replace('fill="#FF8200"', 'fill="var(--ifrc-orange)"').replace('fill="#D22730"', 'fill="var(--color-red)"').replace(/\s+/g, ' ').trim() + 'RC Style Guide'));
 
 // Hero memakai komponen bagian 6; sisi fotonya diisi ikon buatan sendiri karena repo ini tidak punya foto
 const ikonHero = ['disasters/Flash-flood', 'transport/Rescue-boat', 'disasters/Victim-evacuation', 'health/Blood-stock', 'equipment/Family-tent', 'relief/Rice', 'transport/Mobile-kitchen', 'relief/Hygiene-kit', 'transport/Water-tanker', 'equipment/Satellite-phone', 'relief/School-bag', 'transport/Excavator']
-  .map((i) => `<span><img src="/icon/pmi/${i.replace('/', '/colour/PMI-icons-colour_')}.svg" alt=""></span>`).join('');
+  .map((i) => `<span><img src="/icon/pmi/${i.replace('/', '/colour/PMI-icons-colour_')}.svg" data-f="pmi/${i.replace('/', '/colour/PMI-icons-colour_')}.svg" alt=""></span>`).join('');
 const hero = tanam(`<section class="hero">
 <div class="hero-grid">
 <div class="hero-text">
@@ -296,7 +296,7 @@ ${css}
 .demo-hero { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); padding: var(--space-4); }
 /* Warna ikon tetap, jadi latarnya juga tetap di kedua tema */
 .demo-hero span { display: grid; place-items: center; border-radius: var(--radius-lg); background: #FFFFFF; }
-.demo-hero img { width: 100%; max-width: 64px; padding: var(--space-1); }
+.demo-hero img { width: 100%; max-width: 64px; padding: var(--space-1); transition: opacity 300ms ease; }
 @media (max-width: 768px) { .demo-hero { grid-template-columns: repeat(4, 1fr); gap: var(--space-2); padding: var(--space-3); } .demo-hero span:nth-child(n+9) { display: none; } .demo-hero img { max-width: 56px; } }
 .demo-sec { padding-top: var(--space-8); }
 .demo-group + .demo-sec { padding-top: var(--space-4); }
@@ -474,6 +474,21 @@ const pustaka = document.querySelector('.demo-pustaka');
 const kategoriIkon = [...pustaka.querySelectorAll('.demo-kategori')];
 const cariIkon = document.getElementById('ikon-cari'), warnaIkon = document.getElementById('ikon-warna'), statusIkon = document.getElementById('ikon-status'), sumberIkon = document.getElementById('ikon-sumber'), topikIkon = document.getElementById('ikon-topik');
 const isiIkon = JSON.parse(document.getElementById('isi-ikon').textContent);
+// Hero: semua ikon berganti bersamaan tiap 3 detik, beruntun 60ms supaya terlihat mengalir; berhenti bila tab tersembunyi atau pengguna mengurangi gerak
+{
+  const kolam = Object.keys(isiIkon).filter((f) => f.startsWith('pmi/') && f.includes('/colour/'));
+  const sel = [...document.querySelectorAll('.demo-hero img')];
+  const tenang = matchMedia('(prefers-reduced-motion: reduce)');
+  setInterval(() => {
+    if (document.hidden || tenang.matches) return;
+    const lama = new Set(sel.map((i) => i.dataset.f));
+    const baru = kolam.filter((f) => !lama.has(f)).sort(() => Math.random() - 0.5);
+    sel.forEach((img, n) => setTimeout(() => {
+      img.style.opacity = 0;
+      setTimeout(() => { img.dataset.f = baru[n]; img.src = 'data:image/svg+xml,' + encodeURIComponent(isiIkon[baru[n]]); img.style.opacity = 1; }, 300);
+    }, n * 60));
+  }, 3000);
+}
 function pasang(kategori) {
   if (!kategori.open) return;
   for (const t of kategori.querySelectorAll('.demo-ikon:not([hidden])')) {

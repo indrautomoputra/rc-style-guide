@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <g fill="#F5333F"><g transform="translate(15 15)"><path d="M330 220h70v-50l85 85-85 85v-50h-70Z"/></g></g>
+    <g fill="none" stroke="#011E41" stroke-width="16" stroke-miterlimit="10"><circle cx="120" cy="160" r="40"/><path d="M48 430V288a72 72 0 0 1 144 0V430Z"/><circle cx="235" cy="160" r="40"/><path d="M163 430V288a72 72 0 0 1 144 0V430Z"/><path d="M330 220h70v-50l85 85-85 85v-50h-70Z"/></g>
+</svg>
