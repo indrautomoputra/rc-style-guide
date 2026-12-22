@@ -241,7 +241,10 @@ function lembar(file, judul, daftarIkon) {
     const x = (i % kolom) * lebar, y = Math.floor(i / kolom) * tinggi;
     return `<svg x="${x + 26}" y="${y + 18}" width="52" height="52" viewBox="${atribut.match(/viewBox="([^"]+)"/)[1]}"${/fill="currentColor"/.test(atribut) ? ' fill="#011E41"' : ''}>${dalam.replace(/\bst(\d+)\b/g, `i${i}-$1`).replaceAll('currentColor', '#011E41').trim()}</svg>\n<text x="${x + lebar / 2}" y="${y + 88}">${esc(label)}</text>`;
   }).join('\n');
-  writeFileSync(new URL(`icon/${file}`, import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${kolom * lebar} ${baris * tinggi}" role="img" aria-label="${judul}">\n<rect width="100%" height="100%" rx="12" fill="#FFFFFF"/>\n<g font-family="system-ui, sans-serif" font-size="11" fill="#374151" text-anchor="middle">\n${isi}\n</g>\n</svg>\n`);
+  const tujuan = new URL(`icon/${file}`, import.meta.url);
+  const baru = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${kolom * lebar} ${baris * tinggi}" role="img" aria-label="${judul}">\n<rect width="100%" height="100%" rx="12" fill="#FFFFFF"/>\n<g font-family="system-ui, sans-serif" font-size="11" fill="#374151" text-anchor="middle">\n${isi}\n</g>\n</svg>\n`;
+  // Tulis hanya kalau isinya berubah, supaya git tidak mencatat file yang sama (CRLF di Windows)
+  if (read(`icon/${file}`) !== baru) writeFileSync(tujuan, baru);
 }
 const warnaIkon = (asal, kategori, nama) => `${asal === 'PMI' ? 'pmi' : 'sims-ifrc'}/${kategori}/colour/${asal}-icons-colour_${nama}`;
 lembar('contoh-humanitarian.svg', 'Contoh ikon kemanusiaan', [
