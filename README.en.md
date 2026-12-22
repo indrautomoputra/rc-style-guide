@@ -186,7 +186,7 @@ Derive them from these recipes, do not invent a new style:
 
 ## Contributing
 
-Want to contribute a new icon? Follow [`CONTRIBUTING.en.md`](CONTRIBUTING.en.md). In short:
+Want to contribute a new icon? Follow [`CONTRIBUTING.en.md`](CONTRIBUTING.en.md). Icons can be drawn in CorelDraw, Illustrator, Inkscape, or Figma, or written as code. Submit them through a pull request from a new branch (`fitur/<topic>` or `perbaikan/<topic>`), not straight to `main`; only the maintainers merge into `main`. In short:
 
 | | Humanitarian services | Interface |
 |---|---|---|

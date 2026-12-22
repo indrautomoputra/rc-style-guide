@@ -137,6 +137,16 @@ Kalau ada yang belum sesuai aturan, misalnya warna lain atau lapisan panduan lup
 5. Kalau ikonnya mewakili layanan PMI, tambahkan ke tabel padanan di [`02-komponen.md`](02-komponen.md#24-ikon-cara-pakai) bagian 24, lalu jalankan `node build-demo.mjs` lagi.
 6. Kirim pull request berisi perubahanmu beserta tangkapan layar ikonnya.
 
+### Branch dan pull request
+
+Perubahan tidak dikirim langsung ke `main`, karena demo di situs diambil dari `main` dan langsung tampil ke publik.
+
+1. Buat salinan repo (fork) di GitHub, atau buat branch baru kalau kamu punya akses tulis.
+2. Beri nama branch sesuai isinya: `fitur/<topik>` untuk ikon atau fitur baru, `perbaikan/<topik>` untuk perbaikan. Contoh: `fitur/ikon-cek-tekanan-darah`.
+3. Commit dan push ke branch itu, lalu buka pull request ke `main`.
+4. Pengelola memeriksa pull request-mu. Kalau ada yang perlu diubah, perbaiki di branch yang sama.
+5. Yang menggabungkan (merge) ke `main` hanya pengelola.
+
 ## Checklist
 
 - [ ] Belum ada ikon lain dengan arti yang sama.
