@@ -1,6 +1,8 @@
 # Contributing icons
 
-These rules apply to new icons in this guide. Every new icon is drawn in [`build-icons.mjs`](build-icons.mjs), and that script writes the SVG file to `icon/ui/` (interface) or `icon/pmi/` (services). Colours and stroke width are filled in by the script, so you only write the shape.
+These rules apply to new icons in this guide. Icons can be drawn in a design app such as CorelDraw or Illustrator, or written as code in [`build-icons.mjs`](build-icons.mjs). The Submitting section explains how.
+
+By contributing, you agree to follow this project's [code of conduct](KODE_ETIK.en.md).
 
 ## Before drawing
 

@@ -1,6 +1,8 @@
 # Kontribusi ikon
 
-Aturan ini berlaku untuk ikon baru di panduan ini. Semua ikon baru digambar di [`build-icons.mjs`](build-icons.mjs), lalu skrip itu yang membuat file SVG-nya di `icon/ui/` (antarmuka) atau `icon/pmi/` (layanan). Warna dan tebal garis diisi oleh skrip, jadi kamu cukup menulis bentuknya.
+Aturan ini berlaku untuk ikon baru di panduan ini. Ikon bisa digambar di aplikasi desain seperti CorelDraw atau Illustrator, atau ditulis sebagai kode di [`build-icons.mjs`](build-icons.mjs). Caranya ada di bagian Mengirim.
+
+Dengan berkontribusi, kamu setuju mengikuti [kode etik](CODE_OF_CONDUCT.md) proyek ini.
 
 ## Sebelum menggambar
 
