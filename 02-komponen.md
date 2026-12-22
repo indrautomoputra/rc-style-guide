@@ -59,11 +59,12 @@ Tetap di atas, tembus pandang dengan blur. Ini satu-satunya tempat efek blur dip
   <a href="#" class="site-logo">NamaProject</a>
   <div class="site-tools">
     <div class="search">
-      <input type="search" placeholder="Cari..." aria-label="Cari">
+      <input type="search" placeholder="Cari..." aria-label="Cari" data-en-placeholder="Search..." data-en-label="Search">
     </div>
-    <button type="button" id="theme-toggle" class="btn-icon" aria-label="Ganti mode terang atau gelap">
+    <button type="button" id="theme-toggle" class="btn-icon" aria-label="Ganti mode terang atau gelap" data-en-label="Toggle light or dark mode">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
+    <button type="button" id="lang-toggle" class="btn-icon lang-toggle" aria-label="Ganti bahasa ke English" data-en-label="Switch language to Bahasa Indonesia">ID</button>
   </div>
 </header>
 ```
@@ -82,6 +83,7 @@ Tetap di atas, tembus pandang dengan blur. Ini satu-satunya tempat efek blur dip
 .site-logo img { height: 24px; width: auto; display: block; } /* logo tanpa teks: 32px */
 .site-tools { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; min-width: 0; }
 .nav-toggle { display: none; }
+.lang-toggle { font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.02em; }
 @media (max-width: 768px) {
   .site-header { padding: 0 var(--space-3); }
   .site-tools { gap: var(--space-1); }
@@ -90,6 +92,8 @@ Tetap di atas, tembus pandang dengan blur. Ini satu-satunya tempat efek blur dip
 ```
 
 Halaman tanpa sidebar tidak memerlukan `nav-toggle`.
+
+Urutan alat di kanan: pencarian, tema, lalu bahasa. Tombol bahasa menampilkan bahasa yang sedang aktif (`ID` atau `EN`) dan menyimpan pilihan di `localStorage`. Teks yang bisa diterjemahkan diberi terjemahan Inggris langsung di elemennya: `data-en` untuk isi teks, `data-en-label` untuk `aria-label`, dan `data-en-placeholder` untuk placeholder. Pasang `data-en` hanya pada elemen yang isinya teks saja, karena seluruh isinya diganti. Aplikasi satu bahasa boleh tidak memakai tombol ini.
 
 ```js
 const themeBtn = document.getElementById('theme-toggle');
@@ -107,6 +111,28 @@ themeBtn?.addEventListener('click', () => {
   if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply).ready.catch(() => {}); // klik cepat membatalkan pudaran sebelumnya
   else apply();
 });
+
+// Bahasa: teks asli disimpan saat pertama berganti, jadi bahasa Indonesia tetap ditulis biasa di HTML
+const langBtn = document.getElementById('lang-toggle');
+const setLang = (lang) => {
+  const en = lang === 'en';
+  document.documentElement.lang = lang;
+  if (langBtn) langBtn.textContent = lang.toUpperCase();
+  for (const [kunci, ambil, pasang] of [
+    ['', (el) => el.textContent, (el, v) => { el.textContent = v; }],
+    ['Label', (el) => el.getAttribute('aria-label'), (el, v) => el.setAttribute('aria-label', v)],
+    ['Placeholder', (el) => el.placeholder, (el, v) => { el.placeholder = v; }],
+  ]) {
+    for (const el of document.querySelectorAll(`[data-en${kunci && '-' + kunci.toLowerCase()}]`)) {
+      el.dataset['id' + (kunci || 'Text')] ??= ambil(el);
+      pasang(el, en ? el.dataset['en' + kunci] : el.dataset['id' + (kunci || 'Text')]);
+    }
+  }
+  try { localStorage.setItem('lang', lang); } catch {}
+  document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
+};
+langBtn?.addEventListener('click', () => setLang(document.documentElement.lang === 'en' ? 'id' : 'en'));
+try { if (localStorage.getItem('lang') === 'en') setLang('en'); } catch {}
 
 const navBtn = document.getElementById('nav-toggle');
 const sidebar = document.getElementById('sidebar');

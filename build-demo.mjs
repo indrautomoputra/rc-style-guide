@@ -71,7 +71,7 @@ for (const j of Object.keys(tampilan)) assert(fondasi.includes(`\n## ${j}\n`), `
 // --- Contoh hidup
 // Ikon ditanam sebagai data URI karena browser memblokir mask dari file://
 const tanam = (s) => s.replace(/(?<=['"])\/(icon\/[^'"]+\.svg)/g, (_, p) => `data:image/svg+xml;base64,${readFileSync(new URL(p, import.meta.url)).toString('base64')}`);
-const tanpaId = (s) => s.replace(/ (id|aria-controls)="(nav-toggle|theme-toggle|sidebar)"/g, '').replace(/^<a [^>]*skip-link.*\n/m, '');
+const tanpaId = (s) => s.replace(/ (id|aria-controls)="(nav-toggle|theme-toggle|lang-toggle|sidebar)"/g, '').replace(/^<a [^>]*skip-link.*\n/m, '');
 const bingkai = { '2. Header': 'demo-frame demo-frame-header', '4. Sidebar': 'demo-frame demo-frame-sidebar', '3. Pencarian': 'demo-stage-search' };
 const panggung = (judul, html) => `<div class="demo-stage ${bingkai[judul] ?? (html.includes('reveal') ? '' : 'reveal')}">\n${tanam(tanpaId(html))}</div>`;
 // Pewarna kode. shortcut: regex untuk contoh di panduan ini saja, ganti dengan Shiki kalau butuh bahasa atau sintaks lain.
@@ -97,13 +97,30 @@ const kode = (blok, isi) => {
   return `<details class="fold demo-code"><summary>${NAMA[lang]}</summary><pre class="code" tabindex="0"><code>${warnai(lang, isi)}</code></pre></details>`;
 };
 
+// Terjemahan Inggris untuk judul dan teks antarmuka demo. Isi panduan tetap berbahasa Indonesia.
+const inggris = {
+  'Bagian <head>': 'The <head> section', Token: 'Tokens', Tipografi: 'Typography', Spasi: 'Spacing', 'Radius, bayangan, gerak': 'Radius, shadow, motion',
+  'CSS dasar': 'Base CSS', 'Layout dan grid': 'Layout and grid', 'Mode gelap': 'Dark mode', 'Ikon dan gambar': 'Icons and images', 'Palet IFRC': 'IFRC palette',
+  Tombol: 'Buttons', Header: 'Header', Pencarian: 'Search', Sidebar: 'Sidebar', Breadcrumb: 'Breadcrumb', 'Hero halaman depan': 'Home hero',
+  'Kepala halaman isi': 'Page header', Kartu: 'Cards', 'Chip dan badge': 'Chips and badges', 'Section bacaan': 'Reading section', 'Teks bacaan': 'Body text',
+  'Daftar isi dan lipatan': 'Contents and accordion', 'Langkah bernomor': 'Numbered steps', Checklist: 'Checklist', Tabel: 'Tables', Form: 'Forms',
+  'Pilihan jawaban': 'Choices', 'Pesan dan hasil': 'Messages and results', 'Kemajuan dan angka': 'Progress and stats', 'Alur langkah': 'Step flow',
+  'Kartu unduhan': 'Download cards', 'Sebelumnya dan berikutnya': 'Previous and next', Footer: 'Footer', Ikon: 'Icons', Grafik: 'Charts', Peta: 'Maps', Gerak: 'Motion',
+  'Aturan wajib': 'Required rules', Jangan: "Don't", 'Membuat komponen baru': 'Building new components', 'Checklist selesai': 'Done checklist',
+  'Semua ikon': 'All icons', 'Kontribusi ikon': 'Contributing icons', Sumber: 'Sources',
+  Aturan: 'Rules', Fondasi: 'Foundations', Komponen: 'Components', Pustaka: 'Library',
+};
+const en = (id) => { const v = inggris[id.replaceAll('`', '')]; assert(v, `Terjemahan Inggris belum ada untuk "${id}" di build-demo.mjs`); return v; };
+// Judul bernomor: nomornya tetap, labelnya diterjemahkan
+const enJudul = (judul) => { const [, no, label] = judul.match(/^(\d+\. )?(.+)/); return (no ?? '') + en(label); };
+
 function bagian({ judul, isi }, hidup) {
   const badan = isi.split(/^(```\w+\n[\s\S]*?^```)$/m).map((p) => {
     const m = p.match(/^```(\w+)\n([\s\S]*?)```$/);
     if (!m) return p.trim() && `<div class="prose">${teks(p)}</div>`;
     return (hidup && m[1] === 'html' ? panggung(judul, m[2]) : '') + kode(m[1], m[2]);
   }).filter(Boolean).join('\n');
-  return `<section class="demo-sec" id="${slug(judul)}">\n<h3>${esc(judul.replaceAll("`", ""))}</h3>\n${tampilan[judul] ?? ''}${badan}\n</section>`;
+  return `<section class="demo-sec" id="${slug(judul)}">\n<h3 data-en="${esc(enJudul(judul))}">${esc(judul.replaceAll("`", ""))}</h3>\n${tampilan[judul] ?? ''}${badan}\n</section>`;
 }
 
 // --- Pustaka ikon: satu kotak per ikon. Gambarnya baru dipasang saat kategori dibuka; ribuan <img> sekaligus membuat halaman macet.
@@ -113,13 +130,26 @@ const berkas = ['go-ifrc', 'sims-ifrc', 'pmi', 'ui'].flatMap((besar) => readdirS
 const sumberIkon = (f) => ({ 'go-ifrc': 'go', 'sims-ifrc': 'sims' })[f.split('/')[0]] ?? 'baru';
 const labelSumber = { sims: 'SIMS', go: 'GO', baru: 'Baru' };
 const pustaka = {};
+// Demo dikelompokkan menurut jenis pakai, bukan folder: ikon antarmuka GO dan buatan sendiri satu gaya, jadi kategorinya digabung
+const grupIkon = [
+  ['pmi', 'PMI', 'Ikon detail dan berwarna buatan panduan ini, gaya sama dengan SIMS. Untuk infografis, kartu, dan peta, 40px ke atas.'],
+  ['sims-ifrc', 'SIMS', 'Ikon resmi IFRC, detail dan berwarna. Untuk infografis, kartu, dan peta, 40px ke atas.'],
+  ['antarmuka', 'Antarmuka', 'Ikon sederhana untuk tombol, menu, status, DevOps, dan penanda peta (kategori humanitarian), 18–24px. Warnanya mengikuti teks.'],
+];
+const ketEn = [
+  'Detailed colour icons made for this guide, in the SIMS style. For infographics, cards, and maps, 40px and up.',
+  'Official IFRC icons, detailed and in colour. For infographics, cards, and maps, 40px and up.',
+  'Simple icons for buttons, menus, status, DevOps, and map markers (humanitarian category), 18–24px. Colour follows the text.',
+];
+assert.equal(ketEn.length, grupIkon.length, 'Jumlah terjemahan keterangan grup ikon tidak sama dengan grupIkon');
+const kategoriDemo = (k) => k.replace(/^(go-ifrc|ui)\//, 'antarmuka/');
 for (const f of berkas) {
   const [, kategori, warna, berkasIkon] = f.match(/^(.+?\/.+?)\/(?:(black|white|colour)\/)?([^/]+)\.svg$/);
   assert(/^[\w./-]+$/.test(f), `Nama file ikon hanya boleh huruf biasa, angka, - dan _: ${f}`);
   assert(warna || /^(go-ifrc|ui)\//.test(f), `Ikon padat harus di icon/go-ifrc/ atau icon/ui/, bukan ${f}`);
   assert(f.startsWith('pmi/') === berkasIkon.startsWith('PMI-'), `Awalan PMI-icons- hanya untuk icon/pmi/: ${f}`);
   const nama = berkasIkon.replace(/^(IFRC|PMI|additional)-icons(-(black|white|colour))?[-_ ]/, '').trim();
-  const ikon = ((pustaka[kategori] ??= {})[(berkasIkon.startsWith('PMI-') ? 'PMI ' : '') + nama] ??= { nama, versi: {}, sumber: sumberIkon(f) });
+  const ikon = ((pustaka[kategoriDemo(kategori)] ??= {})[(berkasIkon.startsWith('PMI-') ? 'PMI ' : '') + nama] ??= { nama, versi: {}, sumber: sumberIkon(f) });
   assert(!ikon.versi[warna ?? 'mono'], `Nama ikon kembar: ${f}`);
   ikon.versi[warna ?? 'mono'] = f;
 }
@@ -127,16 +157,39 @@ for (const f of berkas) {
 const isiIkon = JSON.stringify(Object.fromEntries(berkas.map((f) => [f, readFileSync(new URL(`icon/${f}`, import.meta.url), 'utf8')
   .replace(/<\?xml[\s\S]*?\?>|<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ').replaceAll('> <', '><').trim()]))).replaceAll('</', '<\\/');
 const jumlahIkon = Object.values(pustaka).reduce((n, k) => n + Object.keys(k).length, 0);
-const kotak = ({ nama, versi, sumber }) => `<button type="button" class="demo-ikon" data-sumber="${sumber}" title="Sumber: ${labelSumber[sumber]}" data-nama="${esc(nama.toLowerCase().replace(/[-_]/g, ' '))}"${Object.entries(versi).map(([v, f]) => ` data-${v}="${esc(f)}"`).join('')}><span>${esc(nama)}</span><small class="demo-sumber-${sumber}">${labelSumber[sumber]}</small></button>`;
+// Nama Indonesia: PMI dan SIMS lewat kamus utuh (wajib ada), antarmuka diterjemahkan per kata
+const kamusId = JSON.parse(readFileSync(new URL('nama-ikon-id.json', import.meta.url), 'utf8'));
+const namaId = (nama, sumber) => {
+  if (sumber === 'go' || nama === nama.toLowerCase() && !kamusId.utuh[nama]) {
+    // Frasa berkata ganda (kunci ber-tanda hubung di kamus) diterjemahkan utuh dulu supaya urutannya wajar
+    const frasa = Object.keys(kamusId.kata).filter((k) => k.includes('-')).sort((x, y) => y.length - x.length);
+    let teksAsal = nama;
+    for (const f of frasa) teksAsal = teksAsal.replace(new RegExp(`(^|-)${f}(?=-|$)`), (_, p) => p + kamusId.kata[f].replaceAll(' ', '\u00a0'));
+    const kata = teksAsal.split(/[-_ ]/), gaya = { line: 'garis', fill: 'padat' }[kata.at(-1)];
+    const v = (gaya ? kata.slice(0, -1) : kata).map((k) => kamusId.kata[k] ?? k).join(' ') + (gaya ? ` (${gaya})` : '');
+    return (v[0].toUpperCase() + v.slice(1)).replaceAll('\u00a0', ' ');
+  }
+  const [, dasar, varian] = nama.match(/^(.+?)(?:-(?:v)?(\d+)|-copy)?$/);
+  const v = kamusId.utuh[nama] ?? kamusId.utuh[dasar];
+  assert(v, `Nama Indonesia belum ada untuk ikon "${nama}" di nama-ikon-id.json`);
+  return kamusId.utuh[nama] || !varian ? v : `${v} ${varian}`;
+};
+{ const ada = new Set(Object.values(pustaka).flatMap(Object.values).map((i) => i.nama));
+  for (const [t, { ikon }] of Object.entries(kamusId.topik)) for (const n of ikon) assert(ada.has(n), `Topik ${t}: ikon "${n}" tidak ada di pustaka`); }
+// Topik dari kamus; nama yang tidak ada di pustaka dianggap salah ketik
+// Ikon layanan tanpa topik masuk "lainnya" supaya tidak ada yang hilang dari filter
+const topikIkon = (nama, sumber, versi) => sumber === 'go' || versi.mono ? '' : Object.keys(kamusId.topik).filter((t) => kamusId.topik[t].ikon.includes(nama)).join(' ') || 'lainnya';
+const kotak = ({ nama, versi, sumber }) => `<button type="button" class="demo-ikon" data-sumber="${sumber}" data-topik="${topikIkon(nama, sumber, versi)}" title="Sumber: ${labelSumber[sumber]}" data-nama="${esc((nama + ' ' + namaId(nama, sumber)).toLowerCase().replace(/[-_]/g, ' '))}"${Object.entries(versi).map(([v, f]) => ` data-${v}="${esc(f)}"`).join('')}><span data-en="${esc(nama)}">${esc(namaId(nama, sumber))}</span><small class="demo-sumber-${sumber}">${labelSumber[sumber]}</small></button>`;
 tampilan['Semua ikon'] = `<div class="demo-pustaka">
-<p>${jumlahIkon} ikon dari folder <code>icon/</code>. Buka kategori atau cari namanya, lalu klik ikon untuk menyalin letak filenya.</p>
+<p data-en="${jumlahIkon} icons from the icon/ folder. Open a category or search by name, then click an icon to copy its file path.">${jumlahIkon} ikon dari folder icon/. Buka kategori atau cari namanya, lalu klik ikon untuk menyalin letak filenya.</p>
 <form class="demo-saring">
-<label class="field">Cari ikon<input type="search" id="ikon-cari" placeholder="Nama Inggris, misalnya blood" autocomplete="off"></label>
-<label class="field">Warna ikon kemanusiaan<select id="ikon-warna"><option value="colour">Berwarna</option><option value="black">Hitam</option><option value="white">Putih</option></select></label>
-<label class="field">Sumber<select id="ikon-sumber"><option value="">Semua</option><option value="sims">SIMS (ikon resmi IFRC)</option><option value="go">GO (go-icons)</option><option value="baru">Baru (buatan panduan ini)</option></select></label>
+<label class="field"><span data-en="Search icons">Cari ikon</span><input type="search" id="ikon-cari" placeholder="Misalnya darah atau blood" data-en-placeholder="E.g. blood or darah" autocomplete="off"></label>
+<label class="field"><span data-en="Humanitarian icon colour">Warna ikon kemanusiaan</span><select id="ikon-warna"><option value="colour" data-en="Colour">Berwarna</option><option value="black" data-en="Black">Hitam</option><option value="white" data-en="White">Putih</option></select></label>
+<label class="field"><span data-en="Topic">Topik</span><select id="ikon-topik"><option value="" data-en="All">Semua</option>${Object.entries(kamusId.topik).map(([k, t]) => `<option value="${k}" data-en="${t.en}">${t.id}</option>`).join('')}</select></label>
+<label class="field"><span data-en="Source">Sumber</span><select id="ikon-sumber"><option value="" data-en="All">Semua</option><option value="sims" data-en="SIMS (official IFRC icons)">SIMS (ikon resmi IFRC)</option><option value="go" data-en="GO (go-icons)">GO (go-icons)</option><option value="baru" data-en="New (made for this guide)">Baru (buatan panduan ini)</option></select></label>
 <p id="ikon-status" role="status"></p>
 </form>
-${Object.entries(pustaka).map(([kategori, isi], i) => `<details class="fold demo-kategori"${i ? '' : ' open'} data-kategori="${kategori.replace(/[-/]/g, ' ')}"><summary>${kategori} <small></small></summary><div class="demo-rak">${Object.values(isi).map(kotak).join('\n')}</div></details>`).join('\n')}
+${grupIkon.map(([awal, judul, ket], g) => `<section class="demo-grup"><h4 data-en="${judul === 'Antarmuka' ? 'Interface' : judul}">${judul}</h4><p data-en="${esc(ketEn[g])}">${ket}</p>\n${Object.entries(pustaka).filter(([k]) => k === awal || k.startsWith(awal + '/')).sort(([a], [b]) => a.localeCompare(b)).map(([kategori, isi], i) => `<details class="fold demo-kategori"${g || i ? '' : ' open'} data-kategori="${kategori.replace(/[-/]/g, ' ')} ${(kamusId.kategori[kategori.split('/').pop()] ?? '').toLowerCase()}"><summary><span data-en="${kategori.split('/').pop()}">${kamusId.kategori[kategori.split('/').pop()] ?? kategori.split('/').pop()}</span> <small></small></summary><div class="demo-rak">${Object.values(isi).map(kotak).join('\n')}</div></details>`).join('\n')}</section>`).join('\n')}
 </div>
 `;
 
@@ -201,16 +254,16 @@ assert.equal(aturan.length, 4, 'Bagian aturan di README.md berubah nama');
 const kontribusi = { judul: 'Kontribusi ikon', isi: read('CONTRIBUTING.md').replace(/^# .*\n/, '').replace(/^## /gm, '### ') };
 const grup = [['Aturan', aturan, false], ['Fondasi', sections(fondasi), false], ['Komponen', sections(komponen), true], ['Pustaka', [{ judul: 'Semua ikon', isi: '' }, kontribusi, sections(readme).find((s) => s.judul === 'Sumber')], false]];
 
-const menu = grup.map(([nama, isi]) => `<li class="sep">${nama}</li>\n` + isi.map(({ judul }) => {
+const menu = grup.map(([nama, isi]) => `<li class="sep" data-en="${en(nama)}">${nama}</li>\n` + isi.map(({ judul }) => {
   const [, no, label] = judul.match(/^(?:(\d+)\. )?(.+)/);
-  return `<li><a href="#${slug(judul)}">${no ? `<span class="num">${no.padStart(2, '0')}</span>` : ''}${esc(label.replaceAll("`", ""))}</a></li>`;
+  return `<li><a href="#${slug(judul)}">${no ? `<span class="num">${no.padStart(2, '0')}</span>` : ''}<span data-en="${esc(en(label))}">${esc(label.replaceAll("`", ""))}</span></a></li>`;
 }).join('\n')).join('\n');
 
 // Alamat dan hash Leaflet diambil dari panduan supaya hanya ditulis sekali
 const leaflet = (atribut) => komponen.match(new RegExp(`${atribut}="(https://unpkg.com/leaflet[^"]+)" integrity="([^"]+)"`)).slice(1).map((v, i) => `${[atribut, 'integrity'][i]}: '${v}'`).join(', ');
 const potret = (tema) => `url(data:image/jpeg;base64,${readFileSync(new URL(`demo-aset/peta-${tema}.jpg`, import.meta.url)).toString('base64')}) center / cover`;
 const header = tanam(blocks(sections(komponen).find((s) => s.judul === '2. Header').isi, 'html')[0]
-  .replace(/ *<div class="search">[\s\S]*?<\/div>\n/, '').replace('NamaProject', '<img src="/icon/rc-style-guide.svg" alt="">RC Style Guide'));
+  .replace('<div class="search">', '<div class="search" id="demo-cari">').replace('NamaProject', '<img src="/icon/rc-style-guide.svg" alt="">RC Style Guide'));
 
 // Hero memakai komponen bagian 6; sisi fotonya diisi ikon buatan sendiri karena repo ini tidak punya foto
 const ikonHero = ['disasters/Flash-flood', 'transport/Rescue-boat', 'disasters/Victim-evacuation', 'health/Blood-stock', 'equipment/Family-tent', 'relief/Rice', 'transport/Mobile-kitchen', 'relief/Hygiene-kit', 'transport/Water-tanker', 'equipment/Satellite-phone', 'relief/School-bag', 'transport/Excavator']
@@ -218,11 +271,11 @@ const ikonHero = ['disasters/Flash-flood', 'transport/Rescue-boat', 'disasters/V
 const hero = tanam(`<section class="hero">
 <div class="hero-grid">
 <div class="hero-text">
-<p class="eyebrow-pill">Panduan UI modern minimalis</p>
+<p class="eyebrow-pill" data-en="Modern minimalist UI guide">Panduan UI modern minimalis</p>
 <h1><em>RC</em> Style Guide</h1>
-<p class="lead">Token, komponen siap salin, dan pustaka ikon supaya tampilan setiap aplikasi seragam.</p>
-<div class="actions"><a href="#1-tombol" class="btn btn-primary">Lihat komponen</a><a href="#semua-ikon" class="btn btn-ghost">Cari ikon</a><a href="https://github.com/indrautomoputra/rc-style-guide" class="btn btn-ghost">GitHub</a></div>
-<div class="kpis"><div class="kpi"><strong>${sections(komponen).length}</strong><span>Komponen</span></div><div class="kpi"><strong>${jumlahIkon.toLocaleString('id-ID')}</strong><span>Ikon</span></div><div class="kpi"><strong>${komponen.split('<figure class="card chart">').length - 1}</strong><span>Grafik</span></div></div>
+<p class="lead" data-en="Tokens, copy-ready components, and an icon library so every app looks consistent.">Token, komponen siap salin, dan pustaka ikon supaya tampilan setiap aplikasi seragam.</p>
+<div class="actions"><a href="#1-tombol" class="btn btn-primary" data-en="View components">Lihat komponen</a><a href="#semua-ikon" class="btn btn-ghost" data-en="Find icons">Cari ikon</a><a href="https://github.com/indrautomoputra/rc-style-guide" class="btn btn-ghost">GitHub</a></div>
+<div class="kpis"><div class="kpi"><strong>${sections(komponen).length}</strong><span data-en="Components">Komponen</span></div><div class="kpi"><strong>${jumlahIkon.toLocaleString('id-ID')}</strong><span data-en="Icons">Ikon</span></div><div class="kpi"><strong>${komponen.split('<figure class="card chart">').length - 1}</strong><span data-en="Charts">Grafik</span></div></div>
 </div>
 <div class="hero-media demo-hero" role="img" aria-label="Contoh ikon kemanusiaan">${ikonHero}</div>
 </div>
@@ -284,9 +337,15 @@ ${css}
 .demo-type > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-gray-200); line-height: 1.2; color: var(--color-navy); }
 .demo-bar { height: 16px; border-radius: 2px; background: var(--color-navy); }
 .demo-saring { position: sticky; top: var(--header-height); z-index: 1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3) var(--space-4); margin-top: var(--space-4); padding: var(--space-4) 0; background: var(--color-bg); }
-.demo-saring .field:first-child { flex: 1 1 200px; }
+.demo-saring .field { flex: 1 1 180px; min-width: 0; }
+.demo-saring .field:first-child { flex: 2 1 260px; }
+.demo-saring select { width: 100%; }
 .demo-saring p { flex-basis: 100%; min-height: 1.6em; font-size: var(--text-sm); color: var(--color-gray-500); overflow-wrap: anywhere; }
 .demo-kategori { margin-top: var(--space-3); }
+.demo-grup { margin-top: var(--space-8); }
+.demo-grup > h4 { margin: 0; }
+.demo-grup > p { margin: var(--space-1) 0 0; color: var(--color-gray-500); font-size: var(--text-sm); }
+.demo-grup:not(:has(.demo-kategori:not([hidden]))) { display: none; }
 .demo-kategori summary small { font-weight: 400; color: var(--color-gray-500); }
 .demo-rak { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--space-2); padding: var(--space-4); }
 .demo-ikon { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); min-width: 0; padding: var(--space-2); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-white); font-size: var(--text-xs); line-height: 1.3; color: var(--color-gray-600); cursor: pointer; }
@@ -346,16 +405,42 @@ ${css}
 </style>
 </head>
 <body>
-${header}<aside id="sidebar" class="sidebar"><nav aria-label="Isi panduan"><ul class="side-nav">
+${header}<aside id="sidebar" class="sidebar"><nav aria-label="Isi panduan" data-en-label="Guide contents"><ul class="side-nav">
 ${menu}
 </ul></nav></aside>
 <main id="main" class="main with-sidebar">
 ${hero}
-${grup.map(([nama, isi, hidup]) => `<h2 class="demo-group">${nama}</h2>\n${isi.map((s) => bagian(s, hidup)).join('\n')}`).join('\n')}
+${grup.map(([nama, isi, hidup]) => `<h2 class="demo-group" data-en="${en(nama)}">${nama}</h2>\n${isi.map((s) => bagian(s, hidup)).join('\n')}`).join('\n')}
 </main>
 <script type="application/json" id="isi-ikon">${isiIkon}</script>
 <script>
 ${blocks(komponen, 'js').join('\n')}
+// Pencarian di header: mencari judul bagian di menu, dalam bahasa yang sedang aktif
+const indo = () => document.documentElement.lang !== 'en';
+const kotakCari = document.getElementById('demo-cari'), inputCari = kotakCari.querySelector('input');
+const judulMenu = [...sidebar.querySelectorAll('a')];
+function tampilCari() {
+  kotakCari.querySelector('.search-results')?.remove();
+  const kata = inputCari.value.trim().toLowerCase();
+  if (!kata) return;
+  const hasil = judulMenu.filter((a) => a.textContent.toLowerCase().includes(kata));
+  const kotak = document.createElement('div');
+  kotak.className = 'search-results';
+  for (const a of hasil) {
+    const item = Object.assign(document.createElement('a'), { className: 'search-item', href: a.getAttribute('href'), textContent: a.querySelector('[data-en]').textContent });
+    kotak.append(item);
+  }
+  if (!hasil.length) kotak.append(Object.assign(document.createElement('p'), { className: 'search-empty', textContent: indo() ? 'Tidak ditemukan' : 'Not found' }));
+  kotakCari.append(kotak);
+}
+inputCari.addEventListener('input', tampilCari);
+inputCari.addEventListener('keydown', (e) => { if (e.key === 'Escape') { inputCari.value = ''; tampilCari(); } });
+document.addEventListener('click', (e) => {
+  if (e.target.closest('.search-item')) { inputCari.value = ''; tampilCari(); }
+  else if (!kotakCari.contains(e.target)) kotakCari.querySelector('.search-results')?.remove();
+});
+document.addEventListener('langchange', tampilCari);
+
 // Hanya untuk halaman demo: tautan contoh tidak ke mana-mana, menu mengikuti posisi gulir
 document.addEventListener('click', (e) => {
   if (e.target.closest('.demo-stage a')) e.preventDefault();
@@ -387,7 +472,7 @@ aturGerak(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 // Pustaka ikon: saring menurut nama, kategori, dan warna; klik untuk menyalin letak file
 const pustaka = document.querySelector('.demo-pustaka');
 const kategoriIkon = [...pustaka.querySelectorAll('.demo-kategori')];
-const cariIkon = document.getElementById('ikon-cari'), warnaIkon = document.getElementById('ikon-warna'), statusIkon = document.getElementById('ikon-status'), sumberIkon = document.getElementById('ikon-sumber');
+const cariIkon = document.getElementById('ikon-cari'), warnaIkon = document.getElementById('ikon-warna'), statusIkon = document.getElementById('ikon-status'), sumberIkon = document.getElementById('ikon-sumber'), topikIkon = document.getElementById('ikon-topik');
 const isiIkon = JSON.parse(document.getElementById('isi-ikon').textContent);
 function pasang(kategori) {
   if (!kategori.open) return;
@@ -407,16 +492,16 @@ function saring() {
     let n = 0;
     for (const t of kategori.querySelectorAll('.demo-ikon')) {
       const teks = kategori.dataset.kategori + ' ' + t.dataset.nama;
-      t.hidden = !((t.dataset.mono || t.dataset[warnaIkon.value]) && (!sumberIkon.value || t.dataset.sumber === sumberIkon.value) && kata.every((k) => teks.includes(k)));
+      t.hidden = !((t.dataset.mono || t.dataset[warnaIkon.value]) && (!sumberIkon.value || t.dataset.sumber === sumberIkon.value) && (!topikIkon.value || t.dataset.topik.split(' ').includes(topikIkon.value)) && kata.every((k) => teks.includes(k)));
       if (!t.hidden) n++;
     }
     kategori.hidden = !n;
     kategori.querySelector('small').textContent = n;
     total += n;
   }
-  statusIkon.textContent = total ? total + ' ikon' + (kata.length ? ' cocok' : '') : 'Tidak ada ikon yang cocok. Coba kata lain dalam bahasa Inggris.';
+  statusIkon.textContent = total ? total + (indo() ? ' ikon' + (kata.length ? ' cocok' : '') : ' icons' + (kata.length ? ' found' : '')) : indo() ? 'Tidak ada ikon yang cocok. Coba kata lain.' : 'No matching icons. Try another word.';
   kategoriIkon.forEach(pasang);
-  return kata.length ? total : 0;
+  return kata.length || topikIkon.value ? total : 0;
 }
 cariIkon.addEventListener('input', () => {
   const cocok = saring();
@@ -424,14 +509,16 @@ cariIkon.addEventListener('input', () => {
   kategoriIkon.forEach((k, i) => { k.open = cocok ? cocok <= 150 && !k.hidden : i === 0; });
 });
 warnaIkon.addEventListener('change', saring);
+document.addEventListener('langchange', saring);
 sumberIkon.addEventListener('change', () => cariIkon.dispatchEvent(new Event('input')));
+topikIkon.addEventListener('change', () => cariIkon.dispatchEvent(new Event('input')));
 pustaka.addEventListener('toggle', (e) => { if (e.target.matches('.demo-kategori')) pasang(e.target); }, true);
 pustaka.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
 pustaka.addEventListener('click', async (e) => {
   const t = e.target.closest('.demo-ikon');
   if (!t) return;
   const letak = 'icon/' + (t.dataset.mono ?? t.dataset[warnaIkon.value]);
-  try { await navigator.clipboard.writeText(letak); statusIkon.textContent = 'Tersalin: ' + letak; } catch { statusIkon.textContent = letak; }
+  try { await navigator.clipboard.writeText(letak); statusIkon.textContent = (indo() ? 'Tersalin: ' : 'Copied: ') + letak; } catch { statusIkon.textContent = letak; }
 });
 saring();
 </script>

@@ -22,6 +22,7 @@ git clone https://github.com/indrautomoputra/rc-style-guide.git
 | [`icon/rc-style-guide.svg`](icon/rc-style-guide.svg) | Ikon panduan ini, dipakai di header dan tab browser |
 | `demo-aset/` | Potret peta untuk `demo.html` saat dibuka tanpa server web |
 | `build-icons.mjs` | Membuat ikon di `icon/pmi/` dan `icon/ui/`. Jalankan `node build-icons.mjs` setelah mengubah gambarnya |
+| `nama-ikon-id.json` | Nama Indonesia ikon dan kategori untuk demo, dipakai saat bahasa ID aktif, saat mencari, dan untuk filter Topik |
 
 ## Contoh ikon
 
