@@ -36,7 +36,7 @@ const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll
 const slug = (s) => s.toLowerCase().replace(/[^\p{L}\p{N} -]/gu, '').trim().replaceAll(' ', '-');
 const inline = (s) => esc(s).split(/(`[^`]+`)/).map((p) => (p.startsWith('`') ? `<code>${p.slice(1, -1)}</code>` : p)).join('')
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-  .replace(/\[(.+?)\]\((.+?)\)/g, (_, teks, url) => `<a href="${url.replace(/^0[12]-\w+(\.en)?\.md(?=#)/, '').replace(/^(https.*\/)?CONTRIBUTING(\.en)?\.md$/, '#kontribusi-ikon').replace(/^#(.+)$/, (h, id) => '#' + (slugEn.get(id) ?? id))}">${teks}</a>`);
+  .replace(/\[(.+?)\]\((.+?)\)/g, (_, teks, url) => `<a href="${url.replace(/^0[12]-\w+(\.en)?\.md(?=#)/, '').replace(/^(https.*\/)?CONTRIBUTING(\.en)?\.md$/, '#kontribusi-ikon').replace(/^#(.+)$/, (h, id) => '#' + (slugEn.get(id) ?? id))}"${url.endsWith(".svg") ? " download" : ""}>${teks}</a>`);
 const baris = (l) => l.split('|').slice(1, -1).map((c) => inline(c.trim()));
 
 // Tabel palet tampil sebagai kartu warna. HEX dan RGB di tabel harus sama dengan token di :root.
@@ -51,6 +51,7 @@ function teks(md) {
   return md.trim().split(/\n{2,}/).filter(Boolean).map((b) => {
     const l = b.split('\n');
     if (b.startsWith('### ')) return `<h4>${inline(b.slice(4))}</h4>`;
+    if (b.startsWith('#### ')) return `<h5>${inline(b.slice(5))}</h5>`;
     if (b.startsWith('- [ ] ')) return `<ul class="checklist">${l.map((x) => `<li><label><input type="checkbox"> <span>${inline(x.slice(6))}</span></label></li>`).join('')}</ul>`;
     if (b.startsWith('- ')) return `<ul>${l.map((x) => `<li>${inline(x.slice(2))}</li>`).join('')}</ul>`;
     if (/^\d+\. /.test(b)) return `<ol>${l.map((x) => `<li>${inline(x.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>`;
@@ -270,7 +271,7 @@ lembar('contoh-ui.svg', 'Contoh ikon antarmuka dan DevOps', [
 const aturan = readmeS.filter((s) => ['Aturan wajib', 'Jangan', 'Membuat komponen baru', 'Checklist selesai'].includes(s.judul));
 assert.equal(aturan.length, 4, 'Bagian aturan di README.md berubah nama');
 // Satu bagian di demo, jadi judulnya turun satu tingkat
-const kontribusi = { judul: 'Kontribusi ikon', ...Object.fromEntries([['isi', 'CONTRIBUTING.md'], ['isiEn', 'CONTRIBUTING.en.md']].map(([k, f]) => [k, read(f).replace(/^# .*\n/, '').replace(/^## /gm, '### ')])) };
+const kontribusi = { judul: 'Kontribusi ikon', ...Object.fromEntries([['isi', 'CONTRIBUTING.md'], ['isiEn', 'CONTRIBUTING.en.md']].map(([k, f]) => [k, read(f).replace(/^# .*\n/, '').replace(/^### /gm, '#### ').replace(/^## /gm, '### ')])) };
 const grup = [['Aturan', aturan, false], ['Fondasi', fondasiS, false], ['Komponen', komponenS, true], ['Pustaka', [{ judul: 'Semua ikon', isi: '' }, kontribusi, readmeS.find((s) => s.judul === 'Sumber')], false]];
 
 const menu = grup.map(([nama, isi]) => `<li class="sep" data-en="${en(nama)}">${nama}</li>\n` + isi.map(({ judul }) => {
@@ -321,6 +322,7 @@ ${css}
 .demo-group + .demo-sec { padding-top: var(--space-4); }
 .demo-sec > h3 { margin-bottom: var(--space-3); font-size: var(--text-2xl); font-weight: 650; line-height: 1.25; letter-spacing: -0.03em; }
 .demo-sec > .prose h4, .demo-grup > h4 { font-size: var(--text-xl); font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; }
+.demo-sec > .prose h5 { margin: var(--space-6) 0 var(--space-2); font-size: var(--text-lg); font-weight: 600; color: var(--color-navy); }
 .demo-sec > * + * { margin-top: var(--space-4); }
 html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="en"] { display: none; }
 .demo-sec > .prose { font-size: var(--text-lg); line-height: 1.75; color: var(--color-gray-700); }

@@ -79,12 +79,61 @@ Ikon antarmuka, di objek `ui`:
 
 ## Mengirim
 
-1. Tambahkan gambarnya di `build-icons.mjs`. Jangan mengedit file SVG langsung, karena akan tertimpa.
-2. Tambahkan nama Indonesianya di [`nama-ikon-id.json`](nama-ikon-id.json): bagian `utuh` untuk ikon layanan (wajib, build gagal kalau tidak ada), bagian `kata` untuk kata baru di nama ikon antarmuka. Masukkan juga namanya ke salah satu daftar di bagian `topik` (misalnya `darah`, `pp`, `bantuan`); ikon layanan yang tidak masuk daftar mana pun tampil di topik Lainnya, ikon antarmuka di topik Antarmuka. Ikon antarmuka juga boleh dimasukkan ke daftar topik, misalnya ikon media sosial di `komunikasi`.
+Ada dua cara mengirim ikon. Pilih yang sesuai dengan kebiasaanmu, hasilnya sama.
+
+| Kamu biasa memakai | Pilih |
+|---|---|
+| CorelDraw, Illustrator, Inkscape, atau Figma | **Cara 1: Desainer**, tanpa menulis kode |
+| Code editor dan GitHub | **Cara 2: Kode** |
+
+### Cara 1: Desainer
+
+**Langkah 1. Unduh bahan**
+
+- [Templat kanvas](icon/templat/templat-ikon-pmi.svg): ukuran dan garis bantunya sudah siap.
+- Contoh ikon untuk acuan gaya: [Blood-center](icon/pmi/health/colour/PMI-icons-colour_Blood-center.svg), [Flash-flood](icon/pmi/disasters/colour/PMI-icons-colour_Flash-flood.svg), [Baby-kit](icon/pmi/relief/colour/PMI-icons-colour_Baby-kit.svg), [Hospital](icon/pmi/health/colour/PMI-icons-colour_Hospital.svg).
+
+**Langkah 2. Gambar ikonnya**
+
+Buka templat di aplikasimu, lalu gambar di dalam kotak abu-abu.
+
+| Aturan | Nilai |
+|---|---|
+| Ukuran kanvas | 500 × 500 |
+| Garis | Tebal 16, warna navy `#011E41` |
+| Aksen dan bidang isi | Merah `#F5333F` |
+| Jangan dipakai | Warna lain, teks, foto, gradasi, bayangan, transparansi |
+
+Biarkan garis tetap sebagai garis (stroke), jangan diubah menjadi bidang. Setelah selesai, **hapus lapisan PANDUAN** yang abu-abu.
+
+**Langkah 3. Simpan sebagai SVG**
+
+Simpan versi berwarna saja. Versi hitam dan putih dibuat otomatis.
+
+| Aplikasi | Cara menyimpan |
+|---|---|
+| Illustrator | File → Export → Export As → SVG. Pilih Styling: *Presentation Attributes*, Font: *Convert to outlines* |
+| CorelDraw | File → Export → SVG. Pilih Styling: *Presentation Attributes*, Text: *Convert to curves* |
+| Inkscape | Save As → *Optimized SVG* |
+| Figma | Export → SVG |
+
+Beri nama file dalam bahasa Inggris dengan tanda hubung, misalnya `Blood-pressure-check.svg`.
+
+**Langkah 4. Kirim**
+
+- **Tidak memakai GitHub?** Kirim file SVG ke pengelola panduan atau lewat issue, beserta nama Indonesia dan kegunaan ikonnya. Pengelola yang memasukkannya.
+- **Memakai GitHub?** Taruh file di `icon/pmi-masuk/<kategori>/`, misalnya `icon/pmi-masuk/health/`, lalu lanjutkan langkah 2–6 Cara 2.
+
+Kalau ada yang belum sesuai aturan, misalnya warna lain atau lapisan panduan lupa dihapus, build menolak file dan memberi tahu apa yang harus diperbaiki. Perbaiki di aplikasimu, lalu simpan ulang.
+
+### Cara 2: Kode
+
+1. Tambahkan gambarnya di `build-icons.mjs`. Jangan mengedit file SVG di `icon/pmi/` langsung, karena akan tertimpa.
+2. Tambahkan nama Indonesianya di [`nama-ikon-id.json`](nama-ikon-id.json): bagian `utuh` untuk ikon layanan (wajib, build gagal kalau tidak ada), bagian `kata` untuk kata baru di nama ikon antarmuka, dan salah satu daftar di bagian `topik`, misalnya `darah`, `pp`, atau `bantuan`. Ikon yang tidak masuk daftar mana pun tampil di topik Lainnya atau Antarmuka.
 3. Jalankan `node build-icons.mjs`, lalu `node build-demo.mjs`.
 4. Buka `demo.html`, lalu cari ikonmu di "Semua ikon".
 5. Kalau ikonnya mewakili layanan PMI, tambahkan ke tabel padanan di [`02-komponen.md`](02-komponen.md#24-ikon-cara-pakai) bagian 24, lalu jalankan `node build-demo.mjs` lagi.
-6. Kirim pull request berisi `build-icons.mjs`, `nama-ikon-id.json`, SVG baru, dan `demo.html`. Sertakan tangkapan layar ikonnya.
+6. Kirim pull request berisi perubahanmu beserta tangkapan layar ikonnya.
 
 ## Checklist
 

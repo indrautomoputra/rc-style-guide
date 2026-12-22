@@ -1,5 +1,17 @@
 # RC Style Guide
 
+<p align="center">
+  <a href="https://github.com/indrautomoputra/rc-style-guide/releases/latest"><img src="https://img.shields.io/github/v/release/indrautomoputra/rc-style-guide?label=Latest%20release&color=011E41" alt="Latest release"></a>
+  <a href="https://hits.sh/github.com/indrautomoputra/rc-style-guide/"><img src="https://hits.sh/github.com/indrautomoputra/rc-style-guide.svg?label=Kunjungan&color=F5333F" alt="Kunjungan"></a>
+  <a href="https://github.com/indrautomoputra/rc-style-guide/graphs/contributors"><img src="https://img.shields.io/github/contributors/indrautomoputra/rc-style-guide?label=Kontributor&color=011E41" alt="Kontributor"></a>
+  <a href="https://github.com/indrautomoputra/rc-style-guide/stargazers"><img src="https://img.shields.io/github/stars/indrautomoputra/rc-style-guide?label=Stars&color=011E41" alt="Stars"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/indrautomoputra/rc-style-guide/graphs/contributors"><img src="https://contrib.rocks/image?repo=indrautomoputra/rc-style-guide" alt="Kontributor"></a>
+</p>
+
+[Panduan kontribusi](CONTRIBUTING.md) · [Kode etik](CODE_OF_CONDUCT.md)
+
 Paket ini berisi semua yang dibutuhkan AI (Claude, Cursor, Copilot, dan lain-lain) untuk meniru gaya situs elearning-im di project lain. Salin `README.md`, `01-fondasi.md`, dan `02-komponen.md` ke project tujuan. AI tidak perlu melihat repo asalnya.
 
 **Demo:** [indrautomoputra.github.io/rc-style-guide](https://indrautomoputra.github.io/rc-style-guide/)
@@ -24,7 +36,7 @@ git clone https://github.com/indrautomoputra/rc-style-guide.git
 | `index.html` | Halaman depan GitHub Pages, langsung membuka `demo.html` |
 | [`icon/rc-style-guide.svg`](icon/rc-style-guide.svg) | Ikon panduan ini, dipakai di header dan tab browser |
 | `demo-aset/` | Potret peta untuk `demo.html` saat dibuka tanpa server web |
-| `build-icons.mjs` | Membuat ikon di `icon/pmi/` dan `icon/ui/`. Jalankan `node build-icons.mjs` setelah mengubah gambarnya |
+| `build-icons.mjs` | Membuat ikon di `icon/pmi/` dan `icon/ui/`. Juga mengubah SVG dari desainer di `icon/pmi-masuk/` menjadi tiga warna. Jalankan `node build-icons.mjs` setelah mengubah gambarnya |
 | `nama-ikon-id.json` | Nama Indonesia ikon dan kategori untuk demo, dipakai saat bahasa ID aktif, saat mencari, dan untuk filter Topik |
 
 ## Contoh ikon

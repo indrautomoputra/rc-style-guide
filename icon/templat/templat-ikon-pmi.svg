@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <!-- Lapisan PANDUAN: hapus seluruh grup ini sebelum ekspor. Build menolak warna abu-abu. -->
+  <g id="PANDUAN-hapus-sebelum-ekspor" fill="none">
+    <rect x="0" y="0" width="500" height="500" fill="#F2F2F2"/>
+    <rect x="20" y="20" width="460" height="460" stroke="#B3B3B3" stroke-width="2" stroke-dasharray="8 8"/>
+    <rect x="40" y="40" width="420" height="420" stroke="#7F7F7F" stroke-width="2"/>
+    <path d="M250 40v420M40 250h420" stroke="#CCCCCC" stroke-width="2"/>
+    <circle cx="250" cy="250" r="210" stroke="#CCCCCC" stroke-width="2"/>
+  </g>
+  <!-- Lapisan GAMBAR: garis navy 16, aksen merah. Contoh di bawah boleh dihapus. -->
+  <g id="GARIS-navy" fill="none" stroke="#011E41" stroke-width="16" stroke-miterlimit="10">
+    <rect x="130" y="130" width="240" height="240"/>
+  </g>
+  <g id="AKSEN-merah" fill="#F5333F">
+    <path d="M230 190h40v40h40v40h-40v40h-40v-40h-40v-40h40z"/>
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 // Membuat ikon tambahan: antarmuka di icon/ui/ (gaya go-icons) dan layanan PMI di icon/pmi/ (gaya ikon IFRC). Nama ditulis kategori/nama.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const p = (d) => `<path d="${d}"/>`;
@@ -409,4 +409,24 @@ for (const [kunci, { merah, garis: g, aksen }] of Object.entries(pmi)) {
   for (const [folder, warna] of [['black', '#000000'], ['white', '#FFFFFF']]) tulis(`icon/pmi/${kategori}/${folder}/PMI-icons-${folder}_${nama}.svg`, bungkus(garis(warna, g + (aksen ?? ''))));
   tulis(`icon/pmi/${kategori}/colour/PMI-icons-colour_${nama}.svg`, bungkus((merah ? `\n    <g fill="#F5333F">${merah}</g>` : '') + garis('#011E41', g) + garis('#F5333F', aksen)));
 }
-console.log(`${Object.keys(ui).length} ikon ui, ${Object.keys(pmi).length} ikon pmi x 3 warna`);
+// Jalur desainer: SVG berwarna hasil ekspor CorelDraw/Illustrator di icon/pmi-masuk/<kategori>/<Nama-Ikon>.svg
+const masuk = 'icon/pmi-masuk';
+let jumlahMasuk = 0;
+for (const kategori of existsSync(masuk) ? readdirSync(masuk) : []) {
+  for (const f of readdirSync(`${masuk}/${kategori}`).filter((f) => f.endsWith('.svg'))) {
+    const nama = f.slice(0, -4);
+    const svg = readFileSync(`${masuk}/${kategori}/${f}`, 'utf8');
+    const di = `${masuk}/${kategori}/${f}`;
+    assert.ok(/^[A-Za-z0-9-]+$/.test(nama), `${di}: nama file hanya huruf, angka, dan tanda hubung`);
+    assert.ok(!pmi[`${kategori}/${nama}`], `${di}: nama sudah dipakai ikon lain`);
+    assert.match(svg, /viewBox="0 0 500 500"/, `${di}: kanvas harus 500x500 (viewBox="0 0 500 500")`);
+    assert.doesNotMatch(svg, /<(style|image|text|linearGradient|radialGradient|filter|mask)\b|rgb\(|opacity/i, `${di}: jangan memakai <style>, gambar, teks, gradien, filter, atau transparansi; ekspor dengan atribut presentasi`);
+    const warna = [...new Set((svg.match(/#[0-9a-f]{3}(?:[0-9a-f]{3})?\b/gi) ?? []).map((w) => w.toUpperCase()))];
+    const salah = warna.filter((w) => !['#011E41', '#F5333F'].includes(w));
+    assert.ok(!salah.length, `${di}: warna di luar navy #011E41 dan merah #F5333F: ${salah.join(', ')}`);
+    tulis(`icon/pmi/${kategori}/colour/PMI-icons-colour_${nama}.svg`, svg);
+    for (const [folder, w] of [['black', '#000000'], ['white', '#FFFFFF']]) tulis(`icon/pmi/${kategori}/${folder}/PMI-icons-${folder}_${nama}.svg`, svg.replace(/#011E41|#F5333F/gi, w));
+    jumlahMasuk++;
+  }
+}
+console.log(`${Object.keys(ui).length} ikon ui, ${Object.keys(pmi).length} ikon pmi x 3 warna, ${jumlahMasuk} ikon dari jalur desainer`);

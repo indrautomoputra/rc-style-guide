@@ -1,5 +1,17 @@
 # RC Style Guide
 
+<p align="center">
+  <a href="https://github.com/indrautomoputra/rc-style-guide/releases/latest"><img src="https://img.shields.io/github/v/release/indrautomoputra/rc-style-guide?label=Latest%20release&color=011E41" alt="Latest release"></a>
+  <a href="https://hits.sh/github.com/indrautomoputra/rc-style-guide/"><img src="https://hits.sh/github.com/indrautomoputra/rc-style-guide.svg?label=Visits&color=F5333F" alt="Visits"></a>
+  <a href="https://github.com/indrautomoputra/rc-style-guide/graphs/contributors"><img src="https://img.shields.io/github/contributors/indrautomoputra/rc-style-guide?label=Contributors&color=011E41" alt="Contributors"></a>
+  <a href="https://github.com/indrautomoputra/rc-style-guide/stargazers"><img src="https://img.shields.io/github/stars/indrautomoputra/rc-style-guide?label=Stars&color=011E41" alt="Stars"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/indrautomoputra/rc-style-guide/graphs/contributors"><img src="https://contrib.rocks/image?repo=indrautomoputra/rc-style-guide" alt="Contributors"></a>
+</p>
+
+[Contributing guide](CONTRIBUTING.en.md) · [Code of conduct](CODE_OF_CONDUCT.en.md)
+
 This package holds everything an AI (Claude, Cursor, Copilot, and others) needs to reproduce the elearning-im site style in another project. Copy `README.md`, `01-fondasi.md`, and `02-komponen.md` (or their English versions `README.en.md`, `01-fondasi.en.md`, and `02-komponen.en.md`) into the target project. The AI does not need to see the original repo.
 
 **Demo:** [indrautomoputra.github.io/rc-style-guide](https://indrautomoputra.github.io/rc-style-guide/)
@@ -24,7 +36,7 @@ git clone https://github.com/indrautomoputra/rc-style-guide.git
 | `index.html` | GitHub Pages front page, opens `demo.html` straight away |
 | [`icon/rc-style-guide.svg`](icon/rc-style-guide.svg) | This guide's icon, used in the header and browser tab |
 | `demo-aset/` | Map snapshots for `demo.html` when opened without a web server |
-| `build-icons.mjs` | Generates the icons in `icon/pmi/` and `icon/ui/`. Run `node build-icons.mjs` after changing a drawing |
+| `build-icons.mjs` | Generates the icons in `icon/pmi/` and `icon/ui/`. Also turns designer SVGs in `icon/pmi-masuk/` into three colours. Run `node build-icons.mjs` after changing a drawing |
 | `nama-ikon-id.json` | Indonesian icon and category names for the demo, used when ID is active, when searching, and for the Topic filter |
 
 ## Sample icons

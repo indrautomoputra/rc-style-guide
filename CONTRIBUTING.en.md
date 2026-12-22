@@ -79,12 +79,61 @@ An interface icon, in the `ui` object:
 
 ## Submitting
 
-1. Add the drawing to `build-icons.mjs`. Do not edit the SVG file directly, because it will be overwritten.
-2. Add its Indonesian name to [`nama-ikon-id.json`](nama-ikon-id.json): the `utuh` section for service icons (required, the build fails without it), the `kata` section for new words in interface icon names. Also add the name to one of the lists in the `topik` section (for example `darah`, `pp`, `bantuan`); service icons in no list show under the Other topic, interface icons under the Interface topic. Interface icons may also be added to a topic list, for example social media icons in `komunikasi`.
+There are two ways to submit an icon. Pick the one that fits how you work; the result is the same.
+
+| You usually use | Choose |
+|---|---|
+| CorelDraw, Illustrator, Inkscape, or Figma | **Option 1: Designer**, no code needed |
+| A code editor and GitHub | **Option 2: Code** |
+
+### Option 1: Designer
+
+**Step 1. Download the starter files**
+
+- [Canvas template](icon/templat/templat-ikon-pmi.svg): size and guide lines are ready.
+- Sample icons as a style reference: [Blood-center](icon/pmi/health/colour/PMI-icons-colour_Blood-center.svg), [Flash-flood](icon/pmi/disasters/colour/PMI-icons-colour_Flash-flood.svg), [Baby-kit](icon/pmi/relief/colour/PMI-icons-colour_Baby-kit.svg), [Hospital](icon/pmi/health/colour/PMI-icons-colour_Hospital.svg).
+
+**Step 2. Draw the icon**
+
+Open the template in your app and draw inside the grey box.
+
+| Rule | Value |
+|---|---|
+| Canvas size | 500 × 500 |
+| Lines | 16 thick, navy `#011E41` |
+| Accents and fills | Red `#F5333F` |
+| Do not use | Other colours, text, photos, gradients, shadows, transparency |
+
+Keep lines as lines (strokes); do not convert them to shapes. When you are done, **delete the grey PANDUAN (guide) layer**.
+
+**Step 3. Save as SVG**
+
+Save the colour version only. The black and white versions are made automatically.
+
+| App | How to save |
+|---|---|
+| Illustrator | File → Export → Export As → SVG. Choose Styling: *Presentation Attributes*, Font: *Convert to outlines* |
+| CorelDraw | File → Export → SVG. Choose Styling: *Presentation Attributes*, Text: *Convert to curves* |
+| Inkscape | Save As → *Optimized SVG* |
+| Figma | Export → SVG |
+
+Name the file in English with hyphens, for example `Blood-pressure-check.svg`.
+
+**Step 4. Send it**
+
+- **Not using GitHub?** Send the SVG file to the guide maintainers or through an issue, with its Indonesian name and purpose. The maintainers will add it.
+- **Using GitHub?** Put the file in `icon/pmi-masuk/<category>/`, for example `icon/pmi-masuk/health/`, then continue with steps 2–6 of Option 2.
+
+If something does not follow the rules, such as another colour or a guide layer left in, the build rejects the file and tells you what to fix. Fix it in your app and save again.
+
+### Option 2: Code
+
+1. Add the drawing to `build-icons.mjs`. Do not edit the SVG files in `icon/pmi/` directly, because they will be overwritten.
+2. Add its Indonesian name to [`nama-ikon-id.json`](nama-ikon-id.json): the `utuh` section for service icons (required, the build fails without it), the `kata` section for new words in interface icon names, and one of the lists in the `topik` section, for example `darah`, `pp`, or `bantuan`. Icons in no list show under the Other or Interface topic.
 3. Run `node build-icons.mjs`, then `node build-demo.mjs`.
 4. Open `demo.html` and find your icon in "All icons".
 5. If the icon stands for a PMI service, add it to the mapping table in [`02-komponen.en.md`](02-komponen.en.md#24-icons-how-to-use) section 24, then run `node build-demo.mjs` again.
-6. Send a pull request containing `build-icons.mjs`, `nama-ikon-id.json`, the new SVGs, and `demo.html`. Include a screenshot of the icon.
+6. Send a pull request with your changes and a screenshot of the icon.
 
 ## Checklist
 
