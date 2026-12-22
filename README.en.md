@@ -7,7 +7,7 @@
   <a href="https://github.com/indrautomoputra/rc-style-guide/stargazers"><img src="https://img.shields.io/github/stars/indrautomoputra/rc-style-guide?label=Stars&style=for-the-badge&color=8DCDE2" alt="Stars"></a>
 </p>
 
-[Contributing guide](CONTRIBUTING.en.md) · [Code of conduct](CODE_OF_CONDUCT.en.md)
+[Contributing guide](CONTRIBUTING.en.md) · [Code of conduct](KODE_ETIK.en.md)
 
 This package holds everything an AI (Claude, Cursor, Copilot, and others) needs to reproduce the elearning-im site style in another project. Copy `README.md`, `01-fondasi.md`, and `02-komponen.md` (or their English versions `README.en.md`, `01-fondasi.en.md`, and `02-komponen.en.md`) into the target project. The AI does not need to see the original repo.
 
