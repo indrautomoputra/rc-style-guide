@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <g fill="#F5333F"><g transform="rotate(-18 220 230)"><path d="M130 100h180a20 20 0 0 1 20 20v220a20 20 0 0 1-20 20H130a20 20 0 0 1-20-20V120a20 20 0 0 1 20-20Z"/></g><path d="M375 370h80v65h-80Z"/></g>
+    <g fill="none" stroke="#011E41" stroke-width="16" stroke-miterlimit="10"><g transform="rotate(-18 205 215)"><path d="M115 85h180a20 20 0 0 1 20 20v220a20 20 0 0 1-20 20H115a20 20 0 0 1-20-20V105a20 20 0 0 1 20-20Z"/></g><path d="M232 345v85M160 432h150M310 432h40v-55M350 360h90v60h-90ZM372 390h45M395 70h36v36h-36ZM355 78h30v20h-30ZM441 78h30v20h-30ZM385 88h10M431 88h10"/></g>
+    <g fill="none" stroke="#F5333F" stroke-width="16" stroke-miterlimit="10"><path d="M340 150a45 45 0 0 1 35 35M345 120a80 80 0 0 1 60 60"/></g>
+</svg>
