@@ -23,14 +23,16 @@ git clone https://github.com/indrautomoputra/rc-style-guide.git
 |---|---|
 | `README.md` | Cara pakai, aturan wajib, langkah kerja, checklist |
 | [`SKILL.md`](SKILL.md) | Pintu masuk kalau folder ini dipasang sebagai skill AI agent |
-| [`01-fondasi.md`](01-fondasi.md) | Warna, font, spasi, radius, bayangan, grid, mode gelap, CSS dasar |
+| [`01-fondasi.md`](01-fondasi.md) | Warna, font, spasi, radius, bayangan, grid, mode gelap, CSS dasar, gaya bahasa antarmuka |
 | [`02-komponen.md`](02-komponen.md) | HTML dan CSS siap salin untuk setiap komponen |
 | [`icon/`](icon) | Ikon SVG dalam empat folder besar, masing-masing dibagi per kategori: `go-ifrc/` (antarmuka dari go-icons), `sims-ifrc/` (layanan kemanusiaan, ikon resmi IFRC), `pmi/` (layanan PMI buatan panduan ini), dan `ui/` (antarmuka dan DevOps buatan panduan ini) |
+| [`logo/`](logo) | Logo resmi PMI (utama dan inisial) di `pmi/`, logo resmi IFRC di `ifrc/`. Folder `png/` berisi favicon dan ikon aplikasi (PMI dan IFRC), serta logo email dan gambar pratinjau tautan (PMI). Aturan pakainya di bagian 25 `02-komponen.md`, yang juga bisa dikirim ke mitra dan donor |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Aturan menambah ikon: kanvas, tebal garis, warna, nama, dan cara mengirim |
 | [`demo.html`](demo.html) | Panduan gaya yang bisa dilihat di browser: aturan, token, semua komponen beserta kodenya, dan pustaka semua ikon. Dibuat otomatis, jangan diedit |
 | `*.en.md` | Versi bahasa Inggris dari README, 01-fondasi, 02-komponen, dan CONTRIBUTING, dipakai demo saat bahasa EN aktif. Setiap perubahan isi ditulis di kedua versi; blok kodenya harus sama persis, dan build gagal kalau tidak |
 | `build-demo.mjs` | Jalankan `node build-demo.mjs` setelah mengubah file `.md` atau isi `icon/` |
 | `index.html` | Halaman depan GitHub Pages, langsung membuka `demo.html` |
+| `404.html` | Halaman galat GitHub Pages, sekaligus contoh lengkap Halaman galat di bagian 23 `02-komponen.md`: pemandangan posko PMI dan mini game menangkap bantuan, dalam satu file HTML |
 | [`icon/rc-style-guide.svg`](icon/rc-style-guide.svg) | Ikon panduan ini, dipakai di header dan tab browser |
 | `demo-aset/` | Potret peta untuk `demo.html` saat dibuka tanpa server web |
 | `build-icons.mjs` | Membuat ikon di `icon/pmi/` dan `icon/ui/`. Juga mengubah SVG dari desainer di `icon/pmi-masuk/` menjadi tiga warna. Jalankan `node build-icons.mjs` setelah mengubah gambarnya |
@@ -113,8 +115,8 @@ nilai sekarang, nilai yang benar. Periksa mode terang, mode gelap, dan lebar 375
 - Garis atau tanda hubung sebagai hiasan di depan judul, dan garis pemisah di setiap section. Jarak dan ukuran judul sudah cukup memisahkan.
 - Emoji sebagai ikon. Pakai SVG dari `icon/` atau karakter → ← ↓ ✓ ✗.
 - Font ketiga, atau ketebalan di atas 700.
-- Animasi yang berulang, memantul, atau berputar. Gerak hanya untuk hover, ganti tema, lipatan, dan isi yang baru muncul, paling lama 500ms. Pengecualian: galeri ikon atau gambar di hero boleh berganti bersamaan tiap beberapa detik, asal berhenti saat tab tidak terlihat dan saat `prefers-reduced-motion` aktif (lihat [`02-komponen.md`](02-komponen.md#27-gerak) bagian 27).
-- Menyalin logo PMI/IFRC, nama, atau foto situs asal ke project lain. Yang ditiru gayanya, bukan identitasnya.
+- Animasi yang berulang, memantul, atau berputar. Gerak hanya untuk hover, ganti tema, lipatan, dan isi yang baru muncul, paling lama 500ms. Pengecualian: galeri ikon atau gambar di hero boleh berganti bersamaan tiap beberapa detik, asal berhenti saat tab tidak terlihat dan saat `prefers-reduced-motion` aktif (lihat [`02-komponen.md`](02-komponen.md#28-gerak) bagian 28).
+- Menyalin logo PMI/IFRC, nama, atau foto situs asal ke project lain. Yang ditiru gayanya, bukan identitasnya. Pengecualian: project milik PMI atau project resmi bersama PMI memakai file di `logo/` sesuai bagian Logo.
 
 ## Langkah kerja
 
@@ -182,7 +184,7 @@ Turunkan dari resep ini, jangan mengarang gaya baru:
 - [ ] Target sentuh utama minimal 44px; kontrol sekunder minimal 32px.
 - [ ] Ada skip-link, satu `<h1>`, dan urutan judul tidak melompat.
 - [ ] Transisi dan animasi mati saat `prefers-reduced-motion` aktif.
-- [ ] Identitas situs asal (logo, nama, foto) tidak ikut tersalin.
+- [ ] Identitas situs asal (logo, nama, foto) tidak ikut tersalin, kecuali logo resmi untuk project PMI.
 
 ## Kontribusi
 
@@ -212,7 +214,7 @@ Ikon di `icon/pmi/` dan `icon/ui/` dibuat untuk panduan ini, bukan ikon resmi IF
 
 | Sumber | Dipakai untuk |
 |---|---|
-| [Inter](https://rsms.me/inter/) dan [JetBrains Mono](https://www.jetbrains.com/lp/mono/) | Font teks dan font kode, dimuat dari Google Fonts |
+| [Inter](https://rsms.me/inter/) dan [Geist Mono](https://vercel.com/font) | Font teks dan font kode, dimuat dari Google Fonts |
 | [Leaflet](https://leafletjs.com/) | Peta interaktif |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Peta dasar, © kontributor OpenStreetMap |
 

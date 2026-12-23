@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halaman tidak ditemukan (404) | Palang Merah Indonesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Variabel warna resmi dan tata letak */
+    :root {
+      --navy: #011E41;
+      --red-pmi: #E10A16;
+      --red-dark: #D22730;
+      --orange: #FF8200;
+      --orange-light: #FFB25B;
+      --blue-dark: #0F3A50;
+      --blue-light: #8DCDE2;
+      --green: #009775;
+      --white: #FFFFFF;
+
+      --card-bg: #FFFFFF;
+      --text-main: #011E41;
+      --text-muted: #334E68;
+      --shadow-card: 0 24px 60px rgba(1, 30, 65, 0.42), 0 4px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* Tidak mengunci gulir halaman */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--navy);
+      color: var(--text-main);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Kontainer utama satu layar penuh */
+    .scene-wrapper {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: clip;
+      user-select: none;
+    }
+
+    /* Lapisan langit senja ke malam */
+    .sky {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        var(--navy) 0%,
+        #052B48 34%,
+        var(--blue-dark) 66%,
+        #6E4E4E 84%,
+        var(--orange-light) 100%
+      );
+      z-index: 1;
+    }
+
+    /* Lapisan SVG pemandangan & game */
+    .layer-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .parallax-far {
+      z-index: 2;
+      transition: transform 0.25s ease-out;
+      will-change: transform;
+    }
+
+    .parallax-mid {
+      z-index: 3;
+      transition: transform 0.18s ease-out;
+      will-change: transform;
+    }
+
+    .parallax-near {
+      z-index: 4;
+      transition: transform 0.12s ease-out;
+      will-change: transform;
+    }
+
+    .foreground-scene {
+      z-index: 5;
+    }
+
+    /* Canvas game di belakang kartu: barang boleh jatuh di mana saja tanpa menutupi pesan */
+    #gameCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 14;
+      pointer-events: none;
+      touch-action: auto;
+    }
+
+    #gameCanvas.active {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #gameCanvas.active:active {
+      cursor: grabbing;
+    }
+
+    /* HUD Pojok Kanan Atas: Skor, Skor Terbaik, Nyawa */
+    .hud {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-panel {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(1, 30, 65, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--white);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .hud-stat strong {
+      color: var(--orange-light);
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    .lives {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .heart-icon {
+      width: 16px;
+      height: 16px;
+      fill: var(--red-pmi);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .heart-icon.lost {
+      fill: rgba(255, 255, 255, 0.25);
+      transform: scale(0.85);
+    }
+
+    /* Tombol "Main" di pojok kiri atas, berseberangan dengan skor, supaya jalan dan truk tetap lapang */
+    .play-trigger-wrap {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 26;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-play {
+      appearance: none;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: var(--red-pmi);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(225, 10, 22, 0.45);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-play:hover,
+    .btn-play:focus-visible {
+      background: var(--red-dark);
+      transform: translateY(-1px);
+      outline: 3px solid var(--blue-light);
+      outline-offset: 2px;
+    }
+
+    .btn-play.hidden,
+    .card-aksi .btn-play.hidden {
+      display: none;
+    }
+
+    /* Banner status kalah / pesan game */
+    .game-status-banner {
+      background: rgba(1, 30, 65, 0.9);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      display: none;
+    }
+
+    .game-status-banner.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .game-status-banner:focus-visible {
+      outline: 3px solid var(--orange-light);
+      outline-offset: 2px;
+    }
+
+    /* Kartu putih di tengah */
+    .card-container {
+      position: relative;
+      z-index: 15;
+      pointer-events: none;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      /* desktop: kartu di pojok kiri atas supaya pemandangan terlihat penuh */
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 24px;
+      pointer-events: none;
+    }
+
+    /* Kartu dua bagian: pita putih berlogo di atas, kaca gelap tembus pandang di bawah */
+    .card-404 {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 380px;
+      overflow: hidden;
+      border-radius: 16px;
+      text-align: left;
+      background: rgba(1, 30, 65, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.7);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      color: #FFFFFF;
+    }
+
+    /* Logo PMI: dilarang dianimasikan atau diputar; selalu di atas latar putih */
+    .card-kepala {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px 0 6px;
+      background: #FFFFFF;
+      border-bottom: 3px solid var(--red-pmi);
+    }
+
+    .card-kepala img {
+      display: block;
+      width: 96px;
+      height: auto;
+      animation: none !important;
+      transform: none !important;
+    }
+
+    .code-404 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--red-pmi);
+    }
+
+    .card-isi {
+      padding: 16px 18px 18px;
+    }
+
+    .card-title {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+    }
+
+    .card-desc {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .card-aksi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-home,
+    .card-aksi .btn-play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: none;
+      transition: background-color 0.18s ease;
+    }
+
+    .btn-home {
+      background: #FFFFFF;
+      color: var(--navy);
+    }
+
+    .card-aksi .btn-play {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-home:hover,
+    .btn-home:focus-visible {
+      background: #E6EEF5;
+      outline: 2px solid var(--orange-light);
+      outline-offset: 2px;
+    }
+
+    .card-aksi .btn-play:hover,
+    .card-aksi .btn-play:focus-visible {
+      background: rgba(255, 255, 255, 0.1);
+      outline: 2px solid var(--orange-light);
+      outline-offset: 2px;
+    }
+
+    /* Animasi latar SVG */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes cloudDrift {
+      0% { transform: translateX(-18%); }
+      100% { transform: translateX(118%); }
+    }
+
+    @keyframes shootingStar {
+      0% {
+        transform: translate(0, 0) rotate(-28deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-280px, 155px) rotate(-28deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fireFlicker {
+      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+      50% { transform: scaleY(1.16) scaleX(0.92); opacity: 1; }
+    }
+
+    @keyframes fireflyFloat {
+      0%, 100% { transform: translate(0, 0); opacity: 0.15; }
+      30% { opacity: 1; }
+      50% { transform: translate(14px, -12px); opacity: 0.85; }
+      70% { opacity: 0.2; }
+      85% { transform: translate(-8px, -4px); opacity: 0.9; }
+    }
+
+    .awan {
+      animation: cloudDrift 120s linear infinite;
+    }
+
+    .cloud-group-a {
+      animation: cloudDrift 95s linear infinite;
+    }
+
+    .cloud-group-b {
+      animation: cloudDrift 135s linear -55s infinite;
+    }
+
+    .cloud-group-c {
+      animation: cloudDrift 165s linear -95s infinite;
+    }
+
+    .shooting-star {
+      opacity: 0;
+      animation: shootingStar 9s ease-in infinite;
+    }
+
+    .flame-main {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: fireFlicker 0.32s ease-in-out infinite;
+    }
+
+    /* Bulan di pojok kanan atas (desktop) atau kiri atas (ponsel, karena kanan atas dipakai skor) */
+    .bulan {
+      position: absolute;
+      top: 70px;
+      right: 12%;
+      width: clamp(110px, 13vw, 180px);
+      height: auto;
+      z-index: 2;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    /* Tangan relawan melambai: berputar di bahu (pojok kiri bawah lengan) */
+    .lambai {
+      transform-box: fill-box;
+      transform-origin: left bottom;
+      animation: lambai 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes lambai {
+      from { transform: rotate(-22deg); }
+      to { transform: rotate(18deg); }
+    }
+
+    /* Satelit melintas pelan dari kiri ke kanan sedikit naik */
+    .satelit {
+      animation: satelit 48s linear infinite;
+    }
+
+    @keyframes satelit {
+      from { transform: translate(-40px, 260px) rotate(-8deg); }
+      to { transform: translate(1480px, 90px) rotate(-8deg); }
+    }
+
+    .satelit-lampu {
+      animation: kedipSatelit 1.2s steps(1) infinite;
+    }
+
+    @keyframes kedipSatelit {
+      50% { opacity: 0; }
+    }
+
+    /* Bendera berkibar: bertumpu di tiang (sisi kiri) */
+    .bendera-kibar {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: kibar 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes kibar {
+      0% { transform: skewY(-5deg) scaleX(0.92); }
+      50% { transform: skewY(2deg) scaleX(1); }
+      100% { transform: skewY(5deg) scaleX(0.95); }
+    }
+
+    .firefly {
+      animation: fireflyFloat 5s ease-in-out infinite;
+    }
+
+    /* Preferensi reduced motion */
+    /* Asap gerobak naik dan memudar; bara sate berpendar */
+    .asap { transform-box: fill-box; transform-origin: center; animation: asapNaik 2.7s ease-out infinite; }
+    .bara { animation: baraNyala 0.9s ease-in-out infinite alternate; }
+    @keyframes asapNaik {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 0.55; }
+      100% { transform: translate(6px, -30px) scale(1.8); opacity: 0; }
+    }
+    @keyframes baraNyala { from { opacity: 0.65; } to { opacity: 1; fill: #FFB25B; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .satelit { display: none; }
+      .asap, .bara { animation: none; }
+
+      .star-twinkle,
+      .awan,
+      .bendera-kibar,
+      .lambai,
+      .satelit-lampu,
+      .cloud-group-a,
+      .cloud-group-b,
+      .cloud-group-c,
+      .shooting-star,
+      .flame-main,
+      .firefly {
+        animation: none !important;
+      }
+      .shooting-star {
+        opacity: 0 !important;
+      }
+      .parallax-far,
+      .parallax-mid,
+      .parallax-near {
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Tata letak layar lebih sempit dari 768px */
+    @media (max-width: 767px) {
+      .bulan {
+        top: 4px;
+        left: 6px;
+        right: auto;
+        width: 84px;
+      }
+
+      .card-container {
+        align-items: flex-start;
+        justify-content: center;
+        padding: max(10vh, 100px) 14px 86px;
+      }
+
+      .card-404 {
+        max-width: 362px;
+      }
+
+      .card-isi {
+        padding: 14px 16px 16px;
+      }
+
+      .card-title {
+        font-size: 16px;
+      }
+
+      .card-desc {
+        font-size: 13px;
+      }
+
+      .btn-home,
+      .card-aksi .btn-play {
+        font-size: 12.5px;
+        padding: 8px 12px;
+      }
+
+      .hud {
+        top: 10px;
+        right: 10px;
+        gap: 6px;
+      }
+
+      .hud-panel {
+        padding: 6px 10px;
+        font-size: 11.5px;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene-wrapper" id="scene">
+    <!-- Langit senja ke malam -->
+    <div class="sky" aria-hidden="true"></div>
+
+    <!-- Bintang, bulan sabit, awan gumpalan lembut, dan bintang jatuh -->
+    <!-- Bulan: diletakkan dengan CSS supaya selalu terlihat di semua lebar layar -->
+    <svg class="bulan" viewBox="1085 70 190 190" aria-hidden="true">
+      <!-- Bulan purnama dengan cahaya lembut dan kawah samar -->
+      <circle cx="1180" cy="165" r="95" fill="url(#moonGlow)" />
+      <circle cx="1180" cy="165" r="44" fill="#FFF6DC" />
+      <g fill="#E9DDB8" opacity="0.85">
+        <circle cx="1166" cy="150" r="8" />
+        <circle cx="1196" cy="176" r="10" />
+        <circle cx="1170" cy="186" r="5" />
+        <circle cx="1194" cy="142" r="4" />
+        <circle cx="1156" cy="170" r="3.5" />
+      </g>
+    </svg>
+
+    <svg class="layer-svg parallax-far" id="skyLayer" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFF4D2" stop-opacity="0.55" />
+          <stop offset="45%" stop-color="#FFB25B" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#011E41" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="meteorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+          <stop offset="100%" stop-color="#8DCDE2" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <!-- Wadah bintang acak (diisi JS) -->
+      <g id="starsContainer"></g>
+
+      <!-- Bintang jatuh -->
+      <g class="shooting-star" style="animation-delay: 2.5s;">
+        <rect x="1120" y="130" width="95" height="2.5" rx="1.5" fill="url(#meteorGrad)" />
+        <circle cx="1120" cy="131.2" r="2.5" fill="#FFFFFF" />
+      </g>
+
+      <!-- Satelit yang melintas pelan dengan lampu berkedip -->
+      <g class="satelit">
+        <rect x="-4" y="-3" width="8" height="6" rx="1" fill="#C9D3DD" />
+        <rect x="-15" y="-2" width="10" height="4" fill="#3B6E8F" stroke="#8DCDE2" stroke-width="0.6" />
+        <rect x="5" y="-2" width="10" height="4" fill="#3B6E8F" stroke="#8DCDE2" stroke-width="0.6" />
+        <path d="M0 -3 V-7" stroke="#C9D3DD" stroke-width="0.8" />
+        <circle class="satelit-lampu" cx="0" cy="-7.5" r="1.3" fill="#FF3B3B" />
+      </g>
+
+      <!-- Awan lembut berbentuk gumpalan, berbagai ukuran, bergerak pelan dengan kecepatan berbeda -->
+      <defs>
+        <g id="awanGumpal">
+          <circle cx="40" cy="38" r="26" />
+          <circle cx="76" cy="26" r="36" />
+          <circle cx="116" cy="34" r="30" />
+          <circle cx="146" cy="46" r="20" />
+          <rect x="16" y="40" width="148" height="28" rx="14" />
+        </g>
+      </defs>
+      <g class="awan" style="animation-duration: 110s; animation-delay: 0s;" opacity="0.16" fill="#FFFFFF"><use href="#awanGumpal" transform="translate(60 150) scale(2.2)" /></g>
+      <g class="awan" style="animation-duration: 150s; animation-delay: -40s;" opacity="0.12" fill="#FFFFFF"><use href="#awanGumpal" transform="translate(340 250) scale(1.4)" /></g>
+      <g class="awan" style="animation-duration: 130s; animation-delay: -70s;" opacity="0.14" fill="#FFFFFF"><use href="#awanGumpal" transform="translate(620 120) scale(2.8)" /></g>
+      <g class="awan" style="animation-duration: 170s; animation-delay: -20s;" opacity="0.11" fill="#FFFFFF"><use href="#awanGumpal" transform="translate(900 300) scale(1.6)" /></g>
+      <g class="awan" style="animation-duration: 120s; animation-delay: -95s;" opacity="0.15" fill="#FFFFFF"><use href="#awanGumpal" transform="translate(1150 190) scale(2.4)" /></g>
+      <g class="awan" style="animation-duration: 190s; animation-delay: -120s;" opacity="0.1" fill="#FFFFFF"><use href="#awanGumpal" transform="translate(200 370) scale(1.2)" /></g>
+      <g class="awan" style="animation-duration: 160s; animation-delay: -60s;" opacity="0.09" fill="#FFFFFF"><use href="#awanGumpal" transform="translate(760 400) scale(1.8)" /></g>
+    </svg>
+
+    <!-- Gunung & bukit lapis 1 (terjauh): pegunungan dengan cahaya bulan di sisi kanan puncak -->
+    <svg class="layer-svg parallax-far" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gunungJauh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A5A75" /><stop offset="1" stop-color="#143A50" /></linearGradient>
+        <linearGradient id="gunungTengah" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174560" /><stop offset="1" stop-color="#0B2C40" /></linearGradient>
+        <linearGradient id="gunungDekat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C3247" /><stop offset="1" stop-color="#051C2C" /></linearGradient>
+      </defs>
+      <path d="M0 600 C40 590 80 560 120 528 C150 505 170 488 196 470 L214 462 L236 478 C262 498 290 520 322 540 C350 556 380 560 410 548 C450 530 480 500 520 470 C560 440 592 418 624 400 L640 394 L660 408 C700 436 740 480 790 506 C830 526 870 520 910 498 C950 476 990 450 1030 436 L1052 430 L1072 442 C1110 466 1150 498 1200 506 C1250 514 1300 488 1350 470 L1380 462 L1440 480 V900 H0 Z" fill="url(#gunungJauh)" />
+      <path d="M214 462 L236 478 C250 488 262 498 276 508 L258 500 L240 490 Z M640 394 L660 408 C680 422 700 438 724 456 L700 446 L670 426 Z M1052 430 L1072 442 C1090 454 1108 466 1126 480 L1104 472 L1080 458 Z" fill="#4C7F99" opacity="0.55" />
+    </svg>
+
+    <!-- Bukit lapis 2 (tengah) -->
+    <svg class="layer-svg parallax-mid" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0 640 C80 620 150 578 230 562 C300 548 350 580 420 596 C490 612 540 590 610 566 C680 542 740 530 820 548 C900 566 960 600 1040 596 C1120 592 1180 560 1260 552 C1340 544 1390 562 1440 572 V900 H0 Z" fill="url(#gunungTengah)" />
+    </svg>
+
+    <!-- Bukit lapis 3 (terdekat) dengan barisan hutan pinus -->
+    <svg class="layer-svg parallax-near" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0 696 C120 676 240 652 360 660 C480 668 560 704 700 706 C840 708 940 664 1080 656 C1220 648 1330 680 1440 690 V900 H0 Z" fill="url(#gunungDekat)" />
+    </svg>
+
+    <!-- Siluet kota, posko PMI, bendera, pohon, lampu jalan, api unggun & kunang-kunang -->
+    <svg class="layer-svg foreground-scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <symbol id="pinus" viewBox="0 0 40 100"><path d="M20 0 L31 26 H25 L35 50 H28 L40 80 H23 V100 H17 V80 H0 L12 50 H5 L15 26 H9 Z" /></symbol>
+        <symbol id="pohonRindang" viewBox="0 0 80 100"><path d="M37 100 V62 L30 54 M43 62 L52 52 M37 100 H43 V62 Z" /><circle cx="40" cy="34" r="24" /><circle cx="20" cy="48" r="17" /><circle cx="60" cy="48" r="17" /><circle cx="40" cy="54" r="16" /><circle cx="28" cy="30" r="14" /><circle cx="54" cy="28" r="13" /></symbol>
+        <filter id="pendar" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+      </defs>
+
+      <!-- Hutan pinus di latar (lebih terang dari pohon depan supaya terasa jauh) -->
+      <g fill="#0A2C40">
+        <use href="#pinus" x="-10" y="741" width="20" height="49" />
+        <use href="#pinus" x="6" y="730" width="24" height="60" />
+        <use href="#pinus" x="24" y="734" width="22" height="56" />
+        <use href="#pinus" x="48" y="750" width="16" height="40" />
+        <use href="#pinus" x="71" y="751" width="16" height="39" />
+        <use href="#pinus" x="93" y="750" width="16" height="40" />
+        <use href="#pinus" x="108" y="738" width="21" height="52" />
+        <use href="#pinus" x="138" y="748" width="17" height="42" />
+        <use href="#pinus" x="154" y="731" width="24" height="59" />
+        <use href="#pinus" x="183" y="732" width="23" height="58" />
+        <use href="#pinus" x="202" y="719" width="28" height="71" />
+        <use href="#pinus" x="219" y="723" width="27" height="67" />
+        <use href="#pinus" x="244" y="747" width="17" height="43" />
+        <use href="#pinus" x="261" y="742" width="19" height="48" />
+        <use href="#pinus" x="289" y="746" width="18" height="44" />
+        <use href="#pinus" x="310" y="730" width="24" height="60" />
+        <use href="#pinus" x="332" y="733" width="23" height="57" />
+        <use href="#pinus" x="352" y="750" width="16" height="40" />
+        <use href="#pinus" x="367" y="729" width="24" height="61" />
+        <use href="#pinus" x="391" y="741" width="19" height="49" />
+        <use href="#pinus" x="415" y="737" width="21" height="53" />
+        <use href="#pinus" x="432" y="725" width="26" height="65" />
+        <use href="#pinus" x="462" y="744" width="19" height="46" />
+        <use href="#pinus" x="484" y="734" width="22" height="56" />
+        <use href="#pinus" x="511" y="727" width="25" height="63" />
+        <use href="#pinus" x="529" y="719" width="29" height="71" />
+        <use href="#pinus" x="551" y="738" width="21" height="52" />
+        <use href="#pinus" x="579" y="747" width="17" height="43" />
+        <use href="#pinus" x="603" y="751" width="16" height="39" />
+        <use href="#pinus" x="623" y="726" width="26" height="64" />
+        <use href="#pinus" x="647" y="722" width="27" height="68" />
+        <use href="#pinus" x="668" y="728" width="25" height="62" />
+        <use href="#pinus" x="693" y="732" width="23" height="58" />
+        <use href="#pinus" x="714" y="723" width="27" height="67" />
+        <use href="#pinus" x="746" y="736" width="22" height="54" />
+        <use href="#pinus" x="774" y="750" width="16" height="40" />
+        <use href="#pinus" x="796" y="730" width="24" height="60" />
+        <use href="#pinus" x="824" y="724" width="26" height="66" />
+        <use href="#pinus" x="847" y="739" width="20" height="51" />
+        <use href="#pinus" x="875" y="751" width="16" height="39" />
+        <use href="#pinus" x="896" y="746" width="17" height="44" />
+        <use href="#pinus" x="915" y="750" width="16" height="40" />
+        <use href="#pinus" x="941" y="748" width="17" height="42" />
+        <use href="#pinus" x="959" y="739" width="21" height="51" />
+        <use href="#pinus" x="989" y="749" width="16" height="41" />
+        <use href="#pinus" x="1008" y="733" width="23" height="57" />
+        <use href="#pinus" x="1035" y="724" width="26" height="66" />
+        <use href="#pinus" x="1067" y="743" width="19" height="47" />
+        <use href="#pinus" x="1088" y="740" width="20" height="50" />
+        <use href="#pinus" x="1112" y="719" width="28" height="71" />
+        <use href="#pinus" x="1136" y="746" width="18" height="44" />
+        <use href="#pinus" x="1154" y="744" width="18" height="46" />
+        <use href="#pinus" x="1175" y="732" width="23" height="58" />
+        <use href="#pinus" x="1198" y="752" width="15" height="38" />
+        <use href="#pinus" x="1218" y="739" width="20" height="51" />
+        <use href="#pinus" x="1238" y="720" width="28" height="70" />
+        <use href="#pinus" x="1266" y="734" width="22" height="56" />
+        <use href="#pinus" x="1290" y="729" width="24" height="61" />
+        <use href="#pinus" x="1305" y="721" width="27" height="69" />
+        <use href="#pinus" x="1332" y="722" width="27" height="68" />
+        <use href="#pinus" x="1363" y="739" width="21" height="51" />
+        <use href="#pinus" x="1386" y="748" width="17" height="42" />
+        <use href="#pinus" x="1411" y="750" width="16" height="40" />
+        <use href="#pinus" x="1427" y="745" width="18" height="45" />
+      </g>
+
+      <!-- Siluet kota kecil -->
+      <g fill="#04192B">
+        <rect x="70" y="655" width="44" height="125" rx="2" />
+        <rect x="122" y="625" width="56" height="155" rx="2" />
+        <rect x="186" y="672" width="40" height="108" rx="2" />
+        <rect x="1180" y="640" width="52" height="140" rx="2" />
+        <rect x="1242" y="612" width="66" height="168" rx="2" />
+        <rect x="1318" y="660" width="50" height="120" rx="2" />
+      </g>
+
+      <!-- Jendela menyala -->
+      <g fill="#FFB25B" opacity="0.85">
+        <rect x="134" y="642" width="8" height="10" rx="1" />
+        <rect x="152" y="642" width="8" height="10" rx="1" />
+        <rect x="134" y="664" width="8" height="10" rx="1" />
+        <rect x="84" y="678" width="8" height="9" rx="1" />
+        <rect x="1258" y="632" width="9" height="11" rx="1" />
+        <rect x="1278" y="656" width="9" height="11" rx="1" />
+        <rect x="1258" y="680" width="9" height="11" rx="1" />
+      </g>
+
+      <!-- Jalan di bagian bawah -->
+      <rect x="0" y="790" width="1440" height="110" fill="#011E41" />
+      <rect x="0" y="786" width="1440" height="5" fill="#0F3A50" />
+      <line x1="0" y1="836" x2="1440" y2="836" stroke="#FFB25B" stroke-width="3" stroke-dasharray="28 24" opacity="0.65" />
+
+      <!-- Seluruh deretan posko digeser ke tengah supaya kiri dan kanan seimbang -->
+      <g transform="translate(110, 0)">
+      <!-- Pohon di belakang kendaraan dan posko -->
+      <g fill="#04182A">
+        <use href="#pohonRindang" x="222" y="712" width="62" height="78" />
+        <use href="#pinus" x="292" y="700" width="34" height="90" />
+        <use href="#pinus" x="478" y="696" width="34" height="94" />
+        <use href="#pohonRindang" x="626" y="706" width="66" height="84" />
+        <use href="#pinus" x="826" y="694" width="36" height="96" />
+        <use href="#pohonRindang" x="872" y="712" width="62" height="78" />
+        <use href="#pinus" x="952" y="702" width="32" height="88" />
+      </g>
+
+      <!-- Mobil tangki air PMI -->
+      <g transform="translate(206, 736)">
+        <rect x="0" y="38" width="122" height="6" rx="1" fill="#1F2933" />
+        <rect x="2" y="8" width="74" height="30" rx="15" fill="#F4F7FA" />
+        <path d="M2 24 H76 V23 Q76 38 61 38 H17 Q2 38 2 23 Z" fill="#DCE4EC" />
+        <rect x="2" y="19" width="74" height="4" fill="#8DCDE2" />
+        <rect x="30" y="4" width="14" height="5" rx="1" fill="#9AA5B1" />
+        <path d="M8 11 V36 M13 11 V36 M8 17 H13 M8 23 H13 M8 29 H13" stroke="#9AA5B1" stroke-width="1.2" />
+        <image href="logo/pmi/logo-pmi-vertical.svg#svgView(viewBox(35.6,35.6,75,112.7))" x="51.3434" y="14" width="11.3132" height="17" />
+        <rect x="76" y="27" width="5" height="9" fill="#9AA5B1" />
+        <path d="M80 44 V12 Q80 8 84 8 H101 Q105 8 108 11 L117 25 Q119 28 119 32 V44 Z" fill="#FFFFFF" stroke="#C9D3DD" stroke-width="1" />
+        <path d="M99 11 L107 12 L115 25 H99 Z" fill="#8DCDE2" />
+        <rect x="84" y="12" width="12" height="11" rx="1" fill="#8DCDE2" />
+        <path d="M97 26 V43" stroke="#C9D3DD" stroke-width="1" />
+        <rect x="116" y="38" width="6" height="5" rx="1" fill="#52606D" />
+        <rect x="117" y="30" width="3" height="4" fill="#FFB25B" />
+        <g fill="#0E1620"><circle cx="18" cy="46" r="8" /><circle cx="36" cy="46" r="8" /><circle cx="102" cy="46" r="8" /></g>
+        <g fill="#C9D3DD"><circle cx="18" cy="46" r="3.5" /><circle cx="36" cy="46" r="3.5" /><circle cx="102" cy="46" r="3.5" /></g>
+      </g>
+
+      <!-- Tenda komando PMI -->
+      <g transform="translate(488.2, 709.4) scale(1.3)">
+        <path d="M-14 62 L0 30 M134 62 L120 30" stroke="#8DCDE2" stroke-width="1" opacity="0.7" />
+        <path d="M0 62 V26 Q60 -6 120 26 V62 Z" fill="#F4F7FA" />
+        <path d="M0 26 Q60 -6 120 26 V34 Q60 2 0 34 Z" fill="#E10A16" />
+        <path d="M60 10 V62" stroke="#DCE4EC" stroke-width="1.5" />
+        <path d="M46 62 V42 Q60 34 74 42 V62 Z" fill="#011E41" />
+        <rect x="84" y="40" width="22" height="12" rx="2" fill="#FFB25B" opacity="0.9" />
+        <image href="logo/pmi/logo-pmi-vertical.svg#svgView(viewBox(35.6,35.6,75,112.7))" x="16.6761" y="36" width="10.6477" height="16" />
+        <path d="M104 12 V-24" stroke="#8DCDE2" stroke-width="2" />
+        <circle cx="104" cy="-26" r="3" fill="#FF8200" />
+      </g>
+
+      <!-- Bangunan posko PMI (di tengah) -->
+      <g transform="translate(682.4, 693.8) scale(1.3)">
+        <path d="M-8 24 L56 0 L120 24 Z" fill="#B7C4D1" />
+        <path d="M-8 24 L56 0 L56 4 L-2 25 Z" fill="#D6DEE6" />
+        <rect x="0" y="24" width="112" height="50" fill="#FFFFFF" />
+        <rect x="0" y="24" width="112" height="5" fill="#E10A16" />
+        <rect x="0" y="70" width="112" height="4" fill="#C9D3DD" />
+        <image href="logo/pmi/logo-pmi-vertical.svg#svgView(viewBox(35.6,35.6,75,112.7))" x="16.3487" y="34" width="17.3026" height="26" />
+        <rect x="47" y="40" width="22" height="34" fill="#011E41" />
+        <circle cx="64" cy="58" r="1.5" fill="#FFB25B" />
+        <rect x="76" y="36" width="28" height="18" rx="1" fill="#FFB25B" />
+        <path d="M90 36v18M76 45h28" stroke="#FFFFFF" stroke-width="1.5" />
+      </g>
+
+      <!-- Hägglunds PMI: kendaraan rantai dua bagian yang tersambung -->
+      <g transform="translate(852, 742)">
+        <path d="M4 30 V14 Q4 10 7 9 L20 4 L28 1 H66 Q70 1 70 5 V30 Z" fill="#FFFFFF" />
+        <path d="M21 5 L28 2 H34 V14 H12 Z" fill="#8DCDE2" />
+        <rect x="38" y="4" width="12" height="9" rx="1" fill="#8DCDE2" />
+        <rect x="53" y="4" width="12" height="9" rx="1" fill="#8DCDE2" />
+        <rect x="4" y="19" width="66" height="4" fill="#E10A16" />
+        <image href="logo/pmi/logo-pmi-vertical.svg#svgView(viewBox(35.6,35.6,75,112.7))" x="41.5089" y="14.5" width="9.98225" height="15" />
+        <rect x="30" y="-2" width="8" height="3" rx="1" fill="#FF8200" />
+        <rect x="70" y="18" width="8" height="5" fill="#52606D" />
+        <path d="M78 30 V4 Q78 1 81 1 H134 Q138 1 138 5 V30 Z" fill="#FFFFFF" />
+        <rect x="84" y="4" width="14" height="9" rx="1" fill="#8DCDE2" />
+        <rect x="102" y="4" width="14" height="9" rx="1" fill="#8DCDE2" />
+        <rect x="120" y="4" width="14" height="9" rx="1" fill="#8DCDE2" />
+        <rect x="78" y="19" width="60" height="4" fill="#E10A16" />
+        <path d="M82 -2 H134" stroke="#9AA5B1" stroke-width="2" />
+        <rect x="0" y="29" width="72" height="18" rx="9" fill="#1A222C" />
+        <rect x="76" y="29" width="66" height="18" rx="9" fill="#1A222C" />
+        <rect x="0" y="29" width="72" height="18" rx="9" fill="none" stroke="#3E4C59" stroke-width="2" stroke-dasharray="3 3" />
+        <rect x="76" y="29" width="66" height="18" rx="9" fill="none" stroke="#3E4C59" stroke-width="2" stroke-dasharray="3 3" />
+        <g fill="#52606D" stroke="#1A222C" stroke-width="1.5"><circle cx="10" cy="38" r="6" /><circle cx="26" cy="39" r="5" /><circle cx="40" cy="39" r="5" /><circle cx="54" cy="39" r="5" /><circle cx="64" cy="38" r="6" /><circle cx="86" cy="38" r="6" /><circle cx="101" cy="39" r="5" /><circle cx="116" cy="39" r="5" /><circle cx="132" cy="38" r="6" /></g>
+      </g>
+
+      <!-- Tiang bendera -->
+      <g>
+        <line x1="392" y1="670" x2="392" y2="790" stroke="#8DCDE2" stroke-width="3" />
+        <g class="bendera-kibar">
+          <rect x="394" y="672" width="56" height="32" rx="1" fill="#FFFFFF" />
+          <image href="logo/pmi/logo-pmi-horizontal.svg" x="394" y="672" width="56" height="32" />
+        </g>
+      </g>
+
+      <!-- Relawan PMI berompi merah di bawah bendera, melambaikan tangan -->
+      <g transform="translate(414, 750)">
+        <rect x="-5" y="22" width="4" height="17" rx="1" fill="#1F2933" />
+        <rect x="1" y="22" width="4" height="17" rx="1" fill="#1F2933" />
+        <rect x="-6" y="38" width="6" height="3" rx="1" fill="#0E1620" />
+        <rect x="0" y="38" width="6" height="3" rx="1" fill="#0E1620" />
+        <path d="M-7 10 L-10 21" stroke="#F4F7FA" stroke-width="3.4" stroke-linecap="round" />
+        <circle cx="-10.4" cy="22.4" r="1.8" fill="#C68B59" />
+        <rect x="-7" y="7" width="14" height="17" rx="3" fill="#F4F7FA" />
+        <path d="M-7 9 Q-7 7 -5 7 H-2 L0 12 L2 7 H5 Q7 7 7 9 V24 H-7 Z" fill="#E10A16" />
+        <rect x="-7" y="18" width="14" height="1.6" fill="#FFE9A8" opacity="0.9" />
+        <path d="M-3.5 13 h2 v-1.5 h1.5 v1.5 h2 v1.5 h-2 v1.5 h-1.5 v-1.5 h-2 Z" fill="#FFFFFF" />
+        <circle cx="0" cy="2" r="5" fill="#C68B59" />
+        <path d="M-5.4 1 Q0 -6.5 5.4 1 Z" fill="#E10A16" />
+        <path d="M4 0.6 H8" stroke="#E10A16" stroke-width="1.4" stroke-linecap="round" />
+        <g class="lambai">
+          <path d="M7 10 L12 2 L13 -4" stroke="#F4F7FA" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <circle cx="13.2" cy="-5.6" r="2" fill="#C68B59" />
+        </g>
+      </g>
+
+      <!-- Pohon depan: campuran pinus dan pohon rindang -->
+      <g fill="#031422">
+        <use href="#pohonRindang" x="-28" y="704" width="69" height="86" />
+        <use href="#pinus" x="456" y="720" width="28" height="70" />
+        <use href="#pinus" x="1375" y="690" width="40" height="100" />
+        <use href="#pohonRindang" x="1398" y="712" width="64" height="80" />
+      </g>
+
+
+      <!-- Warung pecel lele di kiri mobil tangki -->
+      <g transform="translate(58, 738)">
+        <rect x="2" y="10" width="3" height="42" fill="#7A4E2D" />
+        <rect x="105" y="10" width="3" height="42" fill="#7A4E2D" />
+        <path d="M-4 12 L55 0 L114 12 V17 H-4 Z" fill="#FF8200" />
+        <path d="M-4 17 H114 L110 22 H0 Z" fill="#D96E00" />
+        <rect x="8" y="20" width="94" height="13" rx="1" fill="#FFFFFF" />
+        <text x="55" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#E10A16">PECEL LELE</text>
+        <circle cx="55" cy="37" r="2.5" fill="#FFE08A" filter="url(#pendar)" />
+        <rect x="10" y="40" width="64" height="4" fill="#B98250" />
+        <rect x="14" y="44" width="2" height="8" fill="#7A4E2D" />
+        <rect x="68" y="44" width="2" height="8" fill="#7A4E2D" />
+        <rect x="80" y="34" width="22" height="18" rx="1" fill="#2F6F8F" />
+        <rect x="82" y="30" width="18" height="5" rx="1" fill="#C9D3DD" />
+      </g>
+
+      <!-- Gerobak bakso di kanan Hägglunds -->
+      <g transform="translate(1028, 744)">
+        <rect x="4" y="-2" width="50" height="4" rx="1" fill="#E10A16" />
+        <rect x="7" y="2" width="2" height="12" fill="#C9D3DD" />
+        <rect x="49" y="2" width="2" height="12" fill="#C9D3DD" />
+        <rect x="9" y="2" width="40" height="12" fill="#8DCDE2" opacity="0.55" />
+        <rect x="13" y="5" width="11" height="9" rx="1" fill="#C9D3DD" />
+        <circle class="asap" cx="18" cy="2" r="2.5" fill="#E8EEF3" />
+        <rect x="4" y="14" width="50" height="22" rx="2" fill="#F4F7FA" />
+        <text x="29" y="29" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#E10A16">BAKSO</text>
+        <path d="M54 22 L66 16" stroke="#7A4E2D" stroke-width="2" />
+        <circle cx="14" cy="40" r="6" fill="#1F2933" /><circle cx="14" cy="40" r="2.5" fill="#C9D3DD" />
+        <circle cx="44" cy="40" r="6" fill="#1F2933" /><circle cx="44" cy="40" r="2.5" fill="#C9D3DD" />
+      </g>
+
+      <!-- Gerobak sate yang sedang membakar -->
+      <g transform="translate(1104, 754)">
+        <circle class="asap" cx="24" cy="0" r="3" fill="#C9D3DD" />
+        <circle class="asap" cx="18" cy="2" r="3" fill="#C9D3DD" style="animation-delay: -0.9s" />
+        <circle class="asap" cx="30" cy="2" r="3" fill="#C9D3DD" style="animation-delay: -1.8s" />
+        <rect x="4" y="6" width="42" height="6" rx="1" fill="#2B2B2B" />
+        <rect class="bara" x="6" y="8" width="38" height="3" fill="#FF8200" />
+        <path d="M9 7 L13 4 M17 7 L21 4 M25 7 L29 4 M33 7 L37 4" stroke="#B98250" stroke-width="1.5" />
+        <rect x="0" y="12" width="50" height="18" rx="1" fill="#B98250" />
+        <text x="25" y="25" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#FFFFFF">SATE</text>
+        <circle cx="10" cy="32" r="5" fill="#1F2933" />
+        <circle cx="40" cy="32" r="5" fill="#1F2933" />
+      </g>
+
+      <!-- Lampu jalan -->
+      <g stroke="#8DCDE2" stroke-width="2.5" fill="none">
+        <path d="M460 790 L460 715 Q460 704 474 704" />
+        <circle cx="476" cy="706" r="4" fill="#FFB25B" stroke="none" />
+        <path d="M1180 790 L1180 715 Q1180 704 1166 704" />
+        <circle cx="1164" cy="706" r="4" fill="#FFB25B" stroke="none" />
+      </g>
+      </g>
+
+      <!-- Kunang-kunang berpendar -->
+      <g id="firefliesContainer">
+        <circle class="firefly" cx="496" cy="647" r="1.6" fill="#E9F79A" filter="url(#pendar)" style="animation-duration: 6.7s; animation-delay: -7.6s;" />
+        <circle class="firefly" cx="879" cy="650" r="1.8" fill="#FFE08A" filter="url(#pendar)" style="animation-duration: 4.7s; animation-delay: -2.0s;" />
+        <circle class="firefly" cx="506" cy="691" r="1.7" fill="#FFE08A" filter="url(#pendar)" style="animation-duration: 9.0s; animation-delay: -3.7s;" />
+        <circle class="firefly" cx="697" cy="652" r="1.7" fill="#FFE08A" filter="url(#pendar)" style="animation-duration: 7.7s; animation-delay: -3.8s;" />
+        <circle class="firefly" cx="989" cy="712" r="1.8" fill="#D7F58C" filter="url(#pendar)" style="animation-duration: 5.8s; animation-delay: -5.5s;" />
+        <circle class="firefly" cx="1300" cy="746" r="2.0" fill="#D7F58C" filter="url(#pendar)" style="animation-duration: 8.3s; animation-delay: -5.6s;" />
+        <circle class="firefly" cx="386" cy="691" r="1.8" fill="#E9F79A" filter="url(#pendar)" style="animation-duration: 6.7s; animation-delay: -6.2s;" />
+        <circle class="firefly" cx="482" cy="671" r="2.6" fill="#E9F79A" filter="url(#pendar)" style="animation-duration: 8.0s; animation-delay: -6.5s;" />
+        <circle class="firefly" cx="1056" cy="672" r="2.2" fill="#FFE08A" filter="url(#pendar)" style="animation-duration: 7.7s; animation-delay: -7.9s;" />
+        <circle class="firefly" cx="1126" cy="706" r="1.8" fill="#D7F58C" filter="url(#pendar)" style="animation-duration: 8.8s; animation-delay: -3.6s;" />
+        <circle class="firefly" cx="1332" cy="778" r="2.7" fill="#FFE08A" filter="url(#pendar)" style="animation-duration: 4.4s; animation-delay: -0.8s;" />
+        <circle class="firefly" cx="678" cy="687" r="2.2" fill="#D7F58C" filter="url(#pendar)" style="animation-duration: 8.2s; animation-delay: -3.8s;" />
+        <circle class="firefly" cx="934" cy="752" r="1.7" fill="#D7F58C" filter="url(#pendar)" style="animation-duration: 4.6s; animation-delay: -3.1s;" />
+        <circle class="firefly" cx="1016" cy="668" r="2.7" fill="#FFE08A" filter="url(#pendar)" style="animation-duration: 7.9s; animation-delay: -2.7s;" />
+        <circle class="firefly" cx="1141" cy="776" r="2.1" fill="#FFE08A" filter="url(#pendar)" style="animation-duration: 7.7s; animation-delay: -0.7s;" />
+        <circle class="firefly" cx="242" cy="779" r="1.6" fill="#D7F58C" filter="url(#pendar)" style="animation-duration: 8.5s; animation-delay: -6.5s;" />
+        <circle class="firefly" cx="225" cy="756" r="2.8" fill="#D7F58C" filter="url(#pendar)" style="animation-duration: 8.7s; animation-delay: -1.2s;" />
+        <circle class="firefly" cx="788" cy="643" r="2.6" fill="#D7F58C" filter="url(#pendar)" style="animation-duration: 7.2s; animation-delay: -4.2s;" />
+        <circle class="firefly" cx="1327" cy="701" r="2.6" fill="#E9F79A" filter="url(#pendar)" style="animation-duration: 4.1s; animation-delay: -1.7s;" />
+        <circle class="firefly" cx="722" cy="747" r="2.0" fill="#D7F58C" filter="url(#pendar)" style="animation-duration: 6.1s; animation-delay: -1.0s;" />
+        <circle class="firefly" cx="1294" cy="690" r="2.1" fill="#D7F58C" filter="url(#pendar)" style="animation-duration: 8.1s; animation-delay: -4.1s;" />
+        <circle class="firefly" cx="1178" cy="763" r="1.8" fill="#E9F79A" filter="url(#pendar)" style="animation-duration: 6.6s; animation-delay: -0.1s;" />
+      </g>
+
+    </svg>
+
+    <!-- Kartu putih penuh #FFFFFF di tengah -->
+    <main class="card-container" id="cardContainer">
+      <section class="card-404" id="card404" aria-labelledby="title404">
+        <div class="card-kepala">
+          <img src="logo/pmi/logo-pmi-horizontal.svg" alt="Palang Merah Indonesia" width="96" />
+          <span class="code-404">404</span>
+        </div>
+        <div class="card-isi">
+          <h1 class="card-title" id="title404">Halaman tidak ditemukan</h1>
+          <p class="card-desc">Halaman ini mungkin sedang kami bangun, atau alamatnya sudah berubah.</p>
+          <div class="card-aksi">
+            <a class="btn-home" href="./">Kembali ke beranda</a>
+            <button type="button" class="btn-play" id="btnPlay">Main sambil menunggu</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- HUD pojok kanan atas -->
+    <div class="hud" aria-live="polite">
+      <div class="hud-panel">
+        <span class="hud-stat">Skor<strong id="scoreValue">0</strong></span>
+        <span class="hud-stat">Terbaik<strong id="bestValue">0</strong></span>
+      </div>
+      <div class="hud-panel lives" id="livesContainer" aria-label="Sisa nyawa: 3 dari 3">
+        <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+        <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+        <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+      </div>
+    </div>
+
+    <!-- Canvas game "Tangkap bantuan" -->
+    <canvas
+      id="gameCanvas"
+      role="application"
+      aria-label="Game Tangkap bantuan: gerakkan truk PMI ke kiri dan kanan untuk menangkap kotak bantuan berparasut sebelum jatuh ke tanah."
+    ></canvas>
+
+    <!-- Tombol kontrol game di pemandangan -->
+    <div class="play-trigger-wrap">
+      <button type="button" class="game-status-banner" id="gameOverBanner"></button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const BEST_SCORE_KEY = 'pmi_404_best_score_v1';
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Membuat bintang acak di langit
+      const starsContainer = document.getElementById('starsContainer');
+      const starCount = 75;
+      for (let i = 0; i < starCount; i++) {
+        const cx = ((i * 197 + 43) % 1420) + 10;
+        const cy = ((i * 113 + 29) % 440) + 18;
+        const r = (i % 3 === 0) ? 2.1 : (i % 2 === 0 ? 1.5 : 1.0);
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', cx);
+        circle.setAttribute('cy', cy);
+        circle.setAttribute('r', r);
+        circle.setAttribute('fill', i % 5 === 0 ? '#8DCDE2' : '#FFFFFF');
+        circle.classList.add('star-twinkle');
+        if (!prefersReducedMotion) {
+          const dur = (2.8 + (i % 5) * 0.9).toFixed(1);
+          const delay = ((i % 7) * -0.8).toFixed(1);
+          circle.style.animation = `twinkle ${dur}s ease-in-out ${delay}s infinite`;
+        }
+        starsContainer.appendChild(circle);
+      }
+
+      // 3. Logika Game "Tangkap bantuan"
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const cardEl = document.getElementById('card404');
+      const btnPlay = document.getElementById('btnPlay');
+      const gameOverBanner = document.getElementById('gameOverBanner');
+      const scoreValueEl = document.getElementById('scoreValue');
+      const bestValueEl = document.getElementById('bestValue');
+      const livesContainer = document.getElementById('livesContainer');
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      let bestScore = 0;
+      try {
+        bestScore = parseInt(localStorage.getItem(BEST_SCORE_KEY) || '0', 10) || 0;
+      } catch (_) {
+        bestScore = 0;
+      }
+      bestValueEl.textContent = String(bestScore);
+
+      const state = {
+        running: false,
+        gameOver: false,
+        score: 0,
+        lives: 3,
+        elapsed: 0,
+        dropTimer: 0,
+        heli: {
+          x: 200,
+          y: 86,
+          vx: 150,
+          dir: 1,
+          rotorPhase: 0,
+          tailPhase: 0
+        },
+        truck: {
+          x: 0,
+          y: 0,
+          w: 96,
+          h: 44,
+          speed: 440,
+          targetX: null
+        },
+        items: [],
+        sparkles: [],
+        keys: { left: false, right: false }
+      };
+
+      function isMobileViewport() {
+        return window.innerWidth < 768;
+      }
+
+      // Pemandangan SVG (viewBox 1440x900) menempel ke bawah layar dengan slice,
+      // jadi tepi atas jalan (y=790 di SVG) selalu 110 satuan SVG dari bawah layar
+      function sceneScale() {
+        return Math.max(window.innerWidth / 1440, window.innerHeight / 900);
+      }
+      function getRoadY() {
+        return window.innerHeight - 110 * sceneScale();
+      }
+
+      function updateHUD() {
+        scoreValueEl.textContent = String(state.score);
+        bestValueEl.textContent = String(bestScore);
+        const hearts = livesContainer.querySelectorAll('.heart-icon');
+        hearts.forEach((h, idx) => {
+          h.classList.toggle('lost', idx >= state.lives);
+        });
+        livesContainer.setAttribute('aria-label', `Sisa nyawa: ${state.lives} dari 3`);
+      }
+
+      function startGame() {
+        resizeCanvas();
+        state.running = true;
+        state.gameOver = false;
+        state.score = 0;
+        state.lives = 3;
+        state.elapsed = 0;
+        state.dropTimer = 0.7;
+        state.items = [];
+        state.sparkles = [];
+        state.heli.x = width * 0.5;
+        state.truck.x = width * 0.5;
+        state.truck.targetX = null;
+
+        canvas.classList.add('active');
+        btnPlay.classList.add('hidden');
+        gameOverBanner.classList.remove('visible');
+        updateHUD();
+      }
+
+      function endGame() {
+        state.running = false;
+        state.items = [];
+        state.gameOver = true;
+        btnPlay.classList.remove('hidden');
+        canvas.classList.remove('active');
+        gameOverBanner.textContent = `Skor ${state.score}. Ketuk untuk main lagi.`;
+        gameOverBanner.classList.add('visible');
+      }
+
+      btnPlay.addEventListener('click', startGame);
+      gameOverBanner.addEventListener('click', startGame);
+
+      // Kontrol keyboard
+      window.addEventListener('keydown', (e) => {
+        if (!state.running) return;
+        if (e.key === 'ArrowLeft') {
+          state.keys.left = true;
+          state.truck.targetX = null;
+          e.preventDefault();
+        } else if (e.key === 'ArrowRight') {
+          state.keys.right = true;
+          state.truck.targetX = null;
+          e.preventDefault();
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft') state.keys.left = false;
+        if (e.key === 'ArrowRight') state.keys.right = false;
+      });
+
+      // Kontrol pointer / geser jari di canvas (klik di kartu tetap bisa mengakses tautan/tombol)
+      let isPointerDown = false;
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!state.running) return;
+        const rect = cardEl.getBoundingClientRect();
+        const insideCard =
+          e.clientX >= rect.left &&
+          e.clientX <= rect.right &&
+          e.clientY >= rect.top &&
+          e.clientY <= rect.bottom;
+        if (insideCard) return;
+
+        isPointerDown = true;
+        state.truck.targetX = e.clientX;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!state.running) return;
+        if (isPointerDown || e.pointerType === 'mouse') {
+          state.truck.targetX = e.clientX;
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointerup', () => {
+        isPointerDown = false;
+      });
+
+      function spawnItem() {
+        const mobile = isMobileViewport();
+        const speedScale = 1 + Math.min(state.elapsed * (mobile ? 0.01 : 0.014), mobile ? 0.7 : 1);
+        const baseSpeed = mobile ? (48 + Math.random() * 18) : (62 + Math.random() * 24);
+        const dropX = state.heli.x;
+
+        state.items.push({
+          type: 'aid',
+          x: dropX,
+          y: state.heli.y + 22,
+          vy: baseSpeed * speedScale,
+          swayPhase: Math.random() * Math.PI * 2,
+          size: 30
+        });
+      }
+
+      function spawnSparkles(x, y) {
+        for (let i = 0; i < 10; i++) {
+          const angle = (Math.PI * 2 * i) / 10;
+          const speed = 45 + Math.random() * 75;
+          state.sparkles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 30,
+            life: 0.55,
+            maxLife: 0.55,
+            color: i % 2 === 0 ? '#FFB25B' : '#009775'
+          });
+        }
+      }
+
+      // Helikopter sebagai satu bentuk utuh: badan, kokpit, ekor menyambung, baling-baling atas, rotor ekor
+      // Logo PMI vertikal untuk helikopter, truk, dan kotak bantuan
+      // Lambang + tulisan PMI saja (bidang kosong putih dipotong), disiapkan sekali di kanvas kecil
+      const logoVertikal = document.createElement('canvas');
+      const logoSumber = new Image();
+      logoSumber.onload = () => {
+        logoVertikal.width = 150; logoVertikal.height = 225;
+        logoVertikal.getContext('2d').drawImage(logoSumber, -35.6 * 2, -35.6 * 2, 146.29 * 2, 184.08 * 2);
+        logoVertikal.siap = true;
+      };
+      logoSumber.src = 'logo/pmi/logo-pmi-vertical.svg';
+      function drawLogo(cx, cy, tinggi) {
+        if (!logoVertikal.siap) return;
+        const lebar = tinggi * 75 / 112.7;
+        ctx.drawImage(logoVertikal, cx - lebar / 2, cy - tinggi / 2, lebar, tinggi);
+      }
+
+      function drawHelicopter(x, y, dir, rotorPhase, tailPhase) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(dir, 1);
+        ctx.lineJoin = 'round';
+
+        // Ekor: boom meruncing, sirip tegak merah, stabilisator
+        ctx.fillStyle = '#F4F7FA';
+        ctx.strokeStyle = '#9AA5B1';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(-22, -8); ctx.lineTo(-68, -6); ctx.lineTo(-70, -2); ctx.lineTo(-22, 5);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#E10A16';
+        ctx.beginPath();
+        ctx.moveTo(-64, -5); ctx.lineTo(-72, -22); ctx.lineTo(-66, -22); ctx.lineTo(-58, -6);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#C9D3DD';
+        ctx.fillRect(-58, -1, 12, 3);
+
+        // Rotor ekor: cakram samar dan bilah berputar
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+        ctx.beginPath(); ctx.arc(-70, -10, 9, 0, Math.PI * 2); ctx.fill();
+        const tailBlade = Math.max(2, Math.abs(Math.sin(tailPhase)) * 9);
+        ctx.strokeStyle = '#E6EBF0'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(-70, -10 - tailBlade); ctx.lineTo(-70, -10 + tailBlade); ctx.stroke();
+
+        // Badan berbentuk tetesan
+        const badan = new Path2D();
+        badan.moveTo(-26, -6);
+        badan.bezierCurveTo(-24, -18, 0, -20, 14, -16);
+        badan.bezierCurveTo(28, -12, 36, -2, 34, 6);
+        badan.bezierCurveTo(32, 13, 20, 15, 6, 15);
+        badan.lineTo(-18, 14);
+        badan.bezierCurveTo(-26, 12, -28, 4, -26, -6);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill(badan);
+        ctx.save();
+        ctx.clip(badan);
+        ctx.fillStyle = '#DCE4EC';
+        ctx.fillRect(-30, 9, 70, 8);
+        ctx.fillStyle = '#E10A16';
+        ctx.fillRect(-30, 5, 70, 4);
+        ctx.restore();
+        ctx.strokeStyle = '#9AA5B1'; ctx.lineWidth = 1.2;
+        ctx.stroke(badan);
+
+        // Kaca kokpit dan jendela kabin
+        ctx.fillStyle = '#8DCDE2';
+        ctx.beginPath();
+        ctx.moveTo(14, -15); ctx.bezierCurveTo(26, -12, 33, -3, 33, 3); ctx.lineTo(16, 3);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+        ctx.fillRect(20, -10, 3, 8);
+        ctx.fillStyle = '#8DCDE2';
+        ctx.beginPath(); ctx.roundRect(-2, -13, 12, 9, 2); ctx.fill();
+
+        // Logo PMI vertikal; dibalik lagi supaya tidak terbalik saat helikopter berbalik arah
+        ctx.save();
+        ctx.scale(dir, 1);
+        drawLogo(-13 * dir, -4, 14);
+        ctx.restore();
+
+        // Kaki pendarat dengan ujung melengkung
+        ctx.strokeStyle = '#52606D'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-12, 15); ctx.lineTo(-14, 23);
+        ctx.moveTo(14, 15); ctx.lineTo(16, 23);
+        ctx.moveTo(-24, 23); ctx.lineTo(24, 23); ctx.quadraticCurveTo(30, 23, 31, 19);
+        ctx.stroke();
+
+        // Tiang rotor dan baling-baling utama: cakram samar plus bilah
+        ctx.fillStyle = '#52606D';
+        ctx.fillRect(2, -23, 4, 6);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+        ctx.beginPath(); ctx.ellipse(4, -24, 52, 3, 0, 0, Math.PI * 2); ctx.fill();
+        const rotorHalf = Math.max(6, Math.abs(Math.cos(rotorPhase)) * 52);
+        ctx.strokeStyle = '#E6EBF0'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(4 - rotorHalf, -24); ctx.lineTo(4 + rotorHalf, -24); ctx.stroke();
+
+        // Lampu navigasi berkedip di ujung sirip
+        if (Math.sin(rotorPhase / 5) > 0.5) {
+          ctx.fillStyle = '#FF3B3B';
+          ctx.beginPath(); ctx.arc(-71, -22, 2, 0, Math.PI * 2); ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      function drawTruck(x, y, w, h) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(w / 96, h / 44);
+        ctx.lineJoin = 'round';
+
+        // Bayangan
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+        ctx.beginPath(); ctx.ellipse(0, 24, 46, 4, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Sasis
+        ctx.fillStyle = '#1F2933';
+        ctx.fillRect(-42, 11, 88, 5);
+
+        // Boks muatan: lebih tinggi dari kabin, pintu belakang, lampu belakang, garis merah, logo PMI
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#C9D3DD'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.roundRect(-46, -26, 62, 38, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#DCE4EC';
+        ctx.fillRect(-46, -26, 62, 3);
+        ctx.strokeStyle = '#DCE4EC';
+        ctx.beginPath(); ctx.moveTo(-41, -22); ctx.lineTo(-41, 10); ctx.stroke();
+        ctx.fillStyle = '#E10A16';
+        ctx.fillRect(-46, 4, 62, 4);
+        ctx.fillRect(-46, -6, 2, 6);
+        drawLogo(-14, -10, 24);
+
+        // Kabin lebih rendah dengan kaca depan miring
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#C9D3DD';
+        ctx.beginPath();
+        ctx.moveTo(18, 12); ctx.lineTo(18, -12); ctx.quadraticCurveTo(18, -15, 21, -15);
+        ctx.lineTo(33, -15); ctx.quadraticCurveTo(37, -15, 39, -11);
+        ctx.lineTo(45, -1); ctx.quadraticCurveTo(47, 2, 47, 6); ctx.lineTo(47, 12);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#8DCDE2';
+        ctx.beginPath(); ctx.moveTo(32, -12); ctx.lineTo(37, -11); ctx.lineTo(43, -1); ctx.lineTo(32, -1); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(22, -11, 8, 9, 1); ctx.fill();
+        ctx.fillStyle = '#E10A16';
+        ctx.fillRect(18, 4, 29, 3);
+        ctx.fillStyle = '#52606D';
+        ctx.fillRect(44, 10, 5, 4);
+        ctx.fillStyle = '#FFB25B';
+        ctx.fillRect(45, 1, 3, 3);
+
+        // Dua roda: belakang di bawah boks, depan di bawah kabin
+        for (const rx of [-26, 32]) {
+          ctx.fillStyle = '#0E1620';
+          ctx.beginPath(); ctx.arc(rx, 15, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#C9D3DD';
+          ctx.beginPath(); ctx.arc(rx, 15, 3.5, 0, Math.PI * 2); ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      function drawItem(item) {
+        ctx.save();
+        const sway = Math.sin(item.swayPhase) * 6;
+        ctx.translate(item.x + sway, item.y);
+
+        if (item.type === 'aid') {
+          // Parasut: kubah dengan panel merah-putih dan tepi bawah bergelombang
+          const ujung = [-18, -9, 0, 9, 18];
+          const kubah = new Path2D();
+          kubah.moveTo(-18, -27);
+          kubah.bezierCurveTo(-18, -44, 18, -44, 18, -27);
+          for (let i = ujung.length - 1; i > 0; i--) {
+            kubah.quadraticCurveTo((ujung[i] + ujung[i - 1]) / 2, -31, ujung[i - 1], -27);
+          }
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill(kubah);
+          ctx.save();
+          ctx.clip(kubah);
+          ctx.fillStyle = '#E10A16';
+          for (let i = 0; i < ujung.length - 1; i += 2) {
+            ctx.beginPath();
+            ctx.moveTo(0, -48); ctx.lineTo(ujung[i] * 1.3, -24); ctx.lineTo(ujung[i + 1] * 1.3, -24);
+            ctx.closePath(); ctx.fill();
+          }
+          ctx.restore();
+
+          // Tali-tali dari tepi parasut menyatu ke sudut atas dus
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          for (const x of ujung) {
+            ctx.moveTo(x, -27);
+            ctx.lineTo(x < 0 ? -9 : x > 0 ? 9 : 0, -2);
+          }
+          ctx.stroke();
+
+          // Dus kardus kecil: tutup, badan, lakban, dan stiker logo PMI vertikal
+          ctx.fillStyle = '#B98552';
+          ctx.fillRect(-13, -2, 26, 4);
+          ctx.fillStyle = '#D29B63';
+          ctx.fillRect(-13, 2, 26, 18);
+          ctx.fillStyle = '#E8C9A0';
+          ctx.fillRect(-2.5, -2, 5, 22);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(-12, 5, 8, 11);
+          drawLogo(-8, 10.5, 10);
+          ctx.strokeStyle = '#8A5E33';
+          ctx.lineWidth = 0.8;
+          ctx.strokeRect(-13, -2, 26, 22);
+        }
+
+        ctx.restore();
+      }
+
+      let lastTime = performance.now();
+      function loop(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        ctx.clearRect(0, 0, width, height);
+
+        const roadY = getRoadY();
+        // truk melaju di lajur jalan, di depan bangunan dan kendaraan yang diam
+        state.truck.y = roadY + 32 * sceneScale();
+        if (state.truck.x === 0) state.truck.x = width * 0.5;
+
+        if (state.running) {
+          state.elapsed += dt;
+
+          state.heli.rotorPhase += dt * 24;
+          state.heli.tailPhase += dt * 36;
+          state.heli.x += state.heli.vx * state.heli.dir * dt;
+          if (state.heli.x > width - 85) {
+            state.heli.x = width - 85;
+            state.heli.dir = -1;
+          } else if (state.heli.x < 85) {
+            state.heli.x = 85;
+            state.heli.dir = 1;
+          }
+
+          state.dropTimer -= dt;
+          if (state.dropTimer <= 0) {
+            spawnItem();
+            const baseInterval = Math.max(isMobileViewport() ? 0.9 : 0.55, (isMobileViewport() ? 1.9 : 1.55) - state.elapsed * 0.022);
+            state.dropTimer = baseInterval * (0.75 + Math.random() * 0.5);
+          }
+
+          if (state.keys.left) {
+            state.truck.x -= state.truck.speed * dt;
+          } else if (state.keys.right) {
+            state.truck.x += state.truck.speed * dt;
+          } else if (state.truck.targetX !== null) {
+            const diff = state.truck.targetX - state.truck.x;
+            state.truck.x += diff * Math.min(1, dt * 14);
+          }
+          state.truck.x = Math.max(54, Math.min(width - 54, state.truck.x));
+
+          for (let i = state.items.length - 1; i >= 0; i--) {
+            const item = state.items[i];
+            item.y += item.vy * dt;
+            item.swayPhase += dt * 3.5;
+
+            const dx = Math.abs((item.x + Math.sin(item.swayPhase) * 6) - state.truck.x);
+            const dy = Math.abs(item.y - state.truck.y);
+
+            if (dx < state.truck.w * 0.56 && dy < state.truck.h * 0.72) {
+              if (item.type === 'aid') {
+                state.score += 1;
+                if (state.score > bestScore) {
+                  bestScore = state.score;
+                  try {
+                    localStorage.setItem(BEST_SCORE_KEY, String(bestScore));
+                  } catch (_) {}
+                }
+                spawnSparkles(item.x, state.truck.y - 12);
+                updateHUD();
+              }
+              state.items.splice(i, 1);
+              continue;
+            }
+
+            // Bantuan yang jatuh ke jalan tanpa tertangkap mengurangi satu nyawa
+            if (item.y > roadY + 44 * sceneScale()) {
+              state.items.splice(i, 1);
+              state.lives -= 1;
+              updateHUD();
+              if (state.lives <= 0) {
+                endGame();
+                break;
+              }
+            }
+          }
+        } else if (!prefersReducedMotion) {
+          state.heli.rotorPhase += dt * 8;
+          state.heli.tailPhase += dt * 14;
+        }
+
+        for (let i = state.sparkles.length - 1; i >= 0; i--) {
+          const s = state.sparkles[i];
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          s.vy += 180 * dt;
+          s.life -= dt;
+          if (s.life <= 0) {
+            state.sparkles.splice(i, 1);
+          }
+        }
+
+        // Di ponsel helikopter (dan barang yang dijatuhkannya) terbang di bawah kartu, supaya kartu tidak pernah tertutup
+        state.heli.y = cardEl.getBoundingClientRect().bottom + 40;
+        drawHelicopter(state.heli.x, state.heli.y, state.heli.dir, state.heli.rotorPhase, state.heli.tailPhase);
+        state.items.forEach(drawItem);
+        drawTruck(state.truck.x, state.truck.y, state.truck.w, state.truck.h);
+
+        state.sparkles.forEach((s) => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, s.life / s.maxLife);
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        requestAnimationFrame(loop);
+      }
+
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

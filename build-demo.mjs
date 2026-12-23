@@ -75,7 +75,7 @@ const token = (awalan) => Object.keys(terang).filter((k) => k.startsWith(awalan)
 const daftar = (awalan, contoh) => `<div class="demo-tokens">${token(awalan).map((k) => `<div>${contoh(k)}<code>${k}</code><small>${terang[k]}</small></div>`).join('')}</div>`;
 const tampilan = {
   '2. Token': `<div class="demo-tokens">${token('--color-').map((k) => `<div><i class="demo-box" style="background:var(${k})"></i><code>${k}</code><small><span data-en="Light">Terang</span> ${terang[k]}<br><span data-en="Dark">Gelap</span> ${gelap[k] ?? terang[k]}</small></div>`).join('')}</div>`,
-  '3. Tipografi': `<div class="demo-type">${token('--text-').reverse().map((k) => `<div><span style="font-size:var(${k})">Contoh teks</span><code>${k} · ${terang[k]}</code></div>`).join('')}<div><span style="font-family:var(--font-mono)">JetBrains Mono 0123</span><code>--font-mono</code></div></div>`,
+  '3. Tipografi': `<div class="demo-type">${token('--text-').reverse().map((k) => `<div><span style="font-size:var(${k})">Contoh teks</span><code>${k} · ${terang[k]}</code></div>`).join('')}<div><span style="font-family:var(--font-mono)">Geist Mono 0123</span><code>--font-mono</code></div></div>`,
   '4. Spasi': `<div class="demo-type">${token('--space-').map((k) => `<div><i class="demo-bar" style="width:var(${k})"></i><code>${k} · ${terang[k]}</code></div>`).join('')}</div>`,
   '5. Radius, bayangan, gerak': daftar('--radius-', (k) => `<i class="demo-box" style="border-radius:var(${k})"></i>`) + daftar('--shadow-', (k) => `<i class="demo-box" style="box-shadow:var(${k})"></i>`),
 };
@@ -89,15 +89,16 @@ for (const j of Object.keys(tampilan)) assert(fondasi.includes(`\n## ${j}\n`), `
 
 // --- Contoh hidup
 // Ikon ditanam sebagai data URI karena browser memblokir mask dari file://
-const tanam = (s) => s.replace(/(?<=['"])\/(icon\/[^'"]+\.svg)/g, (_, p) => `data:image/svg+xml;base64,${readFileSync(new URL(p, import.meta.url)).toString('base64')}`);
-const tanpaId = (s) => s.replace(/ (id|aria-controls)="(nav-toggle|theme-toggle|lang-toggle|sidebar)"/g, '').replace(/^<a [^>]*skip-link.*\n/m, '');
-const bingkai = { '2. Header': 'demo-frame demo-frame-header', '4. Sidebar': 'demo-frame demo-frame-sidebar', '3. Pencarian': 'demo-stage-search' };
-const panggung = (judul, html) => `<div class="demo-stage ${bingkai[judul] ?? (html.includes('reveal') ? '' : 'reveal')}">\n${tanam(tanpaId(html))}</div>`;
+const tanam = (s) => s.replace(/(?<=['"])\/((?:icon|logo)\/[^'"]+\.(svg|png))/g, (_, p, ext) => `data:image/${ext === 'svg' ? 'svg+xml' : 'png'};base64,${readFileSync(new URL(p, import.meta.url)).toString('base64')}`);
+const tanpaId = (s) => s.replace(/ (id|aria-controls)="(nav-toggle|theme-toggle|lang-toggle|sidebar)"/g, '').replace(/ autofocus(?=[ >])/g, '').replace(/^<a [^>]*skip-link.*\n/m, '');
+const bingkai = { '3. Sidebar': 'demo-frame demo-frame-sidebar', '2. Pencarian': 'demo-stage-search' };
+const panggung = (judul, html) => `<div class="demo-stage ${bingkai[judul] ?? (html.includes('class="site-header') ? 'demo-frame demo-frame-header' : null) ?? (html.includes('reveal') ? '' : 'reveal')}">\n${tanam(tanpaId(html))}</div>`;
 // Pewarna kode. shortcut: regex untuk contoh di panduan ini saja, ganti dengan Shiki kalau butuh bahasa atau sintaks lain.
 const POLA = {
   css: /(?<com>\/\*[\s\S]*?\*\/)|(?<key>@[\w-]+)|(?<sel>(?<=^|[{}]\s*|\*\/\s*)[^\s{}@/;][^{};]*(?=\s*\{))|(?<str>'[^'\n]*'|"[^"\n]*")|(?<attr>--[\w-]+|[\w-]+(?=:\s))|(?<num>#[\da-f]{3,8}\b|(?<![\w-])-?\d*\.?\d+(?:[a-z]+|%)?)|(?<fn>[\w-]+(?=\())/gi,
   html: /(?<com><!--[\s\S]*?-->)|(?<tag><\/?[a-z][\w-]*|\/?>)|(?<attr>[\w:-]+(?==["']))|(?<str>"[^"]*")/gi,
   js: /(?<com>\/\/.*)|(?<str>'[^'\n]*'|`[^`]*`)|(?<key>\b(?:const|let|if|else|return|for|of|new|try|catch|function|true|false|null)\b)|(?<num>\b\d+\b)|(?<fn>[\w$]+(?=\())/g,
+  get jsx() { return this.js; }, // jsx hanya ditampilkan, tidak dijalankan di demo
 };
 function warnai(lang, s) {
   let hasil = '', i = 0;
@@ -110,7 +111,7 @@ function warnai(lang, s) {
   assert.equal(hasil.replace(/<\/?span[^>]*>/g, ''), esc(s), 'Pewarna mengubah isi kode');
   return hasil;
 }
-const NAMA = { html: 'HTML', css: 'CSS', js: 'JavaScript' };
+const NAMA = { html: 'HTML', css: 'CSS', js: 'JavaScript', jsx: 'React', json: 'JSON' };
 const kode = (blok, isi) => {
   const lang = blok === 'text' ? 'html' : blok; // satu-satunya blok text yang tampil adalah isi <head>
   return `<details class="fold demo-code"><summary><span data-en="${NAMA[lang]} code">Kode ${NAMA[lang]}</span></summary><pre class="code" tabindex="0"><code>${warnai(lang, isi)}</code></pre></details>`;
@@ -119,12 +120,12 @@ const kode = (blok, isi) => {
 // Terjemahan Inggris untuk judul dan teks antarmuka demo. Isi panduan tetap berbahasa Indonesia.
 const inggris = {
   'Bagian <head>': 'The <head> section', Token: 'Tokens', Tipografi: 'Typography', Spasi: 'Spacing', 'Radius, bayangan, gerak': 'Radius, shadow, motion',
-  'CSS dasar': 'Base CSS', 'Layout dan grid': 'Layout and grid', 'Mode gelap': 'Dark mode', 'Ikon dan gambar': 'Icons and images', 'Palet IFRC': 'IFRC palette',
+  'CSS dasar': 'Base CSS', 'Layout dan grid': 'Layout and grid', 'Mode gelap': 'Dark mode', 'Ikon dan gambar': 'Icons and images', 'Palet IFRC': 'IFRC palette', 'Gaya bahasa antarmuka': 'Interface writing',
   Tombol: 'Buttons', Header: 'Header', Pencarian: 'Search', Sidebar: 'Sidebar', Breadcrumb: 'Breadcrumb', 'Hero halaman depan': 'Home hero',
   'Kepala halaman isi': 'Page header', Kartu: 'Cards', 'Chip dan badge': 'Chips and badges', 'Section bacaan': 'Reading section', 'Teks bacaan': 'Body text',
   'Daftar isi dan lipatan': 'Contents and accordion', 'Langkah bernomor': 'Numbered steps', Checklist: 'Checklist', Tabel: 'Tables', Form: 'Forms',
   'Pilihan jawaban': 'Choices', 'Pesan dan hasil': 'Messages and results', 'Kemajuan dan angka': 'Progress and stats', 'Alur langkah': 'Step flow',
-  'Kartu unduhan': 'Download cards', 'Sebelumnya dan berikutnya': 'Previous and next', Footer: 'Footer', 'Ikon: cara pakai': 'Icons: how to use', Grafik: 'Charts', Peta: 'Maps', Gerak: 'Motion',
+  'Kartu unduhan': 'Download cards', 'Sebelumnya dan berikutnya': 'Previous and next', Footer: 'Footer', 'Ikon: cara pakai': 'Icons: how to use', Grafik: 'Charts', Peta: 'Maps', Gerak: 'Motion', Logo: 'Logo',
   'Aturan wajib': 'Required rules', Jangan: "Don't", 'Membuat komponen baru': 'Building new components', 'Checklist selesai': 'Done checklist',
   'Semua ikon': 'All icons', 'Kontribusi ikon': 'Contributing icons', Sumber: 'Sources',
   Aturan: 'Rules', Fondasi: 'Foundations', Komponen: 'Components', Pustaka: 'Library',
@@ -200,6 +201,8 @@ const namaId = (nama, sumber) => {
 // Topik dari kamus; nama yang tidak ada di pustaka dianggap salah ketik
 // Ikon layanan tanpa topik masuk "lainnya" supaya tidak ada yang hilang dari filter
 const topikIkon = (nama, sumber, versi) => Object.keys(kamusId.topik).filter((t) => kamusId.topik[t].ikon.includes(nama)).join(' ') || (sumber === 'go' || versi.mono ? 'antarmuka' : 'lainnya');
+// Di kategori Bantuan, paket (kit, paket pangan, perlengkapan dapur) tampil paling awal
+const paketDulu = (kategori, { nama }) => kategori.endsWith('/relief') && /(^|-)(kit|package|set)$/i.test(nama);
 const kotak = ({ nama, versi, sumber }) => `<button type="button" class="demo-ikon" data-sumber="${sumber}" data-topik="${topikIkon(nama, sumber, versi)}" title="Sumber: ${labelSumber[sumber]}" data-nama="${esc((nama + ' ' + namaId(nama, sumber)).toLowerCase().replace(/[-_]/g, ' '))}"${Object.entries(versi).map(([v, f]) => ` data-${v}="${esc(f)}"`).join('')}><span data-en="${esc(nama)}">${esc(namaId(nama, sumber))}</span><small class="demo-sumber-${sumber}">${labelSumber[sumber]}</small></button>`;
 tampilan['Semua ikon'] = `<div class="demo-pustaka">
 <p data-en="${jumlahIkon} icons from the icon/ folder. Open a category or search by name, then click an icon to copy its file path.">${jumlahIkon} ikon dari folder icon/. Buka kategori atau cari namanya, lalu klik ikon untuk menyalin letak filenya.</p>
@@ -210,14 +213,14 @@ tampilan['Semua ikon'] = `<div class="demo-pustaka">
 <label class="field"><span data-en="Source">Sumber</span><select id="ikon-sumber"><option value="" data-en="All">Semua</option><option value="sims" data-en="SIMS (official IFRC icons)">SIMS (ikon resmi IFRC)</option><option value="go" data-en="GO (go-icons)">GO (go-icons)</option><option value="baru" data-en="PMI">PMI</option></select></label>
 <p id="ikon-status" role="status"></p>
 </form>
-${grupIkon.map(([awal, judul, ket], g) => `<section class="demo-grup" data-grup="${awal}"><h4 data-en="${judul === 'Antarmuka' ? 'Interface' : judul}">${judul}</h4><p data-en="${esc(ketEn[g])}">${ket}</p>\n${Object.entries(pustaka).filter(([k]) => k === awal || k.startsWith(awal + '/')).sort(([a], [b]) => (kamusId.kategori[a.split('/').pop()] ?? a).localeCompare(kamusId.kategori[b.split('/').pop()] ?? b, 'id')).map(([kategori, isi], i) => `<details class="fold demo-kategori"${g || i ? '' : ' open'} data-kategori="${kategori.replace(/[-/]/g, ' ')} ${(kamusId.kategori[kategori.split('/').pop()] ?? '').toLowerCase()}"><summary><span data-en="${kategori.split('/').pop()}">${kamusId.kategori[kategori.split('/').pop()] ?? kategori.split('/').pop()}</span> <small></small></summary><div class="demo-rak">${Object.values(isi).map(kotak).join('\n')}</div></details>`).join('\n')}</section>`).join('\n')}
+${grupIkon.map(([awal, judul, ket], g) => `<section class="demo-grup" data-grup="${awal}"><h4 data-en="${judul === 'Antarmuka' ? 'Interface' : judul}">${judul}</h4><p data-en="${esc(ketEn[g])}">${ket}</p>\n${Object.entries(pustaka).filter(([k]) => k === awal || k.startsWith(awal + '/')).sort(([a], [b]) => (kamusId.kategori[a.split('/').pop()] ?? a).localeCompare(kamusId.kategori[b.split('/').pop()] ?? b, 'id')).map(([kategori, isi], i) => `<details class="fold demo-kategori"${g || i ? '' : ' open'} data-kategori="${kategori.replace(/[-/]/g, ' ')} ${(kamusId.kategori[kategori.split('/').pop()] ?? '').toLowerCase()}"><summary><span data-en="${kategori.split('/').pop()}">${kamusId.kategori[kategori.split('/').pop()] ?? kategori.split('/').pop()}</span> <small></small></summary><div class="demo-rak">${Object.values(isi).sort((a, b) => paketDulu(kategori, b) - paketDulu(kategori, a)).map(kotak).join('\n')}</div></details>`).join('\n')}</section>`).join('\n')}
 </div>
 `;
 
 // Contoh gerak yang diulang terus, hanya di demo. Durasinya sama dengan token; sisanya jeda supaya mudah diamati.
 const temaMini = (nilai, kelas) => `<div class="demo-mini ${kelas}" style="${['bg', 'white', 'navy', 'gray-200', 'gray-500'].map((k) => `--color-${k}:${nilai[`--color-${k}`] ?? terang[`--color-${k}`]}`).join(';')}"><div class="card"><strong data-en="Title">Judul</strong><span data-en="Card body">Isi kartu</span></div></div>`;
 const garisBantu = '<div class="chart-y"><span></span><span></span><span></span></div>';
-tampilan['27. Gerak'] = `<div class="demo-gerak">
+tampilan['28. Gerak'] = `<div class="demo-gerak">
 <div class="demo-gerak-atas"><p data-en="The examples here repeat so they are easy to watch. In an app, each motion runs once.">Contoh di bagian ini diulang terus supaya mudah diamati. Di aplikasi, setiap gerak cukup berjalan sekali.</p><button type="button" class="btn btn-ghost" id="gerak-tombol">Jalankan</button></div>
 <div class="grid" style="--cols:3">
 ${[
@@ -260,7 +263,7 @@ lembar('contoh-humanitarian.svg', 'Contoh ikon kemanusiaan', [
   [warnaIkon('PMI', 'relief', 'Hygiene-kit'), 'Hygiene kit'],
   [warnaIkon('PMI', 'relief', 'School-bag'), 'Tas sekolah'],
   [warnaIkon('PMI', 'relief', 'Solar-lamp'), 'Lampu surya'],
-  [warnaIkon('PMI', 'equipment', 'Family-tent'), 'Tenda keluarga'],
+  [warnaIkon('PMI', 'relief', 'Family-tent'), 'Tenda keluarga'],
   [warnaIkon('PMI', 'equipment', 'Wheelbarrow'), 'Gerobak'],
   [warnaIkon('PMI', 'equipment', 'Satellite-phone'), 'Telepon satelit'],
   [warnaIkon('PMI', 'equipment', 'AED'), 'AED'],
@@ -286,11 +289,11 @@ const menu = grup.map(([nama, isi]) => `<li class="sep" data-en="${en(nama)}">${
 // Alamat dan hash Leaflet diambil dari panduan supaya hanya ditulis sekali
 const leaflet = (atribut) => komponen.match(new RegExp(`${atribut}="(https://unpkg.com/leaflet[^"]+)" integrity="([^"]+)"`)).slice(1).map((v, i) => `${[atribut, 'integrity'][i]}: '${v}'`).join(', ');
 const potret = (tema) => `url(data:image/jpeg;base64,${readFileSync(new URL(`demo-aset/peta-${tema}.jpg`, import.meta.url)).toString('base64')}) center / cover`;
-const header = tanam(blocks(sections(komponen).find((s) => s.judul === '2. Header').isi, 'html')[0]
-  .replace('<div class="search">', '<div class="search" id="demo-cari">').replace('NamaProject', readFileSync(new URL('icon/rc-style-guide.svg', import.meta.url), 'utf8').replace('<svg ', '<svg aria-hidden="true" ').replace('fill="#011E41"', 'fill="var(--color-navy)"').replace('fill="#FF8200"', 'fill="var(--ifrc-orange)"').replace('fill="#D22730"', 'fill="var(--color-red)"').replace(/\s+/g, ' ').trim() + 'RC Style Guide'));
+const header = tanam(blocks(sections(komponen).find((s) => s.judul === '1. Header').isi, 'html')[0]
+  .replace('<div class="search">', '<div class="search" id="demo-cari">').replace('NamaProject', readFileSync(new URL('icon/rc-style-guide.svg', import.meta.url), 'utf8').replace('<svg ', '<svg aria-hidden="true" ').replace('fill="#011E41"', 'fill="var(--color-navy)"').replace('fill="#FF8200"', 'fill="var(--ifrc-orange)"').replace('fill="#D22730"', 'fill="var(--ifrc-red-dark)"').replace(/\s+/g, ' ').trim() + 'RC Style Guide'));
 
-// Hero memakai komponen bagian 6; sisi fotonya diisi ikon buatan sendiri karena repo ini tidak punya foto
-const ikonHero = ['disasters/Flash-flood', 'transport/Rescue-boat', 'disasters/Victim-evacuation', 'health/Blood-stock', 'equipment/Family-tent', 'relief/Rice', 'transport/Mobile-kitchen', 'relief/Hygiene-kit', 'transport/Water-tanker', 'equipment/Satellite-phone', 'relief/School-bag', 'transport/Excavator']
+// Hero memakai komponen bagian 7; sisi fotonya diisi ikon buatan sendiri karena repo ini tidak punya foto
+const ikonHero = ['disasters/Flash-flood', 'transport/Rescue-boat', 'disasters/Victim-evacuation', 'health/Blood-stock', 'relief/Family-tent', 'relief/Rice', 'transport/Mobile-kitchen', 'relief/Hygiene-kit', 'transport/Water-tanker', 'equipment/Satellite-phone', 'relief/School-bag', 'transport/Excavator']
   .map((i) => `<span><img src="/icon/pmi/${i.replace('/', '/colour/PMI-icons-colour_')}.svg" data-f="pmi/${i.replace('/', '/colour/PMI-icons-colour_')}.svg" alt=""></span>`).join('');
 const hero = tanam(`<section class="hero">
 <div class="hero-grid">
@@ -298,7 +301,7 @@ const hero = tanam(`<section class="hero">
 <p class="eyebrow-pill" data-en="Modern minimalist UI guide">Panduan UI modern minimalis</p>
 <h1><em>RC</em> Style Guide</h1>
 <p class="lead" data-en="Tokens, copy-ready components, and an icon library so every app looks consistent.">Token, komponen siap salin, dan pustaka ikon supaya tampilan setiap aplikasi seragam.</p>
-<div class="actions"><a href="#1-tombol" class="btn btn-primary" data-en="View components">Lihat komponen</a><a href="#semua-ikon" class="btn btn-ghost" data-en="Find icons">Cari ikon</a><a href="https://github.com/indrautomoputra/rc-style-guide" class="btn btn-ghost">GitHub</a></div>
+<div class="actions"><a href="#1-header" class="btn btn-primary" data-en="View components">Lihat komponen</a><a href="#semua-ikon" class="btn btn-ghost" data-en="Find icons">Cari ikon</a><a href="https://github.com/indrautomoputra/rc-style-guide" class="btn btn-ghost">GitHub</a></div>
 <div class="kpis"><div class="kpi"><strong>${sections(komponen).length}</strong><span data-en="Components">Komponen</span></div><div class="kpi"><strong>${jumlahIkon.toLocaleString('id-ID')}</strong><span data-en="Icons">Ikon</span></div><div class="kpi"><strong>${komponen.split('<figure class="card chart">').length - 1}</strong><span data-en="Charts">Grafik</span></div></div>
 </div>
 <div class="hero-media demo-hero" role="img" aria-label="Contoh ikon kemanusiaan">${ikonHero}</div>
@@ -343,12 +346,25 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 .demo-stage .map-view:not(.leaflet-container) { background: ${potret('terang')}; }
 [data-theme="dark"] .demo-stage .map-view:not(.leaflet-container) { background: ${potret('gelap')}; }
 .demo-frame { position: relative; overflow: hidden; padding: 0; transform: translateZ(0); }
-.demo-frame-header { height: 120px; }
+.demo-frame-header { height: 120px; overflow: visible; z-index: 2; transition: height 260ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+/* bingkai ikut memanjang saat menu akun terbuka, jadi menu tidak meluber ke blok kode di bawahnya */
+.demo-frame-header:has(.akun-wrap.terbuka) { height: 300px; }
+.demo-frame-header .site-header { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.demo-kursor { position: absolute; left: -3px; top: -2px; z-index: 300; width: 22px; height: 22px; pointer-events: none; opacity: 0; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M3 2l15 9.5-6.5 1.6L8.3 20z' fill='%23111' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"); transition: translate 800ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms, scale 120ms; }
+.demo-kursor.tampil { opacity: 1; }
+.demo-kursor.klik { scale: 0.85; }
+.demo-kursor.klik::before { content: ''; position: absolute; left: -9px; top: -10px; width: 24px; height: 24px; border-radius: 50%; background: var(--color-red); animation: demo-riak 450ms ease-out forwards; }
+@keyframes demo-riak { from { opacity: 0.45; scale: 0.3; } to { opacity: 0; scale: 1.8; } }
+/* contoh kecil diletakkan di tengah panggung */
+.demo-stage:has(> :is(.login-pmi, .toast, .tooltip-contoh, .cetak-halaman, .email-contoh, .dialog)) { display: grid; justify-items: center; }
+/* tooltip contoh ditampilkan terus supaya terlihat tanpa hover */
+.demo-stage:has(> .tooltip-contoh) { padding-top: 88px; }
+.demo-stage .tooltip-contoh .tooltip { opacity: 1; transform: translate(-50%, 0); }
 .demo-frame-sidebar { --header-height: 0px; height: 340px; }
 .demo-frame-sidebar .sidebar { transform: none; visibility: visible; }
 .demo-code, .demo-code[open] summary { border-color: #3C3C3C; }
 .demo-code { overflow: hidden; background: #252526; }
-.demo-code summary, .demo-code summary:hover { font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 500; color: #D4D4D4; }
+.demo-code summary, .demo-code summary:hover { font-size: var(--text-base); font-weight: 500; color: #D4D4D4; }
 .demo-code summary:hover { background: #2D2D2D; }
 .demo-code summary::after { border-color: #A0A0A0; }
 .demo-code :focus-visible { outline-color: #FFFFFF; outline-offset: -3px; }
@@ -370,16 +386,16 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 .demo-saring .field:first-child { flex: 2 1 260px; }
 @media (max-width: 768px) { .demo-saring .field { flex-basis: 140px; } .demo-saring .field:first-child { flex-basis: 100%; } }
 .demo-saring select { width: 100%; }
-.demo-saring p { flex-basis: 100%; min-height: 1.6em; font-size: var(--text-sm); color: var(--color-gray-500); overflow-wrap: anywhere; }
+.demo-saring p { flex-basis: 100%; min-height: 1.6em; font-size: var(--text-base); color: var(--color-gray-500); overflow-wrap: anywhere; }
 .demo-kategori { margin-top: var(--space-3); }
 .demo-grup { margin-top: var(--space-8); }
 .demo-grup > h4 { margin: 0; }
-.demo-grup > p { margin: var(--space-1) 0 0; color: var(--color-gray-500); font-size: var(--text-sm); }
+.demo-grup > p { margin: var(--space-1) 0 0; color: var(--color-gray-500); font-size: var(--text-base); }
 .demo-grup:not(:has(.demo-kategori:not([hidden]))) { display: none; }
 .demo-kategori summary small { font-weight: 400; color: var(--color-gray-500); }
 .demo-rak { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--space-2); padding: var(--space-4); }
 @media (max-width: 768px) { .demo-rak { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); padding: var(--space-3); } }
-.demo-ikon { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); min-width: 0; padding: var(--space-2); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-white); font-size: var(--text-sm); line-height: 1.35; color: var(--color-gray-600); cursor: pointer; }
+.demo-ikon { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); min-width: 0; padding: var(--space-2); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-white); font-size: var(--text-base); line-height: 1.35; color: var(--color-gray-600); cursor: pointer; }
 .demo-ikon:hover { border-color: var(--color-navy); }
 .demo-ikon img { transition: transform var(--transition-normal); }
 .demo-ikon:hover img { transform: scale(1.06); }
@@ -390,15 +406,15 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 .demo-ikon img[data-v="white"] { padding: var(--space-1); background: #011E41; }
 .demo-ikon img[data-v="mono"] { padding: var(--space-6) 0; }
 [data-theme="dark"] .demo-ikon img[data-v="mono"], [data-theme="dark"] .demo-cari-pratinjau img.mono { filter: invert(1); }
-/* Bagian 27. Satu putaran 3 detik: 500ms = 16.67%, 300ms = 10%, 220ms = 7.33%. Tanpa .is-jalan yang tampil adalah hasil akhir. */
+/* Bagian 28. Satu putaran 3 detik: 500ms = 16.67%, 300ms = 10%, 220ms = 7.33%. Tanpa .is-jalan yang tampil adalah hasil akhir. */
 .demo-gerak-atas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
 .demo-gerak-atas p { flex: 1 1 280px; color: var(--color-gray-600); }
 .demo-gerak figure { margin: 0; }
-.demo-gerak figcaption { display: flex; flex-direction: column; margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-gray-500); }
+.demo-gerak figcaption { display: flex; flex-direction: column; margin-top: var(--space-4); font-size: var(--text-base); color: var(--color-gray-500); }
 .demo-gerak figcaption strong { font-size: var(--text-lg); font-weight: 600; color: var(--color-navy); }
-.demo-layar { position: relative; display: grid; align-items: center; height: 152px; padding: var(--space-4); overflow: hidden; border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-gray-50); font-size: var(--text-sm); color: var(--color-gray-500); }
+.demo-layar { position: relative; display: grid; align-items: center; height: 152px; padding: var(--space-4); overflow: hidden; border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-gray-50); font-size: var(--text-base); color: var(--color-gray-500); }
 .demo-layar .card { padding: var(--space-4); }
-.demo-layar .card > strong { display: flex; align-items: center; justify-content: space-between; font-size: var(--text-md); color: var(--color-navy); }
+.demo-layar .card > strong { display: flex; align-items: center; justify-content: space-between; font-size: var(--text-lg); color: var(--color-navy); }
 .demo-layar .chart-plot { --y: 0px; height: 104px; margin: 0; }
 .demo-layar polyline { stroke: var(--color-chart-1); }
 .demo-mini { position: absolute; inset: 0; display: grid; align-items: center; padding: var(--space-4); background: var(--color-bg); color: var(--color-gray-500); }
@@ -497,6 +513,39 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('.demo-stage a')) e.preventDefault();
   if (e.target.closest('#sidebar a') && sidebar.classList.contains('open')) navBtn.click();
 });
+// Hanya untuk demo: kursor tiruan mengklik avatar di contoh header berulang-ulang, berhenti begitu pengguna menyentuh contohnya
+{
+  const wadah = document.querySelector('.site-header-pmi .akun-wrap'), bingkai = wadah?.closest('.demo-stage');
+  if (wadah && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const tombol = wadah.querySelector('.akun'), kursor = document.createElement('span');
+    kursor.className = 'demo-kursor';
+    kursor.setAttribute('aria-hidden', 'true');
+    bingkai.append(kursor);
+    let jalan = true, terlihat = false;
+    const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
+    const ke = (x, y) => { kursor.style.translate = x + 'px ' + y + 'px'; };
+    new IntersectionObserver(([e]) => { terlihat = e.isIntersecting; }).observe(bingkai);
+    bingkai.addEventListener('pointerdown', () => {
+      if (!jalan) return;
+      jalan = false; kursor.remove();
+      if (wadah.classList.contains('terbuka')) tombol.click(); // tutup dulu, klik pengguna yang membukanya
+    }, { capture: true });
+    (async () => {
+      while (jalan) {
+        const b = bingkai.getBoundingClientRect(), a = tombol.getBoundingClientRect();
+        if (!terlihat || !a.width || wadah.classList.contains('terbuka')) { await tidur(600); continue; }
+        ke(b.width * 0.5, 100); await tidur(50);
+        kursor.classList.add('tampil'); await tidur(350);
+        ke(a.left - b.left + a.width / 2, a.top - b.top + a.height / 2); await tidur(900);
+        if (!jalan) break;
+        kursor.classList.add('klik'); tombol.click(); await tidur(450); kursor.classList.remove('klik');
+        await tidur(2400); if (!jalan) break;
+        kursor.classList.add('klik'); tombol.click(); await tidur(450); kursor.classList.remove('klik', 'tampil');
+        await tidur(1800);
+      }
+    })();
+  }
+}
 const amati = new IntersectionObserver((daftar) => {
   for (const { isIntersecting, target } of daftar) {
     if (!isIntersecting) continue;
@@ -515,8 +564,8 @@ if (location.protocol.startsWith('http')) {
   css.onload = () => document.head.append(js);
   document.head.prepend(css);
 }
-// Bagian 27: contoh gerak berputar terus sampai dihentikan; pengguna yang mengurangi gerak memulainya sendiri
-const contohGerak = document.getElementById('27-gerak'), tombolGerak = document.getElementById('gerak-tombol');
+// Bagian 28: contoh gerak berputar terus sampai dihentikan; pengguna yang mengurangi gerak memulainya sendiri
+const contohGerak = document.getElementById('28-gerak'), tombolGerak = document.getElementById('gerak-tombol');
 const aturGerak = (jalan) => { contohGerak.classList.toggle('is-jalan', jalan); tombolGerak.textContent = document.documentElement.lang === 'en' ? (jalan ? 'Stop' : 'Play') : (jalan ? 'Hentikan' : 'Jalankan'); };
 tombolGerak.addEventListener('click', () => aturGerak(!contohGerak.classList.contains('is-jalan')));
 aturGerak(!matchMedia('(prefers-reduced-motion: reduce)').matches);

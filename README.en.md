@@ -23,14 +23,16 @@ git clone https://github.com/indrautomoputra/rc-style-guide.git
 |---|---|
 | `README.en.md` | How to use, required rules, workflow, checklist |
 | [`SKILL.md`](SKILL.md) | Entry point when this folder is installed as an AI agent skill |
-| [`01-fondasi.en.md`](01-fondasi.en.md) | Colours, fonts, spacing, radius, shadows, grid, dark mode, base CSS |
+| [`01-fondasi.en.md`](01-fondasi.en.md) | Colours, fonts, spacing, radius, shadows, grid, dark mode, base CSS, interface writing |
 | [`02-komponen.en.md`](02-komponen.en.md) | Copy-ready HTML and CSS for every component |
 | [`icon/`](icon) | SVG icons in four main folders, each split by category: `go-ifrc/` (interface, from go-icons), `sims-ifrc/` (humanitarian services, official IFRC icons), `pmi/` (PMI services, made for this guide), and `ui/` (interface and DevOps, made for this guide) |
+| [`logo/`](logo) | Official PMI logos (primary and initial) in `pmi/`, official IFRC logos in `ifrc/`. The `png/` folders hold the favicon and app icons (PMI and IFRC), plus the email logo and link preview image (PMI). Usage rules are in section 25 of `02-komponen.en.md`, which can also be sent to partners and donors |
 | [`CONTRIBUTING.en.md`](CONTRIBUTING.en.md) | Rules for adding icons: canvas, stroke width, colours, names, and how to submit |
 | [`demo.html`](demo.html) | The style guide viewable in a browser: rules, tokens, every component with its code, and the full icon library. Generated automatically, do not edit |
 | `*.en.md` | English versions of README, 01-fondasi, 02-komponen, and CONTRIBUTING, used by the demo when EN is active. Every content change is written in both versions; their code blocks must be identical, or the build fails |
 | `build-demo.mjs` | Run `node build-demo.mjs` after changing a `.md` file or the contents of `icon/` |
 | `index.html` | GitHub Pages front page, opens `demo.html` straight away |
+| `404.html` | The GitHub Pages error page, and the full Error pages example in section 23 of `02-komponen.en.md`: a PMI post scene and a catch-the-relief mini game, in one HTML file |
 | [`icon/rc-style-guide.svg`](icon/rc-style-guide.svg) | This guide's icon, used in the header and browser tab |
 | `demo-aset/` | Map snapshots for `demo.html` when opened without a web server |
 | `build-icons.mjs` | Generates the icons in `icon/pmi/` and `icon/ui/`. Also turns designer SVGs in `icon/pmi-masuk/` into three colours. Run `node build-icons.mjs` after changing a drawing |
@@ -113,8 +115,8 @@ nilai sekarang, nilai yang benar. Periksa mode terang, mode gelap, dan lebar 375
 - Lines or dashes as decoration in front of headings, or a divider in every section. Spacing and heading size already separate them.
 - Emoji as icons. Use SVGs from `icon/` or the characters → ← ↓ ✓ ✗.
 - A third font, or weights above 700.
-- Animations that repeat, bounce, or spin. Motion is only for hover, theme switching, accordions, and newly appearing content, at most 500ms. Exception: an icon or image gallery in the hero may change all at once every few seconds, as long as it stops when the tab is hidden and when `prefers-reduced-motion` is on (see [`02-komponen.en.md`](02-komponen.en.md#27-motion) section 27).
-- Copying the PMI/IFRC logo, name, or photos of the original site into another project. Copy the style, not the identity.
+- Animations that repeat, bounce, or spin. Motion is only for hover, theme switching, accordions, and newly appearing content, at most 500ms. Exception: an icon or image gallery in the hero may change all at once every few seconds, as long as it stops when the tab is hidden and when `prefers-reduced-motion` is on (see [`02-komponen.en.md`](02-komponen.en.md#28-motion) section 28).
+- Copying the PMI/IFRC logo, name, or photos of the original site into another project. Copy the style, not the identity. Exception: a PMI project or an official joint project with PMI uses the files in `logo/` following the Logo section.
 
 ## Workflow
 
@@ -182,7 +184,7 @@ Derive them from these recipes, do not invent a new style:
 - [ ] Main touch targets at least 44px; secondary controls at least 32px.
 - [ ] There is a skip-link, one `<h1>`, and heading levels do not skip.
 - [ ] Transitions and animations are off when `prefers-reduced-motion` is on.
-- [ ] The original site's identity (logo, name, photos) is not copied.
+- [ ] The original site's identity (logo, name, photos) is not copied, except the official logo for a PMI project.
 
 ## Contributing
 
@@ -212,7 +214,7 @@ The icons in `icon/pmi/` and `icon/ui/` were made for this guide; they are not o
 
 | Source | Used for |
 |---|---|
-| [Inter](https://rsms.me/inter/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/) | Text font and code font, loaded from Google Fonts |
+| [Inter](https://rsms.me/inter/) and [Geist Mono](https://vercel.com/font) | Text font and code font, loaded from Google Fonts |
 | [Leaflet](https://leafletjs.com/) | Interactive maps |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Base map, © OpenStreetMap contributors |
 

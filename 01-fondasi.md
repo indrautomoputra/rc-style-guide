@@ -12,7 +12,7 @@ Skrip tema harus berada sebelum CSS supaya layar tidak berkedip putih di mode ge
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 ```
 
 Tema bawaan adalah terang. Pilihan pengguna disimpan di `localStorage` dengan kunci `theme`.
@@ -62,11 +62,9 @@ Salin utuh. Semua komponen bergantung pada nama-nama ini.
   /* Tipografi */
   --font-heading: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace;
+  --font-mono: 'Geist Mono', 'SFMono-Regular', Consolas, Menlo, monospace;
   --text-xs: 0.75rem;
-  --text-sm: 0.8125rem;
   --text-base: 0.875rem;
-  --text-md: 0.9375rem;
   --text-lg: 1rem;
   --text-xl: 1.125rem;
   --text-2xl: 1.5rem;
@@ -107,7 +105,7 @@ Salin utuh. Semua komponen bergantung pada nama-nama ini.
   :root { --section-gap: var(--space-6); --gutter: var(--space-4); }
 }
 
-/* Ganti tema: browser memudarkan satu potret halaman (lihat JS di 02-komponen.md bagian 2).
+/* Ganti tema: browser memudarkan satu potret halaman (lihat JS di 02-komponen.md bagian 1).
    Jangan memberi transisi warna pada semua elemen; ribuan transisi sekaligus membuat layar tersendat. */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 300ms; }
 .theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
@@ -173,7 +171,7 @@ Salin utuh. Semua komponen bergantung pada nama-nama ini.
 | `--color-gray-800` | Teks input dan kode | |
 | `--color-green`, `--color-green-soft` | Benar, selesai, kemajuan | Hiasan |
 | `--color-orange` | Prioritas sedang, perhatian | Hiasan |
-| `--color-chart-*`, `--color-seq-*` | Grafik dan peta, lihat [`02-komponen.md`](02-komponen.md#25-grafik) bagian 25 | Teks, tombol, status |
+| `--color-chart-*`, `--color-seq-*` | Grafik dan peta, lihat [`02-komponen.md`](02-komponen.md#26-grafik) bagian 26 | Teks, tombol, status |
 | `--ifrc-*` | Bidang warna menurut tema: lima palet sekunder IFRC, lihat bagian 10 | Teks, tombol, status |
 
 Perkiraan porsi warna di satu layar: 90% netral, 8% navy, 2% aksen.
@@ -192,7 +190,7 @@ Jangan ubah `--color-danger`, `--color-danger-soft`, `--color-on-status`, dan `-
 
 ## 3. Tipografi
 
-Inter untuk semua teks. JetBrains Mono hanya untuk nomor, label kecil, kode, dan angka di grafik.
+Inter untuk semua teks, termasuk label kecil dan angka (pakai `font-variant-numeric: tabular-nums` supaya angka rata). Geist Mono hanya untuk kode.
 
 | Peran | Ukuran | Tebal | Tinggi baris | Spasi huruf |
 |---|---|---|---|---|
@@ -201,11 +199,11 @@ Inter untuk semua teks. JetBrains Mono hanya untuk nomor, label kecil, kode, dan
 | Judul section | `--text-2xl` | 650–700 | 1.2–1.25 | -0.02 sampai -0.03em |
 | Judul section di kolom kiri | `--text-xl` | 650 | 1.25 | -0.02em |
 | Sub-judul | `--text-xl` | 600 | 1.4 | -0.02em |
-| Judul kartu | `--text-lg` | 600 | 1.35 | -0.02em |
+| Judul kartu | `--text-xl` | 600 | 1.35 | -0.02em |
 | Pengantar halaman | `--text-xl` | 400, `gray-500` | 1.6 | |
 | Isi bacaan | `--text-lg` (16px) | 400, `gray-700` | 1.75 | |
 | Teks UI, menu, isi kartu | `--text-base` (14px) | 400–500 | 1.35–1.55 | |
-| Keterangan | `--text-sm` | 400–500 | 1.5 | |
+| Keterangan | `--text-base` | 400–500 | 1.5 | |
 | Label kecil, header tabel | `--text-xs`, kapital | 500–600 | | 0.04–0.06em |
 
 - Lebar baca maksimal `68ch`, pengantar `52ch`, judul halaman `18ch`.
@@ -258,7 +256,7 @@ Skala 4, 8, 12, 16, 24, 32, 48, 64px. Tidak ada 20px dan 40px.
 | Ganti tema, buka lipatan | 300ms | `--transition-slow` |
 | Isi yang baru muncul, grafik yang tumbuh | 500ms | `--transition-enter` |
 
-Cara memakai gerak saat isi muncul ada di [`02-komponen.md`](02-komponen.md#27-gerak) bagian 27.
+Cara memakai gerak saat isi muncul ada di [`02-komponen.md`](02-komponen.md#28-gerak) bagian 28.
 
 ## 6. CSS dasar
 
@@ -283,7 +281,7 @@ details::details-content { height: 0; opacity: 0; overflow: clip; transition: he
 details[open]::details-content { height: auto; opacity: 1; }
 h1, h2, h3, h4 { text-wrap: balance; color: var(--color-navy); letter-spacing: -0.02em; }
 h2 { font-size: var(--text-2xl); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
-h3 { font-size: var(--text-lg); font-weight: 600; line-height: 1.35; }
+h3 { font-size: var(--text-xl); font-weight: 600; line-height: 1.35; }
 ::selection { background: var(--color-red-soft); color: var(--color-navy); }
 :focus-visible { outline: 2px solid var(--color-red); outline-offset: 3px; border-radius: 4px; }
 .icon { width: 18px; height: 18px; display: inline-block; vertical-align: middle; }
@@ -291,7 +289,7 @@ h3 { font-size: var(--text-lg); font-weight: 600; line-height: 1.35; }
 .skip-link {
   position: absolute; top: -100%; left: var(--space-3); z-index: 1000;
   padding: var(--space-2) var(--space-4); border-radius: var(--radius-full);
-  background: var(--color-navy); color: var(--color-white); font-size: var(--text-sm); font-weight: 500;
+  background: var(--color-navy); color: var(--color-white); font-size: var(--text-base); font-weight: 500;
 }
 .skip-link:focus { top: var(--space-3); color: var(--color-white); }
 ```
@@ -344,7 +342,7 @@ Susunan `<body>` di bawah ini wajib diikuti. Isi header, sidebar, dan footer ada
 .section { padding-top: var(--section-gap); }
 .section:last-child { padding-bottom: var(--section-gap); }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-bottom: var(--section-head-gap); }
-.section-head p { max-width: 52ch; font-size: var(--text-md); color: var(--color-gray-500); }
+.section-head p { max-width: 52ch; font-size: var(--text-lg); color: var(--color-gray-500); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-12); }
 .grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--space-3); }
 
@@ -377,7 +375,7 @@ Jumlah kolom di desktop: kartu berisi ringkasan 2, kartu pendek 3, langkah singk
 
 Komponen yang memakai token otomatis benar. Yang perlu diurus sendiri:
 
-- **Logo, ikon berwarna, dan grafik berupa gambar:** sediakan dua versi, lalu tampilkan sesuai tema.
+- **Logo, ikon berwarna, dan grafik berupa gambar:** sediakan dua versi, lalu tampilkan sesuai tema. Kecuali logo PMI dan IFRC: tetap satu versi di atas latar putih (bagian 25 di 02-komponen.md).
 - **Blok navy** (tombol utama, Ringkasan) berbalik menjadi terang dengan teks gelap. Itu memang disengaja.
 - **Footer dan blok kode** tetap gelap di kedua tema, jadi warnanya sengaja tidak memakai token tema.
 
@@ -393,7 +391,7 @@ Komponen yang memakai token otomatis benar. Yang perlu diurus sendiri:
 - Kalau tidak ada yang cocok, buat SVG garis: `viewBox="0 0 24 24"`, `stroke="currentColor"`, ujung bulat. `stroke-width="2"` untuk ukuran sampai 32px, `1.5` untuk ikon kartu 40px.
 - Ikon hiasan diberi `aria-hidden="true"`. Tombol yang hanya berisi ikon wajib punya `aria-label`.
 - Foto: satu foto besar di hero, boleh duotone (aksen + navy). Jangan memakai foto kecil di dalam kartu.
-- Grafik dan peta: warna netral untuk data biasa, aksen hanya untuk data yang ditonjolkan. Lihat [`02-komponen.md`](02-komponen.md#25-grafik) bagian 25 dan 26.
+- Grafik dan peta: warna netral untuk data biasa, aksen hanya untuk data yang ditonjolkan. Lihat [`02-komponen.md`](02-komponen.md#26-grafik) bagian 26 dan 27.
 
 ## 10. Palet IFRC
 
@@ -474,3 +472,24 @@ Antarmuka sudah memakainya lewat token biasa: `--color-navy` adalah navy IFRC, s
 - `--ifrc-*` dipakai untuk bidang warna: sampul, blok pembuka, ilustrasi, dan materi cetak. Tombol, menu, teks, dan status tetap memakai `--color-*`.
 - Satu halaman memakai satu tema, jangan mencampur beberapa tema.
 - Grafik dengan beberapa seri tetap memakai `--color-chart-*`, karena warna itu sudah diuji untuk buta warna. Grafik satu seri boleh memakai warna tema yang kontrasnya minimal 3:1 terhadap latar.
+
+## 11. Gaya bahasa antarmuka
+
+Tulisan di tombol, pesan, dan judul ikut menentukan kesan resmi. Aturan ini berlaku untuk teks di layar, bukan isi materi.
+
+- **Sapaan:** "Anda" dengan A kapital. Jangan "kamu", "Saudara", atau "user".
+- **Huruf kapital:** hanya di awal kalimat dan nama diri, termasuk untuk judul dan tombol: "Buat laporan", bukan "Buat Laporan".
+- **Tombol:** kata kerja, ditambah benda kalau perlu: "Simpan", "Buat laporan", "Unduh sertifikat". Jangan "OK", "Ya", "Submit", atau "Klik di sini".
+- **Satu istilah untuk satu hal:** pilih satu dan pakai di semua layar, misalnya "Masuk" dan "Keluar", bukan campuran "Login", "Sign in", dan "Masuk".
+- **Pesan salah:** sebut apa yang terjadi dan apa yang harus dilakukan, tanpa menyalahkan dan tanpa tanda seru: "Email belum diisi." bukan "Error! Field wajib diisi!".
+- **Pesan berhasil:** singkat dan menyebut hasilnya: "Laporan tersimpan."
+- **Singkatan:** tulis kepanjangannya saat pertama dipakai di satu halaman, misalnya "Unit Donor Darah (UDD)".
+- **Angka dan waktu:** "24 Desember 2026", "14.30 WIB", "1.250 relawan", "2,5 kg".
+
+| Hindari | Pakai |
+|---|---|
+| Submit | Kirim |
+| Data berhasil disimpan! | Data tersimpan. |
+| Terjadi kesalahan. | Data belum tersimpan. Periksa koneksi, lalu coba lagi. |
+| Apakah Anda yakin? | Hapus laporan ini? |
+| Klik di sini untuk mengunduh | Unduh panduan (PDF, 2 MB) |
