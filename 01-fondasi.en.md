@@ -12,7 +12,7 @@ The theme script must come before the CSS so the screen does not flash white in 
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 ```
 
 The default theme is light. The user's choice is stored in `localStorage` under the key `theme`.
@@ -62,11 +62,9 @@ Copy in full. Every component depends on these names.
   /* Tipografi */
   --font-heading: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace;
+  --font-mono: 'Geist Mono', 'SFMono-Regular', Consolas, Menlo, monospace;
   --text-xs: 0.75rem;
-  --text-sm: 0.8125rem;
   --text-base: 0.875rem;
-  --text-md: 0.9375rem;
   --text-lg: 1rem;
   --text-xl: 1.125rem;
   --text-2xl: 1.5rem;
@@ -107,7 +105,7 @@ Copy in full. Every component depends on these names.
   :root { --section-gap: var(--space-6); --gutter: var(--space-4); }
 }
 
-/* Ganti tema: browser memudarkan satu potret halaman (lihat JS di 02-komponen.md bagian 2).
+/* Ganti tema: browser memudarkan satu potret halaman (lihat JS di 02-komponen.md bagian 1).
    Jangan memberi transisi warna pada semua elemen; ribuan transisi sekaligus membuat layar tersendat. */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 300ms; }
 .theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
@@ -173,7 +171,7 @@ Copy in full. Every component depends on these names.
 | `--color-gray-800` | Input and code text | |
 | `--color-green`, `--color-green-soft` | Correct, done, progress | Decoration |
 | `--color-orange` | Medium priority, attention | Decoration |
-| `--color-chart-*`, `--color-seq-*` | Charts and maps, see [`02-komponen.en.md`](02-komponen.en.md#25-charts) section 25 | Text, buttons, status |
+| `--color-chart-*`, `--color-seq-*` | Charts and maps, see [`02-komponen.en.md`](02-komponen.en.md#26-charts) section 26 | Text, buttons, status |
 | `--ifrc-*` | Colour fields by theme: the five IFRC secondary palettes, see section 10 | Text, buttons, status |
 
 Rough colour share on one screen: 90% neutral, 8% navy, 2% accent.
@@ -192,7 +190,7 @@ Do not change `--color-danger`, `--color-danger-soft`, `--color-on-status`, and 
 
 ## 3. Typography
 
-Inter for all text. JetBrains Mono only for numbers, small labels, code, and chart figures.
+Inter for all text, including small labels and numbers (use `font-variant-numeric: tabular-nums` so figures line up). Geist Mono only for code.
 
 | Role | Size | Weight | Line height | Letter spacing |
 |---|---|---|---|---|
@@ -201,11 +199,11 @@ Inter for all text. JetBrains Mono only for numbers, small labels, code, and cha
 | Section title | `--text-2xl` | 650–700 | 1.2–1.25 | -0.02 to -0.03em |
 | Section title in the left column | `--text-xl` | 650 | 1.25 | -0.02em |
 | Subtitle | `--text-xl` | 600 | 1.4 | -0.02em |
-| Card title | `--text-lg` | 600 | 1.35 | -0.02em |
+| Card title | `--text-xl` | 600 | 1.35 | -0.02em |
 | Page intro | `--text-xl` | 400, `gray-500` | 1.6 | |
 | Reading text | `--text-lg` (16px) | 400, `gray-700` | 1.75 | |
 | UI text, menus, card body | `--text-base` (14px) | 400–500 | 1.35–1.55 | |
-| Caption | `--text-sm` | 400–500 | 1.5 | |
+| Caption | `--text-base` | 400–500 | 1.5 | |
 | Small label, table header | `--text-xs`, capitals | 500–600 | | 0.04–0.06em |
 
 - Maximum reading width `68ch`, intro `52ch`, page title `18ch`.
@@ -258,7 +256,7 @@ Scale 4, 8, 12, 16, 24, 32, 48, 64px. There is no 20px or 40px.
 | Theme switch, opening an accordion | 300ms | `--transition-slow` |
 | Newly appearing content, growing charts | 500ms | `--transition-enter` |
 
-How to use motion when content appears is in [`02-komponen.en.md`](02-komponen.en.md#27-motion) section 27.
+How to use motion when content appears is in [`02-komponen.en.md`](02-komponen.en.md#28-motion) section 28.
 
 ## 6. Base CSS
 
@@ -283,7 +281,7 @@ details::details-content { height: 0; opacity: 0; overflow: clip; transition: he
 details[open]::details-content { height: auto; opacity: 1; }
 h1, h2, h3, h4 { text-wrap: balance; color: var(--color-navy); letter-spacing: -0.02em; }
 h2 { font-size: var(--text-2xl); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
-h3 { font-size: var(--text-lg); font-weight: 600; line-height: 1.35; }
+h3 { font-size: var(--text-xl); font-weight: 600; line-height: 1.35; }
 ::selection { background: var(--color-red-soft); color: var(--color-navy); }
 :focus-visible { outline: 2px solid var(--color-red); outline-offset: 3px; border-radius: 4px; }
 .icon { width: 18px; height: 18px; display: inline-block; vertical-align: middle; }
@@ -291,7 +289,7 @@ h3 { font-size: var(--text-lg); font-weight: 600; line-height: 1.35; }
 .skip-link {
   position: absolute; top: -100%; left: var(--space-3); z-index: 1000;
   padding: var(--space-2) var(--space-4); border-radius: var(--radius-full);
-  background: var(--color-navy); color: var(--color-white); font-size: var(--text-sm); font-weight: 500;
+  background: var(--color-navy); color: var(--color-white); font-size: var(--text-base); font-weight: 500;
 }
 .skip-link:focus { top: var(--space-3); color: var(--color-white); }
 ```
@@ -344,7 +342,7 @@ The `<body>` structure below must be followed. The header, sidebar, and footer c
 .section { padding-top: var(--section-gap); }
 .section:last-child { padding-bottom: var(--section-gap); }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-bottom: var(--section-head-gap); }
-.section-head p { max-width: 52ch; font-size: var(--text-md); color: var(--color-gray-500); }
+.section-head p { max-width: 52ch; font-size: var(--text-lg); color: var(--color-gray-500); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-12); }
 .grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--space-3); }
 
@@ -377,7 +375,7 @@ Number of columns on desktop: summary cards 2, short cards 3, short steps 5. Alw
 
 Components that use tokens are correct automatically. What you need to handle yourself:
 
-- **Logos, coloured icons, and charts as images:** provide two versions and show the one matching the theme.
+- **Logos, coloured icons, and charts as images:** provide two versions and show the one matching the theme. Except the PMI and IFRC logos: one version only, on a white background (section 25 in 02-komponen.en.md).
 - **Navy blocks** (primary button, Summary) flip to light with dark text. That is intentional.
 - **The footer and code blocks** stay dark in both themes, so their colours deliberately do not use theme tokens.
 
@@ -393,7 +391,7 @@ Components that use tokens are correct automatically. What you need to handle yo
 - If nothing fits, draw a line SVG: `viewBox="0 0 24 24"`, `stroke="currentColor"`, round caps. `stroke-width="2"` for sizes up to 32px, `1.5` for 40px card icons.
 - Decorative icons get `aria-hidden="true"`. A button that contains only an icon must have an `aria-label`.
 - Photos: one large photo in the hero, duotone allowed (accent + navy). Do not use small photos inside cards.
-- Charts and maps: neutral colours for ordinary data, the accent only for highlighted data. See [`02-komponen.en.md`](02-komponen.en.md#25-charts) sections 25 and 26.
+- Charts and maps: neutral colours for ordinary data, the accent only for highlighted data. See [`02-komponen.en.md`](02-komponen.en.md#26-charts) sections 26 and 27.
 
 ## 10. IFRC palette
 
@@ -474,3 +472,24 @@ Interfaces already use it through the ordinary tokens: `--color-navy` is IFRC na
 - `--ifrc-*` is for colour fields: covers, opening blocks, illustrations, and print material. Buttons, menus, text, and status keep using `--color-*`.
 - One page uses one theme; do not mix several themes.
 - Charts with several series keep using `--color-chart-*`, because those colours have been tested for colour blindness. Single-series charts may use a theme colour with at least 3:1 contrast against the background.
+
+## 11. Interface writing
+
+The words on buttons, messages and titles shape how official the product feels. These rules cover on-screen text, not the content itself.
+
+- **Address:** "you". In the Indonesian version, use "Anda" with a capital A.
+- **Capitals:** only at the start of a sentence and for proper names, including titles and buttons: "Create report", not "Create Report".
+- **Buttons:** a verb, plus a noun when needed: "Save", "Create report", "Download certificate". Not "OK", "Yes", "Submit" or "Click here".
+- **One term per thing:** pick one and use it on every screen, for example "Sign in" and "Sign out", not a mix of "Login", "Log in" and "Sign in".
+- **Error messages:** say what happened and what to do, without blame and without exclamation marks: "Email is empty." not "Error! Field required!".
+- **Success messages:** short and naming the result: "Report saved."
+- **Abbreviations:** spell them out the first time on a page, for example "Blood Donor Unit (UDD)".
+- **Numbers and time:** "24 December 2026", "2:30 pm", "1,250 volunteers", "2.5 kg". The Indonesian version uses Indonesian conventions.
+
+| Avoid | Use |
+|---|---|
+| Submit | Send |
+| Data saved successfully! | Data saved. |
+| An error occurred. | Data not saved. Check your connection, then try again. |
+| Are you sure? | Delete this report? |
+| Click here to download | Download the guide (PDF, 2 MB) |
