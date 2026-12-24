@@ -43,7 +43,7 @@ const inline = (s) => esc(s).split(/(`[^`]+`)/).map((p) => (p.startsWith('`') ? 
 const baris = (l) => l.split('|').slice(1, -1).map((c) => inline(c.trim()));
 
 // Tabel palet tampil sebagai kartu warna. HEX dan RGB di tabel harus sama dengan token di :root.
-const palet = (l) => `<div class="demo-tokens demo-palet">${l.map((x) => {
+const palet = (l) => `<div class="reveal demo-tokens demo-palet">${l.map((x) => {
   const [nama, token, hex, rgb, cmyk] = x.split('|').slice(1, -1).map((c) => c.trim().replaceAll('`', ''));
   assert(fondasi.includes(`${token}: ${hex};`), `Warna ${token} di tabel palet berbeda dari :root`);
   assert.equal(rgb, hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(', '), `RGB ${token} tidak cocok dengan ${hex}`);
@@ -52,7 +52,7 @@ const palet = (l) => `<div class="demo-tokens demo-palet">${l.map((x) => {
 
 // Contoh yang hanya tampil di demo, dipasang tepat di bawah subjudul (kunci: judul Indonesia dan Inggris)
 const contohSub = {};
-const sisip = (judul) => (contohSub[judul] ? `<div class="demo-contoh">${contohSub[judul]}</div>` : '');
+const sisip = (judul) => (contohSub[judul] ? `<div class="reveal demo-contoh">${contohSub[judul]}</div>` : '');
 
 function teks(md) {
   return md.trim().split(/\n{2,}/).filter(Boolean).map((b) => {
@@ -79,11 +79,11 @@ const nilai = (blok) => Object.fromEntries([...blok.matchAll(/(--[\w-]+):\s*([^;
 const terang = nilai(css.match(/:root \{[\s\S]*?\n\}/)[0]);
 const gelap = nilai(css.match(/\[data-theme="dark"\] \{[\s\S]*?\n\}/)[0]);
 const token = (awalan) => Object.keys(terang).filter((k) => k.startsWith(awalan));
-const daftar = (awalan, contoh) => `<div class="demo-tokens">${token(awalan).map((k) => `<div>${contoh(k)}<code>${k}</code><small>${terang[k]}</small></div>`).join('')}</div>`;
+const daftar = (awalan, contoh) => `<div class="reveal demo-tokens">${token(awalan).map((k) => `<div>${contoh(k)}<code>${k}</code><small>${terang[k]}</small></div>`).join('')}</div>`;
 const tampilan = {
-  '2. Token': `<div class="demo-tokens">${token('--color-').map((k) => `<div><i class="demo-box" style="background:var(${k})"></i><code>${k}</code><small><span data-en="Light">Terang</span> ${terang[k]}<br><span data-en="Dark">Gelap</span> ${gelap[k] ?? terang[k]}</small></div>`).join('')}</div>`,
-  '3. Tipografi': `<div class="demo-type">${token('--text-').reverse().map((k) => `<div><span style="font-size:var(${k})">Contoh teks</span><code>${k} · ${terang[k]}</code></div>`).join('')}<div><span style="font-family:var(--font-mono)">Geist Mono 0123</span><code>--font-mono</code></div></div>`,
-  '4. Spasi': `<div class="demo-type">${token('--space-').map((k) => `<div><i class="demo-bar" style="width:var(${k})"></i><code>${k} · ${terang[k]}</code></div>`).join('')}</div>`,
+  '2. Token': `<div class="reveal demo-tokens">${token('--color-').map((k) => `<div><i class="demo-box" style="background:var(${k})"></i><code>${k}</code><small><span data-en="Light">Terang</span> ${terang[k]}<br><span data-en="Dark">Gelap</span> ${gelap[k] ?? terang[k]}</small></div>`).join('')}</div>`,
+  '3. Tipografi': `<div class="reveal demo-type">${token('--text-').reverse().map((k) => `<div><span style="font-size:var(${k})">Contoh teks</span><code>${k} · ${terang[k]}</code></div>`).join('')}<div><span style="font-family:var(--font-mono)">Geist Mono 0123</span><code>--font-mono</code></div></div>`,
+  '4. Spasi': `<div class="reveal demo-type">${token('--space-').map((k) => `<div><i class="demo-bar" style="width:var(${k})"></i><code>${k} · ${terang[k]}</code></div>`).join('')}</div>`,
   '5. Radius, bayangan, gerak': daftar('--radius-', (k) => `<i class="demo-box" style="border-radius:var(${k})"></i>`) + daftar('--shadow-', (k) => `<i class="demo-box" style="box-shadow:var(${k})"></i>`),
 };
 // Palet IFRC ikut tampil di bagian Token; isinya diambil dari bagian 10 supaya hanya ditulis sekali
@@ -251,7 +251,7 @@ function padanan(l) {
     return `<span class="demo-padanan-ikon"><img data-padanan="${esc(f)}" alt="" width="48" height="48"><code>${esc(kode).replace(/[/-]/g, '$&<wbr>')}</code></span>`;
   };
   const isi = (sel) => sel.trim().split(/(`[\w-]+\/[^`]+`)/).map((p) => (/^`[\w-]+\//.test(p) ? ubin(p.slice(1, -1)) : p.replace(/^[,.\s]+|[,\s]+$/g, '') && `<span class="demo-padanan-ket">${inline(p.replace(/^[,.\s]+|[,\s]+$/g, ''))}</span>`)).join('');
-  return `<div class="demo-padanan" tabindex="0" role="region" aria-label="Padanan layanan">${l.slice(2).map((r) => { const [nama, ikon] = r.split('|').slice(1, -1); return `<section><h5>${inline(nama.trim())}</h5><div>${isi(ikon)}</div></section>`; }).join('')}</div>`;
+  return `<div class="reveal demo-padanan" tabindex="0" role="region" aria-label="Padanan layanan">${l.slice(2).map((r) => { const [nama, ikon] = r.split('|').slice(1, -1); return `<section><h5>${inline(nama.trim())}</h5><div>${isi(ikon)}</div></section>`; }).join('')}</div>`;
 }
 
 // --- Contoh untuk bagian yang isinya hanya teks. T('Indonesia|English') menulis teks dua bahasa.
@@ -276,14 +276,14 @@ const daftarLatar = [['red-dark', 'white'], ['navy', 'white'], ['blue-dark', 'wh
 pasangSub('Memakai palet di antarmuka', 'Using the palette in interfaces', `<div class="demo-latar">${daftarLatar.map(([l, t, besar]) => `<div style="background:var(--ifrc-${l});color:var(--ifrc-${t})"><span${besar ? ' class="besar"' : ''} data-en="${besar ? '24px+ only' : 'Sample text'}">${besar ? 'Hanya 24px+' : 'Contoh teks'}</span><small>--ifrc-${l}</small></div>`).join('')}</div>`);
 
 const kotakTata = (t, kelas) => T(t, 'div', ` class="${kelas}"`);
-tampilan['7. Layout dan grid'] = `<div class="demo-contoh demo-dua"><figure><div class="demo-tata demo-tata-a">${[['Header|Header', 'th'], ['Hero|Hero', 'hero'], ['Judul section|Section title', 'judul'], ['Kartu|Card', 'k'], ['Kartu|Card', 'k'], ['Footer|Footer', 'tf']].map((x) => kotakTata(...x)).join('')}</div><figcaption>${T('A. Halaman depan: tanpa sidebar, isi 1120px di tengah|A. Home page: no sidebar, 1120px content in the centre')}</figcaption></figure><figure><div class="demo-tata demo-tata-b">${[['Header 64px|Header 64px', 'th'], ['Sidebar 272px|Sidebar 272px', 'ts'], ['Breadcrumb|Breadcrumb', 'tb'], ['Kepala halaman|Page header', 'tk'], ['Section bacaan|Reading section', 'tm'], ['Sebelumnya dan berikutnya|Previous and next', 'tp'], ['Footer|Footer', 'tf']].map((x) => kotakTata(...x)).join('')}</div><figcaption>${T('B. Halaman kerja: sidebar tetap, isi paling lebar 1200px|B. Work page: fixed sidebar, content up to 1200px')}</figcaption></figure></div>`;
+tampilan['7. Layout dan grid'] = `<div class="reveal demo-contoh demo-dua"><figure><div class="demo-tata demo-tata-a">${[['Header|Header', 'th'], ['Hero|Hero', 'hero'], ['Judul section|Section title', 'judul'], ['Kartu|Card', 'k'], ['Kartu|Card', 'k'], ['Footer|Footer', 'tf']].map((x) => kotakTata(...x)).join('')}</div><figcaption>${T('A. Halaman depan: tanpa sidebar, isi 1120px di tengah|A. Home page: no sidebar, 1120px content in the centre')}</figcaption></figure><figure><div class="demo-tata demo-tata-b">${[['Header 64px|Header 64px', 'th'], ['Sidebar 272px|Sidebar 272px', 'ts'], ['Breadcrumb|Breadcrumb', 'tb'], ['Kepala halaman|Page header', 'tk'], ['Section bacaan|Reading section', 'tm'], ['Sebelumnya dan berikutnya|Previous and next', 'tp'], ['Footer|Footer', 'tf']].map((x) => kotakTata(...x)).join('')}</div><figcaption>${T('B. Halaman kerja: sidebar tetap, isi paling lebar 1200px|B. Work page: fixed sidebar, content up to 1200px')}</figcaption></figure></div>`;
 
 // Kedua tema tampil sekaligus: token terang ditulis langsung, token gelap datang dari [data-theme="dark"]
 const layarTema = (atribut) => `<div class="demo-tema" ${atribut}><div class="card"><img src="/logo/pmi/logo-pmi-horizontal.svg" alt="" width="110">${T('Laporan kegiatan|Activity report', 'strong')}${T('Kartu, teks, dan garis ikut berganti. Logo tetap di atas putih.|Cards, text, and borders change. The logo stays on white.', 'p')}<span class="btn btn-primary">${T('Buat laporan|Create report')}</span></div>${T('Footer tetap gelap|The footer stays dark', 'div', ' class="demo-tema-kaki"')}</div>`;
-tampilan['8. Mode gelap'] = tanam(`<div class="demo-contoh demo-dua"><figure>${layarTema(`style="${Object.entries(terang).filter(([k]) => /^--(color|shadow)-/.test(k)).map(([k, v]) => `${k}:${v}`).join(';')}"`)}<figcaption>${T('Terang|Light')}</figcaption></figure><figure>${layarTema('data-theme="dark"')}<figcaption>${T('Gelap|Dark')}</figcaption></figure></div>`);
+tampilan['8. Mode gelap'] = tanam(`<div class="reveal demo-contoh demo-dua"><figure>${layarTema(`style="${Object.entries(terang).filter(([k]) => /^--(color|shadow)-/.test(k)).map(([k, v]) => `${k}:${v}`).join(';')}"`)}<figcaption>${T('Terang|Light')}</figcaption></figure><figure>${layarTema('data-theme="dark"')}<figcaption>${T('Gelap|Dark')}</figcaption></figure></div>`);
 
 const garis = (px, tebal) => `<svg width="${px}" height="${px}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${tebal}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>`;
-tampilan['9. Ikon dan gambar'] = `<div class="demo-contoh">${rak(
+tampilan['9. Ikon dan gambar'] = `<div class="reveal demo-contoh">${rak(
   sampel(garis(20, 2), 'Antarmuka, 18–20px|Interface, 18–20px', 'stroke-width="2"'),
   sampel(garis(40, 1.5), 'Kartu, 40px|Card, 40px', 'stroke-width="1.5"'),
   sampel(`<span class="btn btn-ghost">${garis(18, 2)}${T('Beranda|Home')}</span>`, 'Ada teks: ikon hanya hiasan|With text: icon is decorative', 'aria-hidden="true"'),
@@ -291,7 +291,7 @@ tampilan['9. Ikon dan gambar'] = `<div class="demo-contoh">${rak(
 
 const nilaiKata = (benar, isi) => `<figure class="demo-kata"><figcaption class="${benar ? 'ya' : 'tidak'}">${benar ? T('✓ Pakai|✓ Use') : T('✗ Hindari|✗ Avoid')}</figcaption>${isi}</figure>`;
 const dialogMini = (judul, isi, a, b) => `<div class="card">${T(judul, 'strong')}${T(isi, 'p')}<div class="dialog-aksi"><span class="btn btn-ghost">${T(a)}</span><span class="btn btn-ghost btn-bahaya">${T(b)}</span></div></div>`;
-tampilan['11. Gaya bahasa antarmuka'] = `<div class="demo-contoh demo-dua">${nilaiKata(false, dialogMini('Apakah Anda yakin?|Are you sure?', 'Tindakan ini tidak bisa dibatalkan!|This cannot be undone!', 'Tidak|No', 'Ya|Yes') + `<div class="note note-bad">${T('Error! Field wajib diisi!|Error! Field required!')}</div>` + `<span class="btn btn-primary">${T('Submit')}</span>`)}${nilaiKata(true, dialogMini('Hapus laporan ini?|Delete this report?', 'Laporan yang dihapus tidak bisa dikembalikan.|A deleted report cannot be restored.', 'Batal|Cancel', 'Hapus|Delete') + `<div class="note note-bad">${T('Email belum diisi.|Email is empty.')}</div>` + `<span class="btn btn-primary">${T('Kirim laporan|Send report')}</span>`)}</div>`;
+tampilan['11. Gaya bahasa antarmuka'] = `<div class="reveal demo-contoh demo-dua">${nilaiKata(false, dialogMini('Apakah Anda yakin?|Are you sure?', 'Tindakan ini tidak bisa dibatalkan!|This cannot be undone!', 'Tidak|No', 'Ya|Yes') + `<div class="note note-bad">${T('Error! Field wajib diisi!|Error! Field required!')}</div>` + `<span class="btn btn-primary">${T('Submit')}</span>`)}${nilaiKata(true, dialogMini('Hapus laporan ini?|Delete this report?', 'Laporan yang dihapus tidak bisa dikembalikan.|A deleted report cannot be restored.', 'Batal|Cancel', 'Hapus|Delete') + `<div class="note note-bad">${T('Email belum diisi.|Email is empty.')}</div>` + `<span class="btn btn-primary">${T('Kirim laporan|Send report')}</span>`)}</div>`;
 
 pasangSub('Menu akun', 'Account menu', `<div class="demo-tengah">${komponen.match(/<div class="menu-akun" id="menu-akun-contoh"[\s\S]*?\n      <\/div>/)[0].replace(/ (id="menu-akun-contoh"|role="\w+")/g, '')}</div>`);
 pasangSub('Favicon, ikon aplikasi, dan manifest', 'Favicon, app icon and manifest', rak(
