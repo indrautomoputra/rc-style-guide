@@ -242,46 +242,6 @@ ${[
 </div>
 `;
 
-// Lembar contoh untuk README. Awalan kelas mencegah gaya antar-ikon IFRC saling menimpa.
-function lembar(file, judul, daftarIkon) {
-  const kolom = 8, lebar = 104, tinggi = 104, baris = Math.ceil(daftarIkon.length / kolom);
-  const isi = daftarIkon.map(([f, label], i) => {
-    const svg = read(`icon/${f}.svg`);
-    const [, atribut, dalam] = svg.match(/<svg([^>]*)>([\s\S]*)<\/svg>/);
-    const x = (i % kolom) * lebar, y = Math.floor(i / kolom) * tinggi;
-    return `<svg x="${x + 26}" y="${y + 18}" width="52" height="52" viewBox="${atribut.match(/viewBox="([^"]+)"/)[1]}"${/fill="currentColor"/.test(atribut) ? ' fill="#011E41"' : ''}>${dalam.replace(/\bst(\d+)\b/g, `i${i}-$1`).replaceAll('currentColor', '#011E41').trim()}</svg>\n<text x="${x + lebar / 2}" y="${y + 88}">${esc(label)}</text>`;
-  }).join('\n');
-  const tujuan = new URL(`icon/${file}`, import.meta.url);
-  const baru = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${kolom * lebar} ${baris * tinggi}" role="img" aria-label="${judul}">\n<rect width="100%" height="100%" rx="12" fill="#FFFFFF"/>\n<g font-family="system-ui, sans-serif" font-size="11" fill="#374151" text-anchor="middle">\n${isi}\n</g>\n</svg>\n`;
-  // Tulis hanya kalau isinya berubah, supaya git tidak mencatat file yang sama (CRLF di Windows)
-  if (read(`icon/${file}`) !== baru) writeFileSync(tujuan, baru);
-}
-const warnaIkon = (asal, kategori, nama) => `${asal === 'PMI' ? 'pmi' : 'sims-ifrc'}/${kategori}/colour/${asal}-icons-colour_${nama}`;
-lembar('contoh-humanitarian.svg', 'Contoh ikon kemanusiaan', [
-  [warnaIkon('IFRC', 'disasters', 'Floods'), 'Banjir'],
-  [warnaIkon('IFRC', 'disasters', 'Earthquake-destruction'), 'Gempa'],
-  [warnaIkon('IFRC', 'disasters', 'Volcano-eruption'), 'Gunung meletus'],
-  [warnaIkon('PMI', 'disasters', 'Victim-evacuation'), 'Evakuasi'],
-  [warnaIkon('IFRC', 'health', 'Blood-donation'), 'Donor darah'],
-  [warnaIkon('PMI', 'health', 'Wheelchair'), 'Kursi roda'],
-  [warnaIkon('PMI', 'transport', 'Excavator'), 'Ekskavator'],
-  [warnaIkon('PMI', 'transport', 'Mobile-kitchen'), 'Dapur keliling'],
-  [warnaIkon('PMI', 'relief', 'Rice'), 'Beras'],
-  [warnaIkon('PMI', 'relief', 'Hygiene-kit'), 'Hygiene kit'],
-  [warnaIkon('PMI', 'relief', 'School-bag'), 'Tas sekolah'],
-  [warnaIkon('PMI', 'relief', 'Solar-lamp'), 'Lampu surya'],
-  [warnaIkon('PMI', 'relief', 'Family-tent'), 'Tenda keluarga'],
-  [warnaIkon('PMI', 'equipment', 'Wheelbarrow'), 'Gerobak'],
-  [warnaIkon('PMI', 'equipment', 'Satellite-phone'), 'Telepon satelit'],
-  [warnaIkon('PMI', 'equipment', 'AED'), 'AED'],
-]);
-lembar('contoh-ui.svg', 'Contoh ikon antarmuka dan DevOps', [
-  ['go-ifrc/actions/search-line', 'search'], ['go-ifrc/actions/download-line', 'download'], ['go-ifrc/actions/edit-line', 'edit'], ['go-ifrc/status/alert-line', 'alert'],
-  ['go-ifrc/navigation/menu-line', 'menu'], ['go-ifrc/settings/settings-line', 'settings'], ['go-ifrc/account-security/lock-line', 'lock'], ['go-ifrc/forms/calendar-line', 'calendar'],
-  ['ui/devops/server-line', 'server'], ['ui/devops/database-line', 'database'], ['ui/devops/git-branch-line', 'git-branch'], ['ui/devops/pipeline-line', 'pipeline'],
-  ['ui/devops/rocket-line', 'rocket'], ['ui/devops/firewall-line', 'firewall'], ['ui/charts/bar-chart-line', 'bar-chart'], ['ui/devices/laptop-line', 'laptop'],
-]);
-
 // Tabel padanan layanan: setiap nama ikon tampil bersama gambarnya. Gambarnya dipasang skrip halaman dari #isi-ikon.
 function padanan(l) {
   const ubin = (kode) => {
@@ -358,6 +318,46 @@ pasangSub('Bentuk', 'Shape', rak(
 pasangSub('Lambang yang dilindungi', 'Protected emblems', rak(
   sampel(gbr('colour', 'Health-service', 72, 'health'), '✓ Layanan kesehatan tanpa lambang|✓ Health service without an emblem'),
   sampel(gbr('colour', 'Blood-stock', 72, 'health'), '✓ Darah digambar sebagai tetes|✓ Blood drawn as a drop')));
+
+// Lembar contoh untuk README. Awalan kelas mencegah gaya antar-ikon IFRC saling menimpa.
+function lembar(file, judul, daftarIkon) {
+  const kolom = 8, lebar = 104, tinggi = 104, baris = Math.ceil(daftarIkon.length / kolom);
+  const isi = daftarIkon.map(([f, label], i) => {
+    const svg = read(`icon/${f}.svg`);
+    const [, atribut, dalam] = svg.match(/<svg([^>]*)>([\s\S]*)<\/svg>/);
+    const x = (i % kolom) * lebar, y = Math.floor(i / kolom) * tinggi;
+    return `<svg x="${x + 26}" y="${y + 18}" width="52" height="52" viewBox="${atribut.match(/viewBox="([^"]+)"/)[1]}"${/fill="currentColor"/.test(atribut) ? ' fill="#011E41"' : ''}>${dalam.replace(/\bst(\d+)\b/g, `i${i}-$1`).replaceAll('currentColor', '#011E41').trim()}</svg>\n<text x="${x + lebar / 2}" y="${y + 88}">${esc(label)}</text>`;
+  }).join('\n');
+  const tujuan = new URL(`icon/${file}`, import.meta.url);
+  const baru = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${kolom * lebar} ${baris * tinggi}" role="img" aria-label="${judul}">\n<rect width="100%" height="100%" rx="12" fill="#FFFFFF"/>\n<g font-family="system-ui, sans-serif" font-size="11" fill="#374151" text-anchor="middle">\n${isi}\n</g>\n</svg>\n`;
+  // Tulis hanya kalau isinya berubah, supaya git tidak mencatat file yang sama (CRLF di Windows)
+  if (read(`icon/${file}`) !== baru) writeFileSync(tujuan, baru);
+}
+const warnaIkon = (asal, kategori, nama) => `${asal === 'PMI' ? 'pmi' : 'sims-ifrc'}/${kategori}/colour/${asal}-icons-colour_${nama}`;
+lembar('contoh-humanitarian.svg', 'Contoh ikon kemanusiaan', [
+  [warnaIkon('IFRC', 'disasters', 'Floods'), 'Banjir'],
+  [warnaIkon('IFRC', 'disasters', 'Earthquake-destruction'), 'Gempa'],
+  [warnaIkon('IFRC', 'disasters', 'Volcano-eruption'), 'Gunung meletus'],
+  [warnaIkon('PMI', 'disasters', 'Victim-evacuation'), 'Evakuasi'],
+  [warnaIkon('IFRC', 'health', 'Blood-donation'), 'Donor darah'],
+  [warnaIkon('PMI', 'health', 'Wheelchair'), 'Kursi roda'],
+  [warnaIkon('PMI', 'transport', 'Excavator'), 'Ekskavator'],
+  [warnaIkon('PMI', 'transport', 'Mobile-kitchen'), 'Dapur keliling'],
+  [warnaIkon('PMI', 'relief', 'Rice'), 'Beras'],
+  [warnaIkon('PMI', 'relief', 'Hygiene-kit'), 'Hygiene kit'],
+  [warnaIkon('PMI', 'relief', 'School-bag'), 'Tas sekolah'],
+  [warnaIkon('PMI', 'relief', 'Solar-lamp'), 'Lampu surya'],
+  [warnaIkon('PMI', 'relief', 'Family-tent'), 'Tenda keluarga'],
+  [warnaIkon('PMI', 'equipment', 'Wheelbarrow'), 'Gerobak'],
+  [warnaIkon('PMI', 'equipment', 'Satellite-phone'), 'Telepon satelit'],
+  [warnaIkon('PMI', 'equipment', 'AED'), 'AED'],
+]);
+lembar('contoh-ui.svg', 'Contoh ikon antarmuka dan DevOps', [
+  ['go-ifrc/actions/search-line', 'search'], ['go-ifrc/actions/download-line', 'download'], ['go-ifrc/actions/edit-line', 'edit'], ['go-ifrc/status/alert-line', 'alert'],
+  ['go-ifrc/navigation/menu-line', 'menu'], ['go-ifrc/settings/settings-line', 'settings'], ['go-ifrc/account-security/lock-line', 'lock'], ['go-ifrc/forms/calendar-line', 'calendar'],
+  ['ui/devops/server-line', 'server'], ['ui/devops/database-line', 'database'], ['ui/devops/git-branch-line', 'git-branch'], ['ui/devops/pipeline-line', 'pipeline'],
+  ['ui/devops/rocket-line', 'rocket'], ['ui/devops/firewall-line', 'firewall'], ['ui/charts/bar-chart-line', 'bar-chart'], ['ui/devices/laptop-line', 'laptop'],
+]);
 
 const aturan = readmeS.filter((s) => ['Aturan wajib', 'Jangan', 'Membuat komponen baru', 'Checklist selesai'].includes(s.judul));
 assert.equal(aturan.length, 4, 'Bagian aturan di README.md berubah nama');
