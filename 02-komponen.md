@@ -1392,6 +1392,58 @@ Daftar lengkap semua ikon, dengan pencarian dan filter, ada di Pustaka → [Semu
 
 Ambil dari folder [`icon/`](icon), jangan menggambar ikon baru kalau yang cocok sudah ada. Isinya empat folder besar menurut sumbernya: `go-ifrc/` (antarmuka, go-icons), `sims-ifrc/` (layanan kemanusiaan, ikon resmi IFRC), `pmi/` (layanan PMI buatan panduan ini, gaya sama dengan `sims-ifrc/`), dan `ui/` (antarmuka dan DevOps buatan panduan ini, gaya sama dengan `go-ifrc/`). Pilih kategorinya, atau cari lewat nama filenya (bahasa Inggris), misalnya `flood`, `water`, `download`.
 
+```html
+<div class="ikon-contoh">
+  <figure>
+    <div class="ikon-layar">
+      <button type="button" class="btn btn-primary">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m18.031 16.617 4.283 4.282-1.415 1.415-4.282-4.283A8.96 8.96 0 0 1 11 20c-4.968 0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9a8.96 8.96 0 0 1-1.969 5.617Zm-2.006-.742A6.977 6.977 0 0 0 18 11c0-3.868-3.133-7-7-7-3.868 0-7 3.132-7 7 0 3.867 3.132 7 7 7a6.977 6.977 0 0 0 4.875-1.975l.15-.15Z"/></svg>
+        Cari lokasi
+      </button>
+    </div>
+    <figcaption><strong>Tombol dan menu, 18px</strong><code>go-ifrc/</code> <code>ui/</code></figcaption>
+  </figure>
+  <figure>
+    <div class="ikon-layar">
+      <span class="ikon-penanda"><svg viewBox="0 0 56 56" fill="currentColor" aria-hidden="true"><g transform="translate(4.2 1.9) scale(.87)"><path d="M4 14v37a1 1 0 0 0 1 1h44.2a1 1 0 0 0 .63-1.77Z"/><g transform="translate(26 32) rotate(39.3)"><path d="M-9-3.5v-11.5L0-23l9 8v11.5Z"/><circle cx="-19" cy="-8" r="4.5"/><circle cx="17.5" cy="-7.5" r="4"/><circle cx="16" cy="-18" r="2.8"/></g></g></svg></span>
+      Longsor, 3 lokasi
+    </div>
+    <figcaption><strong>Penanda peta dan legenda, 20px</strong><code>go-ifrc/humanitarian/</code> <code>ui/humanitarian/</code></figcaption>
+  </figure>
+  <figure>
+    <div class="ikon-layar">
+      <div class="card card-topic">
+        <span class="icon-ifrc" style="--icon:url('/icon/sims-ifrc/disasters/black/IFRC-icons-black_Floods.svg')" aria-hidden="true"></span>
+        <div><h3>Banjir</h3><p>Panduan siaga dan evakuasi.</p></div>
+      </div>
+    </div>
+    <figcaption><strong>Kartu topik, 40px</strong><code>sims-ifrc/…/black/</code> <code>pmi/…/black/</code></figcaption>
+  </figure>
+  <figure>
+    <div class="ikon-layar">
+      <img class="icon-colour ikon-besar only-light" src="/icon/pmi/relief/colour/PMI-icons-colour_Family-kit.svg" alt="">
+      <span class="icon-ifrc ikon-besar only-dark" style="--icon:url('/icon/pmi/relief/black/PMI-icons-black_Family-kit.svg')" aria-hidden="true"></span>
+    </div>
+    <figcaption><strong>Ilustrasi dua warna, 80px</strong><code>…/colour/</code>, di mode gelap <code>…/black/</code></figcaption>
+  </figure>
+</div>
+```
+
+```css
+.icon-ifrc, .icon-colour { display: inline-block; width: 40px; height: 40px; flex-shrink: 0; }
+.icon-ifrc { color: var(--color-navy); background-color: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.ikon-besar { width: 80px; height: 80px; }
+.ikon-penanda { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border: 3px solid var(--color-red); border-radius: var(--radius-full); background: var(--color-white); color: var(--color-red); }
+.ikon-penanda svg { width: 20px; height: 20px; }
+/* susunan contoh di panduan ini */
+.ikon-contoh { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-6); }
+.ikon-contoh figure { margin: 0; min-width: 0; }
+.ikon-layar { display: flex; align-items: center; justify-content: center; gap: var(--space-3); min-height: 160px; padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-gray-50); color: var(--color-gray-700); }
+.ikon-contoh figcaption { margin-top: var(--space-3); font-size: var(--text-base); color: var(--color-gray-500); }
+.ikon-contoh figcaption strong { display: block; font-weight: 600; color: var(--color-navy); }
+.ikon-contoh figcaption code { font-family: var(--font-mono); font-size: var(--text-xs); }
+```
+
 | Letak file | Untuk | Cara pakai |
 |---|---|---|
 | `icon/go-ifrc/<kategori>/`, `icon/ui/<kategori>/` | Ikon kecil, biasanya 18–20px: tombol, menu, status. Untuk 24–32px tetap pakai ikon ini dan ubah lebar serta tingginya. Pilih akhiran `-line`; `-fill` hanya untuk keadaan aktif. Ikon padat di `go-ifrc/humanitarian/` juga hanya untuk ukuran kecil | Tempel isi SVG langsung, tambahkan `class="icon"`. Di React boleh memakai paket `@ifrc-go/icons`, kecuali untuk ikon di `icon/ui/` |
@@ -1456,38 +1508,6 @@ Padanan layanan PMI dan Gerakan. Semua ada dalam `black/`, `colour/`, dan `white
 | Saat bencana | `disasters/Victim-evacuation`, `health/*First-aid-CPR`, `relief/*Tent`, `relief/*Water-tank` |
 | Pascabencana | `disasters/Public-facility-rehabilitation`, `disasters/Housing-reconstruction`, `disasters/Reconstruction`, `disasters/New-start`, `disasters/*Early-recovery`, `relief/*Livelihoods` |
 | Perlindungan dan layanan ICRC | `people/Safeguarding`, `people/Detention-visit`, `disasters/Weapon-contamination`, `movement/International-humanitarian-law`, `health/Physical-rehabilitation`, `health/Dead-body-management` |
-
-```html
-<div class="stack">
-  <p class="tags">
-    <svg class="icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-        <g clip-path="url(#alert-line_svg__a)">
-            <path d="m12.866 3 9.526 16.5a1 1 0 0 1-.866 1.5H2.474a1 1 0 0 1-.866-1.5L11.134 3a1 1 0 0 1 1.732 0Zm-8.66 16h15.588L12 5.5 4.206 19ZM11 16h2v2h-2v-2Zm0-7h2v5h-2V9Z"/>
-        </g>
-        <defs>
-            <clipPath id="alert-line_svg__a">
-                <path d="M0 0h24v24H0z"/>
-            </clipPath>
-        </defs>
-    </svg>
-    Ikon antarmuka, 18px
-  </p>
-  <p class="tags">
-    <span class="icon-ifrc" style="--icon:url('/icon/sims-ifrc/disasters/black/IFRC-icons-black_Floods.svg')" aria-hidden="true"></span>
-    Ikon topik, 40px
-  </p>
-  <p class="tags">
-    <img class="icon-colour only-light" src="/icon/sims-ifrc/transport/colour/IFRC-icons-colour_Airdrop.svg" alt="">
-    <span class="icon-ifrc only-dark" style="--icon:url('/icon/sims-ifrc/transport/black/IFRC-icons-black_Airdrop.svg')" aria-hidden="true"></span>
-    Ikon dua warna, 40px
-  </p>
-</div>
-```
-
-```css
-.icon-ifrc, .icon-colour { display: inline-block; width: 40px; height: 40px; flex-shrink: 0; }
-.icon-ifrc { color: var(--color-navy); background-color: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
-```
 
 - Salin hanya file ikon yang dipakai ke project tujuan, lalu sesuaikan `/icon/...` dengan alamat folder aset di sana. Tulis dari akar situs.
 - `icon-ifrc` memerlukan server web. Kalau HTML dibuka langsung dari disk (`file://`), browser memblokir mask dan ikonnya tidak tampil.
