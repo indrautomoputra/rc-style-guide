@@ -107,6 +107,13 @@ const karung = (isi) => ({ merah: p('M165 150c-60 90-70 205-30 300h260c40-95 30-
 const putar = (sudut, merah, garis) => ({ merah: `<g transform="rotate(${sudut} 250 250)">${merah}</g>`, garis: `<g transform="rotate(${sudut} 250 250)">${garis}</g>` });
 const geser = (d) => `<g transform="translate(15 15)">${p(d)}</g>`;
 // Huruf digambar sebagai garis, bukan <text>, supaya tidak bergantung pada fon perangkat (lebar 100, tinggi y170-330)
+// Setengah roda gigi (sisi -1 kiri, 1 kanan) dengan tepi retak zigzag; k = skala dari kanvas 56
+const gigiBelah = (sisi, k = 1) => {
+  const xy = (x, y) => `${+(x * k).toFixed(1)} ${+(y * k).toFixed(1)}`;
+  const titikGigi = (sudut, jari) => { const a = sudut * Math.PI / 180; return xy(28 + sisi * jari * Math.cos(a), 28 + jari * Math.sin(a)); };
+  const luar = [-67.5, -22.5, 22.5, 67.5].flatMap((t) => [titikGigi(t - 16, 15), titikGigi(t - 9, 21), titikGigi(t + 9, 21), titikGigi(t + 16, 15)]);
+  return `<path transform="translate(${sisi * 3 * k} 0)" d="M${[titikGigi(-90, 15), ...luar, titikGigi(90, 15)].join('L')}L${xy(23, 39)}L${xy(28, 34)}A${6 * k} ${6 * k} 0 0 ${sisi < 0 ? 1 : 0} ${xy(28, 22)}L${xy(33, 18)}Z"/>`;
+};
 const huruf = {
   K: (x) => `M${x} 170v160M${x + 100} 170l-100 85M${x + 35} 225l65 105`,
   E: (x) => `M${x + 90} 170H${x}v160h90M${x} 250h75`,
@@ -165,6 +172,11 @@ const pmi = {
   'disasters/Mitigation': { merah: r(230, 210, 50, 220), garis: ombak(45, 290, 4) + ombak(45, 345, 4) + ombak(45, 400, 4) + r(220, 200, 50, 230) + p('M220 275h50M220 350h50M285 290l85-80 85 80M310 275v155h120V275M350 430v-75h40v75M220 430h235') },
   'disasters/Early-warning-system': { merah: p('M245 175l-90-45v130l90-45Z') + p('M285 175l90-45v130l-90-45Z'), garis: p('M225 160l-90-45v130l90-45ZM275 160l90-45v130l-90-45ZM225 145h50v70h-50ZM250 145v-35M250 215v225M250 290l-65 150M250 290l65 150M150 440h200M214 375h72') + c(250, 88, 22), aksen: p('M100 130a80 80 0 0 0 0 100M60 100a130 130 0 0 0 0 160M400 130a80 80 0 0 1 0 100M440 100a130 130 0 0 1 0 160') },
   'disasters/Anticipatory-action': { merah: c(355, 345, 85), garis: p('M215 280h-85a75 75 0 0 1-10-149 105 105 0 0 1 200-21 80 80 0 0 1 95 95M170 315l-35 55h55l-35 60M340 275v55l40 25') + c(340, 330, 90) },
+  'disasters/Fallen-tree': { merah: c(322, 160, 70), garis: p('M240 190a55 55 0 0 1 20-105 60 60 0 0 1 100 5 55 55 0 0 1 15 100 55 55 0 0 1-70 25 55 55 0 0 1-65-25ZM245 195 110 362M280 218 145 385M110 362l-55-4M122 376l-55 42M145 385l5 45M230 440V320l95-78 95 78v120M300 440v-70h50v70M40 440h420') },
+  'disasters/Drowning': { merah: c(180, 250, 55), garis: c(165, 235, 55) + p('M280 325 305 200 272 130a15 15 0 0 1 26-15l24 40V75a15 15 0 0 1 30 0v70l18-72a15 15 0 0 1 29 8l-17 74 30-38a15 15 0 0 1 23 19l-48 70-25 119') + ombak(50, 340, 10) + ombak(50, 390, 10) + ombak(50, 440, 10), aksen: p('M80 240l-30-18M95 180l-22-32M260 250l18-25') },
+  'disasters/Industrial-accident': { merah: r(80, 140, 62, 175), garis: p('M60 440V120h60v170l90-60v60l90-60v60h140v150ZM40 440h420') + [105, 215, 325].map((x) => r(x, 340, 55, 55)).join(''), aksen: p('M340 45l18 48 48-22-22 47 52 18-52 18 22 40-48-20-18 42-18-46-44 20 20-44-46-18 48-18-20-44 44 20Z') },
+  'disasters/Terror-attack': { merah: p('M245 170h40l-8 125h-24Z') + c(265, 355, 25), garis: p(`M${[...Array(24).keys()].map((i) => { const a = i * Math.PI / 12, j = i % 2 ? 150 : 205; return `${(250 + j * Math.sin(a)).toFixed(1)} ${(250 - j * Math.cos(a)).toFixed(1)}`; }).join('L')}ZM228 155h44l-10 130h-24Z`) + c(250, 340, 25) },
+  'disasters/Sabotage': { merah: `<g transform="translate(16 16)">${gigiBelah(1, 9)}</g>`, garis: gigiBelah(-1, 9) + gigiBelah(1, 9) },
   'disasters/Disaster': { merah: p('M165 285h220v160H165Z'), garis: p('M80 300 250 160l170 140M125 265v175h250V265M255 175l-25 60 35 45-30 55 25 50 -15 55M40 440h420'), aksen: p('M405 45l-45 80h55l-45 85') },
   'disasters/Emergency-response': { merah: p('M185 290a85 85 0 0 1 170 0v65H185Z'), garis: p('M165 275a85 85 0 0 1 170 0v65H165ZM125 340h250v60H125ZM250 215v60M220 245h60M80 440h340'), aksen: p('M250 125V65M125 180l-42-38M375 180l42-38M100 275H45M400 275h55') },
   'disasters/Prevention': { merah: p('M210 260l55-48 55 48v100H210Z'), garis: p(perisai) + p('M165 265l85-75 85 75M190 245v115h120V245M235 360v-55h30v55') },
@@ -395,12 +407,6 @@ const pmi = {
 
 // --- Padat: kanvas 56, bentuk isi satu warna untuk penanda peta, legenda, dan label (gaya go-ifrc/humanitarian)
 const garisTebal = (d, w) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
-// Setengah roda gigi (sisi -1 kiri, 1 kanan) dengan tepi retak zigzag, digeser supaya ada celah
-const gigiBelah = (sisi) => {
-  const titikGigi = (sudut, jari) => { const a = sudut * Math.PI / 180; return `${(28 + sisi * jari * Math.cos(a)).toFixed(1)} ${(28 + jari * Math.sin(a)).toFixed(1)}`; };
-  const luar = [-67.5, -22.5, 22.5, 67.5].flatMap((t) => [titikGigi(t - 16, 15), titikGigi(t - 9, 21), titikGigi(t + 9, 21), titikGigi(t + 16, 15)]);
-  return `<path transform="translate(${sisi * 3} 0)" d="M${[titikGigi(-90, 15), ...luar, titikGigi(90, 15)].join('L')}L23 39L28 34A6 6 0 0 ${sisi < 0 ? 1 : 0} 28 22L33 18Z"/>`;
-};
 // Menggeser dan mengecilkan gambar supaya tetap di area 6–50
 const muat = (x, y, skala, isi) => `<g transform="translate(${x} ${y}) scale(${skala})">${isi}</g>`;
 const padat = {
