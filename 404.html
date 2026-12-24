@@ -158,6 +158,46 @@
       gap: 4px;
     }
 
+    .hud-baris {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-suara {
+      position: relative;
+      padding: 0 10px;
+      font: inherit;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    /* Area sentuh diperluas tanpa membesarkan tombolnya */
+    .btn-suara::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+    }
+
+    .btn-suara:focus-visible {
+      outline: 2px solid var(--orange-light);
+      outline-offset: 2px;
+    }
+
+    .btn-suara svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .btn-suara[aria-pressed="true"] .suara-mati,
+    .btn-suara[aria-pressed="false"] .suara-nyala {
+      display: none;
+    }
+
     .heart-icon {
       width: 16px;
       height: 16px;
@@ -340,9 +380,17 @@
     }
 
     .card-aksi .btn-play {
-      background: transparent;
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      gap: 6px;
+      border: 0;
+      background: var(--orange-light);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .btn-play svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
     }
 
     .btn-home:hover,
@@ -354,9 +402,8 @@
 
     .card-aksi .btn-play:hover,
     .card-aksi .btn-play:focus-visible {
-      background: rgba(255, 255, 255, 0.1);
-      outline: 2px solid var(--orange-light);
-      outline-offset: 2px;
+      background: var(--white);
+      transform: none;
     }
 
     /* Animasi latar SVG */
@@ -984,7 +1031,7 @@
           <p class="card-desc">Halaman ini mungkin sedang kami bangun, atau alamatnya sudah berubah.</p>
           <div class="card-aksi">
             <a class="btn-home" href="./">Kembali ke beranda</a>
-            <button type="button" class="btn-play" id="btnPlay">Main sambil menunggu</button>
+            <button type="button" class="btn-play" id="btnPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5Z" /></svg>Mainkan game</button>
           </div>
         </div>
       </section>
@@ -996,10 +1043,15 @@
         <span class="hud-stat">Skor<strong id="scoreValue">0</strong></span>
         <span class="hud-stat">Terbaik<strong id="bestValue">0</strong></span>
       </div>
-      <div class="hud-panel lives" id="livesContainer" aria-label="Sisa nyawa: 3 dari 3">
-        <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
-        <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
-        <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+      <div class="hud-baris">
+        <button type="button" class="hud-panel btn-suara" id="btnSuara" aria-label="Suara game" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3V9Z" /><path class="suara-nyala" d="M16.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13" /><path class="suara-mati" d="M17 9.5l5 5M22 9.5l-5 5" /></svg>
+        </button>
+        <div class="hud-panel lives" id="livesContainer" aria-label="Sisa nyawa: 3 dari 3">
+          <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+          <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+          <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+        </div>
       </div>
     </div>
 
@@ -1076,6 +1128,124 @@
       }
       bestValueEl.textContent = String(bestScore);
 
+      // Bunyi dibuat dengan Web Audio, tanpa file suara. Musik menyala saat halaman dibuka;
+      // kalau browser memblokirnya, musik menyala di klik, ketukan, atau tombol keyboard pertama.
+      const SOUND_KEY = 'pmi_404_sound_v1';
+      const btnSuara = document.getElementById('btnSuara');
+      let suaraAktif = true;
+      try {
+        suaraAktif = localStorage.getItem(SOUND_KEY) !== 'off';
+      } catch (_) {}
+      // Di dalam bingkai (contoh di panduan) musik hanya mengikuti game, supaya pembaca panduan tidak terganggu
+      const DI_BINGKAI = window.self !== window.top;
+
+      // Setiap nada: [frekuensi Hz, mulai (detik), lama (detik)]
+      const BUNYI = {
+        mulai: [[392, 0, 0.12], [523, 0.1, 0.12], [659, 0.2, 0.22]],
+        tangkap: [[784, 0, 0.09], [1175, 0.07, 0.16]],
+        jatuh: [[220, 0, 0.14], [147, 0.1, 0.24]],
+        selesai: [[523, 0, 0.2], [440, 0.18, 0.2], [349, 0.36, 0.2], [262, 0.54, 0.45]]
+      };
+      let audio = null;
+
+      // Tombol menunjukkan keadaan sebenarnya: tetap "mati" selama browser masih memblokir suara
+      const sedangBunyi = () => suaraAktif && audio?.state === 'running';
+      const perbaruiTombol = () => btnSuara.setAttribute('aria-pressed', String(sedangBunyi()));
+
+      function nyalakanAudio() {
+        if (!suaraAktif || !window.AudioContext) return;
+        if (!audio) {
+          audio = new AudioContext();
+          audio.addEventListener('statechange', perbaruiTombol);
+        }
+        audio.resume();
+      }
+
+      perbaruiTombol();
+      if (!DI_BINGKAI) {
+        nyalakanAudio();
+        for (const jenis of ['pointerup', 'keydown']) {
+          window.addEventListener(jenis, (e) => {
+            if (!btnSuara.contains(e.target)) nyalakanAudio();
+          });
+        }
+      }
+
+      function bunyikan(nama) {
+        nyalakanAudio();
+        if (!suaraAktif || !audio) return;
+        for (const [hz, mulai, lama] of BUNYI[nama]) {
+          mainkanNada(hz, audio.currentTime + mulai, lama, 0.16);
+        }
+      }
+
+      function mainkanNada(hz, t, lama, volume) {
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = hz;
+        gain.gain.setValueAtTime(0, t);
+        gain.gain.linearRampToValueAtTime(volume, t + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + lama);
+        osc.connect(gain).connect(audio.destination);
+        osc.start(t);
+        osc.stop(t + lama);
+      }
+
+      // Musik latar: aransemen ceria Mars PMI (lagu: Iskandar), F=1, 4/4, 20 birama yang berulang.
+      // Format not angka:panjang, dalam satuan not 1/16; "5," berarti sol rendah, 0 berarti diam. Dimulai dari ketukan awal sebelum birama 1.
+      const MELODI = `5,:3 5,:1
+        3:4 1:8 1:3 1:1 | 6:4 4:4 0:3 4:1 5:3 6:1 | 5:4 3:3 1:1 2:4 3:4 | 2:8 0:3 5,:1 5,:3 5,:1
+        4:4 2:6 2:2 3:3 4:1 | 5:4 1:6 1:2 2:3 3:1 | 2:4 2:3 3:1 2:3 1:1 7,:3 6,:1 | 5,:8 0:3 5,:1 5,:3 5,:1
+        4:4 4:3 5:1 4:3 3:1 2:3 1:1 | 2:8 0:3 5,:1 5,:3 5,:1 | 3:4 3:3 4:1 5:3 6:1 5:3 4:1 | 3:8 0:2 1:2 1:3 1:1
+        4:4 4:3 5:1 6:6 4:2 | 3:3 2:1 3:3 4:1 5:4 0:2 3:2 | 2:4 2:3 3:1 4:3 4:1 3:3 2:1 | 5:8 0:2 1:2 1:3 1:1
+        4:4 4:3 5:1 6:6 4:2 | 3:3 2:1 3:3 4:1 5:4 0:2 3:2 | 5:2 5:4 3:2 5:2 5:2 4:2 2:2 | 1:8 0:4`;
+      // Akor iringan, satu per setengah birama
+      const AKOR = '1 1 4 1 1 5 5 5 2 5 1 1 2 5 5 5 4 2 5 5 1 1 1 1 4 4 1 1 2 5 5 1 4 4 1 1 1 5 1 1'.split(' ');
+      const KETUKAN = 0.115; // lama 1/16, sekitar 130 ketukan per menit
+      const hzNot = (not) => 349.23 * 2 ** ([0, 2, 4, 5, 7, 9, 11][parseInt(not, 10) - 1] / 12 - (not.endsWith(',') ? 1 : 0));
+
+      // Setiap langkah 1/16 berisi daftar nada: [Hz, lama, volume]
+      const MUSIK = Array.from({ length: AKOR.length * 8 }, () => []);
+      let langkah = 0;
+      for (const [, not, panjang] of MELODI.matchAll(/(\d,?):(\d)/g)) {
+        if (not !== '0') {
+          const lama = Math.max(0.16, panjang * KETUKAN * 0.9);
+          MUSIK[langkah].push([hzNot(not), lama, 0.06], [hzNot(not) * 2, lama * 0.6, 0.02]);
+        }
+        langkah += Number(panjang);
+      }
+      AKOR.forEach((akor, i) => {
+        const dasar = hzNot(akor);
+        const terts = akor === '2' ? 1.189 : 1.26; // akor 2 minor, lainnya mayor
+        const sama = i % 2 && AKOR[i - 1] === akor; // akor yang sama: bas pindah ke kuint supaya melompat-lompat
+        MUSIK[4 + i * 8].push([dasar * (sama ? 0.749 : 0.5), 0.3, 0.07]);
+        MUSIK[(8 + i * 8) % MUSIK.length].push([dasar * terts, 0.14, 0.022], [dasar * 1.498, 0.14, 0.022]);
+      });
+      let ketukanKe = 0;
+      let waktuKetukan = 0;
+
+      // Dipanggil dari loop game, jadi musik ikut berhenti saat tab disembunyikan
+      function lanjutkanMusik() {
+        if (!suaraAktif || !audio) return;
+        if (waktuKetukan < audio.currentTime) waktuKetukan = audio.currentTime + 0.05;
+        while (waktuKetukan < audio.currentTime + 0.3) {
+          for (const [hz, lama, volume] of MUSIK[ketukanKe % MUSIK.length]) mainkanNada(hz, waktuKetukan, lama, volume);
+          ketukanKe += 1;
+          waktuKetukan += KETUKAN;
+        }
+      }
+
+      btnSuara.addEventListener('click', () => {
+        suaraAktif = !sedangBunyi();
+        try {
+          localStorage.setItem(SOUND_KEY, suaraAktif ? 'on' : 'off');
+        } catch (_) {}
+        if (suaraAktif) bunyikan('tangkap');
+        else audio?.suspend(); // bunyi yang sedang berjalan langsung berhenti
+        perbaruiTombol();
+      });
+
       const state = {
         running: false,
         gameOver: false,
@@ -1145,6 +1315,7 @@
         btnPlay.classList.add('hidden');
         gameOverBanner.classList.remove('visible');
         updateHUD();
+        bunyikan('mulai');
       }
 
       function endGame() {
@@ -1155,6 +1326,7 @@
         canvas.classList.remove('active');
         gameOverBanner.textContent = `Skor ${state.score}. Ketuk untuk main lagi.`;
         gameOverBanner.classList.add('visible');
+        bunyikan('selesai');
       }
 
       btnPlay.addEventListener('click', startGame);
@@ -1466,6 +1638,8 @@
         state.truck.y = roadY + 32 * sceneScale();
         if (state.truck.x === 0) state.truck.x = width * 0.5;
 
+        if (state.running || !DI_BINGKAI) lanjutkanMusik();
+
         if (state.running) {
           state.elapsed += dt;
 
@@ -1516,6 +1690,7 @@
                 }
                 spawnSparkles(item.x, state.truck.y - 12);
                 updateHUD();
+                bunyikan('tangkap');
               }
               state.items.splice(i, 1);
               continue;
@@ -1530,6 +1705,7 @@
                 endGame();
                 break;
               }
+              bunyikan('jatuh');
             }
           }
         } else if (!prefersReducedMotion) {
