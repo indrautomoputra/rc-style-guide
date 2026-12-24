@@ -447,7 +447,7 @@ const hero = tanam(`<section class="hero">
 <div class="hero-grid">
 <div class="hero-text">
 <p class="eyebrow-pill" data-en="Modern minimalist UI guide">Panduan UI modern minimalis</p>
-<h1><em>RC</em> Style Guide</h1>
+<h1><em>Red Cross</em> Style Guide</h1>
 <p class="lead" data-en="Tokens, copy-ready components, and an icon library so every app looks consistent.">Token, komponen siap salin, dan pustaka ikon supaya tampilan setiap aplikasi seragam.</p>
 <div class="actions"><a href="#1-header" class="btn btn-primary" data-en="View components">Lihat komponen</a><a href="#semua-ikon" class="btn btn-ghost" data-en="Find icons">Cari ikon</a><a href="https://github.com/indrautomoputra/rc-style-guide" class="btn btn-ghost">GitHub</a></div>
 <div class="kpis"><div class="kpi"><strong>${sections(komponen).length}</strong><span data-en="Components">Komponen</span></div><div class="kpi"><strong>${jumlahIkon.toLocaleString('id-ID')}</strong><span data-en="Icons">Ikon</span></div><div class="kpi"><strong>${komponen.split('<figure class="card chart">').length - 1}</strong><span data-en="Charts">Grafik</span></div></div>
@@ -473,6 +473,9 @@ ${css}
 .demo-hero span { display: grid; place-items: center; border-radius: var(--radius-lg); background: #FFFFFF; }
 .demo-hero img { width: 100%; max-width: 64px; padding: var(--space-1); transition: opacity 300ms ease; }
 @media (max-width: 768px) { .demo-hero { grid-template-columns: repeat(4, 1fr); gap: var(--space-2); padding: var(--space-3); } .demo-hero span:nth-child(n+9) { display: none; } .demo-hero img { max-width: 56px; } }
+/* Footer situs: isinya sejajar dengan kolom isi */
+.site-footer p { margin: 0; }
+@media (min-width: 769px) { body > .site-footer .wrap { max-width: 1200px; margin: 0; padding: 0 var(--space-16); } .sidebar-tutup body > .site-footer .wrap { margin: 0 auto; } }
 .demo-sec { padding-top: var(--space-8); }
 /* Halaman ini panjang: bagian di luar layar tidak dihitung ulang tiap frame. Dipasang setelah dimuat, jadi tinggi asli tiap bagian sudah diingat dan tautan menu tetap mendarat tepat. */
 .demo-sec { contain-intrinsic-size: auto 1500px; }
@@ -731,6 +734,15 @@ ${menu}
 ${hero}
 ${grup.map(([nama, isi, hidup]) => `<h2 class="demo-group" data-en="${en(nama)}">${nama}</h2>\n${isi.map((s) => bagian(s, hidup)).join('\n')}`).join('\n')}
 </main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div><a href="#main" class="footer-title">RC Style Guide</a><p data-en="Tokens, copy-ready components, and an icon library so every app looks consistent.">Token, komponen siap salin, dan pustaka ikon supaya tampilan setiap aplikasi seragam.</p></div>
+      <nav aria-label="Navigasi footer" data-en-label="Footer navigation"><a href="https://github.com/indrautomoputra/rc-style-guide">GitHub</a><a href="https://github.com/indrautomoputra/rc-style-guide/releases" data-en="Version history">Riwayat versi</a><a href="https://github.com/indrautomoputra/rc-style-guide/blob/main/CONTRIBUTING.md" data-en="Contributing guide">Panduan kontribusi</a><a href="https://github.com/indrautomoputra/rc-style-guide/issues" data-en="Report an issue">Laporkan masalah</a></nav>
+    </div>
+    <div class="footer-bottom"><span data-en="This guide is not an official IFRC or PMI publication. Icons made for this guide are not official IFRC or PMI icons.">Panduan ini bukan terbitan resmi IFRC atau PMI. Ikon buatan panduan ini bukan ikon resmi IFRC atau PMI.</span><a href="#main" data-en="Back to top">Kembali ke atas</a></div>
+  </div>
+</footer>
 <script type="application/json" id="isi-ikon">${isiIkon}</script>
 <script>
 ${blocks(komponen, 'js').join('\n')}
