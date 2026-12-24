@@ -359,7 +359,7 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 .demo-kursor.klik::before { content: ''; position: absolute; left: -9px; top: -10px; width: 24px; height: 24px; border-radius: 50%; background: var(--color-red); animation: demo-riak 450ms ease-out forwards; }
 @keyframes demo-riak { from { opacity: 0.45; scale: 0.3; } to { opacity: 0; scale: 1.8; } }
 /* contoh kecil diletakkan di tengah panggung */
-.demo-stage:has(> :is(.login-pmi, .toast, .tooltip-contoh, .cetak-halaman, .email-contoh, .dialog)) { display: grid; justify-items: center; }
+.demo-stage:has(> :is(.login-pmi, .toast, .tooltip-contoh, .email-contoh, .dialog)) { display: grid; justify-items: center; }
 /* tooltip contoh ditampilkan terus supaya terlihat tanpa hover */
 .demo-stage:has(> .tooltip-contoh) { padding-top: 88px; }
 .demo-stage .tooltip-contoh .tooltip { opacity: 1; transform: translate(-50%, 0); }

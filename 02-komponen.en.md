@@ -1842,36 +1842,80 @@ export function Logo({ jenis = 'pmi', lebar, tempat = 'umum' }) {
 
 **Print and PDF**
 
-Reports, letters and certificates made by the system are printed on paper, so the 3 cm minimum applies in full.
+The letterhead follows the 2024 PMI organisation identity guideline (Pedoman Penggunaan Identitas Organisasi PMI), section Media Korespondensi. The size is A4 (210 x 297 mm).
 
-- In print CSS (`@media print`) set the logo size in cm, not px. A full file 4.4 cm wide is a 3 cm logo plus its clear space.
-- Use the SVG file so it stays sharp on paper. If the PDF tool does not support SVG, use a PNG of at least 300 dpi (about 520px for 4.4 cm wide).
-- The letterhead line may be red `#E10A16`, but must not touch the logo's clear space.
-- The PMI logo goes top left. Partner logos follow the With partner logos rules.
+- **First sheet:** the PMI primary logo at the top right, with a red accent band 20 mm high to its left. The band stops at the edge of the logo's clear space.
+- **Next sheets:** plain paper with the PMI primary logo in the same place, without the band or the address. Make one `.cetak-halaman` for each sheet.
+- **The address** goes at the bottom left of the first sheet, not beside the logo. The office or unit name is red, and the address is that of the local office.
+- **The space below the logo** must stay free of any graphic, including a letterhead line.
+- **The letter text** starts 40 mm from the top, with a 25 mm left margin and a 20 mm right margin.
+- **Fonts:** Trebuchet MS for the text, Arial Narrow for the address. This is for letters only; app screens still use Inter.
+- Use the SVG file so it stays sharp on paper. If the PDF tool does not support SVG, use a PNG of at least 300 dpi (about 565px for 47.6 mm wide).
+- Decrees (Surat Keputusan) and organisation regulations use the PMI emblem, not this letterhead. Charters and certificates also have their own format. See the PMI guideline.
 
 ```html
-<div class="cetak-halaman">
-  <div class="cetak-kop">
-    <img class="cetak-logo" src="/logo/pmi/logo-pmi-horizontal.svg" alt="Palang Merah Indonesia" width="166" height="96">
-    <div class="cetak-alamat">Markas Kota Contoh<br>Jl. Contoh No. 1, Kota Contoh</div>
+<div class="cetak-contoh">
+  <div class="cetak-bingkai">
+    <div class="cetak-halaman">
+      <div class="cetak-pita"></div>
+      <img class="cetak-logo" src="/logo/pmi/logo-pmi-horizontal.svg" alt="Palang Merah Indonesia" width="250" height="145">
+      <div class="cetak-isi">
+        <p>Kota Contoh, 8 Mei 2026</p>
+        <table class="cetak-perihal">
+          <tr><td>No</td><td>: 001/PMI/V/2026</td></tr>
+          <tr><td>Lampiran</td><td>: 1 (satu) berkas</td></tr>
+          <tr><td>Perihal</td><td>: <strong>Undangan rapat koordinasi relawan</strong></td></tr>
+        </table>
+        <p>Kepada Yth.<br><strong>Pengurus PMI Kecamatan</strong><br>Di Kota Contoh</p>
+        <p>Dengan hormat,</p>
+        <p>Isi surat yang dibuat oleh sistem ditulis di sini, rata kiri dan kanan, dengan huruf Trebuchet MS.</p>
+        <p>Kalau surat lebih dari satu lembar, lembar berikutnya memakai kertas polos dengan Logo Utama PMI saja.</p>
+      </div>
+      <div class="cetak-alamat"><strong>Markas PMI Kota Contoh</strong>, Jl. Contoh No. 1, Kota Contoh 12345<br>Telepon: 021 000 0000, email: kota@contoh.id, website: contoh.id</div>
+    </div>
   </div>
-  <p class="cetak-isi">Isi laporan atau surat yang dibuat oleh sistem.</p>
+  <div class="cetak-bingkai">
+    <div class="cetak-halaman">
+      <img class="cetak-logo" src="/logo/pmi/logo-pmi-horizontal.svg" alt="Palang Merah Indonesia" width="250" height="145">
+      <div class="cetak-isi">
+        <p>Atas perhatian dan kerja sama Saudara, kami ucapkan terima kasih.</p>
+        <p>Pengurus<br><strong>PALANG MERAH INDONESIA</strong><br>Kota Contoh<br>Ketua,</p>
+        <p class="cetak-nama"><strong>Nama Lengkap</strong></p>
+      </div>
+    </div>
+  </div>
 </div>
 ```
 
 ```css
-/* pratinjau di layar: kertas A4 diperkecil */
-.cetak-halaman { max-width: 420px; aspect-ratio: 210 / 297; margin: 0 auto; padding: 24px; background: #FFFFFF; color: #1C1917; box-shadow: var(--shadow-md); }
-.cetak-kop { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-bottom: var(--space-2); border-bottom: 2px solid #E10A16; }
-.cetak-logo { display: block; width: 104px; height: auto; }
-.cetak-alamat { font-size: 9px; line-height: 1.4; text-align: right; color: #57534E; }
-.cetak-isi { font-size: 10px; }
+/* semua ukuran memakai --mm: di layar kertas A4 mengecil mengikuti lebar bingkai, di kertas 1 mm sungguhan */
+.cetak-contoh { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-6); width: 100%; }
+.cetak-bingkai { container-type: inline-size; }
+.cetak-halaman {
+  --mm: calc(100cqw / 210);
+  position: relative; box-sizing: border-box; width: calc(210 * var(--mm)); height: calc(297 * var(--mm)); overflow: hidden;
+  padding: calc(40 * var(--mm)) calc(20 * var(--mm)) calc(25 * var(--mm)) calc(25 * var(--mm));
+  background: #FFFFFF; color: #1C1917; box-shadow: var(--shadow-md);
+  font: calc(3.88 * var(--mm)) / 1.35 'Trebuchet MS', Arial, sans-serif; /* 11pt */
+}
+/* pita berhenti tepat di tepi bidang kosong logo */
+.cetak-pita {
+  position: absolute; top: 0; left: 0; width: calc(162.4 * var(--mm)); height: calc(20 * var(--mm));
+  background: linear-gradient(to right, #E10A16 0 44.9%, #EA6745 0 70.3%, #F89C80 0 87.3%, #FFCDBE 0);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; /* tanpa ini browser tidak mencetak warna latar */
+}
+.cetak-logo { position: absolute; top: 0; right: 0; width: calc(47.6 * var(--mm)); height: auto; }
+.cetak-isi p { margin: 0 0 1.35em; font: inherit; color: inherit; max-width: none; text-align: justify; }
+.cetak-perihal { margin: 0 0 1.35em; border-collapse: collapse; font: inherit; color: inherit; }
+.cetak-perihal td { padding: 0 calc(8 * var(--mm)) 0 0; border: 0; vertical-align: top; }
+.cetak-isi .cetak-nama { margin-top: calc(18 * var(--mm)); }
+.cetak-alamat { position: absolute; left: calc(7 * var(--mm)); bottom: calc(6 * var(--mm)); font: calc(3.53 * var(--mm)) / 1.15 'Arial Narrow', Arial, sans-serif; } /* 10pt */
+.cetak-alamat strong { font-weight: 400; color: #E10A16; }
+@page surat { size: A4; margin: 0; }
 @media print {
-  /* di kertas pakai cm: file 4,4 cm = logo 3 cm + bidang kosong, minimum pedoman PMI */
-  .cetak-halaman { max-width: none; aspect-ratio: auto; padding: 0; box-shadow: none; }
-  .cetak-logo { width: 4.4cm; }
-  .cetak-alamat { font-size: 9pt; }
-  .cetak-isi { font-size: 11pt; }
+  .cetak-contoh { display: block; }
+  .cetak-bingkai { container-type: normal; }
+  .cetak-halaman { --mm: 1mm; page: surat; break-inside: avoid; box-shadow: none; }
 }
 ```
 
@@ -1909,6 +1953,10 @@ PNG files are ready in `logo/pmi/png/` and `logo/ifrc/png/`, made from the avata
 
 **Email**
 
+- The layout follows the PMI guideline: the message, then the signature, then the PMI primary logo at the very bottom. Do not put a logo or a red line at the top of the email.
+- Signature order: name, office or unit, job title, office address, office and personal phone, then email address. Automatic emails from a system use the office or unit name as the sender.
+- The font is Trebuchet MS, with Arial as the fallback.
+- The logo cell has no `padding`, because the logo file already carries clear space that lines it up with the text.
 - Many email apps do not show SVG and drop CSS in `<head>`. Use tables, styles written on the elements, and PNG.
 - Use `logo-pmi-email-332.png`, shown at 166 x 96px (twice the size so it stays sharp). Set `width`, `height` and `alt`, because many apps hide images until the reader allows them.
 - In a real email the image address must be complete (`https://...`), not `/logo/...`.
@@ -1917,13 +1965,25 @@ PNG files are ready in `logo/pmi/png/` and `logo/ifrc/png/`, made from the avata
 ```html
 <table class="email-contoh" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #E7E5E4;border-collapse:collapse;">
   <tr>
-    <td style="padding:16px 24px;border-bottom:3px solid #E10A16;">
-      <img src="/logo/pmi/png/logo-pmi-email-332.png" alt="Palang Merah Indonesia" width="166" height="96" style="display:block;border:0;">
+    <td style="padding:24px 24px 0;border:0;font-family:'Trebuchet MS',Arial,sans-serif;font-size:15px;line-height:1.6;color:#1C1917;">
+      Halo Siti,<br><br>
+      Pendaftaran relawan Anda sudah kami terima. Kami akan menghubungi Anda paling lambat tiga hari kerja.<br><br>
+      Salam,
     </td>
   </tr>
   <tr>
-    <td style="padding:24px;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1C1917;">
-      Halo Siti, pendaftaran relawan Anda sudah kami terima.
+    <td style="padding:24px 24px 0;border:0;font-family:'Trebuchet MS',Arial,sans-serif;font-size:13px;line-height:1.5;color:#1C1917;">
+      <strong>Nama Lengkap</strong><br>
+      <strong>Markas PMI Kota Contoh</strong><br>
+      Staf Bidang Relawan<br>
+      Jl. Contoh No. 1, Kota Contoh 12345<br>
+      T. 021 000 0000 HP. 0800 0000 0000<br>
+      E. nama@contoh.id
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:0;border:0;">
+      <img src="/logo/pmi/png/logo-pmi-email-332.png" alt="Palang Merah Indonesia" width="166" height="96" style="display:block;border:0;">
     </td>
   </tr>
 </table>
