@@ -21,6 +21,8 @@ const duaBahasa = (idMd, enMd, nama) => {
   assert.equal(b.length, a.length, `Jumlah bagian ${nama}.en.md berbeda dari ${nama}.md`);
   return a.map((s, i) => {
     assert.deepEqual(blocks(b[i].isi, '\\w+'), blocks(s.isi, '\\w+'), `Blok kode bagian "${s.judul}" di ${nama}.en.md berbeda`);
+    const sub = (t) => t.split(/^```[\s\S]*?^```$/m).map((p) => p.match(/^### /gm)?.length ?? 0); // pencarian di demo memasangkan subjudul ID dan EN menurut urutan
+    assert.deepEqual(sub(b[i].isi), sub(s.isi), `Jumlah subjudul bagian "${s.judul}" di ${nama}.en.md berbeda`);
     slugEn.set(slug(b[i].judul), slug(s.judul));
     return { ...s, isiEn: b[i].isi };
   });
@@ -338,6 +340,7 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 .demo-sec > .prose .checklist li { margin: 0; padding: 0; }
 .demo-stage { padding: var(--space-6); border: 1px dashed var(--color-gray-300); border-radius: var(--radius-lg); }
 /* transform membuat elemen position: fixed tetap di dalam bingkai */
+.search-item small { display: block; font-size: var(--text-xs); color: var(--color-gray-500); }
 .demo-cari-pratinjau { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-1); }
 .demo-cari-pratinjau img { width: 28px; height: 28px; }
 .demo-stage-search { --header-height: 64px; min-height: 180px; transform: translateZ(0); }
@@ -463,23 +466,48 @@ ${grup.map(([nama, isi, hidup]) => `<h2 class="demo-group" data-en="${en(nama)}"
 <script type="application/json" id="isi-ikon">${isiIkon}</script>
 <script>
 ${blocks(komponen, 'js').join('\n')}
-// Pencarian di header: mencari judul bagian di menu, dalam bahasa yang sedang aktif
+// Pencarian di header: judul bagian, subjudul, dan isi pembahasan. Kata Indonesia dan Inggris sama-sama dicocokkan; judul hasil mengikuti bahasa aktif
 const indo = () => document.documentElement.lang !== 'en';
 const kotakCari = document.getElementById('demo-cari'), inputCari = kotakCari.querySelector('input');
-const judulMenu = [...sidebar.querySelectorAll('a')];
+// Satu entri per bagian dan per subjudul; kode dan pustaka ikon tidak ikut
+const entri = [...document.querySelectorAll('.demo-sec')].flatMap((sec) => {
+  const h3 = sec.querySelector('h3'), judul = { id: h3.textContent, en: h3.dataset.en };
+  const susun = (lang) => {
+    const daftar = [{ el: sec, judul: judul[lang], teks: '' }];
+    for (const anak of sec.children) {
+      if (anak.dataset.lang && anak.dataset.lang !== lang || !anak.matches('.prose, .demo-stage, .demo-tokens, .demo-type')) continue;
+      for (const n of anak.matches('.prose') ? anak.children : [anak]) {
+        if (n.tagName === 'H4') daftar.push({ el: n, judul: lang === 'en' && n.dataset.en || n.textContent, teks: '' });
+        else daftar.at(-1).teks += ' ' + n.textContent;
+      }
+    }
+    return daftar;
+  };
+  const en = susun('en');
+  return susun('id').map((id, i) => {
+    const semuaJudul = (id.judul + ' ' + en[i].judul).toLowerCase();
+    return { id, en: en[i], induk: i ? judul : null, semuaJudul, semuaTeks: [semuaJudul, judul.id, judul.en, id.teks, en[i].teks].join(' ').toLowerCase() };
+  });
+});
+entri.forEach((e, i) => { for (const l of ['id', 'en']) e[l].el.id ||= 'cari-' + l + '-' + i; });
 function tampilCari() {
   kotakCari.querySelector('.search-results')?.remove();
   const kata = inputCari.value.trim().toLowerCase();
   if (!kata) return;
-  const hasil = judulMenu.filter((a) => a.textContent.toLowerCase().includes(kata));
+  const kataIkon = kata.replace(/[-_/]/g, ' ').split(' ').filter(Boolean), kataTeks = kata.split(' ').filter(Boolean), bahasa = indo() ? 'id' : 'en';
+  const hasil = entri.filter((e) => kataTeks.every((k) => e.semuaTeks.includes(k)));
+  const diJudul = hasil.filter((e) => kataTeks.every((k) => e.semuaJudul.includes(k)));
+  // Tidak ada judul yang memuat semua kata, misalnya "layar galat": judul yang memuat salah satunya ikut tampil di akhir
+  if (!diJudul.length) hasil.push(...entri.filter((e) => !hasil.includes(e) && kataTeks.some((k) => k.length > 2 && e.semuaJudul.includes(k))));
   const kotak = document.createElement('div');
   kotak.className = 'search-results';
-  for (const a of hasil) {
-    const item = Object.assign(document.createElement('a'), { className: 'search-item', href: a.getAttribute('href'), textContent: a.querySelector('[data-en]').textContent });
+  const tampilkan = (e) => {
+    const item = Object.assign(document.createElement('a'), { className: 'search-item', href: '#' + e[bahasa].el.id, textContent: e[bahasa].judul });
+    if (e.induk) item.append(Object.assign(document.createElement('small'), { textContent: e.induk[bahasa] }));
     kotak.append(item);
-  }
+  };
+  diJudul.forEach(tampilkan);
   // ikon juga ikut dicari: satu baris hasil yang membuka pustaka ikon dengan kata yang sama
-  const kataIkon = kata.replace(/[-_/]/g, ' ').split(' ').filter(Boolean);
   const cocok = [...document.querySelectorAll('.demo-ikon')].filter((t) => kataIkon.every((k) => t.dataset.nama.includes(k))), nIkon = cocok.length;
   if (nIkon) {
     const item = Object.assign(document.createElement('a'), { className: 'search-item', href: '#', textContent: (indo() ? 'Ikon: ' + nIkon + ' cocok' : 'Icons: ' + nIkon + ' found') });
@@ -497,6 +525,7 @@ function tampilCari() {
     item.append(pratinjau);
     kotak.append(item);
   }
+  hasil.filter((e) => !diJudul.includes(e)).forEach(tampilkan); // yang hanya cocok di isi tampil paling akhir
   if (!hasil.length && !nIkon) kotak.append(Object.assign(document.createElement('p'), { className: 'search-empty', textContent: indo() ? 'Tidak ditemukan' : 'Not found' }));
   kotakCari.append(kotak);
 }
