@@ -100,7 +100,7 @@ const tanam = (s) => s.replace(/(?<=['"])\/((?:icon|logo)\/[^'"]+\.(svg|png))/g,
 const tanpaId = (s) => s.replace(/ (id|aria-controls)="(nav-toggle|theme-toggle|lang-toggle|sidebar)"/g, '').replace(/ autofocus(?=[ >])/g, '').replace(/^<a [^>]*skip-link.*\n/m, '');
 const bingkai = { '3. Sidebar': 'demo-frame demo-frame-sidebar reveal', '2. Pencarian': 'demo-stage-search' };
 // Contoh sidebar tampil di dalam halaman tiruan: header bagian 1 di atas, hero di kanan. Judul hero diisi skrip dari menu aktif.
-const halamanTiruan = (sidebar) => `${blocks(komponen, 'html')[0].replace('<header ', '<header inert ')}${sidebar}<div class="demo-isi" inert>
+const halamanTiruan = (sidebar) => `${blocks(komponen, 'html')[0].replace('<div class="site-tools">', '<div class="site-tools" inert>')}${sidebar}<div class="demo-isi" inert>
 <div class="demo-isi-hero"><div><p class="eyebrow-pill" data-en="Volunteer guide">Panduan relawan</p><strong class="demo-isi-judul"></strong><p data-en="One sentence about what readers will find on this page.">Satu kalimat tentang apa yang akan ditemukan pembaca di halaman ini.</p><div class="actions"><span class="btn btn-primary" data-en="Start reading">Mulai membaca</span><span class="btn btn-ghost" data-en="Download">Unduh</span></div></div><span class="demo-isi-gambar"><img src="/icon/pmi/disasters/colour/PMI-icons-colour_Victim-evacuation.svg" alt=""></span></div>
 <div class="demo-isi-kartu"><div class="card"><i></i><i></i></div><div class="card"><i></i><i></i></div></div>
 </div>`;
@@ -450,11 +450,14 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 /* tooltip contoh ditampilkan terus supaya terlihat tanpa hover */
 .demo-stage:has(> .tooltip-contoh) { padding-top: 88px; }
 .demo-stage .tooltip-contoh .tooltip { opacity: 1; transform: translate(-50%, 0); }
-/* sidebar contoh di kiri selebar aslinya, di dalam halaman tiruan */
-.demo-frame-sidebar { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
-.demo-frame-sidebar .site-header { position: relative; grid-column: 1 / -1; }
-.demo-frame-sidebar .sidebar { position: relative; top: 0; width: 100%; transform: none; visibility: visible; }
-.demo-isi { display: grid; align-content: start; gap: var(--space-6); padding: var(--space-8); }
+/* Halaman tiruan: sidebar dan isi menempati baris yang sama. Bingkai lebar: isi bergeser saat sidebar dibuka. Bingkai sempit: sidebar menjadi laci di atas isi. */
+.demo-frame-sidebar { display: grid; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
+.demo-frame-sidebar .site-header { position: relative; z-index: 3; }
+.demo-frame-sidebar .nav-toggle { display: inline-flex; }
+.demo-frame-sidebar .sidebar { grid-area: 2 / 1; position: relative; top: 0; z-index: 2; transform: none; visibility: visible; transition: transform var(--transition-slow), visibility var(--transition-slow); }
+.demo-frame-sidebar.tutup .sidebar { transform: translateX(-100%); visibility: hidden; }
+.demo-isi { grid-area: 2 / 1; display: grid; align-content: start; gap: var(--space-6); margin-left: var(--sidebar-width); padding: var(--space-8); transition: margin-left var(--transition-slow); }
+.demo-frame-sidebar.tutup .demo-isi { margin-left: 0; }
 .demo-isi-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-6); }
 .demo-isi-hero > div { display: grid; align-content: center; justify-items: start; gap: var(--space-3); }
 .demo-isi-hero p { margin: 0; color: var(--color-gray-500); }
@@ -465,7 +468,8 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 .demo-isi-kartu { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
 .demo-isi i { display: block; height: 10px; border-radius: var(--radius-full); background: var(--color-gray-100); }
 .demo-isi i:last-child { width: 60%; margin-top: var(--space-3); }
-@media (max-width: 768px) { .demo-frame-sidebar { grid-template-columns: minmax(0, 1fr); } .demo-frame-sidebar .sidebar { border-right: 0; } .demo-isi { display: none; } }
+@container (max-width: 760px) { .demo-isi { padding: var(--space-6); } .demo-isi-hero { grid-template-columns: minmax(0, 1fr); } .demo-isi-gambar { display: none; } }
+@container (max-width: 520px) { .demo-isi { margin-left: 0; } .demo-frame-sidebar .sidebar { width: min(var(--sidebar-width), 80%); box-shadow: var(--shadow-lg); } }
 .demo-contoh { margin: var(--space-4) 0 var(--space-6); padding: var(--space-6); border: 1px dashed var(--color-gray-300); border-radius: var(--radius-lg); font-size: var(--text-base); line-height: 1.55; }
 .demo-contoh :is(figure, p, ul) { margin: 0; padding: 0; }
 .demo-contoh .side-nav { width: 100%; }
@@ -754,12 +758,16 @@ function kursorDemo(bingkai, putaran, saatDisentuh = () => {}) {
     await k.klik(tombol); k.tampil(false); await tidur(1800);
   }, () => { if (wadah.classList.contains('terbuka')) tombol.click(); }); // tutup dulu, klik pengguna yang membukanya
 }
-// Contoh sidebar: klik memindahkan menu aktif, dan judul hero ikut berganti
+// Contoh sidebar: klik memindahkan menu aktif dan judul hero; tombol menu membuka dan menutup sidebar
 for (const bingkai of document.querySelectorAll('.demo-frame-sidebar')) {
   const tautan = [...bingkai.querySelectorAll('.side-nav a')];
   const judul = () => { const a = bingkai.querySelector('[aria-current]'); bingkai.querySelector('.demo-isi-judul').textContent = (a.querySelector('[data-en]') ?? a).textContent; };
   judul();
   document.addEventListener('langchange', judul);
+  const tombol = bingkai.querySelector('.nav-toggle'), laci = () => bingkai.clientWidth <= 520; // sama dengan @container di CSS
+  const buka = (ya) => { bingkai.classList.toggle('tutup', !ya); tombol.setAttribute('aria-expanded', String(ya)); };
+  buka(true);
+  tombol.addEventListener('click', () => buka(bingkai.classList.contains('tutup')));
   bingkai.addEventListener('click', (e) => {
     const pilih = e.target.closest('.side-nav a');
     if (!pilih) return;
@@ -768,8 +776,15 @@ for (const bingkai of document.querySelectorAll('.demo-frame-sidebar')) {
       if (a === pilih) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     }
     judul();
+    if (laci()) buka(false);
   });
+  let giliran = 0;
   kursorDemo(bingkai, async (k) => {
+    const tertutup = bingkai.classList.contains('tutup');
+    if (tertutup || (!laci() && giliran++ % 3 === 2)) { // setelah dua menu, sidebar ditutup lalu dibuka lagi
+      k.tampil(true); k.keTengah(tombol); await tidur(900); if (!k.jalan) return;
+      await k.klik(tombol); return tidur(tertutup ? 700 : 1500);
+    }
     const berikut = tautan[(tautan.findIndex((a) => a.hasAttribute('aria-current')) + 1) % tautan.length];
     k.tampil(true); k.keTengah(berikut); await tidur(900); if (!k.jalan) return;
     await k.klik(berikut); await tidur(1300);

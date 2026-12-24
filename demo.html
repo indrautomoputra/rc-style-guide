@@ -1024,11 +1024,14 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 /* tooltip contoh ditampilkan terus supaya terlihat tanpa hover */
 .demo-stage:has(> .tooltip-contoh) { padding-top: 88px; }
 .demo-stage .tooltip-contoh .tooltip { opacity: 1; transform: translate(-50%, 0); }
-/* sidebar contoh di kiri selebar aslinya, di dalam halaman tiruan */
-.demo-frame-sidebar { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
-.demo-frame-sidebar .site-header { position: relative; grid-column: 1 / -1; }
-.demo-frame-sidebar .sidebar { position: relative; top: 0; width: 100%; transform: none; visibility: visible; }
-.demo-isi { display: grid; align-content: start; gap: var(--space-6); padding: var(--space-8); }
+/* Halaman tiruan: sidebar dan isi menempati baris yang sama. Bingkai lebar: isi bergeser saat sidebar dibuka. Bingkai sempit: sidebar menjadi laci di atas isi. */
+.demo-frame-sidebar { display: grid; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
+.demo-frame-sidebar .site-header { position: relative; z-index: 3; }
+.demo-frame-sidebar .nav-toggle { display: inline-flex; }
+.demo-frame-sidebar .sidebar { grid-area: 2 / 1; position: relative; top: 0; z-index: 2; transform: none; visibility: visible; transition: transform var(--transition-slow), visibility var(--transition-slow); }
+.demo-frame-sidebar.tutup .sidebar { transform: translateX(-100%); visibility: hidden; }
+.demo-isi { grid-area: 2 / 1; display: grid; align-content: start; gap: var(--space-6); margin-left: var(--sidebar-width); padding: var(--space-8); transition: margin-left var(--transition-slow); }
+.demo-frame-sidebar.tutup .demo-isi { margin-left: 0; }
 .demo-isi-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-6); }
 .demo-isi-hero > div { display: grid; align-content: center; justify-items: start; gap: var(--space-3); }
 .demo-isi-hero p { margin: 0; color: var(--color-gray-500); }
@@ -1039,7 +1042,8 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 .demo-isi-kartu { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
 .demo-isi i { display: block; height: 10px; border-radius: var(--radius-full); background: var(--color-gray-100); }
 .demo-isi i:last-child { width: 60%; margin-top: var(--space-3); }
-@media (max-width: 768px) { .demo-frame-sidebar { grid-template-columns: minmax(0, 1fr); } .demo-frame-sidebar .sidebar { border-right: 0; } .demo-isi { display: none; } }
+@container (max-width: 760px) { .demo-isi { padding: var(--space-6); } .demo-isi-hero { grid-template-columns: minmax(0, 1fr); } .demo-isi-gambar { display: none; } }
+@container (max-width: 520px) { .demo-isi { margin-left: 0; } .demo-frame-sidebar .sidebar { width: min(var(--sidebar-width), 80%); box-shadow: var(--shadow-lg); } }
 .demo-contoh { margin: var(--space-4) 0 var(--space-6); padding: var(--space-6); border: 1px dashed var(--color-gray-300); border-radius: var(--radius-lg); font-size: var(--text-base); line-height: 1.55; }
 .demo-contoh :is(figure, p, ul) { margin: 0; padding: 0; }
 .demo-contoh .side-nav { width: 100%; }
@@ -2052,12 +2056,12 @@ langBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'<
 <p>Contoh pertama sama dengan sidebar situs panduan ini: judul grup, menu bernomor, dan menu tanpa nomor.</p></div><div class="prose" data-lang="en"><p>The active menu item has three markers at once: a <code>red-soft</code> background, a 3px bar on the left edge, and a number on an accent background.</p>
 <p>The first example matches the sidebar of this guide's site: group titles, numbered items, and unnumbered items.</p></div>
 <div class="demo-stage demo-frame demo-frame-sidebar reveal">
-<header inert class="site-header">
+<header class="site-header">
   <button type="button" class="btn-icon nav-toggle" aria-label="Buka atau tutup menu" aria-expanded="false">
     <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4h18v2H3V4Zm0 7h18v2H3v-2Zm0 7h18v2H3v-2Z"/></svg>
   </button>
   <a href="#" class="site-logo">NamaProject</a>
-  <div class="site-tools">
+  <div class="site-tools" inert>
     <div class="search">
       <input type="search" placeholder="Cari..." aria-label="Cari" data-en-placeholder="Search..." data-en-label="Search">
     </div>
@@ -2137,12 +2141,12 @@ langBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'<
 </code></pre></details>
 <div class="prose" data-lang="id"><p>Untuk materi yang dibaca berurutan, menu yang selesai diberi centang hijau (<code>.done</code>) dan pembahasan di dalamnya menjadi submenu (<code>.sub</code>):</p></div><div class="prose" data-lang="en"><p>For material read in order, finished items get a green tick (<code>.done</code>) and the topics inside become submenu items (<code>.sub</code>):</p></div>
 <div class="demo-stage demo-frame demo-frame-sidebar reveal">
-<header inert class="site-header">
+<header class="site-header">
   <button type="button" class="btn-icon nav-toggle" aria-label="Buka atau tutup menu" aria-expanded="false">
     <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4h18v2H3V4Zm0 7h18v2H3v-2Zm0 7h18v2H3v-2Z"/></svg>
   </button>
   <a href="#" class="site-logo">NamaProject</a>
-  <div class="site-tools">
+  <div class="site-tools" inert>
     <div class="search">
       <input type="search" placeholder="Cari..." aria-label="Cari" data-en-placeholder="Search..." data-en-label="Search">
     </div>
@@ -6568,12 +6572,16 @@ function kursorDemo(bingkai, putaran, saatDisentuh = () => {}) {
     await k.klik(tombol); k.tampil(false); await tidur(1800);
   }, () => { if (wadah.classList.contains('terbuka')) tombol.click(); }); // tutup dulu, klik pengguna yang membukanya
 }
-// Contoh sidebar: klik memindahkan menu aktif, dan judul hero ikut berganti
+// Contoh sidebar: klik memindahkan menu aktif dan judul hero; tombol menu membuka dan menutup sidebar
 for (const bingkai of document.querySelectorAll('.demo-frame-sidebar')) {
   const tautan = [...bingkai.querySelectorAll('.side-nav a')];
   const judul = () => { const a = bingkai.querySelector('[aria-current]'); bingkai.querySelector('.demo-isi-judul').textContent = (a.querySelector('[data-en]') ?? a).textContent; };
   judul();
   document.addEventListener('langchange', judul);
+  const tombol = bingkai.querySelector('.nav-toggle'), laci = () => bingkai.clientWidth <= 520; // sama dengan @container di CSS
+  const buka = (ya) => { bingkai.classList.toggle('tutup', !ya); tombol.setAttribute('aria-expanded', String(ya)); };
+  buka(true);
+  tombol.addEventListener('click', () => buka(bingkai.classList.contains('tutup')));
   bingkai.addEventListener('click', (e) => {
     const pilih = e.target.closest('.side-nav a');
     if (!pilih) return;
@@ -6582,8 +6590,15 @@ for (const bingkai of document.querySelectorAll('.demo-frame-sidebar')) {
       if (a === pilih) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     }
     judul();
+    if (laci()) buka(false);
   });
+  let giliran = 0;
   kursorDemo(bingkai, async (k) => {
+    const tertutup = bingkai.classList.contains('tutup');
+    if (tertutup || (!laci() && giliran++ % 3 === 2)) { // setelah dua menu, sidebar ditutup lalu dibuka lagi
+      k.tampil(true); k.keTengah(tombol); await tidur(900); if (!k.jalan) return;
+      await k.klik(tombol); return tidur(tertutup ? 700 : 1500);
+    }
     const berikut = tautan[(tautan.findIndex((a) => a.hasAttribute('aria-current')) + 1) % tautan.length];
     k.tampil(true); k.keTengah(berikut); await tidur(900); if (!k.jalan) return;
     await k.klik(berikut); await tidur(1300);
