@@ -301,7 +301,7 @@ const hero = tanam(`<section class="hero">
 <div class="hero-grid">
 <div class="hero-text">
 <p class="eyebrow-pill" data-en="Modern minimalist UI guide">Panduan UI modern minimalis</p>
-<h1><em>RC</em> Style Guide</h1>
+<h1><em>Red Cross</em> Style Guide</h1>
 <p class="lead" data-en="Tokens, copy-ready components, and an icon library so every app looks consistent.">Token, komponen siap salin, dan pustaka ikon supaya tampilan setiap aplikasi seragam.</p>
 <div class="actions"><a href="#1-header" class="btn btn-primary" data-en="View components">Lihat komponen</a><a href="#semua-ikon" class="btn btn-ghost" data-en="Find icons">Cari ikon</a><a href="https://github.com/indrautomoputra/rc-style-guide" class="btn btn-ghost">GitHub</a></div>
 <div class="kpis"><div class="kpi"><strong>${sections(komponen).length}</strong><span data-en="Components">Komponen</span></div><div class="kpi"><strong>${jumlahIkon.toLocaleString('id-ID')}</strong><span data-en="Icons">Ikon</span></div><div class="kpi"><strong>${komponen.split('<figure class="card chart">').length - 1}</strong><span data-en="Charts">Grafik</span></div></div>
