@@ -98,7 +98,7 @@ for (const j of Object.keys(tampilan)) assert(fondasi.includes(`\n## ${j}\n`), `
 // Ikon ditanam sebagai data URI karena browser memblokir mask dari file://
 const tanam = (s) => s.replace(/(?<=['"])\/((?:icon|logo)\/[^'"]+\.(svg|png))/g, (_, p, ext) => `data:image/${ext === 'svg' ? 'svg+xml' : 'png'};base64,${readFileSync(new URL(p, import.meta.url)).toString('base64')}`);
 const tanpaId = (s) => s.replace(/ (id|aria-controls)="(nav-toggle|theme-toggle|lang-toggle|sidebar)"/g, '').replace(/ autofocus(?=[ >])/g, '').replace(/^<a [^>]*skip-link.*\n/m, '');
-const bingkai = { '3. Sidebar': 'demo-frame demo-frame-sidebar', '2. Pencarian': 'demo-stage-search' };
+const bingkai = { '3. Sidebar': 'demo-frame demo-frame-sidebar reveal', '2. Pencarian': 'demo-stage-search' };
 const panggung = (judul, html) => `<div class="demo-stage ${bingkai[judul] ?? (html.includes('class="site-header') ? 'demo-frame demo-frame-header' : null) ?? (html.includes('reveal') ? '' : 'reveal')}">\n${tanam(tanpaId(html))}</div>`;
 // Pewarna kode. shortcut: regex untuk contoh di panduan ini saja, ganti dengan Shiki kalau butuh bahasa atau sintaks lain.
 const POLA = {
@@ -445,9 +445,14 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 /* tooltip contoh ditampilkan terus supaya terlihat tanpa hover */
 .demo-stage:has(> .tooltip-contoh) { padding-top: 88px; }
 .demo-stage .tooltip-contoh .tooltip { opacity: 1; transform: translate(-50%, 0); }
-/* sidebar contoh selebar aslinya dan setinggi isinya */
-.demo-frame-sidebar { max-width: calc(var(--sidebar-width) + 2px); margin-inline: auto; }
-.demo-frame-sidebar .sidebar { position: relative; top: 0; width: 100%; transform: none; visibility: visible; border-right: 0; }
+/* sidebar contoh di kiri selebar aslinya; kerangka isi di kanan (dibuat skrip) mengikuti menu yang diklik */
+.demo-frame-sidebar { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
+.demo-frame-sidebar .sidebar { position: relative; top: 0; width: 100%; transform: none; visibility: visible; }
+.demo-isi { padding: var(--space-6) var(--space-8); }
+.demo-isi strong { display: block; margin-bottom: var(--space-4); font-size: var(--text-2xl); line-height: 1.2; color: var(--color-navy); }
+.demo-isi i { display: block; height: 10px; margin-top: var(--space-3); border-radius: var(--radius-full); background: var(--color-gray-100); }
+.demo-isi i:last-child { width: 60%; }
+@media (max-width: 768px) { .demo-frame-sidebar { grid-template-columns: minmax(0, 1fr); } .demo-frame-sidebar .sidebar { border-right: 0; } .demo-isi { display: none; } }
 .demo-contoh { margin: var(--space-4) 0 var(--space-6); padding: var(--space-6); border: 1px dashed var(--color-gray-300); border-radius: var(--radius-lg); font-size: var(--text-base); line-height: 1.55; }
 .demo-contoh :is(figure, p, ul) { margin: 0; padding: 0; }
 .demo-contoh .side-nav { width: 100%; }
@@ -701,38 +706,65 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('.demo-stage a')) e.preventDefault();
   if (e.target.closest('#sidebar a') && sidebar.classList.contains('open')) navBtn.click();
 });
-// Hanya untuk demo: kursor tiruan mengklik avatar di contoh header berulang-ulang, berhenti begitu pengguna menyentuh contohnya
+// Hanya untuk demo: kursor tiruan mengklik contoh berulang-ulang, berhenti begitu pengguna menyentuh contohnya
+const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
+function kursorDemo(bingkai, putaran, saatDisentuh = () => {}) {
+  if (!bingkai || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const kursor = document.createElement('span');
+  kursor.className = 'demo-kursor';
+  kursor.setAttribute('aria-hidden', 'true');
+  bingkai.append(kursor);
+  let terlihat = false;
+  const k = {
+    jalan: true,
+    ke(x, y) { kursor.style.translate = x + 'px ' + y + 'px'; },
+    keTengah(el) { const b = bingkai.getBoundingClientRect(), a = el.getBoundingClientRect(); k.ke(a.left - b.left + a.width / 2, a.top - b.top + a.height / 2); },
+    tampil(ya) { kursor.classList.toggle('tampil', ya); },
+    async klik(el) { kursor.classList.add('klik'); el.click(); await tidur(450); kursor.classList.remove('klik'); },
+  };
+  new IntersectionObserver(([e]) => { terlihat = e.isIntersecting; }).observe(bingkai);
+  bingkai.addEventListener('pointerdown', () => {
+    if (!k.jalan) return;
+    k.jalan = false; kursor.remove();
+    saatDisentuh();
+  }, { capture: true });
+  (async () => { while (k.jalan) { if (terlihat) await putaran(k, bingkai); else await tidur(600); } })();
+}
 {
-  const wadah = document.querySelector('.site-header-pmi .akun-wrap'), bingkai = wadah?.closest('.demo-stage');
-  if (wadah && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const tombol = wadah.querySelector('.akun'), kursor = document.createElement('span');
-    kursor.className = 'demo-kursor';
-    kursor.setAttribute('aria-hidden', 'true');
-    bingkai.append(kursor);
-    let jalan = true, terlihat = false;
-    const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
-    const ke = (x, y) => { kursor.style.translate = x + 'px ' + y + 'px'; };
-    new IntersectionObserver(([e]) => { terlihat = e.isIntersecting; }).observe(bingkai);
-    bingkai.addEventListener('pointerdown', () => {
-      if (!jalan) return;
-      jalan = false; kursor.remove();
-      if (wadah.classList.contains('terbuka')) tombol.click(); // tutup dulu, klik pengguna yang membukanya
-    }, { capture: true });
-    (async () => {
-      while (jalan) {
-        const b = bingkai.getBoundingClientRect(), a = tombol.getBoundingClientRect();
-        if (!terlihat || !a.width || wadah.classList.contains('terbuka')) { await tidur(600); continue; }
-        ke(b.width * 0.5, 100); await tidur(50);
-        kursor.classList.add('tampil'); await tidur(350);
-        ke(a.left - b.left + a.width / 2, a.top - b.top + a.height / 2); await tidur(900);
-        if (!jalan) break;
-        kursor.classList.add('klik'); tombol.click(); await tidur(450); kursor.classList.remove('klik');
-        await tidur(2400); if (!jalan) break;
-        kursor.classList.add('klik'); tombol.click(); await tidur(450); kursor.classList.remove('klik', 'tampil');
-        await tidur(1800);
-      }
-    })();
-  }
+  const wadah = document.querySelector('.site-header-pmi .akun-wrap'), tombol = wadah?.querySelector('.akun');
+  kursorDemo(wadah?.closest('.demo-stage'), async (k, bingkai) => {
+    if (!tombol.offsetWidth || wadah.classList.contains('terbuka')) return tidur(600);
+    k.ke(bingkai.offsetWidth * 0.5, 100); await tidur(50);
+    k.tampil(true); await tidur(350);
+    k.keTengah(tombol); await tidur(900); if (!k.jalan) return;
+    await k.klik(tombol); await tidur(2400); if (!k.jalan) return;
+    await k.klik(tombol); k.tampil(false); await tidur(1800);
+  }, () => { if (wadah.classList.contains('terbuka')) tombol.click(); }); // tutup dulu, klik pengguna yang membukanya
+}
+// Contoh sidebar: klik memindahkan menu aktif, dan judul di kerangka isi ikut berganti
+for (const bingkai of document.querySelectorAll('.demo-frame-sidebar')) {
+  const tautan = [...bingkai.querySelectorAll('.side-nav a')], isi = document.createElement('div');
+  isi.className = 'demo-isi';
+  isi.setAttribute('aria-hidden', 'true');
+  isi.innerHTML = '<strong></strong><i></i><i></i><i></i>';
+  bingkai.append(isi);
+  const judul = () => { const a = bingkai.querySelector('[aria-current]'); isi.firstChild.textContent = (a.querySelector('[data-en]') ?? a).textContent; };
+  judul();
+  document.addEventListener('langchange', judul);
+  bingkai.addEventListener('click', (e) => {
+    const pilih = e.target.closest('.side-nav a');
+    if (!pilih) return;
+    for (const a of tautan) {
+      a.parentElement.classList.toggle('active', a === pilih);
+      if (a === pilih) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    }
+    judul();
+  });
+  kursorDemo(bingkai, async (k) => {
+    const berikut = tautan[(tautan.findIndex((a) => a.hasAttribute('aria-current')) + 1) % tautan.length];
+    k.tampil(true); k.keTengah(berikut); await tidur(900); if (!k.jalan) return;
+    await k.klik(berikut); await tidur(1300);
+  });
 }
 const amati = new IntersectionObserver((daftar) => {
   for (const { isIntersecting, target } of daftar) {
