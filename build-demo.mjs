@@ -99,7 +99,12 @@ for (const j of Object.keys(tampilan)) assert(fondasi.includes(`\n## ${j}\n`), `
 const tanam = (s) => s.replace(/(?<=['"])\/((?:icon|logo)\/[^'"]+\.(svg|png))/g, (_, p, ext) => `data:image/${ext === 'svg' ? 'svg+xml' : 'png'};base64,${readFileSync(new URL(p, import.meta.url)).toString('base64')}`);
 const tanpaId = (s) => s.replace(/ (id|aria-controls)="(nav-toggle|theme-toggle|lang-toggle|sidebar)"/g, '').replace(/ autofocus(?=[ >])/g, '').replace(/^<a [^>]*skip-link.*\n/m, '');
 const bingkai = { '3. Sidebar': 'demo-frame demo-frame-sidebar reveal', '2. Pencarian': 'demo-stage-search' };
-const panggung = (judul, html) => `<div class="demo-stage ${bingkai[judul] ?? (html.includes('class="site-header') ? 'demo-frame demo-frame-header' : null) ?? (html.includes('reveal') ? '' : 'reveal')}">\n${tanam(tanpaId(html))}</div>`;
+// Contoh sidebar tampil di dalam halaman tiruan: header bagian 1 di atas, hero di kanan. Judul hero diisi skrip dari menu aktif.
+const halamanTiruan = (sidebar) => `${blocks(komponen, 'html')[0].replace('<header ', '<header inert ')}${sidebar}<div class="demo-isi" inert>
+<div class="demo-isi-hero"><div><p class="eyebrow-pill" data-en="Volunteer guide">Panduan relawan</p><strong class="demo-isi-judul"></strong><p data-en="One sentence about what readers will find on this page.">Satu kalimat tentang apa yang akan ditemukan pembaca di halaman ini.</p><div class="actions"><span class="btn btn-primary" data-en="Start reading">Mulai membaca</span><span class="btn btn-ghost" data-en="Download">Unduh</span></div></div><span class="demo-isi-gambar"><img src="/icon/pmi/disasters/colour/PMI-icons-colour_Victim-evacuation.svg" alt=""></span></div>
+<div class="demo-isi-kartu"><div class="card"><i></i><i></i></div><div class="card"><i></i><i></i></div></div>
+</div>`;
+const panggung = (judul, asli, html = judul === '3. Sidebar' ? halamanTiruan(asli) : asli) => `<div class="demo-stage ${bingkai[judul] ?? (html.includes('class="site-header') ? 'demo-frame demo-frame-header' : null) ?? (html.includes('reveal') ? '' : 'reveal')}">\n${tanam(tanpaId(html))}</div>`;
 // Pewarna kode. shortcut: regex untuk contoh di panduan ini saja, ganti dengan Shiki kalau butuh bahasa atau sintaks lain.
 const POLA = {
   css: /(?<com>\/\*[\s\S]*?\*\/)|(?<key>@[\w-]+)|(?<sel>(?<=^|[{}]\s*|\*\/\s*)[^\s{}@/;][^{};]*(?=\s*\{))|(?<str>'[^'\n]*'|"[^"\n]*")|(?<attr>--[\w-]+|[\w-]+(?=:\s))|(?<num>#[\da-f]{3,8}\b|(?<![\w-])-?\d*\.?\d+(?:[a-z]+|%)?)|(?<fn>[\w-]+(?=\())/gi,
@@ -445,13 +450,21 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 /* tooltip contoh ditampilkan terus supaya terlihat tanpa hover */
 .demo-stage:has(> .tooltip-contoh) { padding-top: 88px; }
 .demo-stage .tooltip-contoh .tooltip { opacity: 1; transform: translate(-50%, 0); }
-/* sidebar contoh di kiri selebar aslinya; kerangka isi di kanan (dibuat skrip) mengikuti menu yang diklik */
+/* sidebar contoh di kiri selebar aslinya, di dalam halaman tiruan */
 .demo-frame-sidebar { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
+.demo-frame-sidebar .site-header { position: relative; grid-column: 1 / -1; }
 .demo-frame-sidebar .sidebar { position: relative; top: 0; width: 100%; transform: none; visibility: visible; }
-.demo-isi { padding: var(--space-6) var(--space-8); }
-.demo-isi strong { display: block; margin-bottom: var(--space-4); font-size: var(--text-2xl); line-height: 1.2; color: var(--color-navy); }
-.demo-isi i { display: block; height: 10px; margin-top: var(--space-3); border-radius: var(--radius-full); background: var(--color-gray-100); }
-.demo-isi i:last-child { width: 60%; }
+.demo-isi { display: grid; align-content: start; gap: var(--space-6); padding: var(--space-8); }
+.demo-isi-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-6); }
+.demo-isi-hero > div { display: grid; align-content: center; justify-items: start; gap: var(--space-3); }
+.demo-isi-hero p { margin: 0; color: var(--color-gray-500); }
+.demo-isi-judul { font-size: var(--text-3xl); font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; color: var(--color-navy); }
+/* ikon berwarna selalu di atas putih, di kedua tema */
+.demo-isi-gambar { display: grid; place-items: center; padding: var(--space-4); border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); background: #FFFFFF; }
+.demo-isi-gambar img { width: 100%; max-width: 140px; }
+.demo-isi-kartu { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.demo-isi i { display: block; height: 10px; border-radius: var(--radius-full); background: var(--color-gray-100); }
+.demo-isi i:last-child { width: 60%; margin-top: var(--space-3); }
 @media (max-width: 768px) { .demo-frame-sidebar { grid-template-columns: minmax(0, 1fr); } .demo-frame-sidebar .sidebar { border-right: 0; } .demo-isi { display: none; } }
 .demo-contoh { margin: var(--space-4) 0 var(--space-6); padding: var(--space-6); border: 1px dashed var(--color-gray-300); border-radius: var(--radius-lg); font-size: var(--text-base); line-height: 1.55; }
 .demo-contoh :is(figure, p, ul) { margin: 0; padding: 0; }
@@ -741,14 +754,10 @@ function kursorDemo(bingkai, putaran, saatDisentuh = () => {}) {
     await k.klik(tombol); k.tampil(false); await tidur(1800);
   }, () => { if (wadah.classList.contains('terbuka')) tombol.click(); }); // tutup dulu, klik pengguna yang membukanya
 }
-// Contoh sidebar: klik memindahkan menu aktif, dan judul di kerangka isi ikut berganti
+// Contoh sidebar: klik memindahkan menu aktif, dan judul hero ikut berganti
 for (const bingkai of document.querySelectorAll('.demo-frame-sidebar')) {
-  const tautan = [...bingkai.querySelectorAll('.side-nav a')], isi = document.createElement('div');
-  isi.className = 'demo-isi';
-  isi.setAttribute('aria-hidden', 'true');
-  isi.innerHTML = '<strong></strong><i></i><i></i><i></i>';
-  bingkai.append(isi);
-  const judul = () => { const a = bingkai.querySelector('[aria-current]'); isi.firstChild.textContent = (a.querySelector('[data-en]') ?? a).textContent; };
+  const tautan = [...bingkai.querySelectorAll('.side-nav a')];
+  const judul = () => { const a = bingkai.querySelector('[aria-current]'); bingkai.querySelector('.demo-isi-judul').textContent = (a.querySelector('[data-en]') ?? a).textContent; };
   judul();
   document.addEventListener('langchange', judul);
   bingkai.addEventListener('click', (e) => {

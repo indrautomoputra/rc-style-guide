@@ -1024,13 +1024,21 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 /* tooltip contoh ditampilkan terus supaya terlihat tanpa hover */
 .demo-stage:has(> .tooltip-contoh) { padding-top: 88px; }
 .demo-stage .tooltip-contoh .tooltip { opacity: 1; transform: translate(-50%, 0); }
-/* sidebar contoh di kiri selebar aslinya; kerangka isi di kanan (dibuat skrip) mengikuti menu yang diklik */
+/* sidebar contoh di kiri selebar aslinya, di dalam halaman tiruan */
 .demo-frame-sidebar { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
+.demo-frame-sidebar .site-header { position: relative; grid-column: 1 / -1; }
 .demo-frame-sidebar .sidebar { position: relative; top: 0; width: 100%; transform: none; visibility: visible; }
-.demo-isi { padding: var(--space-6) var(--space-8); }
-.demo-isi strong { display: block; margin-bottom: var(--space-4); font-size: var(--text-2xl); line-height: 1.2; color: var(--color-navy); }
-.demo-isi i { display: block; height: 10px; margin-top: var(--space-3); border-radius: var(--radius-full); background: var(--color-gray-100); }
-.demo-isi i:last-child { width: 60%; }
+.demo-isi { display: grid; align-content: start; gap: var(--space-6); padding: var(--space-8); }
+.demo-isi-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-6); }
+.demo-isi-hero > div { display: grid; align-content: center; justify-items: start; gap: var(--space-3); }
+.demo-isi-hero p { margin: 0; color: var(--color-gray-500); }
+.demo-isi-judul { font-size: var(--text-3xl); font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; color: var(--color-navy); }
+/* ikon berwarna selalu di atas putih, di kedua tema */
+.demo-isi-gambar { display: grid; place-items: center; padding: var(--space-4); border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); background: #FFFFFF; }
+.demo-isi-gambar img { width: 100%; max-width: 140px; }
+.demo-isi-kartu { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.demo-isi i { display: block; height: 10px; border-radius: var(--radius-full); background: var(--color-gray-100); }
+.demo-isi i:last-child { width: 60%; margin-top: var(--space-3); }
 @media (max-width: 768px) { .demo-frame-sidebar { grid-template-columns: minmax(0, 1fr); } .demo-frame-sidebar .sidebar { border-right: 0; } .demo-isi { display: none; } }
 .demo-contoh { margin: var(--space-4) 0 var(--space-6); padding: var(--space-6); border: 1px dashed var(--color-gray-300); border-radius: var(--radius-lg); font-size: var(--text-base); line-height: 1.55; }
 .demo-contoh :is(figure, p, ul) { margin: 0; padding: 0; }
@@ -2044,6 +2052,22 @@ langBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'<
 <p>Contoh pertama sama dengan sidebar situs panduan ini: judul grup, menu bernomor, dan menu tanpa nomor.</p></div><div class="prose" data-lang="en"><p>The active menu item has three markers at once: a <code>red-soft</code> background, a 3px bar on the left edge, and a number on an accent background.</p>
 <p>The first example matches the sidebar of this guide's site: group titles, numbered items, and unnumbered items.</p></div>
 <div class="demo-stage demo-frame demo-frame-sidebar reveal">
+<header inert class="site-header">
+  <button type="button" class="btn-icon nav-toggle" aria-label="Buka atau tutup menu" aria-expanded="false">
+    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4h18v2H3V4Zm0 7h18v2H3v-2Zm0 7h18v2H3v-2Z"/></svg>
+  </button>
+  <a href="#" class="site-logo">NamaProject</a>
+  <div class="site-tools">
+    <div class="search">
+      <input type="search" placeholder="Cari..." aria-label="Cari" data-en-placeholder="Search..." data-en-label="Search">
+    </div>
+    <button type="button" class="btn-icon lang-toggle" aria-label="Ganti bahasa ke English" data-en-label="Switch language to Bahasa Indonesia"><span class="lang-flag" data-flag="id"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path fill="#CE1126" d="M0 0h3v1H0z"/><path fill="#fff" d="M0 1h3v1H0z"/></svg></span><span class="lang-flag" data-flag="en"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flag-uk"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="M0 0l60 30M60 0L0 30"/><path stroke="#C8102E" stroke-width="4" clip-path="url(#flag-uk)" d="M0 0l60 30M60 0L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#C8102E" stroke-width="6" d="M30 0v30M0 15h60"/></svg></span></button>
+    <button type="button" class="btn-icon" aria-label="Ganti mode terang atau gelap" data-en-label="Toggle light or dark mode">
+      <svg class="icon theme-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z"/></g></svg>
+      <svg class="icon theme-sun" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g></svg>
+    </button>
+  </div>
+</header>
 <aside class="sidebar">
   <nav aria-label="Navigasi utama" data-en-label="Main navigation">
     <ul class="side-nav">
@@ -2059,7 +2083,10 @@ langBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'<
     </ul>
   </nav>
 </aside>
-</div><details class="fold demo-code"><summary><span data-en="HTML code">Kode HTML</span></summary><pre class="code" tabindex="0"><code><span class="c-tag">&lt;aside</span> <span class="c-attr">id</span>=<span class="c-str">"sidebar"</span> <span class="c-attr">class</span>=<span class="c-str">"sidebar"</span><span class="c-tag">&gt;</span>
+<div class="demo-isi" inert>
+<div class="demo-isi-hero"><div><p class="eyebrow-pill" data-en="Volunteer guide">Panduan relawan</p><strong class="demo-isi-judul"></strong><p data-en="One sentence about what readers will find on this page.">Satu kalimat tentang apa yang akan ditemukan pembaca di halaman ini.</p><div class="actions"><span class="btn btn-primary" data-en="Start reading">Mulai membaca</span><span class="btn btn-ghost" data-en="Download">Unduh</span></div></div><span class="demo-isi-gambar"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIj4KICAgIDxnIGZpbGw9IiNGNTMzM0YiPjxwYXRoIGQ9Ik0yMjUgMzAwdi0yNWEzMCAzMCAwIDAgMSAzMC0zMGgxMDV2NTVaIi8+PC9nPgogICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDExRTQxIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiPjxjaXJjbGUgY3g9Ijk1IiBjeT0iMTIwIiByPSIzMCIvPjxjaXJjbGUgY3g9IjQwNSIgY3k9IjEyMCIgcj0iMzAiLz48cGF0aCBkPSJNOTUgMTY1djEzNWwtMzUgMTM1TTk1IDMwMGwzNSAxMzVNOTUgMjAwbDUwIDg1TTQwNSAxNjV2MTM1bC0zNSAxMzVNNDA1IDMwMGwzNSAxMzVNNDA1IDIwMGwtNTAgODVNMTMwIDI4NWgyNDBNMjE1IDI4NXYtMjVhMzAgMzAgMCAwIDEgMzAtMzBoOTV2NTUiLz48Y2lyY2xlIGN4PSIxODAiIGN5PSIyNTAiIHI9IjIyIi8+PC9nPgo8L3N2Zz4K" alt=""></span></div>
+<div class="demo-isi-kartu"><div class="card"><i></i><i></i></div><div class="card"><i></i><i></i></div></div>
+</div></div><details class="fold demo-code"><summary><span data-en="HTML code">Kode HTML</span></summary><pre class="code" tabindex="0"><code><span class="c-tag">&lt;aside</span> <span class="c-attr">id</span>=<span class="c-str">"sidebar"</span> <span class="c-attr">class</span>=<span class="c-str">"sidebar"</span><span class="c-tag">&gt;</span>
   <span class="c-tag">&lt;nav</span> <span class="c-attr">aria-label</span>=<span class="c-str">"Navigasi utama"</span> <span class="c-attr">data-en-label</span>=<span class="c-str">"Main navigation"</span><span class="c-tag">&gt;</span>
     <span class="c-tag">&lt;ul</span> <span class="c-attr">class</span>=<span class="c-str">"side-nav"</span><span class="c-tag">&gt;</span>
       <span class="c-tag">&lt;li</span> <span class="c-attr">class</span>=<span class="c-str">"sep"</span> <span class="c-attr">data-en</span>=<span class="c-str">"Rules"</span><span class="c-tag">&gt;</span>Aturan<span class="c-tag">&lt;/li</span><span class="c-tag">&gt;</span>
@@ -2110,6 +2137,22 @@ langBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'<
 </code></pre></details>
 <div class="prose" data-lang="id"><p>Untuk materi yang dibaca berurutan, menu yang selesai diberi centang hijau (<code>.done</code>) dan pembahasan di dalamnya menjadi submenu (<code>.sub</code>):</p></div><div class="prose" data-lang="en"><p>For material read in order, finished items get a green tick (<code>.done</code>) and the topics inside become submenu items (<code>.sub</code>):</p></div>
 <div class="demo-stage demo-frame demo-frame-sidebar reveal">
+<header inert class="site-header">
+  <button type="button" class="btn-icon nav-toggle" aria-label="Buka atau tutup menu" aria-expanded="false">
+    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4h18v2H3V4Zm0 7h18v2H3v-2Zm0 7h18v2H3v-2Z"/></svg>
+  </button>
+  <a href="#" class="site-logo">NamaProject</a>
+  <div class="site-tools">
+    <div class="search">
+      <input type="search" placeholder="Cari..." aria-label="Cari" data-en-placeholder="Search..." data-en-label="Search">
+    </div>
+    <button type="button" class="btn-icon lang-toggle" aria-label="Ganti bahasa ke English" data-en-label="Switch language to Bahasa Indonesia"><span class="lang-flag" data-flag="id"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path fill="#CE1126" d="M0 0h3v1H0z"/><path fill="#fff" d="M0 1h3v1H0z"/></svg></span><span class="lang-flag" data-flag="en"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flag-uk"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="M0 0l60 30M60 0L0 30"/><path stroke="#C8102E" stroke-width="4" clip-path="url(#flag-uk)" d="M0 0l60 30M60 0L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#C8102E" stroke-width="6" d="M30 0v30M0 15h60"/></svg></span></button>
+    <button type="button" class="btn-icon" aria-label="Ganti mode terang atau gelap" data-en-label="Toggle light or dark mode">
+      <svg class="icon theme-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z"/></g></svg>
+      <svg class="icon theme-sun" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g></svg>
+    </button>
+  </div>
+</header>
 <aside class="sidebar">
   <nav aria-label="Materi pelatihan" data-en-label="Training material">
     <ul class="side-nav">
@@ -2122,7 +2165,10 @@ langBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'<
     </ul>
   </nav>
 </aside>
-</div><details class="fold demo-code"><summary><span data-en="HTML code">Kode HTML</span></summary><pre class="code" tabindex="0"><code><span class="c-tag">&lt;aside</span> <span class="c-attr">class</span>=<span class="c-str">"sidebar"</span><span class="c-tag">&gt;</span>
+<div class="demo-isi" inert>
+<div class="demo-isi-hero"><div><p class="eyebrow-pill" data-en="Volunteer guide">Panduan relawan</p><strong class="demo-isi-judul"></strong><p data-en="One sentence about what readers will find on this page.">Satu kalimat tentang apa yang akan ditemukan pembaca di halaman ini.</p><div class="actions"><span class="btn btn-primary" data-en="Start reading">Mulai membaca</span><span class="btn btn-ghost" data-en="Download">Unduh</span></div></div><span class="demo-isi-gambar"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIj4KICAgIDxnIGZpbGw9IiNGNTMzM0YiPjxwYXRoIGQ9Ik0yMjUgMzAwdi0yNWEzMCAzMCAwIDAgMSAzMC0zMGgxMDV2NTVaIi8+PC9nPgogICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDExRTQxIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiPjxjaXJjbGUgY3g9Ijk1IiBjeT0iMTIwIiByPSIzMCIvPjxjaXJjbGUgY3g9IjQwNSIgY3k9IjEyMCIgcj0iMzAiLz48cGF0aCBkPSJNOTUgMTY1djEzNWwtMzUgMTM1TTk1IDMwMGwzNSAxMzVNOTUgMjAwbDUwIDg1TTQwNSAxNjV2MTM1bC0zNSAxMzVNNDA1IDMwMGwzNSAxMzVNNDA1IDIwMGwtNTAgODVNMTMwIDI4NWgyNDBNMjE1IDI4NXYtMjVhMzAgMzAgMCAwIDEgMzAtMzBoOTV2NTUiLz48Y2lyY2xlIGN4PSIxODAiIGN5PSIyNTAiIHI9IjIyIi8+PC9nPgo8L3N2Zz4K" alt=""></span></div>
+<div class="demo-isi-kartu"><div class="card"><i></i><i></i></div><div class="card"><i></i><i></i></div></div>
+</div></div><details class="fold demo-code"><summary><span data-en="HTML code">Kode HTML</span></summary><pre class="code" tabindex="0"><code><span class="c-tag">&lt;aside</span> <span class="c-attr">class</span>=<span class="c-str">"sidebar"</span><span class="c-tag">&gt;</span>
   <span class="c-tag">&lt;nav</span> <span class="c-attr">aria-label</span>=<span class="c-str">"Materi pelatihan"</span> <span class="c-attr">data-en-label</span>=<span class="c-str">"Training material"</span><span class="c-tag">&gt;</span>
     <span class="c-tag">&lt;ul</span> <span class="c-attr">class</span>=<span class="c-str">"side-nav"</span><span class="c-tag">&gt;</span>
       <span class="c-tag">&lt;li</span> <span class="c-attr">class</span>=<span class="c-str">"sep"</span> <span class="c-attr">data-en</span>=<span class="c-str">"Training material"</span><span class="c-tag">&gt;</span>Materi pelatihan<span class="c-tag">&lt;/li</span><span class="c-tag">&gt;</span>
@@ -6522,14 +6568,10 @@ function kursorDemo(bingkai, putaran, saatDisentuh = () => {}) {
     await k.klik(tombol); k.tampil(false); await tidur(1800);
   }, () => { if (wadah.classList.contains('terbuka')) tombol.click(); }); // tutup dulu, klik pengguna yang membukanya
 }
-// Contoh sidebar: klik memindahkan menu aktif, dan judul di kerangka isi ikut berganti
+// Contoh sidebar: klik memindahkan menu aktif, dan judul hero ikut berganti
 for (const bingkai of document.querySelectorAll('.demo-frame-sidebar')) {
-  const tautan = [...bingkai.querySelectorAll('.side-nav a')], isi = document.createElement('div');
-  isi.className = 'demo-isi';
-  isi.setAttribute('aria-hidden', 'true');
-  isi.innerHTML = '<strong></strong><i></i><i></i><i></i>';
-  bingkai.append(isi);
-  const judul = () => { const a = bingkai.querySelector('[aria-current]'); isi.firstChild.textContent = (a.querySelector('[data-en]') ?? a).textContent; };
+  const tautan = [...bingkai.querySelectorAll('.side-nav a')];
+  const judul = () => { const a = bingkai.querySelector('[aria-current]'); bingkai.querySelector('.demo-isi-judul').textContent = (a.querySelector('[data-en]') ?? a).textContent; };
   judul();
   document.addEventListener('langchange', judul);
   bingkai.addEventListener('click', (e) => {
