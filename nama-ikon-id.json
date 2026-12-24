@@ -30,7 +30,7 @@
     "volunteers": "Relawan"
   },
   "utuh": {
-    "Fallen-tree": "Pohon tumbang",
+    "Fallen-tree": "Pohon tumbang", "Landslide": "Longsor", "Tsunami": "Tsunami",
     "Drowning": "Orang tenggelam",
     "Industrial-accident": "Kecelakaan industri",
     "Terror-attack": "Aksi teror",
@@ -1090,7 +1090,7 @@
         "Strong-wind",
         "Tsunami",
         "Volcano-eruption",
-        "Wildfire", "landslide", "tsunami", "coastal-erosion", "fallen-tree", "drowning", "industrial-accident", "civil-unrest", "terror-attack", "sabotage", "Fallen-tree", "Drowning", "Industrial-accident", "Terror-attack", "Sabotage"]
+        "Wildfire", "landslide", "tsunami", "coastal-erosion", "fallen-tree", "drowning", "industrial-accident", "civil-unrest", "terror-attack", "sabotage", "Fallen-tree", "Landslide", "Drowning", "Industrial-accident", "Terror-attack", "Sabotage"]
     },
     "sar": {
       "id": "Pencarian dan pertolongan",
