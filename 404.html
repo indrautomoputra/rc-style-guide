@@ -380,9 +380,17 @@
     }
 
     .card-aksi .btn-play {
-      background: transparent;
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      gap: 6px;
+      border: 0;
+      background: var(--orange-light);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .btn-play svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
     }
 
     .btn-home:hover,
@@ -394,9 +402,8 @@
 
     .card-aksi .btn-play:hover,
     .card-aksi .btn-play:focus-visible {
-      background: rgba(255, 255, 255, 0.1);
-      outline: 2px solid var(--orange-light);
-      outline-offset: 2px;
+      background: var(--white);
+      transform: none;
     }
 
     /* Animasi latar SVG */
@@ -1024,7 +1031,7 @@
           <p class="card-desc">Halaman ini mungkin sedang kami bangun, atau alamatnya sudah berubah.</p>
           <div class="card-aksi">
             <a class="btn-home" href="./">Kembali ke beranda</a>
-            <button type="button" class="btn-play" id="btnPlay">Main sambil menunggu</button>
+            <button type="button" class="btn-play" id="btnPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5Z" /></svg>Mainkan game</button>
           </div>
         </div>
       </section>
@@ -1121,14 +1128,16 @@
       }
       bestValueEl.textContent = String(bestScore);
 
-      // Bunyi dibuat dengan Web Audio, tanpa file suara. Hanya berbunyi setelah pengguna memulai game.
+      // Bunyi dibuat dengan Web Audio, tanpa file suara. Musik menyala saat halaman dibuka;
+      // kalau browser memblokirnya, musik menyala di klik, ketukan, atau tombol keyboard pertama.
       const SOUND_KEY = 'pmi_404_sound_v1';
       const btnSuara = document.getElementById('btnSuara');
       let suaraAktif = true;
       try {
         suaraAktif = localStorage.getItem(SOUND_KEY) !== 'off';
       } catch (_) {}
-      btnSuara.setAttribute('aria-pressed', String(suaraAktif));
+      // Di dalam bingkai (contoh di panduan) musik hanya mengikuti game, supaya pembaca panduan tidak terganggu
+      const DI_BINGKAI = window.self !== window.top;
 
       // Setiap nada: [frekuensi Hz, mulai (detik), lama (detik)]
       const BUNYI = {
@@ -1139,10 +1148,32 @@
       };
       let audio = null;
 
-      function bunyikan(nama) {
+      // Tombol menunjukkan keadaan sebenarnya: tetap "mati" selama browser masih memblokir suara
+      const sedangBunyi = () => suaraAktif && audio?.state === 'running';
+      const perbaruiTombol = () => btnSuara.setAttribute('aria-pressed', String(sedangBunyi()));
+
+      function nyalakanAudio() {
         if (!suaraAktif || !window.AudioContext) return;
-        audio ??= new AudioContext();
+        if (!audio) {
+          audio = new AudioContext();
+          audio.addEventListener('statechange', perbaruiTombol);
+        }
         audio.resume();
+      }
+
+      perbaruiTombol();
+      if (!DI_BINGKAI) {
+        nyalakanAudio();
+        for (const jenis of ['pointerup', 'keydown']) {
+          window.addEventListener(jenis, (e) => {
+            if (!btnSuara.contains(e.target)) nyalakanAudio();
+          });
+        }
+      }
+
+      function bunyikan(nama) {
+        nyalakanAudio();
+        if (!suaraAktif || !audio) return;
         for (const [hz, mulai, lama] of BUNYI[nama]) {
           mainkanNada(hz, audio.currentTime + mulai, lama, 0.16);
         }
@@ -1194,7 +1225,7 @@
       let ketukanKe = 0;
       let waktuKetukan = 0;
 
-      // Dipanggil dari loop game, jadi musik ikut berhenti saat game selesai atau tab disembunyikan
+      // Dipanggil dari loop game, jadi musik ikut berhenti saat tab disembunyikan
       function lanjutkanMusik() {
         if (!suaraAktif || !audio) return;
         if (waktuKetukan < audio.currentTime) waktuKetukan = audio.currentTime + 0.05;
@@ -1206,13 +1237,13 @@
       }
 
       btnSuara.addEventListener('click', () => {
-        suaraAktif = !suaraAktif;
-        btnSuara.setAttribute('aria-pressed', String(suaraAktif));
+        suaraAktif = !sedangBunyi();
         try {
           localStorage.setItem(SOUND_KEY, suaraAktif ? 'on' : 'off');
         } catch (_) {}
         if (suaraAktif) bunyikan('tangkap');
         else audio?.suspend(); // bunyi yang sedang berjalan langsung berhenti
+        perbaruiTombol();
       });
 
       const state = {
@@ -1285,8 +1316,6 @@
         gameOverBanner.classList.remove('visible');
         updateHUD();
         bunyikan('mulai');
-        ketukanKe = 0;
-        waktuKetukan = audio ? audio.currentTime + 0.5 : 0; // setelah bunyi mulai
       }
 
       function endGame() {
@@ -1609,8 +1638,9 @@
         state.truck.y = roadY + 32 * sceneScale();
         if (state.truck.x === 0) state.truck.x = width * 0.5;
 
+        if (state.running || !DI_BINGKAI) lanjutkanMusik();
+
         if (state.running) {
-          lanjutkanMusik();
           state.elapsed += dt;
 
           state.heli.rotorPhase += dt * 24;
