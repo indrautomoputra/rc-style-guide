@@ -327,6 +327,9 @@ ${css}
 .demo-hero span { display: grid; place-items: center; border-radius: var(--radius-lg); background: #FFFFFF; }
 .demo-hero img { width: 100%; max-width: 64px; padding: var(--space-1); transition: opacity 300ms ease; }
 @media (max-width: 768px) { .demo-hero { grid-template-columns: repeat(4, 1fr); gap: var(--space-2); padding: var(--space-3); } .demo-hero span:nth-child(n+9) { display: none; } .demo-hero img { max-width: 56px; } }
+/* Footer situs: isinya sejajar dengan kolom isi */
+.site-footer p { margin: 0; }
+@media (min-width: 769px) { body > .site-footer .wrap { max-width: 1200px; margin: 0; padding: 0 var(--space-16); } .sidebar-tutup body > .site-footer .wrap { margin: 0 auto; } }
 .demo-sec { padding-top: var(--space-8); }
 .demo-group + .demo-sec { padding-top: var(--space-4); }
 .demo-sec > h3 { margin-bottom: var(--space-3); font-size: var(--text-2xl); font-weight: 650; line-height: 1.25; letter-spacing: -0.03em; }
@@ -463,6 +466,15 @@ ${menu}
 ${hero}
 ${grup.map(([nama, isi, hidup]) => `<h2 class="demo-group" data-en="${en(nama)}">${nama}</h2>\n${isi.map((s) => bagian(s, hidup)).join('\n')}`).join('\n')}
 </main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div><a href="#main" class="footer-title">RC Style Guide</a><p data-en="Tokens, copy-ready components, and an icon library so every app looks consistent.">Token, komponen siap salin, dan pustaka ikon supaya tampilan setiap aplikasi seragam.</p></div>
+      <nav aria-label="Navigasi footer" data-en-label="Footer navigation"><a href="https://github.com/indrautomoputra/rc-style-guide">GitHub</a><a href="https://github.com/indrautomoputra/rc-style-guide/releases" data-en="Version history">Riwayat versi</a><a href="https://github.com/indrautomoputra/rc-style-guide/blob/main/CONTRIBUTING.md" data-en="Contributing guide">Panduan kontribusi</a><a href="https://github.com/indrautomoputra/rc-style-guide/issues" data-en="Report an issue">Laporkan masalah</a></nav>
+    </div>
+    <div class="footer-bottom"><span data-en="Icons made for this guide are not official IFRC or PMI icons.">Ikon buatan panduan ini bukan ikon resmi IFRC atau PMI.</span><a href="#main" data-en="Back to top">Kembali ke atas</a></div>
+  </div>
+</footer>
 <script type="application/json" id="isi-ikon">${isiIkon}</script>
 <script>
 ${blocks(komponen, 'js').join('\n')}
