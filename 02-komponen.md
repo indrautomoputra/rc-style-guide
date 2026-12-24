@@ -1995,9 +1995,55 @@ File PNG sudah tersedia di `logo/pmi/png/` dan `logo/ifrc/png/`, dibuat dari fil
 - Ikon Android (adaptive icon) dipotong menjadi lingkaran atau bentuk lain oleh sistem. Pakai file avatar, karena isinya sudah muat di dalam lingkaran bersama bidang kosongnya.
 - Jangan menambah animasi yang mengubah bentuk logo, misalnya memutar, memantul, atau memecah palang.
 
+```html
+<div class="pembuka-contoh">
+  <figure>
+    <div class="pembuka-layar"><img src="/logo/pmi/logo-pmi-vertical.svg" alt="PMI" width="146" height="184"></div>
+    <figcaption>Layar pembuka: Logo Inisial di tengah layar putih</figcaption>
+  </figure>
+  <figure>
+    <div class="pembuka-layar pembuka-beranda">
+      <div class="pembuka-ikon"><img src="/logo/pmi/avatar-pmi.svg" alt="" width="56" height="56"><span>PMI</span></div>
+    </div>
+    <figcaption>Ikon di layar utama: file avatar dipotong lingkaran</figcaption>
+  </figure>
+</div>
+```
+
+```css
+.pembuka-contoh { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); }
+.pembuka-contoh figure { margin: 0; width: 200px; }
+.pembuka-contoh figcaption { margin-top: var(--space-3); font-size: var(--text-base); color: var(--color-gray-500); text-align: center; }
+/* layar pembuka selalu putih, juga di mode gelap */
+.pembuka-layar { display: grid; place-items: center; box-sizing: border-box; aspect-ratio: 9 / 19; border: 6px solid #1C1917; border-radius: 28px; background: #FFFFFF; overflow: hidden; }
+.pembuka-layar > img { display: block; width: 110px; height: auto; }
+.pembuka-beranda { background: #DCE6EE; }
+.pembuka-ikon { display: grid; justify-items: center; gap: var(--space-1); font-size: 12px; color: #1C1917; }
+.pembuka-ikon img { display: block; border-radius: var(--radius-full); background: #FFFFFF; }
+```
+
 **Gambar pratinjau tautan**
 
 Gambar yang muncul saat tautan dibagikan di WhatsApp atau media sosial. `og-pmi-1200x630.png` di `logo/pmi/png/` berisi Logo Utama PMI di tengah latar putih. Untuk halaman tertentu, buat gambar sendiri dengan logo di pojok kiri atas di atas bidang putih, jangan di atas foto.
+
+```html
+<div class="tautan-contoh">
+  <img src="/logo/pmi/png/og-pmi-1200x630.png" alt="Logo Palang Merah Indonesia" width="1200" height="630" loading="lazy">
+  <div class="tautan-teks">
+    <strong>Daftar jadi relawan PMI</strong>
+    <span>Isi formulir pendaftaran relawan di markas terdekat.</span>
+    <small>contoh.pmi.or.id</small>
+  </div>
+</div>
+```
+
+```css
+/* tiruan kartu tautan di aplikasi obrolan; warnanya milik aplikasi itu, jadi tidak memakai token */
+.tautan-contoh { max-width: 360px; margin: 0 auto; padding: 4px; border-radius: 12px; background: #D9FDD3; color: #1C1917; }
+.tautan-contoh img { display: block; width: 100%; height: auto; border-radius: 8px 8px 0 0; }
+.tautan-teks { display: grid; gap: 2px; padding: 10px 12px; border-radius: 0 0 8px 8px; background: #CFF3C9; font-size: 14px; line-height: 1.4; }
+.tautan-teks small { font-size: 12px; color: #57534E; }
+```
 
 ```text
 <meta property="og:image" content="https://contoh.pmi.or.id/logo/pmi/png/og-pmi-1200x630.png">
