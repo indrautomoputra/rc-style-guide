@@ -1563,7 +1563,7 @@ Untuk foto profil akun media sosial, aplikasi, dan avatar resmi: PMI memakai Log
 .logo-avatar-grid { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 .logo-avatar { display: flex; align-items: center; gap: var(--space-4); margin: 0; }
 /* lingkaran putih juga di mode gelap; logo di file avatar sudah muat utuh di dalam lingkaran */
-.logo-avatar img { display: block; width: 144px; height: 144px; border-radius: var(--radius-full); background: #FFFFFF; box-shadow: 0 0 0 1px var(--color-gray-200); }
+.logo-avatar img { display: block; width: 80px; height: 80px; border-radius: var(--radius-full); background: #FFFFFF; box-shadow: 0 0 0 1px var(--color-gray-200); }
 .logo-avatar figcaption { display: flex; flex-direction: column; gap: var(--space-1); }
 .logo-avatar strong { font-size: var(--text-base); font-weight: 600; color: var(--color-navy); }
 .logo-avatar small { font-size: var(--text-base); color: var(--color-gray-500); }
