@@ -277,6 +277,65 @@ lembar('contoh-ui.svg', 'Contoh ikon antarmuka dan DevOps', [
   ['ui/devops/rocket-line', 'rocket'], ['ui/devops/firewall-line', 'firewall'], ['ui/charts/bar-chart-line', 'bar-chart'], ['ui/devices/laptop-line', 'laptop'],
 ]);
 
+// --- Contoh untuk grup Aturan. Teksnya dibaca dari README; di sini hanya gambar contohnya, urutannya sama dengan README.
+const dwi = (t, tag = 'span', atribut = '') => { const [a, b] = t.split('|'); return `<${tag}${atribut}${b ? ` data-en="${esc(b)}"` : ''}>${esc(a)}</${tag}>`; };
+const btn = (jenis, teks, gaya = '') => dwi(teks, 'span', ` class="btn ${jenis}"${gaya && ` style="${gaya}"`}`);
+const kartu = (gaya = '') => `<div class="card"${gaya && ` style="${gaya}"`}>${dwi('Judul kartu|Card title', 'strong')}${dwi('Isi kartu|Card body')}</div>`;
+const kodeMini = (t) => `<code>${esc(t).replaceAll('\n', '<br>')}</code>`;
+const temaKecil = (n) => { const v = (k) => n[`--color-${k}`] ?? terang[`--color-${k}`]; return `<div class="card" style="background:${v('white')};border-color:${v('gray-200')};outline:12px solid ${v('bg')}"><strong style="color:${v('navy')}">--color-navy</strong><span style="color:${v('gray-500')}">--color-white</span></div>`; };
+const aksenGelap = (warna) => dwi('Teks|Text', 'span', ` class="chip" style="background:${gelap['--color-red']};color:${warna};font-size:16px;padding:6px 20px"`);
+const contohAturan = {
+  'Aturan wajib': [
+    [kodeMini('color: var(--color-navy);\npadding: var(--space-4);'), kodeMini('color: #011E41;\npadding: 18px;')],
+    [temaKecil(terang), temaKecil(gelap), 'Mode terang|Light mode', 'Mode gelap|Dark mode'],
+    [btn('btn-primary', 'Simpan|Save'), btn('', 'Simpan|Save', 'background:var(--color-red);color:var(--color-on-accent)')],
+    [aksenGelap(gelap['--color-on-accent']), aksenGelap('#FFFFFF')],
+    [dwi('Diperbarui kemarin|Updated yesterday', 'span', ' style="color:var(--color-gray-500)"'), dwi('Diperbarui kemarin|Updated yesterday', 'span', ' style="color:var(--color-gray-300)"')],
+    [`${dwi('✓ Selesai|✓ Done', 'span', ' class="chip chip-done"')}${dwi('✗ Gagal|✗ Failed', 'span', ' class="chip" style="background:var(--color-danger-soft);color:var(--color-danger)"')}`, '<i class="aturan-titik" style="background:var(--color-green)"></i><i class="aturan-titik" style="background:var(--color-danger)"></i>'],
+    [btn('btn-ghost', 'Kirim|Send', 'outline:2px solid var(--color-red);outline-offset:3px'), btn('btn-ghost', 'Kirim|Send')],
+    [kodeMini('<a href="/panduan">\n<button type="submit">'), kodeMini('<div onclick="buka()">\n<span onclick="kirim()">')],
+  ],
+  Jangan: [
+    [kartu(), kartu('background:linear-gradient(135deg,var(--color-red-soft),var(--color-gray-200));border-left:4px solid var(--color-red);box-shadow:0 14px 28px rgba(0,0,0,.4)'), 'Kartu penuh hiasan|Heavily decorated cards'],
+    [btn('btn-primary', 'Simpan|Save') + btn('btn-ghost', 'Batal|Cancel'), btn('btn-primary', 'Simpan|Save') + btn('btn-primary', 'Batal|Cancel'), 'Dua tombol utama berdampingan|Two primary buttons side by side'],
+    [dwi('Cara mendaftar|How to register', 'strong'), dwi('CARA MENDAFTAR|HOW TO REGISTER', 'strong'), 'Judul huruf kapital semua|All-caps headings'],
+    [dwi('Cara mendaftar|How to register', 'strong'), `<div class="aturan-hias">${dwi('— Cara mendaftar —|— How to register —', 'strong')}</div>`, 'Garis hiasan pada judul|Decorative lines on headings'],
+    ['<span class="icon-ifrc" style="--icon:url(\'/icon/pmi/health/black/PMI-icons-black_Wheelchair.svg\')"></span>', '<span style="font-size:36px;line-height:1">♿</span>', 'Emoji sebagai ikon|Emoji as icons'],
+    [dwi('Relawan siaga|Volunteers ready', 'strong'), dwi('Relawan siaga|Volunteers ready', 'strong', ' style="font-family:Georgia,serif;font-weight:900"'), 'Font ketiga atau terlalu tebal|A third font or extra-heavy weight'],
+    [dwi('Muncul sekali, 500ms|Appears once, 500ms', 'span', ' class="chip"'), dwi('↻ Berputar terus|↻ Spins forever', 'span', ' class="chip"'), 'Animasi yang berulang terus|Endless animation'],
+    [`<div class="aturan-merek"><i></i>${dwi('Aplikasi Anda|Your app', 'strong')}</div>`, `<div class="aturan-merek"><img src="/logo/pmi/logo-pmi-vertical.svg" alt="">${dwi('Toko Contoh|Example Shop', 'strong')}</div>`, "Menyalin identitas situs lain|Copying another site's identity"],
+  ],
+  'Membuat komponen baru': [
+    kartu(),
+    `<div class="card">${dwi('Kotak di dalam kartu|Box inside a card', 'span', ' style="display:block;padding:var(--space-4);border-radius:var(--radius-md);background:var(--color-gray-50)"')}</div>`,
+    dwi('Baris pilihan|Selectable row', 'span', ' class="option"'),
+    dwi('Baris terpilih|Selected row', 'span', ' class="option" aria-pressed="true"'),
+    dwi('Sedang berjalan|In progress', 'span', ' class="option" style="border-color:var(--color-red);box-shadow:0 0 0 3px var(--color-red-soft)"'),
+    dwi('✓ Benar|✓ Correct', 'span', ' class="option is-correct"') + dwi('✗ Salah|✗ Wrong', 'span', ' class="option is-wrong"'),
+    btn('btn-primary', 'Nonaktif|Disabled', 'opacity:.5;cursor:default'),
+    dwi('Label kecil|Small label', 'span', ' style="font-size:var(--text-xs);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--color-gray-500)"'),
+    kartu('box-shadow:var(--shadow-lg)'),
+    dwi('Belum ada data|No data yet', 'span', ' style="padding:var(--space-6);color:var(--color-gray-500)"'),
+  ],
+};
+const duaTeks = (a, b) => `<div data-lang="id">${a}</div><div data-lang="en">${b}</div>`;
+for (const [judul, contoh] of Object.entries(contohAturan)) {
+  const s = readmeS.find((x) => x.judul === judul);
+  const butir = (md) => (judul === 'Membuat komponen baru' ? md.split('\n').filter((l) => l.startsWith('|')).slice(2).map((l) => l.split('|').slice(1, -1).map((c) => c.trim())) : md.trim().split('\n').map((l) => l.replace(/^(- |\d+\. )/, '')));
+  const id = butir(s.isi), en = butir(s.isiEn);
+  assert(id.length === contoh.length && en.length === contoh.length, `Jumlah contoh "${judul}" di build-demo.mjs berbeda dari README`);
+  const layar = (isi) => `<div class="aturan-layar" aria-hidden="true">${tanam(isi)}</div>`;
+  tampilan[judul] = `${judul === 'Membuat komponen baru' ? prosa(s.isi.trim().split('\n')[0], s.isiEn.trim().split('\n')[0]) : ''}<div class="demo-aturan${judul === 'Membuat komponen baru' ? ' demo-resep' : ''}">\n${contoh.map((c, i) => {
+    if (judul === 'Membuat komponen baru') return `<div class="aturan-butir">${layar(c)}<strong>${duaTeks(inline(id[i][0]), inline(en[i][0]))}</strong><div class="aturan-resep">${duaTeks(inline(id[i][1]), inline(en[i][1]))}</div></div>`;
+    const [ya, tidak, a, b] = c;
+    // Aturan wajib sudah punya judul tebal di README; butir "Jangan" memakai judul pendek dari sini
+    const pisah = (t) => t.match(/^\*\*(.+?)\*\*\s*(.*)$/).slice(1);
+    const wajib = judul === 'Aturan wajib', [ji, ti] = wajib ? pisah(id[i]) : [a.split('|')[0], id[i]], [je, te] = wajib ? pisah(en[i]) : [a.split('|')[1], en[i]];
+    const label = wajib && a ? [dwi(a), dwi(b)] : [dwi('✓ Benar|✓ Right', 'span', ' class="aturan-ya"'), dwi('✗ Salah|✗ Wrong', 'span', ' class="aturan-tidak"')];
+    return `<div class="aturan-butir"><strong>${duaTeks(`${i + 1}. ${inline(ji.replace(/[.,:]$/, ''))}`, `${i + 1}. ${inline(je.replace(/[.,:]$/, ''))}`)}</strong><div class="aturan-banding"><div>${layar(ya)}${label[0]}</div><div>${layar(tidak)}${label[1]}</div></div><details><summary>${dwi('Penjelasan|Explanation')}</summary>${duaTeks(inline(ti), inline(te))}</details></div>`;
+  }).join('\n')}\n</div>`;
+  s.isi = s.isiEn = ''; // sudah tampil sebagai kartu contoh
+}
 const aturan = readmeS.filter((s) => ['Aturan wajib', 'Jangan', 'Membuat komponen baru', 'Checklist selesai'].includes(s.judul));
 assert.equal(aturan.length, 4, 'Bagian aturan di README.md berubah nama');
 // Satu bagian di demo, jadi judulnya turun satu tingkat
@@ -333,7 +392,33 @@ ${css}
 .demo-sec > .prose h4, .demo-grup > h4 { font-size: var(--text-xl); font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; }
 .demo-sec > .prose h5 { margin: var(--space-6) 0 var(--space-2); font-size: var(--text-lg); font-weight: 600; color: var(--color-navy); }
 .demo-sec > * + * { margin-top: var(--space-4); }
-html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="en"] { display: none; }
+html[lang="en"] :is(.prose, .demo-aturan div)[data-lang="id"], html:not([lang="en"]) :is(.prose, .demo-aturan div)[data-lang="en"] { display: none; }
+.demo-aturan { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: var(--space-4); align-items: start; }
+.demo-resep { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); align-items: stretch; }
+.aturan-butir { padding: var(--space-4); background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); font-size: var(--text-base); line-height: 1.6; color: var(--color-gray-700); }
+.aturan-butir > strong { display: block; font-size: var(--text-lg); font-weight: 600; line-height: 1.4; color: var(--color-navy); }
+.demo-resep .aturan-butir > strong { margin-top: var(--space-3); }
+.aturan-banding { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-3); }
+.aturan-banding > div { min-width: 0; }
+.aturan-banding > div > span { display: block; margin-top: var(--space-2); font-weight: 600; }
+.aturan-ya { color: var(--color-green); }
+.aturan-tidak { color: var(--color-danger); }
+.aturan-layar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center; gap: var(--space-2); min-height: 128px; padding: var(--space-3); overflow: hidden; background: var(--color-bg); border: 1px dashed var(--color-gray-300); border-radius: var(--radius-md); pointer-events: none; }
+.aturan-layar strong { font-size: var(--text-lg); font-weight: 700; color: var(--color-navy); text-align: center; }
+.aturan-layar .card { padding: var(--space-4); }
+.aturan-layar .card > strong { display: block; font-size: var(--text-base); text-align: left; }
+.aturan-layar .btn { height: 36px; padding: 0 var(--space-4); font-size: var(--text-base); }
+.aturan-layar code { font-size: var(--text-xs); overflow-wrap: anywhere; }
+.aturan-titik { width: 14px; height: 14px; border-radius: 50%; }
+.aturan-hias { padding-bottom: var(--space-2); border-bottom: 2px solid var(--color-red); }
+.aturan-merek { display: flex; align-items: center; gap: var(--space-2); }
+.aturan-merek i { width: 28px; height: 28px; border-radius: var(--radius-sm); background: var(--color-navy); }
+.aturan-merek img { width: 44px; }
+.aturan-butir details { margin-top: var(--space-3); }
+.aturan-butir summary { width: fit-content; cursor: pointer; color: var(--color-gray-500); }
+.aturan-butir summary:hover { color: var(--color-navy); }
+.aturan-butir details > div { margin-top: var(--space-2); }
+.aturan-butir > :is(details, .aturan-resep) code { padding: 1px 5px; border-radius: 4px; background: var(--color-gray-100); font-size: var(--text-xs); overflow-wrap: anywhere; }
 .demo-sec > .prose { font-size: var(--text-lg); line-height: 1.75; color: var(--color-gray-700); }
 .demo-sec > .prose > :is(p, ul, ol) { max-width: 68ch; }
 .demo-sec > .prose .table-wrap, .demo-sec > .prose .checklist { margin: var(--space-4) 0; }
@@ -475,7 +560,7 @@ const entri = [...document.querySelectorAll('.demo-sec')].flatMap((sec) => {
   const susun = (lang) => {
     const daftar = [{ el: sec, judul: judul[lang], teks: '' }];
     for (const anak of sec.children) {
-      if (anak.dataset.lang && anak.dataset.lang !== lang || !anak.matches('.prose, .demo-stage, .demo-tokens, .demo-type')) continue;
+      if (anak.dataset.lang && anak.dataset.lang !== lang || !anak.matches('.prose, .demo-stage, .demo-tokens, .demo-type, .demo-aturan')) continue;
       for (const n of anak.matches('.prose') ? anak.children : [anak]) {
         if (n.tagName === 'H4') daftar.push({ el: n, judul: lang === 'en' && n.dataset.en || n.textContent, teks: '' });
         else daftar.at(-1).teks += ' ' + n.textContent;
