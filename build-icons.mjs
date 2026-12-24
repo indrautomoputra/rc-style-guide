@@ -1,4 +1,4 @@
-// Membuat ikon tambahan: antarmuka di icon/ui/ (gaya go-icons) dan layanan PMI di icon/pmi/ (gaya ikon IFRC). Nama ditulis kategori/nama.
+// Membuat ikon tambahan: antarmuka dan padat di icon/ui/ (gaya go-icons) dan layanan PMI di icon/pmi/ (gaya ikon IFRC). Nama ditulis kategori/nama.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
@@ -393,6 +393,29 @@ const pmi = {
   'principles/Universality-v2': { merah: c(264, 357, 92), garis: c(250, 345, 92) + '<ellipse cx="250" cy="345" rx="40" ry="92"/>' + p('M158 345h184') + [-54, 0, 54].map((s) => `<g transform="rotate(${s} 250 345)">${c(250, 158, 20) + p('M212 231a38 38 0 0 1 76 0Z')}</g>`).join(''), aksen: busur },
 };
 
+// --- Padat: kanvas 56, bentuk isi satu warna untuk penanda peta, legenda, dan label (gaya go-ifrc/humanitarian)
+const garisTebal = (d, w) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+// Setengah roda gigi (sisi -1 kiri, 1 kanan) dengan tepi retak zigzag, digeser supaya ada celah
+const gigiBelah = (sisi) => {
+  const titikGigi = (sudut, jari) => { const a = sudut * Math.PI / 180; return `${(28 + sisi * jari * Math.cos(a)).toFixed(1)} ${(28 + jari * Math.sin(a)).toFixed(1)}`; };
+  const luar = [-67.5, -22.5, 22.5, 67.5].flatMap((t) => [titikGigi(t - 16, 15), titikGigi(t - 9, 21), titikGigi(t + 9, 21), titikGigi(t + 16, 15)]);
+  return `<path transform="translate(${sisi * 3} 0)" d="M${[titikGigi(-90, 15), ...luar, titikGigi(90, 15)].join('L')}L23 39L28 34A6 6 0 0 ${sisi < 0 ? 1 : 0} 28 22L33 18Z"/>`;
+};
+// Menggeser dan mengecilkan gambar supaya tetap di area 6–50
+const muat = (x, y, skala, isi) => `<g transform="translate(${x} ${y}) scale(${skala})">${isi}</g>`;
+const padat = {
+  // Longsor: gambar dari pemberi tugas
+  'humanitarian/landslide': '<g transform="translate(4.2 1.9) scale(.87)">' + p('M4 14v37a1 1 0 0 0 1 1h44.2a1 1 0 0 0 .63-1.77Z') + '<g transform="translate(26 32) rotate(39.3)">' + p('M-9-3.5v-11.5L0-23l9 8v11.5Z') + c(-19, -8, 4.5) + c(17.5, -7.5, 4) + c(16, -18, 2.8) + '</g></g>',
+  'humanitarian/tsunami': p('M6 50V30C6 15 17 6 30 6c9 0 16 5 18 13-4-3-10-3-13 0-4 4-3 11 2 14-5 3-9 8-9 17Z') + p('M32 50V41l9-7 9 7v9Z'),
+  'humanitarian/coastal-erosion': muat(0.4, 0.4, 0.93, p('M6 50V24h27l-2 6c-7 3-9 8-3 12l-3 8Z') + p('M13 21v-8l8-7 8 7v8Z') + c(39, 28, 3.500) + garisTebal('M34 39q4-5 7.500 0t7.500 0', 5) + garisTebal('M32 48q4.500-5 9 0t9 0', 5)),
+  'humanitarian/fallen-tree': muat(2.1, 1.1, 0.97, c(31, 19, 8.500) + c(41, 24, 8) + c(41, 13, 8) + garisTebal('M11 40 32 20', 7) + garisTebal('M11 40 6 33M11 40 8 47M11 40 18 45', 4) + p('M24 50v-9l12-8 12 8v9Z')),
+  'humanitarian/drowning': muat(2.3, 1.5, 0.9, c(20, 25, 8.500) + garisTebal('M32 35 41 20', 6) + garisTebal('M41 20 36 10M41 20 43 7M41 20 49 12', 4) + garisTebal('M8 39q5-5 10 0t10 0 10 0 10 0', 5) + garisTebal('M8 48q5-5 10 0t10 0 10 0 10 0', 5)),
+  'humanitarian/industrial-accident': muat(1.4, 2.5, 0.95, '<path fill-rule="evenodd" d="M6 50V9h9v22l12-7v7l12-7v7h11v19ZM14 38v6h7v-6ZM28 38v6h7v-6Z"/>' + p('M34 4l2.5 6 6.500-2.500-2.500 6 6 2.500-6 2.500 1 3-5-1.500-2.500 2-2-4.500-6.500 1 3.500-5-3.500-4.500 6.500.5Z')),
+  'humanitarian/civil-unrest': c(12, 17, 6) + p('M6 50V34a6 8 0 0 1 12 0v16Z') + c(44, 17, 6) + p('M38 50V34a6 8 0 0 1 12 0v16Z') + p('M31 7 22 30h5l-2 18 9-25h-5l5-16Z'),
+  'humanitarian/terror-attack': muat(2.9, 1.6, 0.88, '<path fill-rule="evenodd" d="M28 5l6 8 10-3-1 11 9 5-8 8 5 10-11 1-3 10-8-7-9 6-2-11-11-3 7-9-6-9 11-2 1-11ZM24.500 16l1.5 16h4l1.5-16ZM28 35a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7Z"/>'),
+  'humanitarian/sabotage': muat(1.7, 1.7, 0.94, gigiBelah(-1) + gigiBelah(1)),
+};
+
 const tulis = (file, isi) => {
   assert(!/NaN|undefined/.test(isi), `Gambar rusak: ${file}`);
   const url = new URL(file, import.meta.url);
@@ -402,6 +425,9 @@ const tulis = (file, isi) => {
 
 for (const [nama, isi] of Object.entries(ui)) {
   tulis(`icon/ui/${nama}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">\n    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${isi}</g>\n</svg>`);
+}
+for (const [nama, isi] of Object.entries(padat)) {
+  tulis(`icon/ui/${nama}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" aria-hidden="true" fill="currentColor">\n    ${isi}\n</svg>`);
 }
 // Tanpa <style>, jadi aman ditempel langsung ke HTML
 const garis = (warna, isi) => (isi ? `\n    <g fill="none" stroke="${warna}" stroke-width="16" stroke-miterlimit="10">${isi}</g>` : '');
@@ -431,4 +457,4 @@ for (const kategori of existsSync(masuk) ? readdirSync(masuk) : []) {
     jumlahMasuk++;
   }
 }
-console.log(`${Object.keys(ui).length} ikon ui, ${Object.keys(pmi).length} ikon pmi x 3 warna, ${jumlahMasuk} ikon dari jalur desainer`);
+console.log(`${Object.keys(ui).length} ikon ui, ${Object.keys(padat).length} ikon padat, ${Object.keys(pmi).length} ikon pmi x 3 warna, ${jumlahMasuk} ikon dari jalur desainer`);

@@ -505,6 +505,15 @@
     "Assets": "Aset dan sarana-prasarana"
   },
   "kata": {
+    "landslide": "longsor",
+    "tsunami": "tsunami",
+    "coastal-erosion": "abrasi",
+    "fallen-tree": "pohon tumbang",
+    "drowning": "orang tenggelam",
+    "industrial-accident": "kecelakaan industri",
+    "civil-unrest": "konflik sosial",
+    "terror-attack": "aksi teror",
+    "sabotage": "sabotase",
     "line": "garis",
     "fill": "padat",
     "two": "2",
@@ -1076,8 +1085,7 @@
         "Strong-wind",
         "Tsunami",
         "Volcano-eruption",
-        "Wildfire"
-      ]
+        "Wildfire", "landslide", "tsunami", "coastal-erosion", "fallen-tree", "drowning", "industrial-accident", "civil-unrest", "terror-attack", "sabotage"]
     },
     "sar": {
       "id": "Pencarian dan pertolongan",

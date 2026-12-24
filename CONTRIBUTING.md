@@ -13,6 +13,7 @@ Dengan berkontribusi, kamu setuju mengikuti [kode etik](CODE_OF_CONDUCT.md) proy
 |---|---|---|
 | **Layanan** | Topik kemanusiaan, tampil 40px ke atas | `pmi` |
 | **Antarmuka** | Tombol, menu, status, DevOps, tampil 18–32px | `ui` |
+| **Padat** | Penanda peta, legenda, dan label kecil, tampil 20–26px | `padat` |
 
 ## Ukuran dan warna
 
@@ -29,6 +30,14 @@ Dengan berkontribusi, kamu setuju mengikuti [kode etik](CODE_OF_CONDUCT.md) proy
 
 - Jangan memakai warna lain, gradien, bayangan, transparansi, teks (`<text>`), gambar bitmap, atau `<style>`.
 - Jangan mengubah tebal garis supaya detail muat. Kurangi detailnya. Pengecualian hanya untuk bentuk yang memang padat, seperti `media/pause`.
+
+### Ikon padat
+
+- Kanvas `0 0 56 56`, `fill="currentColor"`, satu warna, `aria-hidden="true"`. File masuk ke `icon/ui/<kategori>/`, misalnya `icon/ui/humanitarian/`, dengan nama huruf kecil tanpa akhiran.
+- Bentuk isi, bukan garis tipis. Bagian tertipis dan celah antarbentuk minimal 3 satuan.
+- Gambar di area 6–50 dan tidak menyentuh pojok, karena sering tampil di dalam lingkaran. Paling banyak 3–4 bentuk.
+- Harus dikenali di 20px dan 26px, di latar terang dan gelap.
+- Tanpa teks, gradien, bayangan, transparansi, `<style>`, lambang yang dilindungi, atau tanda tambah.
 
 ## Cara memakai warna kedua
 
