@@ -309,17 +309,21 @@ Results show inside `.search` as a `<div class="search-results">` containing `<a
 
 The active menu item has three markers at once: a `red-soft` background, a 3px bar on the left edge, and a number on an accent background.
 
+The first example matches the sidebar of this guide's site: group titles, numbered items, and unnumbered items.
+
 ```html
 <aside id="sidebar" class="sidebar">
-  <nav aria-label="Navigasi utama">
+  <nav aria-label="Navigasi utama" data-en-label="Main navigation">
     <ul class="side-nav">
-      <li class="sep">Grup satu</li>
-      <li class="done"><a href="#"><span class="num">✓</span>Menu selesai<span class="visually-hidden"> (selesai)</span></a></li>
-      <li class="active"><a href="#" aria-current="page"><span class="num">02</span>Menu aktif</a></li>
-      <li class="sub"><a href="#">Submenu</a></li>
-      <li><a href="#"><span class="num">03</span>Menu biasa</a></li>
-      <li class="sep">Grup dua</li>
-      <li><a href="#">Menu tanpa nomor</a></li>
+      <li class="sep" data-en="Rules">Aturan</li>
+      <li><a href="#"><span data-en="Required rules">Aturan wajib</span></a></li>
+      <li><a href="#"><span data-en="Done checklist">Checklist selesai</span></a></li>
+      <li class="sep" data-en="Foundations">Fondasi</li>
+      <li><a href="#"><span class="num">02</span><span data-en="Tokens">Token</span></a></li>
+      <li class="active"><a href="#" aria-current="page"><span class="num">03</span><span data-en="Typography">Tipografi</span></a></li>
+      <li><a href="#"><span class="num">04</span><span data-en="Spacing">Spasi</span></a></li>
+      <li class="sep" data-en="Library">Pustaka</li>
+      <li><a href="#"><span data-en="All icons">Semua ikon</span></a></li>
     </ul>
   </nav>
 </aside>
@@ -358,6 +362,23 @@ The active menu item has three markers at once: a `red-soft` background, a 3px b
   .side-nav a, .side-nav .sub a { min-height: 44px; }
   .sidebar.open { transform: none; visibility: visible; box-shadow: var(--shadow-lg); }
 }
+```
+
+For material read in order, finished items get a green tick (`.done`) and the topics inside become submenu items (`.sub`):
+
+```html
+<aside class="sidebar">
+  <nav aria-label="Materi pelatihan" data-en-label="Training material">
+    <ul class="side-nav">
+      <li class="sep" data-en="Training material">Materi pelatihan</li>
+      <li class="done"><a href="#"><span class="num">✓</span><span data-en="Introduction">Pengantar</span><span class="visually-hidden" data-en=" (done)"> (selesai)</span></a></li>
+      <li class="active"><a href="#" aria-current="page"><span class="num">02</span><span data-en="First aid">Pertolongan pertama</span></a></li>
+      <li class="sub"><a href="#" data-en="Wound care">Perawatan luka</a></li>
+      <li class="sub"><a href="#" data-en="Splinting">Pembidaian</a></li>
+      <li><a href="#"><span class="num">03</span><span data-en="Evacuation">Evakuasi</span></a></li>
+    </ul>
+  </nav>
+</aside>
 ```
 
 ## 4. Breadcrumb
