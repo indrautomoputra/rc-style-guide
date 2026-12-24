@@ -9,13 +9,13 @@ The theme script must come before the CSS so the screen does not flash white in 
 ```text
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sidebar')==='tutup')document.documentElement.classList.add('sidebar-tutup')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 ```
 
-The default theme is light. The user's choice is stored in `localStorage` under the key `theme`.
+The default theme is light. The user's choice is stored in `localStorage` under the key `theme`. The same line adds the `sidebar-tutup` class if the user last closed the sidebar, so it does not flash open and then close.
 
 ## 2. Tokens
 
@@ -300,7 +300,7 @@ There are two page skeletons.
 
 **A. Home page:** no sidebar, content centred at 1120px wide.
 
-**B. Work or reading page:** fixed 64px header, fixed 272px sidebar, content at most 1200px.
+**B. Work or reading page:** fixed 64px header, a 272px sidebar that can be closed, content at most 1200px.
 
 The `<body>` structure below must be followed. The header, sidebar, and footer contents are in [`02-komponen.en.md`](02-komponen.en.md). `id="main"` is the skip-link target, and the footer must come right after `<main>` so it also shifts away from the sidebar.
 

@@ -41,7 +41,6 @@ Stays at the top, translucent with blur. This is the only place the blur effect 
 .site-logo, .site-logo:hover { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.03em; color: var(--color-navy); }
 .site-logo img, .site-logo svg { height: 20px; width: auto; display: block; } /* setinggi huruf kapital; logo tanpa teks: 32px */
 .site-tools { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; min-width: 0; }
-.nav-toggle { display: none; }
 /* tombol bahasa: bendera bahasa yang aktif, klik langsung berganti. Warna bendera boleh ditulis langsung, seperti logo */
 .flag { width: 21px; height: 14px; flex-shrink: 0; border-radius: 2px; box-shadow: 0 0 0 1px var(--color-gray-200); }
 .lang-flag { display: none; }
@@ -53,11 +52,10 @@ html[lang="id"] .lang-flag[data-flag="id"], html[lang="en"] .lang-flag[data-flag
   .site-header { padding: 0 var(--space-3); }
   .site-logo, .site-logo:hover { font-size: var(--text-lg); } /* beri ruang untuk kotak cari di layar sempit */
   .site-tools { gap: var(--space-1); }
-  .nav-toggle { display: inline-flex; }
 }
 ```
 
-Pages without a sidebar do not need `nav-toggle`.
+The `nav-toggle` button opens and closes the sidebar at every screen width. Pages without a sidebar do not need it.
 
 Order of the tools on the right: search, language button, then theme button. The language button shows the flag of the active language; one click switches between Indonesian and English. The theme button shows the active mode: a sun in light mode, a moon in dark mode. The choice is stored in `localStorage`. Translatable text carries its English translation right on the element: `data-en` for the text content, `data-en-label` for `aria-label`, and `data-en-placeholder` for the placeholder. Put `data-en` only on elements that contain text alone, because their whole content is replaced. Single-language apps may leave this button out.
 
@@ -102,11 +100,18 @@ try { if (localStorage.getItem('lang') === 'en') setLang('en'); } catch {}
 const navBtn = document.getElementById('nav-toggle');
 const sidebar = document.getElementById('sidebar');
 if (navBtn && sidebar) {
-  const setOpen = (open) => {
-    sidebar.classList.toggle('open', open);
-    navBtn.setAttribute('aria-expanded', String(open));
-  };
-  navBtn.addEventListener('click', () => setOpen(!sidebar.classList.contains('open')));
+  // Layar lebar: sidebar terbuka sejak awal, dan pilihan menutupnya diingat. Layar sempit: menu geser yang selalu mulai tertutup.
+  const wide = matchMedia('(min-width: 769px)'), root = document.documentElement;
+  const sync = () => navBtn.setAttribute('aria-expanded', String(wide.matches ? !root.classList.contains('sidebar-tutup') : sidebar.classList.contains('open')));
+  const setOpen = (open) => { sidebar.classList.toggle('open', open); sync(); };
+  navBtn.addEventListener('click', () => {
+    if (!wide.matches) return setOpen(!sidebar.classList.contains('open'));
+    const tutup = root.classList.toggle('sidebar-tutup');
+    try { localStorage.setItem('sidebar', tutup ? 'tutup' : 'buka'); } catch {}
+    sync();
+  });
+  wide.addEventListener('change', () => setOpen(false));
+  sync();
   document.addEventListener('click', (e) => {
     if (!sidebar.contains(e.target) && !navBtn.contains(e.target)) setOpen(false);
   });
@@ -309,6 +314,8 @@ Results show inside `.search` as a `<div class="search-results">` containing `<a
 
 The active menu item has three markers at once: a `red-soft` background, a 3px bar on the left edge, and a number on an accent background.
 
+The menu button in the header opens and closes the sidebar. On wide screens the sidebar starts open, the page content widens when it is closed, and the choice is stored in `localStorage` under the key `sidebar`. On phones the sidebar becomes a slide-in menu over the content that always starts closed.
+
 The first example matches the sidebar of this guide's site: group titles, numbered items, and unnumbered items.
 
 ```html
@@ -356,6 +363,14 @@ The first example matches the sidebar of this guide's site: group titles, number
 .side-nav .sub a { margin-left: 25px; padding-left: var(--space-4); min-height: 32px; font-size: var(--text-base); color: var(--color-gray-500); border-left: 1px solid var(--color-gray-200); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
 .side-nav .sub.active > a { background: transparent; color: var(--color-red); border-left: 2px solid var(--color-red); }
 .side-nav .sub.active > a::before { display: none; }
+/* Layar lebar: tombol menu menutup sidebar, lalu isi dan footer ikut melebar */
+@media (min-width: 769px) {
+  .sidebar { transition: transform var(--transition-slow), visibility var(--transition-slow); }
+  .main.with-sidebar, .main.with-sidebar ~ .site-footer { transition: margin-left var(--transition-slow); }
+  .sidebar-tutup .sidebar { transform: translateX(-100%); visibility: hidden; }
+  .sidebar-tutup .main.with-sidebar { margin-left: max(0px, (100% - 1200px) / 2); }
+  .sidebar-tutup .main.with-sidebar ~ .site-footer { margin-left: 0; }
+}
 @media (max-width: 768px) {
   /* visibility: menu yang tertutup tidak ikut terjangkau tombol Tab */
   .sidebar { transform: translateX(-100%); visibility: hidden; transition: transform var(--transition-normal), visibility var(--transition-normal); }

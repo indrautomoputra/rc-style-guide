@@ -9,13 +9,13 @@ Skrip tema harus berada sebelum CSS supaya layar tidak berkedip putih di mode ge
 ```text
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sidebar')==='tutup')document.documentElement.classList.add('sidebar-tutup')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 ```
 
-Tema bawaan adalah terang. Pilihan pengguna disimpan di `localStorage` dengan kunci `theme`.
+Tema bawaan adalah terang. Pilihan pengguna disimpan di `localStorage` dengan kunci `theme`. Baris yang sama memasang kelas `sidebar-tutup` kalau pengguna terakhir menutup sidebar, supaya sidebar tidak sempat terlihat lalu menutup.
 
 ## 2. Token
 
@@ -300,7 +300,7 @@ Ada dua kerangka halaman.
 
 **A. Halaman depan:** tanpa sidebar, isi di tengah selebar 1120px.
 
-**B. Halaman kerja atau bacaan:** header tetap 64px, sidebar tetap 272px, isi maksimal 1200px.
+**B. Halaman kerja atau bacaan:** header tetap 64px, sidebar 272px yang bisa ditutup, isi maksimal 1200px.
 
 Susunan `<body>` di bawah ini wajib diikuti. Isi header, sidebar, dan footer ada di [`02-komponen.md`](02-komponen.md). `id="main"` adalah tujuan skip-link, dan footer harus berada tepat setelah `<main>` supaya ikut bergeser dari sidebar.
 

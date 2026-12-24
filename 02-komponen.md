@@ -41,7 +41,6 @@ Tetap di atas, tembus pandang dengan blur. Ini satu-satunya tempat efek blur dip
 .site-logo, .site-logo:hover { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.03em; color: var(--color-navy); }
 .site-logo img, .site-logo svg { height: 20px; width: auto; display: block; } /* setinggi huruf kapital; logo tanpa teks: 32px */
 .site-tools { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; min-width: 0; }
-.nav-toggle { display: none; }
 /* tombol bahasa: bendera bahasa yang aktif, klik langsung berganti. Warna bendera boleh ditulis langsung, seperti logo */
 .flag { width: 21px; height: 14px; flex-shrink: 0; border-radius: 2px; box-shadow: 0 0 0 1px var(--color-gray-200); }
 .lang-flag { display: none; }
@@ -53,11 +52,10 @@ html[lang="id"] .lang-flag[data-flag="id"], html[lang="en"] .lang-flag[data-flag
   .site-header { padding: 0 var(--space-3); }
   .site-logo, .site-logo:hover { font-size: var(--text-lg); } /* beri ruang untuk kotak cari di layar sempit */
   .site-tools { gap: var(--space-1); }
-  .nav-toggle { display: inline-flex; }
 }
 ```
 
-Halaman tanpa sidebar tidak memerlukan `nav-toggle`.
+Tombol `nav-toggle` membuka dan menutup sidebar di semua lebar layar. Halaman tanpa sidebar tidak memerlukannya.
 
 Urutan alat di kanan: pencarian, tombol bahasa, lalu tombol tema. Tombol bahasa menampilkan bendera bahasa yang aktif; sekali klik langsung berganti antara Indonesia dan English. Tombol tema menampilkan mode yang aktif: matahari di mode terang, bulan di mode gelap. Pilihan disimpan di `localStorage`. Teks yang bisa diterjemahkan diberi terjemahan Inggris langsung di elemennya: `data-en` untuk isi teks, `data-en-label` untuk `aria-label`, dan `data-en-placeholder` untuk placeholder. Pasang `data-en` hanya pada elemen yang isinya teks saja, karena seluruh isinya diganti. Aplikasi satu bahasa boleh tidak memakai tombol ini.
 
@@ -102,11 +100,18 @@ try { if (localStorage.getItem('lang') === 'en') setLang('en'); } catch {}
 const navBtn = document.getElementById('nav-toggle');
 const sidebar = document.getElementById('sidebar');
 if (navBtn && sidebar) {
-  const setOpen = (open) => {
-    sidebar.classList.toggle('open', open);
-    navBtn.setAttribute('aria-expanded', String(open));
-  };
-  navBtn.addEventListener('click', () => setOpen(!sidebar.classList.contains('open')));
+  // Layar lebar: sidebar terbuka sejak awal, dan pilihan menutupnya diingat. Layar sempit: menu geser yang selalu mulai tertutup.
+  const wide = matchMedia('(min-width: 769px)'), root = document.documentElement;
+  const sync = () => navBtn.setAttribute('aria-expanded', String(wide.matches ? !root.classList.contains('sidebar-tutup') : sidebar.classList.contains('open')));
+  const setOpen = (open) => { sidebar.classList.toggle('open', open); sync(); };
+  navBtn.addEventListener('click', () => {
+    if (!wide.matches) return setOpen(!sidebar.classList.contains('open'));
+    const tutup = root.classList.toggle('sidebar-tutup');
+    try { localStorage.setItem('sidebar', tutup ? 'tutup' : 'buka'); } catch {}
+    sync();
+  });
+  wide.addEventListener('change', () => setOpen(false));
+  sync();
   document.addEventListener('click', (e) => {
     if (!sidebar.contains(e.target) && !navBtn.contains(e.target)) setOpen(false);
   });
@@ -309,6 +314,8 @@ Hasil tampil di dalam `.search` sebagai `<div class="search-results">` berisi `<
 
 Menu aktif punya tiga tanda sekaligus: latar `red-soft`, batang 3px di tepi kiri, dan nomor berlatar aksen.
 
+Tombol menu di header membuka dan menutup sidebar. Di layar lebar, sidebar terbuka sejak awal, isi halaman melebar saat sidebar ditutup, dan pilihannya disimpan di `localStorage` dengan kunci `sidebar`. Di ponsel, sidebar menjadi menu geser di atas isi yang selalu mulai tertutup.
+
 Contoh pertama sama dengan sidebar situs panduan ini: judul grup, menu bernomor, dan menu tanpa nomor.
 
 ```html
@@ -356,6 +363,14 @@ Contoh pertama sama dengan sidebar situs panduan ini: judul grup, menu bernomor,
 .side-nav .sub a { margin-left: 25px; padding-left: var(--space-4); min-height: 32px; font-size: var(--text-base); color: var(--color-gray-500); border-left: 1px solid var(--color-gray-200); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
 .side-nav .sub.active > a { background: transparent; color: var(--color-red); border-left: 2px solid var(--color-red); }
 .side-nav .sub.active > a::before { display: none; }
+/* Layar lebar: tombol menu menutup sidebar, lalu isi dan footer ikut melebar */
+@media (min-width: 769px) {
+  .sidebar { transition: transform var(--transition-slow), visibility var(--transition-slow); }
+  .main.with-sidebar, .main.with-sidebar ~ .site-footer { transition: margin-left var(--transition-slow); }
+  .sidebar-tutup .sidebar { transform: translateX(-100%); visibility: hidden; }
+  .sidebar-tutup .main.with-sidebar { margin-left: max(0px, (100% - 1200px) / 2); }
+  .sidebar-tutup .main.with-sidebar ~ .site-footer { margin-left: 0; }
+}
 @media (max-width: 768px) {
   /* visibility: menu yang tertutup tidak ikut terjangkau tombol Tab */
   .sidebar { transform: translateX(-100%); visibility: hidden; transition: transform var(--transition-normal), visibility var(--transition-normal); }

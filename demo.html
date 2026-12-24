@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sidebar')==='tutup')document.documentElement.classList.add('sidebar-tutup')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -206,7 +206,6 @@ h3 { font-size: var(--text-xl); font-weight: 600; line-height: 1.35; }
 .site-logo, .site-logo:hover { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.03em; color: var(--color-navy); }
 .site-logo img, .site-logo svg { height: 20px; width: auto; display: block; } /* setinggi huruf kapital; logo tanpa teks: 32px */
 .site-tools { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; min-width: 0; }
-.nav-toggle { display: none; }
 /* tombol bahasa: bendera bahasa yang aktif, klik langsung berganti. Warna bendera boleh ditulis langsung, seperti logo */
 .flag { width: 21px; height: 14px; flex-shrink: 0; border-radius: 2px; box-shadow: 0 0 0 1px var(--color-gray-200); }
 .lang-flag { display: none; }
@@ -218,7 +217,6 @@ html[lang="id"] .lang-flag[data-flag="id"], html[lang="en"] .lang-flag[data-flag
   .site-header { padding: 0 var(--space-3); }
   .site-logo, .site-logo:hover { font-size: var(--text-lg); } /* beri ruang untuk kotak cari di layar sempit */
   .site-tools { gap: var(--space-1); }
-  .nav-toggle { display: inline-flex; }
 }
 
 /* header memakai .site-header (64px, blur); latarnya putih tembus pandang, di mode gelap ikut gelap */
@@ -324,6 +322,14 @@ html[lang="id"] .lang-flag[data-flag="id"], html[lang="en"] .lang-flag[data-flag
 .side-nav .sub a { margin-left: 25px; padding-left: var(--space-4); min-height: 32px; font-size: var(--text-base); color: var(--color-gray-500); border-left: 1px solid var(--color-gray-200); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
 .side-nav .sub.active > a { background: transparent; color: var(--color-red); border-left: 2px solid var(--color-red); }
 .side-nav .sub.active > a::before { display: none; }
+/* Layar lebar: tombol menu menutup sidebar, lalu isi dan footer ikut melebar */
+@media (min-width: 769px) {
+  .sidebar { transition: transform var(--transition-slow), visibility var(--transition-slow); }
+  .main.with-sidebar, .main.with-sidebar ~ .site-footer { transition: margin-left var(--transition-slow); }
+  .sidebar-tutup .sidebar { transform: translateX(-100%); visibility: hidden; }
+  .sidebar-tutup .main.with-sidebar { margin-left: max(0px, (100% - 1200px) / 2); }
+  .sidebar-tutup .main.with-sidebar ~ .site-footer { margin-left: 0; }
+}
 @media (max-width: 768px) {
   /* visibility: menu yang tertutup tidak ikut terjangkau tombol Tab */
   .sidebar { transform: translateX(-100%); visibility: hidden; transition: transform var(--transition-normal), visibility var(--transition-normal); }
@@ -1027,7 +1033,6 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 /* Halaman tiruan: sidebar dan isi menempati baris yang sama. Bingkai lebar: isi bergeser saat sidebar dibuka. Bingkai sempit: sidebar menjadi laci di atas isi. */
 .demo-frame-sidebar { display: grid; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
 .demo-frame-sidebar .site-header { position: relative; z-index: 3; }
-.demo-frame-sidebar .nav-toggle { display: inline-flex; }
 .demo-frame-sidebar .sidebar { grid-area: 2 / 1; position: relative; top: 0; z-index: 2; transform: none; visibility: visible; transition: transform var(--transition-slow), visibility var(--transition-slow); }
 .demo-frame-sidebar.tutup .sidebar { transform: translateX(-100%); visibility: hidden; }
 .demo-isi { grid-area: 2 / 1; display: grid; align-content: start; gap: var(--space-6); margin-left: var(--sidebar-width); padding: var(--space-8); transition: margin-left var(--transition-slow); }
@@ -1318,12 +1323,12 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 <div class="prose" data-lang="id"><p>Skrip tema harus berada sebelum CSS supaya layar tidak berkedip putih di mode gelap.</p></div><div class="prose" data-lang="en"><p>The theme script must come before the CSS so the screen does not flash white in dark mode.</p></div>
 <details class="fold demo-code"><summary><span data-en="HTML code">Kode HTML</span></summary><pre class="code" tabindex="0"><code><span class="c-tag">&lt;meta</span> <span class="c-attr">charset</span>=<span class="c-str">"UTF-8"</span><span class="c-tag">&gt;</span>
 <span class="c-tag">&lt;meta</span> <span class="c-attr">name</span>=<span class="c-str">"viewport"</span> <span class="c-attr">content</span>=<span class="c-str">"width=device-width, initial-scale=1"</span><span class="c-tag">&gt;</span>
-<span class="c-tag">&lt;script</span><span class="c-tag">&gt;</span>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}<span class="c-tag">&lt;/script</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;script</span><span class="c-tag">&gt;</span>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sidebar')==='tutup')document.documentElement.classList.add('sidebar-tutup')}catch(e){}<span class="c-tag">&lt;/script</span><span class="c-tag">&gt;</span>
 <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"preconnect"</span> <span class="c-attr">href</span>=<span class="c-str">"https://fonts.googleapis.com"</span><span class="c-tag">&gt;</span>
 <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"preconnect"</span> <span class="c-attr">href</span>=<span class="c-str">"https://fonts.gstatic.com"</span> crossorigin<span class="c-tag">&gt;</span>
 <span class="c-tag">&lt;link</span> <span class="c-attr">href</span>=<span class="c-str">"https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap"</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span><span class="c-tag">&gt;</span>
 </code></pre></details>
-<div class="prose" data-lang="id"><p>Tema bawaan adalah terang. Pilihan pengguna disimpan di <code>localStorage</code> dengan kunci <code>theme</code>.</p></div><div class="prose" data-lang="en"><p>The default theme is light. The user's choice is stored in <code>localStorage</code> under the key <code>theme</code>.</p></div>
+<div class="prose" data-lang="id"><p>Tema bawaan adalah terang. Pilihan pengguna disimpan di <code>localStorage</code> dengan kunci <code>theme</code>. Baris yang sama memasang kelas <code>sidebar-tutup</code> kalau pengguna terakhir menutup sidebar, supaya sidebar tidak sempat terlihat lalu menutup.</p></div><div class="prose" data-lang="en"><p>The default theme is light. The user's choice is stored in <code>localStorage</code> under the key <code>theme</code>. The same line adds the <code>sidebar-tutup</code> class if the user last closed the sidebar, so it does not flash open and then close.</p></div>
 </section>
 <section class="demo-sec" id="2-token">
 <h3 data-en="2. Tokens">2. Token</h3>
@@ -1563,12 +1568,12 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 </section>
 <section class="demo-sec" id="7-layout-dan-grid">
 <h3 data-en="7. Layout and grid">7. Layout dan grid</h3>
-<div class="reveal demo-contoh demo-dua"><figure><div class="demo-tata demo-tata-a"><div class="th" data-en="Header">Header</div><div class="hero" data-en="Hero">Hero</div><div class="judul" data-en="Section title">Judul section</div><div class="k" data-en="Card">Kartu</div><div class="k" data-en="Card">Kartu</div><div class="tf" data-en="Footer">Footer</div></div><figcaption><span data-en="A. Home page: no sidebar, 1120px content in the centre">A. Halaman depan: tanpa sidebar, isi 1120px di tengah</span></figcaption></figure><figure><div class="demo-tata demo-tata-b"><div class="th" data-en="Header 64px">Header 64px</div><div class="ts" data-en="Sidebar 272px">Sidebar 272px</div><div class="tb" data-en="Breadcrumb">Breadcrumb</div><div class="tk" data-en="Page header">Kepala halaman</div><div class="tm" data-en="Reading section">Section bacaan</div><div class="tp" data-en="Previous and next">Sebelumnya dan berikutnya</div><div class="tf" data-en="Footer">Footer</div></div><figcaption><span data-en="B. Work page: fixed sidebar, content up to 1200px">B. Halaman kerja: sidebar tetap, isi paling lebar 1200px</span></figcaption></figure></div><div class="prose" data-lang="id"><p>Ada dua kerangka halaman.</p>
+<div class="reveal demo-contoh demo-dua"><figure><div class="demo-tata demo-tata-a"><div class="th" data-en="Header">Header</div><div class="hero" data-en="Hero">Hero</div><div class="judul" data-en="Section title">Judul section</div><div class="k" data-en="Card">Kartu</div><div class="k" data-en="Card">Kartu</div><div class="tf" data-en="Footer">Footer</div></div><figcaption><span data-en="A. Home page: no sidebar, 1120px content in the centre">A. Halaman depan: tanpa sidebar, isi 1120px di tengah</span></figcaption></figure><figure><div class="demo-tata demo-tata-b"><div class="th" data-en="Header 64px">Header 64px</div><div class="ts" data-en="Sidebar 272px">Sidebar 272px</div><div class="tb" data-en="Breadcrumb">Breadcrumb</div><div class="tk" data-en="Page header">Kepala halaman</div><div class="tm" data-en="Reading section">Section bacaan</div><div class="tp" data-en="Previous and next">Sebelumnya dan berikutnya</div><div class="tf" data-en="Footer">Footer</div></div><figcaption><span data-en="B. Work page: sidebar can be closed, content up to 1200px">B. Halaman kerja: sidebar bisa ditutup, isi paling lebar 1200px</span></figcaption></figure></div><div class="prose" data-lang="id"><p>Ada dua kerangka halaman.</p>
 <p><strong>A. Halaman depan:</strong> tanpa sidebar, isi di tengah selebar 1120px.</p>
-<p><strong>B. Halaman kerja atau bacaan:</strong> header tetap 64px, sidebar tetap 272px, isi maksimal 1200px.</p>
+<p><strong>B. Halaman kerja atau bacaan:</strong> header tetap 64px, sidebar 272px yang bisa ditutup, isi maksimal 1200px.</p>
 <p>Susunan <code>&lt;body&gt;</code> di bawah ini wajib diikuti. Isi header, sidebar, dan footer ada di <a href="02-komponen.md"><code>02-komponen.md</code></a>. <code>id="main"</code> adalah tujuan skip-link, dan footer harus berada tepat setelah <code>&lt;main&gt;</code> supaya ikut bergeser dari sidebar.</p></div><div class="prose" data-lang="en"><p>There are two page skeletons.</p>
 <p><strong>A. Home page:</strong> no sidebar, content centred at 1120px wide.</p>
-<p><strong>B. Work or reading page:</strong> fixed 64px header, fixed 272px sidebar, content at most 1200px.</p>
+<p><strong>B. Work or reading page:</strong> fixed 64px header, a 272px sidebar that can be closed, content at most 1200px.</p>
 <p>The <code>&lt;body&gt;</code> structure below must be followed. The header, sidebar, and footer contents are in <a href="02-komponen.en.md"><code>02-komponen.en.md</code></a>. <code>id="main"</code> is the skip-link target, and the footer must come right after <code>&lt;main&gt;</code> so it also shifts away from the sidebar.</p></div>
 <details class="fold demo-code"><summary><span data-en="HTML code">Kode HTML</span></summary><pre class="code" tabindex="0"><code><span class="c-com">&lt;!-- A. Halaman depan --&gt;</span>
 <span class="c-tag">&lt;body</span><span class="c-tag">&gt;</span>
@@ -1749,7 +1754,6 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 <span class="c-sel">.site-logo, .site-logo:hover </span>{ <span class="c-attr">font-size</span>: <span class="c-fn">var</span>(<span class="c-attr">--text-xl</span>); <span class="c-attr">font-weight</span>: <span class="c-num">700</span>; <span class="c-attr">letter-spacing</span>: <span class="c-num">-0.03em</span>; <span class="c-attr">color</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-navy</span>); }
 <span class="c-sel">.site-logo img, .site-logo svg </span>{ <span class="c-attr">height</span>: <span class="c-num">20px</span>; <span class="c-attr">width</span>: auto; <span class="c-attr">display</span>: block; } <span class="c-com">/* setinggi huruf kapital; logo tanpa teks: 32px */</span>
 <span class="c-sel">.site-tools </span>{ <span class="c-attr">display</span>: flex; <span class="c-attr">align-items</span>: center; <span class="c-attr">gap</span>: <span class="c-fn">var</span>(<span class="c-attr">--space-1</span>); <span class="c-attr">margin-left</span>: auto; <span class="c-attr">min-width</span>: <span class="c-num">0</span>; }
-<span class="c-sel">.nav-toggle </span>{ <span class="c-attr">display</span>: none; }
 <span class="c-com">/* tombol bahasa: bendera bahasa yang aktif, klik langsung berganti. Warna bendera boleh ditulis langsung, seperti logo */</span>
 <span class="c-sel">.flag </span>{ <span class="c-attr">width</span>: <span class="c-num">21px</span>; <span class="c-attr">height</span>: <span class="c-num">14px</span>; <span class="c-attr">flex-shrink</span>: <span class="c-num">0</span>; <span class="c-attr">border-radius</span>: <span class="c-num">2px</span>; <span class="c-attr">box-shadow</span>: <span class="c-num">0</span> <span class="c-num">0</span> <span class="c-num">0</span> <span class="c-num">1px</span> <span class="c-fn">var</span>(<span class="c-attr">--color-gray-200</span>); }
 <span class="c-sel">.lang-flag </span>{ <span class="c-attr">display</span>: none; }
@@ -1761,11 +1765,10 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
   <span class="c-sel">.site-header </span>{ <span class="c-attr">padding</span>: <span class="c-num">0</span> <span class="c-fn">var</span>(<span class="c-attr">--space-3</span>); }
   <span class="c-sel">.site-logo, .site-logo:hover </span>{ <span class="c-attr">font-size</span>: <span class="c-fn">var</span>(<span class="c-attr">--text-lg</span>); } <span class="c-com">/* beri ruang untuk kotak cari di layar sempit */</span>
   <span class="c-sel">.site-tools </span>{ <span class="c-attr">gap</span>: <span class="c-fn">var</span>(<span class="c-attr">--space-1</span>); }
-  <span class="c-sel">.nav-toggle </span>{ <span class="c-attr">display</span>: inline-flex; }
 }
 </code></pre></details>
-<div class="prose" data-lang="id"><p>Halaman tanpa sidebar tidak memerlukan <code>nav-toggle</code>.</p>
-<p>Urutan alat di kanan: pencarian, tombol bahasa, lalu tombol tema. Tombol bahasa menampilkan bendera bahasa yang aktif; sekali klik langsung berganti antara Indonesia dan English. Tombol tema menampilkan mode yang aktif: matahari di mode terang, bulan di mode gelap. Pilihan disimpan di <code>localStorage</code>. Teks yang bisa diterjemahkan diberi terjemahan Inggris langsung di elemennya: <code>data-en</code> untuk isi teks, <code>data-en-label</code> untuk <code>aria-label</code>, dan <code>data-en-placeholder</code> untuk placeholder. Pasang <code>data-en</code> hanya pada elemen yang isinya teks saja, karena seluruh isinya diganti. Aplikasi satu bahasa boleh tidak memakai tombol ini.</p></div><div class="prose" data-lang="en"><p>Pages without a sidebar do not need <code>nav-toggle</code>.</p>
+<div class="prose" data-lang="id"><p>Tombol <code>nav-toggle</code> membuka dan menutup sidebar di semua lebar layar. Halaman tanpa sidebar tidak memerlukannya.</p>
+<p>Urutan alat di kanan: pencarian, tombol bahasa, lalu tombol tema. Tombol bahasa menampilkan bendera bahasa yang aktif; sekali klik langsung berganti antara Indonesia dan English. Tombol tema menampilkan mode yang aktif: matahari di mode terang, bulan di mode gelap. Pilihan disimpan di <code>localStorage</code>. Teks yang bisa diterjemahkan diberi terjemahan Inggris langsung di elemennya: <code>data-en</code> untuk isi teks, <code>data-en-label</code> untuk <code>aria-label</code>, dan <code>data-en-placeholder</code> untuk placeholder. Pasang <code>data-en</code> hanya pada elemen yang isinya teks saja, karena seluruh isinya diganti. Aplikasi satu bahasa boleh tidak memakai tombol ini.</p></div><div class="prose" data-lang="en"><p>The <code>nav-toggle</code> button opens and closes the sidebar at every screen width. Pages without a sidebar do not need it.</p>
 <p>Order of the tools on the right: search, language button, then theme button. The language button shows the flag of the active language; one click switches between Indonesian and English. The theme button shows the active mode: a sun in light mode, a moon in dark mode. The choice is stored in <code>localStorage</code>. Translatable text carries its English translation right on the element: <code>data-en</code> for the text content, <code>data-en-label</code> for <code>aria-label</code>, and <code>data-en-placeholder</code> for the placeholder. Put <code>data-en</code> only on elements that contain text alone, because their whole content is replaced. Single-language apps may leave this button out.</p></div>
 <details class="fold demo-code"><summary><span data-en="JavaScript code">Kode JavaScript</span></summary><pre class="code" tabindex="0"><code><span class="c-key">const</span> themeBtn = document.<span class="c-fn">getElementById</span>(<span class="c-str">'theme-toggle'</span>);
 themeBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'</span>, () =&gt; {
@@ -1807,11 +1810,18 @@ langBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'<
 <span class="c-key">const</span> navBtn = document.<span class="c-fn">getElementById</span>(<span class="c-str">'nav-toggle'</span>);
 <span class="c-key">const</span> sidebar = document.<span class="c-fn">getElementById</span>(<span class="c-str">'sidebar'</span>);
 <span class="c-key">if</span> (navBtn &amp;&amp; sidebar) {
-  <span class="c-key">const</span> setOpen = (open) =&gt; {
-    sidebar.classList.<span class="c-fn">toggle</span>(<span class="c-str">'open'</span>, open);
-    navBtn.<span class="c-fn">setAttribute</span>(<span class="c-str">'aria-expanded'</span>, <span class="c-fn">String</span>(open));
-  };
-  navBtn.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'</span>, () =&gt; <span class="c-fn">setOpen</span>(!sidebar.classList.<span class="c-fn">contains</span>(<span class="c-str">'open'</span>)));
+  <span class="c-com">// Layar lebar: sidebar terbuka sejak awal, dan pilihan menutupnya diingat. Layar sempit: menu geser yang selalu mulai tertutup.</span>
+  <span class="c-key">const</span> wide = <span class="c-fn">matchMedia</span>(<span class="c-str">'(min-width: 769px)'</span>), root = document.documentElement;
+  <span class="c-key">const</span> sync = () =&gt; navBtn.<span class="c-fn">setAttribute</span>(<span class="c-str">'aria-expanded'</span>, <span class="c-fn">String</span>(wide.matches ? !root.classList.<span class="c-fn">contains</span>(<span class="c-str">'sidebar-tutup'</span>) : sidebar.classList.<span class="c-fn">contains</span>(<span class="c-str">'open'</span>)));
+  <span class="c-key">const</span> setOpen = (open) =&gt; { sidebar.classList.<span class="c-fn">toggle</span>(<span class="c-str">'open'</span>, open); <span class="c-fn">sync</span>(); };
+  navBtn.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'</span>, () =&gt; {
+    <span class="c-key">if</span> (!wide.matches) <span class="c-key">return</span> <span class="c-fn">setOpen</span>(!sidebar.classList.<span class="c-fn">contains</span>(<span class="c-str">'open'</span>));
+    <span class="c-key">const</span> tutup = root.classList.<span class="c-fn">toggle</span>(<span class="c-str">'sidebar-tutup'</span>);
+    <span class="c-key">try</span> { localStorage.<span class="c-fn">setItem</span>(<span class="c-str">'sidebar'</span>, tutup ? <span class="c-str">'tutup'</span> : <span class="c-str">'buka'</span>); } <span class="c-key">catch</span> {}
+    <span class="c-fn">sync</span>();
+  });
+  wide.<span class="c-fn">addEventListener</span>(<span class="c-str">'change'</span>, () =&gt; <span class="c-fn">setOpen</span>(<span class="c-key">false</span>));
+  <span class="c-fn">sync</span>();
   document.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'</span>, (e) =&gt; {
     <span class="c-key">if</span> (!sidebar.<span class="c-fn">contains</span>(e.target) &amp;&amp; !navBtn.<span class="c-fn">contains</span>(e.target)) <span class="c-fn">setOpen</span>(<span class="c-key">false</span>);
   });
@@ -2053,7 +2063,9 @@ langBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'<
 <section class="demo-sec" id="3-sidebar">
 <h3 data-en="3. Sidebar">3. Sidebar</h3>
 <div class="prose" data-lang="id"><p>Menu aktif punya tiga tanda sekaligus: latar <code>red-soft</code>, batang 3px di tepi kiri, dan nomor berlatar aksen.</p>
+<p>Tombol menu di header membuka dan menutup sidebar. Di layar lebar, sidebar terbuka sejak awal, isi halaman melebar saat sidebar ditutup, dan pilihannya disimpan di <code>localStorage</code> dengan kunci <code>sidebar</code>. Di ponsel, sidebar menjadi menu geser di atas isi yang selalu mulai tertutup.</p>
 <p>Contoh pertama sama dengan sidebar situs panduan ini: judul grup, menu bernomor, dan menu tanpa nomor.</p></div><div class="prose" data-lang="en"><p>The active menu item has three markers at once: a <code>red-soft</code> background, a 3px bar on the left edge, and a number on an accent background.</p>
+<p>The menu button in the header opens and closes the sidebar. On wide screens the sidebar starts open, the page content widens when it is closed, and the choice is stored in <code>localStorage</code> under the key <code>sidebar</code>. On phones the sidebar becomes a slide-in menu over the content that always starts closed.</p>
 <p>The first example matches the sidebar of this guide's site: group titles, numbered items, and unnumbered items.</p></div>
 <div class="demo-stage demo-frame demo-frame-sidebar reveal">
 <header class="site-header">
@@ -2132,6 +2144,14 @@ langBtn?.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'<
 <span class="c-sel">.side-nav .sub a </span>{ <span class="c-attr">margin-left</span>: <span class="c-num">25px</span>; <span class="c-attr">padding-left</span>: <span class="c-fn">var</span>(<span class="c-attr">--space-4</span>); <span class="c-attr">min-height</span>: <span class="c-num">32px</span>; <span class="c-attr">font-size</span>: <span class="c-fn">var</span>(<span class="c-attr">--text-base</span>); <span class="c-attr">color</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-gray-500</span>); <span class="c-attr">border-left</span>: <span class="c-num">1px</span> solid <span class="c-fn">var</span>(<span class="c-attr">--color-gray-200</span>); <span class="c-attr">border-radius</span>: <span class="c-num">0</span> <span class="c-fn">var</span>(<span class="c-attr">--radius-sm</span>) <span class="c-fn">var</span>(<span class="c-attr">--radius-sm</span>) <span class="c-num">0</span>; }
 <span class="c-sel">.side-nav .sub.active &gt; a </span>{ <span class="c-attr">background</span>: transparent; <span class="c-attr">color</span>: <span class="c-fn">var</span>(<span class="c-attr">--color-red</span>); <span class="c-attr">border-left</span>: <span class="c-num">2px</span> solid <span class="c-fn">var</span>(<span class="c-attr">--color-red</span>); }
 <span class="c-sel">.side-nav .sub.active &gt; a::before </span>{ <span class="c-attr">display</span>: none; }
+<span class="c-com">/* Layar lebar: tombol menu menutup sidebar, lalu isi dan footer ikut melebar */</span>
+<span class="c-key">@media</span> (<span class="c-attr">min-width</span>: <span class="c-num">769px</span>) {
+  <span class="c-sel">.sidebar </span>{ <span class="c-attr">transition</span>: transform <span class="c-fn">var</span>(<span class="c-attr">--transition-slow</span>), visibility <span class="c-fn">var</span>(<span class="c-attr">--transition-slow</span>); }
+  <span class="c-sel">.main.with-sidebar, .main.with-sidebar ~ .site-footer </span>{ <span class="c-attr">transition</span>: margin-left <span class="c-fn">var</span>(<span class="c-attr">--transition-slow</span>); }
+  <span class="c-sel">.sidebar-tutup .sidebar </span>{ <span class="c-attr">transform</span>: <span class="c-fn">translateX</span>(<span class="c-num">-100%</span>); <span class="c-attr">visibility</span>: hidden; }
+  <span class="c-sel">.sidebar-tutup .main.with-sidebar </span>{ <span class="c-attr">margin-left</span>: <span class="c-fn">max</span>(<span class="c-num">0px</span>, (<span class="c-num">100%</span> - <span class="c-num">1200px</span>) / <span class="c-num">2</span>); }
+  <span class="c-sel">.sidebar-tutup .main.with-sidebar ~ .site-footer </span>{ <span class="c-attr">margin-left</span>: <span class="c-num">0</span>; }
+}
 <span class="c-key">@media</span> (<span class="c-attr">max-width</span>: <span class="c-num">768px</span>) {
   <span class="c-com">/* visibility: menu yang tertutup tidak ikut terjangkau tombol Tab */</span>
   <span class="c-sel">.sidebar </span>{ <span class="c-attr">transform</span>: <span class="c-fn">translateX</span>(<span class="c-num">-100%</span>); <span class="c-attr">visibility</span>: hidden; <span class="c-attr">transition</span>: transform <span class="c-fn">var</span>(<span class="c-attr">--transition-normal</span>), visibility <span class="c-fn">var</span>(<span class="c-attr">--transition-normal</span>); }
@@ -6275,11 +6295,18 @@ try { if (localStorage.getItem('lang') === 'en') setLang('en'); } catch {}
 const navBtn = document.getElementById('nav-toggle');
 const sidebar = document.getElementById('sidebar');
 if (navBtn && sidebar) {
-  const setOpen = (open) => {
-    sidebar.classList.toggle('open', open);
-    navBtn.setAttribute('aria-expanded', String(open));
-  };
-  navBtn.addEventListener('click', () => setOpen(!sidebar.classList.contains('open')));
+  // Layar lebar: sidebar terbuka sejak awal, dan pilihan menutupnya diingat. Layar sempit: menu geser yang selalu mulai tertutup.
+  const wide = matchMedia('(min-width: 769px)'), root = document.documentElement;
+  const sync = () => navBtn.setAttribute('aria-expanded', String(wide.matches ? !root.classList.contains('sidebar-tutup') : sidebar.classList.contains('open')));
+  const setOpen = (open) => { sidebar.classList.toggle('open', open); sync(); };
+  navBtn.addEventListener('click', () => {
+    if (!wide.matches) return setOpen(!sidebar.classList.contains('open'));
+    const tutup = root.classList.toggle('sidebar-tutup');
+    try { localStorage.setItem('sidebar', tutup ? 'tutup' : 'buka'); } catch {}
+    sync();
+  });
+  wide.addEventListener('change', () => setOpen(false));
+  sync();
   document.addEventListener('click', (e) => {
     if (!sidebar.contains(e.target) && !navBtn.contains(e.target)) setOpen(false);
   });
