@@ -472,7 +472,7 @@ ${grup.map(([nama, isi, hidup]) => `<h2 class="demo-group" data-en="${en(nama)}"
       <div><a href="#main" class="footer-title">RC Style Guide</a><p data-en="Tokens, copy-ready components, and an icon library so every app looks consistent.">Token, komponen siap salin, dan pustaka ikon supaya tampilan setiap aplikasi seragam.</p></div>
       <nav aria-label="Navigasi footer" data-en-label="Footer navigation"><a href="https://github.com/indrautomoputra/rc-style-guide">GitHub</a><a href="https://github.com/indrautomoputra/rc-style-guide/releases" data-en="Version history">Riwayat versi</a><a href="https://github.com/indrautomoputra/rc-style-guide/blob/main/CONTRIBUTING.md" data-en="Contributing guide">Panduan kontribusi</a><a href="https://github.com/indrautomoputra/rc-style-guide/issues" data-en="Report an issue">Laporkan masalah</a></nav>
     </div>
-    <div class="footer-bottom"><span data-en="Icons made for this guide are not official IFRC or PMI icons.">Ikon buatan panduan ini bukan ikon resmi IFRC atau PMI.</span><a href="#main" data-en="Back to top">Kembali ke atas</a></div>
+    <div class="footer-bottom"><span data-en="This guide is not an official IFRC or PMI publication. Icons made for this guide are not official IFRC or PMI icons.">Panduan ini bukan terbitan resmi IFRC atau PMI. Ikon buatan panduan ini bukan ikon resmi IFRC atau PMI.</span><a href="#main" data-en="Back to top">Kembali ke atas</a></div>
   </div>
 </footer>
 <script type="application/json" id="isi-ikon">${isiIkon}</script>
