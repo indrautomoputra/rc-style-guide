@@ -30,6 +30,11 @@
     "volunteers": "Relawan"
   },
   "utuh": {
+    "Fallen-tree": "Pohon tumbang", "Landslide": "Longsor", "Tsunami": "Tsunami",
+    "Drowning": "Orang tenggelam",
+    "Industrial-accident": "Kecelakaan industri",
+    "Terror-attack": "Aksi teror",
+    "Sabotage": "Sabotase",
     "01": "Orang 01",
     "AED": "AED (defibrilator)",
     "AP": "Asia Pasifik",
@@ -505,6 +510,21 @@
     "Assets": "Aset dan sarana-prasarana"
   },
   "kata": {
+    "landslide": "longsor",
+    "tsunami": "tsunami",
+    "coastal-erosion": "abrasi",
+    "fallen-tree": "pohon tumbang",
+    "drowning": "orang tenggelam",
+    "industrial-accident": "kecelakaan industri",
+    "civil-unrest": "konflik sosial",
+    "terror-attack": "aksi teror",
+    "flash-flood": "banjir bandang",
+    "liquefaction": "likuefaksi",
+    "settlement-fire": "kebakaran permukiman",
+    "transport-accident": "kecelakaan transportasi",
+    "technological-failure": "kegagalan teknologi",
+    "weapon-contamination": "kontaminasi senjata",
+    "sabotage": "sabotase",
     "line": "garis",
     "fill": "padat",
     "two": "2",
@@ -1076,8 +1096,7 @@
         "Strong-wind",
         "Tsunami",
         "Volcano-eruption",
-        "Wildfire"
-      ]
+        "Wildfire", "landslide", "tsunami", "coastal-erosion", "fallen-tree", "drowning", "industrial-accident", "civil-unrest", "terror-attack", "sabotage", "flash-flood", "liquefaction", "settlement-fire", "transport-accident", "technological-failure", "weapon-contamination", "Fallen-tree", "Landslide", "Drowning", "Industrial-accident", "Terror-attack", "Sabotage"]
     },
     "sar": {
       "id": "Pencarian dan pertolongan",

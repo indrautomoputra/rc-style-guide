@@ -1,4 +1,4 @@
-// Membuat ikon tambahan: antarmuka di icon/ui/ (gaya go-icons) dan layanan PMI di icon/pmi/ (gaya ikon IFRC). Nama ditulis kategori/nama.
+// Membuat ikon tambahan: antarmuka dan padat di icon/ui/ (gaya go-icons) dan layanan PMI di icon/pmi/ (gaya ikon IFRC). Nama ditulis kategori/nama.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
@@ -107,6 +107,13 @@ const karung = (isi) => ({ merah: p('M165 150c-60 90-70 205-30 300h260c40-95 30-
 const putar = (sudut, merah, garis) => ({ merah: `<g transform="rotate(${sudut} 250 250)">${merah}</g>`, garis: `<g transform="rotate(${sudut} 250 250)">${garis}</g>` });
 const geser = (d) => `<g transform="translate(15 15)">${p(d)}</g>`;
 // Huruf digambar sebagai garis, bukan <text>, supaya tidak bergantung pada fon perangkat (lebar 100, tinggi y170-330)
+// Setengah roda gigi (sisi -1 kiri, 1 kanan) dengan tepi retak zigzag; k = skala dari kanvas 56
+const gigiBelah = (sisi, k = 1) => {
+  const xy = (x, y) => `${+(x * k).toFixed(1)} ${+(y * k).toFixed(1)}`;
+  const titikGigi = (sudut, jari) => { const a = sudut * Math.PI / 180; return xy(28 + sisi * jari * Math.cos(a), 28 + jari * Math.sin(a)); };
+  const luar = [-67.5, -22.5, 22.5, 67.5].flatMap((t) => [titikGigi(t - 16, 15), titikGigi(t - 9, 21), titikGigi(t + 9, 21), titikGigi(t + 16, 15)]);
+  return `<path transform="translate(${sisi * 3 * k} 0)" d="M${[titikGigi(-90, 15), ...luar, titikGigi(90, 15)].join('L')}L${xy(23, 39)}L${xy(28, 34)}A${6 * k} ${6 * k} 0 0 ${sisi < 0 ? 1 : 0} ${xy(28, 22)}L${xy(33, 18)}Z"/>`;
+};
 const huruf = {
   K: (x) => `M${x} 170v160M${x + 100} 170l-100 85M${x + 35} 225l65 105`,
   E: (x) => `M${x + 90} 170H${x}v160h90M${x} 250h75`,
@@ -165,6 +172,13 @@ const pmi = {
   'disasters/Mitigation': { merah: r(230, 210, 50, 220), garis: ombak(45, 290, 4) + ombak(45, 345, 4) + ombak(45, 400, 4) + r(220, 200, 50, 230) + p('M220 275h50M220 350h50M285 290l85-80 85 80M310 275v155h120V275M350 430v-75h40v75M220 430h235') },
   'disasters/Early-warning-system': { merah: p('M245 175l-90-45v130l90-45Z') + p('M285 175l90-45v130l-90-45Z'), garis: p('M225 160l-90-45v130l90-45ZM275 160l90-45v130l-90-45ZM225 145h50v70h-50ZM250 145v-35M250 215v225M250 290l-65 150M250 290l65 150M150 440h200M214 375h72') + c(250, 88, 22), aksen: p('M100 130a80 80 0 0 0 0 100M60 100a130 130 0 0 0 0 160M400 130a80 80 0 0 1 0 100M440 100a130 130 0 0 1 0 160') },
   'disasters/Anticipatory-action': { merah: c(355, 345, 85), garis: p('M215 280h-85a75 75 0 0 1-10-149 105 105 0 0 1 200-21 80 80 0 0 1 95 95M170 315l-35 55h55l-35 60M340 275v55l40 25') + c(340, 330, 90) },
+  'disasters/Fallen-tree': { merah: c(322, 160, 70), garis: p('M240 190a55 55 0 0 1 20-105 60 60 0 0 1 100 5 55 55 0 0 1 15 100 55 55 0 0 1-70 25 55 55 0 0 1-65-25ZM245 195 110 362M280 218 145 385M110 362l-55-4M122 376l-55 42M145 385l5 45M230 440V320l95-78 95 78v120M300 440v-70h50v70M40 440h420') },
+  'disasters/Drowning': { merah: c(180, 250, 55), garis: c(165, 235, 55) + p('M280 325 305 200 272 130a15 15 0 0 1 26-15l24 40V75a15 15 0 0 1 30 0v70l18-72a15 15 0 0 1 29 8l-17 74 30-38a15 15 0 0 1 23 19l-48 70-25 119') + ombak(50, 340, 10) + ombak(50, 390, 10) + ombak(50, 440, 10), aksen: p('M80 240l-30-18M95 180l-22-32M260 250l18-25') },
+  'disasters/Industrial-accident': { merah: r(80, 140, 62, 175), garis: p('M60 440V120h60v170l90-60v60l90-60v60h140v150ZM40 440h420') + [105, 215, 325].map((x) => r(x, 340, 55, 55)).join(''), aksen: p('M340 45l18 48 48-22-22 47 52 18-52 18 22 40-48-20-18 42-18-46-44 20 20-44-46-18 48-18-20-44 44 20Z') },
+  'disasters/Terror-attack': { merah: p('M245 170h40l-8 125h-24Z') + c(265, 355, 25), garis: p(`M${[...Array(24).keys()].map((i) => { const a = i * Math.PI / 12, j = i % 2 ? 150 : 205; return `${(250 + j * Math.sin(a)).toFixed(1)} ${(250 - j * Math.cos(a)).toFixed(1)}`; }).join('L')}ZM228 155h44l-10 130h-24Z`) + c(250, 340, 25) },
+  'disasters/Sabotage': { merah: `<g transform="translate(16 16)">${gigiBelah(1, 9)}</g>`, garis: gigiBelah(-1, 9) + gigiBelah(1, 9) },
+  'disasters/Landslide': { merah: p('M60 110 440 440H60Z'), garis: p('M60 100 445 440H45M60 100v340') + p('M260 190v-70l50-35 45 45-20 65Z') + c(375, 250, 28) + c(425, 340, 22) + c(410, 165, 16) },
+  'disasters/Tsunami': { merah: p('M60 420C50 230 130 90 270 90c70 0 120 35 130 90-40-30-105-30-130 15-35 60-10 160 60 225Z'), garis: p('M55 420C45 230 120 80 265 80c75 0 130 40 135 100-45-35-110-30-135 20-30 60-5 150 60 220M325 420v-95l55-45 55 45v95Z') + ombak(50, 440, 10) },
   'disasters/Disaster': { merah: p('M165 285h220v160H165Z'), garis: p('M80 300 250 160l170 140M125 265v175h250V265M255 175l-25 60 35 45-30 55 25 50 -15 55M40 440h420'), aksen: p('M405 45l-45 80h55l-45 85') },
   'disasters/Emergency-response': { merah: p('M185 290a85 85 0 0 1 170 0v65H185Z'), garis: p('M165 275a85 85 0 0 1 170 0v65H165ZM125 340h250v60H125ZM250 215v60M220 245h60M80 440h340'), aksen: p('M250 125V65M125 180l-42-38M375 180l42-38M100 275H45M400 275h55') },
   'disasters/Prevention': { merah: p('M210 260l55-48 55 48v100H210Z'), garis: p(perisai) + p('M165 265l85-75 85 75M190 245v115h120V245M235 360v-55h30v55') },
@@ -393,6 +407,33 @@ const pmi = {
   'principles/Universality-v2': { merah: c(264, 357, 92), garis: c(250, 345, 92) + '<ellipse cx="250" cy="345" rx="40" ry="92"/>' + p('M158 345h184') + [-54, 0, 54].map((s) => `<g transform="rotate(${s} 250 345)">${c(250, 158, 20) + p('M212 231a38 38 0 0 1 76 0Z')}</g>`).join(''), aksen: busur },
 };
 
+// --- Padat: kanvas 56, bentuk isi satu warna untuk penanda peta, legenda, dan label (gaya go-ifrc/humanitarian)
+const garisTebal = (d, w) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+// Menggeser dan mengecilkan gambar supaya tetap di area 6–50
+const muat = (x, y, skala, isi) => `<g transform="translate(${x} ${y}) scale(${skala})">${isi}</g>`;
+const padat = {
+  // Longsor: gambar dari pemberi tugas
+  'humanitarian/landslide': '<g transform="translate(4.2 1.9) scale(.87)">' + p('M4 14v37a1 1 0 0 0 1 1h44.2a1 1 0 0 0 .63-1.77Z') + '<g transform="translate(26 32) rotate(39.3)">' + p('M-9-3.5v-11.5L0-23l9 8v11.5Z') + c(-19, -8, 4.5) + c(17.5, -7.5, 4) + c(16, -18, 2.8) + '</g></g>',
+  'humanitarian/tsunami': p('M6 50V30C6 15 17 6 30 6c9 0 16 5 18 13-4-3-10-3-13 0-4 4-3 11 2 14-5 3-9 8-9 17Z') + p('M32 50V41l9-7 9 7v9Z'),
+  'humanitarian/coastal-erosion': muat(0.4, 0.4, 0.93, p('M6 50V24h27l-2 6c-7 3-9 8-3 12l-3 8Z') + p('M13 21v-8l8-7 8 7v8Z') + c(39, 28, 3.500) + garisTebal('M34 39q4-5 7.500 0t7.500 0', 5) + garisTebal('M32 48q4.500-5 9 0t9 0', 5)),
+  'humanitarian/fallen-tree': muat(2.1, 1.1, 0.97, c(31, 19, 8.500) + c(41, 24, 8) + c(41, 13, 8) + garisTebal('M11 40 32 20', 7) + garisTebal('M11 40 6 33M11 40 8 47M11 40 18 45', 4) + p('M24 50v-9l12-8 12 8v9Z')),
+  'humanitarian/drowning': muat(2.3, 1.5, 0.9, c(20, 25, 8.500) + garisTebal('M32 35 41 20', 6) + garisTebal('M41 20 36 10M41 20 43 7M41 20 49 12', 4) + garisTebal('M8 39q5-5 10 0t10 0 10 0 10 0', 5) + garisTebal('M8 48q5-5 10 0t10 0 10 0 10 0', 5)),
+  'humanitarian/industrial-accident': muat(1.4, 2.5, 0.95, '<path fill-rule="evenodd" d="M6 50V9h9v22l12-7v7l12-7v7h11v19ZM14 38v6h7v-6ZM28 38v6h7v-6Z"/>' + p('M34 4l2.5 6 6.500-2.500-2.500 6 6 2.500-6 2.500 1 3-5-1.500-2.500 2-2-4.500-6.500 1 3.500-5-3.500-4.500 6.500.5Z')),
+  'humanitarian/civil-unrest': c(12, 17, 6) + p('M6 50V34a6 8 0 0 1 12 0v16Z') + c(44, 17, 6) + p('M38 50V34a6 8 0 0 1 12 0v16Z') + p('M31 7 22 30h5l-2 18 9-25h-5l5-16Z'),
+  'humanitarian/terror-attack': muat(2.9, 1.6, 0.88, '<path fill-rule="evenodd" d="M28 5l6 8 10-3-1 11 9 5-8 8 5 10-11 1-3 10-8-7-9 6-2-11-11-3 7-9-6-9 11-2 1-11ZM24.500 16l1.5 16h4l1.5-16ZM28 35a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7Z"/>'),
+  'humanitarian/sabotage': muat(1.7, 1.7, 0.94, gigiBelah(-1) + gigiBelah(1)),
+  // Banjir bandang: air turun dari celah gunung lalu menjadi gelombang
+  'humanitarian/flash-flood': muat(1.7, 0.3, 0.94, p('M6 33 20 8l7 11-6 7 5 7Z') + p('M50 33 37 12l-6 8-4 6 6 7Z') + garisTebal('M9 40q4.750-5 9.500 0t9.500 0 9.500 0 9.500 0', 4.5) + garisTebal('M9 48q4.750-5 9.500 0t9.500 0 9.500 0 9.500 0', 4.5)),
+  // Likuefaksi: rumah miring yang tenggelam di antara tanah yang mencair
+  'humanitarian/liquefaction': '<g transform="rotate(-18 28 22)">' + p('M12 21 28 7l16 14h-4v9H16V21Z') + '</g>' + garisTebal('M9 37.5q4.750-5 9.500 0t9.500 0 9.500 0 9.500 0', 4.5) + c(19, 47.5, 2.5) + c(37, 47.5, 2.5),
+  'humanitarian/settlement-fire': '<path fill-rule="evenodd" d="M6 33 28 16l22 17h-5v17H11V33ZM28 26c1 6 7 8 7 14a7 7 0 0 1-14 0c0-3 2-4 3-7 1 1 2 2 2 3 2-3 2.500-6 2-10Z"/>' + p('M14 21c-5-4-4-9 1-14 0 4 5 6 3 11Z') + p('M42 21c5-4 4-9-1-14 0 4-5 6-3 11Z'),
+  'humanitarian/transport-accident': [1, -1].map((k) => `<g transform="translate(28 0) scale(${k} 1)"><path fill-rule="evenodd" d="M-22 44V25h11l5 8h4v11h-4a5 5 0 0 1-10 0ZM-18 29v5h7l-3-5Z"/></g>`).join('') + p('M28 5l3 7 7-3-3 7 5 4-12 5-12-5 5-4-3-7 7 3Z'),
+  // Kegagalan teknologi: menara pendingin dan tanda bahaya
+  'humanitarian/technological-failure': p('M6 50c5-12 5-20 3-30h17c-1 5-1.500 9-.5 13L16 50Z') + garisTebal('M12 13q3-5 6-1t7-2', 4.5) + '<path fill-rule="evenodd" d="M35 22 50 50H20ZM33 31l.8 9h2.400l.8-9ZM35 42a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/>',
+  // Kontaminasi senjata: bom yang belum meledak, tertancap di tanah
+  'humanitarian/weapon-contamination': muat(1.4, 4, 0.92, '<g transform="rotate(25 28 40)">' + p('M20 40V27c0-5 3-9 8-12 5 3 8 7 8 12v13Z') + p('M19 3l9 5 9-5v9l-9 5-9-5Z') + '</g>' + p('M6 43h44v7H6Z')),
+};
+
 const tulis = (file, isi) => {
   assert(!/NaN|undefined/.test(isi), `Gambar rusak: ${file}`);
   const url = new URL(file, import.meta.url);
@@ -402,6 +443,9 @@ const tulis = (file, isi) => {
 
 for (const [nama, isi] of Object.entries(ui)) {
   tulis(`icon/ui/${nama}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">\n    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${isi}</g>\n</svg>`);
+}
+for (const [nama, isi] of Object.entries(padat)) {
+  tulis(`icon/ui/${nama}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" aria-hidden="true" fill="currentColor">\n    ${isi}\n</svg>`);
 }
 // Tanpa <style>, jadi aman ditempel langsung ke HTML
 const garis = (warna, isi) => (isi ? `\n    <g fill="none" stroke="${warna}" stroke-width="16" stroke-miterlimit="10">${isi}</g>` : '');
@@ -431,4 +475,4 @@ for (const kategori of existsSync(masuk) ? readdirSync(masuk) : []) {
     jumlahMasuk++;
   }
 }
-console.log(`${Object.keys(ui).length} ikon ui, ${Object.keys(pmi).length} ikon pmi x 3 warna, ${jumlahMasuk} ikon dari jalur desainer`);
+console.log(`${Object.keys(ui).length} ikon ui, ${Object.keys(padat).length} ikon padat, ${Object.keys(pmi).length} ikon pmi x 3 warna, ${jumlahMasuk} ikon dari jalur desainer`);

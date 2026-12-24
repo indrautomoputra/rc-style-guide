@@ -13,6 +13,7 @@ By contributing, you agree to follow this project's [code of conduct](KODE_ETIK.
 |---|---|---|
 | **Service** | Humanitarian topics, shown at 40px and up | `pmi` |
 | **Interface** | Buttons, menus, status, DevOps, shown at 18–32px | `ui` |
+| **Solid** | Map markers, legends, and small labels, shown at 20–26px | `padat` |
 
 ## Size and colour
 
@@ -29,6 +30,14 @@ By contributing, you agree to follow this project's [code of conduct](KODE_ETIK.
 
 - Do not use other colours, gradients, shadows, transparency, text (`<text>`), bitmap images, or `<style>`.
 - Do not change the stroke width to make details fit. Reduce the detail instead. The only exception is shapes that are solid by nature, such as `media/pause`.
+
+### Solid icons
+
+- Canvas `0 0 56 56`, `fill="currentColor"`, one colour, `aria-hidden="true"`. Files go to `icon/ui/<category>/`, for example `icon/ui/humanitarian/`, with a lowercase name and no suffix.
+- Filled shapes, not thin lines. The thinnest part and the gaps between shapes are at least 3 units.
+- Draw within 6–50 and keep the corners clear, because the icon often sits inside a circle. At most 3–4 shapes.
+- It must be recognisable at 20px and 26px, on light and dark backgrounds.
+- No text, gradients, shadows, transparency, `<style>`, protected emblems, or plus signs.
 
 ## Using the second colour
 
