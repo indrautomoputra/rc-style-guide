@@ -422,6 +422,16 @@ const padat = {
   'humanitarian/civil-unrest': c(12, 17, 6) + p('M6 50V34a6 8 0 0 1 12 0v16Z') + c(44, 17, 6) + p('M38 50V34a6 8 0 0 1 12 0v16Z') + p('M31 7 22 30h5l-2 18 9-25h-5l5-16Z'),
   'humanitarian/terror-attack': muat(2.9, 1.6, 0.88, '<path fill-rule="evenodd" d="M28 5l6 8 10-3-1 11 9 5-8 8 5 10-11 1-3 10-8-7-9 6-2-11-11-3 7-9-6-9 11-2 1-11ZM24.500 16l1.5 16h4l1.5-16ZM28 35a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7Z"/>'),
   'humanitarian/sabotage': muat(1.7, 1.7, 0.94, gigiBelah(-1) + gigiBelah(1)),
+  // Banjir bandang: air turun dari celah gunung lalu menjadi gelombang
+  'humanitarian/flash-flood': muat(1.7, 0.3, 0.94, p('M6 33 20 8l7 11-6 7 5 7Z') + p('M50 33 37 12l-6 8-4 6 6 7Z') + garisTebal('M9 40q4.750-5 9.500 0t9.500 0 9.500 0 9.500 0', 4.5) + garisTebal('M9 48q4.750-5 9.500 0t9.500 0 9.500 0 9.500 0', 4.5)),
+  // Likuefaksi: rumah miring yang tenggelam di antara tanah yang mencair
+  'humanitarian/liquefaction': '<g transform="rotate(-18 28 22)">' + p('M12 21 28 7l16 14h-4v9H16V21Z') + '</g>' + garisTebal('M9 37.5q4.750-5 9.500 0t9.500 0 9.500 0 9.500 0', 4.5) + c(19, 47.5, 2.5) + c(37, 47.5, 2.5),
+  'humanitarian/settlement-fire': '<path fill-rule="evenodd" d="M6 33 28 16l22 17h-5v17H11V33ZM28 26c1 6 7 8 7 14a7 7 0 0 1-14 0c0-3 2-4 3-7 1 1 2 2 2 3 2-3 2.500-6 2-10Z"/>' + p('M14 21c-5-4-4-9 1-14 0 4 5 6 3 11Z') + p('M42 21c5-4 4-9-1-14 0 4-5 6-3 11Z'),
+  'humanitarian/transport-accident': [1, -1].map((k) => `<g transform="translate(28 0) scale(${k} 1)"><path fill-rule="evenodd" d="M-22 44V25h11l5 8h4v11h-4a5 5 0 0 1-10 0ZM-18 29v5h7l-3-5Z"/></g>`).join('') + p('M28 5l3 7 7-3-3 7 5 4-12 5-12-5 5-4-3-7 7 3Z'),
+  // Kegagalan teknologi: menara pendingin dan tanda bahaya
+  'humanitarian/technological-failure': p('M6 50c5-12 5-20 3-30h17c-1 5-1.500 9-.5 13L16 50Z') + garisTebal('M12 13q3-5 6-1t7-2', 4.5) + '<path fill-rule="evenodd" d="M35 22 50 50H20ZM33 31l.8 9h2.400l.8-9ZM35 42a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/>',
+  // Kontaminasi senjata: bom yang belum meledak, tertancap di tanah
+  'humanitarian/weapon-contamination': muat(1.4, 4, 0.92, '<g transform="rotate(25 28 40)">' + p('M20 40V27c0-5 3-9 8-12 5 3 8 7 8 12v13Z') + p('M19 3l9 5 9-5v9l-9 5-9-5Z') + '</g>' + p('M6 43h44v7H6Z')),
 };
 
 const tulis = (file, isi) => {

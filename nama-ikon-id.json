@@ -518,6 +518,12 @@
     "industrial-accident": "kecelakaan industri",
     "civil-unrest": "konflik sosial",
     "terror-attack": "aksi teror",
+    "flash-flood": "banjir bandang",
+    "liquefaction": "likuefaksi",
+    "settlement-fire": "kebakaran permukiman",
+    "transport-accident": "kecelakaan transportasi",
+    "technological-failure": "kegagalan teknologi",
+    "weapon-contamination": "kontaminasi senjata",
     "sabotage": "sabotase",
     "line": "garis",
     "fill": "padat",
@@ -1090,7 +1096,7 @@
         "Strong-wind",
         "Tsunami",
         "Volcano-eruption",
-        "Wildfire", "landslide", "tsunami", "coastal-erosion", "fallen-tree", "drowning", "industrial-accident", "civil-unrest", "terror-attack", "sabotage", "Fallen-tree", "Landslide", "Drowning", "Industrial-accident", "Terror-attack", "Sabotage"]
+        "Wildfire", "landslide", "tsunami", "coastal-erosion", "fallen-tree", "drowning", "industrial-accident", "civil-unrest", "terror-attack", "sabotage", "flash-flood", "liquefaction", "settlement-fire", "transport-accident", "technological-failure", "weapon-contamination", "Fallen-tree", "Landslide", "Drowning", "Industrial-accident", "Terror-attack", "Sabotage"]
     },
     "sar": {
       "id": "Pencarian dan pertolongan",
