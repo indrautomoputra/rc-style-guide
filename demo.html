@@ -995,6 +995,9 @@ input[type="checkbox"]:active { transform: scale(0.9); }
 .demo-hero img { width: 100%; max-width: 64px; padding: var(--space-1); transition: opacity 300ms ease; }
 @media (max-width: 768px) { .demo-hero { grid-template-columns: repeat(4, 1fr); gap: var(--space-2); padding: var(--space-3); } .demo-hero span:nth-child(n+9) { display: none; } .demo-hero img { max-width: 56px; } }
 .demo-sec { padding-top: var(--space-8); }
+/* Halaman ini panjang: bagian di luar layar tidak dihitung ulang tiap frame. Dipasang setelah dimuat, jadi tinggi asli tiap bagian sudah diingat dan tautan menu tetap mendarat tepat. */
+.demo-sec { contain-intrinsic-size: auto 1500px; }
+.demo-siap .demo-sec { content-visibility: auto; overflow-clip-margin: 32px; }
 .demo-group + .demo-sec { padding-top: var(--space-4); }
 .demo-sec > h3 { margin-bottom: var(--space-3); font-size: var(--text-2xl); font-weight: 650; line-height: 1.25; letter-spacing: -0.03em; }
 .demo-sec > .prose h4, .demo-grup > h4 { font-size: var(--text-xl); font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; }
@@ -6710,6 +6713,7 @@ aturGerak(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 document.addEventListener('langchange', () => aturGerak(contohGerak.classList.contains('is-jalan')));
 // Pustaka ikon: saring menurut nama, kategori, dan warna; klik untuk menyalin letak file
 const pustaka = document.querySelector('.demo-pustaka');
+addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('demo-siap'), 500));
 const kategoriIkon = [...pustaka.querySelectorAll('.demo-kategori')];
 const cariIkon = document.getElementById('ikon-cari'), warnaIkon = document.getElementById('ikon-warna'), statusIkon = document.getElementById('ikon-status'), sumberIkon = document.getElementById('ikon-sumber'), topikIkon = document.getElementById('ikon-topik');
 const isiIkon = JSON.parse(document.getElementById('isi-ikon').textContent);
