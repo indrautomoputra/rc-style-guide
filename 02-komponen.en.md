@@ -41,7 +41,6 @@ Stays at the top, translucent with blur. This is the only place the blur effect 
 .site-logo, .site-logo:hover { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.03em; color: var(--color-navy); }
 .site-logo img, .site-logo svg { height: 20px; width: auto; display: block; } /* setinggi huruf kapital; logo tanpa teks: 32px */
 .site-tools { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; min-width: 0; }
-.nav-toggle { display: none; }
 /* tombol bahasa: bendera bahasa yang aktif, klik langsung berganti. Warna bendera boleh ditulis langsung, seperti logo */
 .flag { width: 21px; height: 14px; flex-shrink: 0; border-radius: 2px; box-shadow: 0 0 0 1px var(--color-gray-200); }
 .lang-flag { display: none; }
@@ -53,11 +52,10 @@ html[lang="id"] .lang-flag[data-flag="id"], html[lang="en"] .lang-flag[data-flag
   .site-header { padding: 0 var(--space-3); }
   .site-logo, .site-logo:hover { font-size: var(--text-lg); } /* beri ruang untuk kotak cari di layar sempit */
   .site-tools { gap: var(--space-1); }
-  .nav-toggle { display: inline-flex; }
 }
 ```
 
-Pages without a sidebar do not need `nav-toggle`.
+The `nav-toggle` button opens and closes the sidebar at every screen width. Pages without a sidebar do not need it.
 
 Order of the tools on the right: search, language button, then theme button. The language button shows the flag of the active language; one click switches between Indonesian and English. The theme button shows the active mode: a sun in light mode, a moon in dark mode. The choice is stored in `localStorage`. Translatable text carries its English translation right on the element: `data-en` for the text content, `data-en-label` for `aria-label`, and `data-en-placeholder` for the placeholder. Put `data-en` only on elements that contain text alone, because their whole content is replaced. Single-language apps may leave this button out.
 
@@ -102,11 +100,18 @@ try { if (localStorage.getItem('lang') === 'en') setLang('en'); } catch {}
 const navBtn = document.getElementById('nav-toggle');
 const sidebar = document.getElementById('sidebar');
 if (navBtn && sidebar) {
-  const setOpen = (open) => {
-    sidebar.classList.toggle('open', open);
-    navBtn.setAttribute('aria-expanded', String(open));
-  };
-  navBtn.addEventListener('click', () => setOpen(!sidebar.classList.contains('open')));
+  // Layar lebar: sidebar terbuka sejak awal, dan pilihan menutupnya diingat. Layar sempit: menu geser yang selalu mulai tertutup.
+  const wide = matchMedia('(min-width: 769px)'), root = document.documentElement;
+  const sync = () => navBtn.setAttribute('aria-expanded', String(wide.matches ? !root.classList.contains('sidebar-tutup') : sidebar.classList.contains('open')));
+  const setOpen = (open) => { sidebar.classList.toggle('open', open); sync(); };
+  navBtn.addEventListener('click', () => {
+    if (!wide.matches) return setOpen(!sidebar.classList.contains('open'));
+    const tutup = root.classList.toggle('sidebar-tutup');
+    try { localStorage.setItem('sidebar', tutup ? 'tutup' : 'buka'); } catch {}
+    sync();
+  });
+  wide.addEventListener('change', () => setOpen(false));
+  sync();
   document.addEventListener('click', (e) => {
     if (!sidebar.contains(e.target) && !navBtn.contains(e.target)) setOpen(false);
   });
@@ -309,17 +314,23 @@ Results show inside `.search` as a `<div class="search-results">` containing `<a
 
 The active menu item has three markers at once: a `red-soft` background, a 3px bar on the left edge, and a number on an accent background.
 
+The menu button in the header opens and closes the sidebar. On wide screens the sidebar starts open, the page content widens when it is closed, and the choice is stored in `localStorage` under the key `sidebar`. On phones the sidebar becomes a slide-in menu over the content that always starts closed.
+
+The first example matches the sidebar of this guide's site: group titles, numbered items, and unnumbered items.
+
 ```html
 <aside id="sidebar" class="sidebar">
-  <nav aria-label="Navigasi utama">
+  <nav aria-label="Navigasi utama" data-en-label="Main navigation">
     <ul class="side-nav">
-      <li class="sep">Grup satu</li>
-      <li class="done"><a href="#"><span class="num">✓</span>Menu selesai<span class="visually-hidden"> (selesai)</span></a></li>
-      <li class="active"><a href="#" aria-current="page"><span class="num">02</span>Menu aktif</a></li>
-      <li class="sub"><a href="#">Submenu</a></li>
-      <li><a href="#"><span class="num">03</span>Menu biasa</a></li>
-      <li class="sep">Grup dua</li>
-      <li><a href="#">Menu tanpa nomor</a></li>
+      <li class="sep" data-en="Rules">Aturan</li>
+      <li><a href="#"><span data-en="Required rules">Aturan wajib</span></a></li>
+      <li><a href="#"><span data-en="Done checklist">Checklist selesai</span></a></li>
+      <li class="sep" data-en="Foundations">Fondasi</li>
+      <li><a href="#"><span class="num">02</span><span data-en="Tokens">Token</span></a></li>
+      <li class="active"><a href="#" aria-current="page"><span class="num">03</span><span data-en="Typography">Tipografi</span></a></li>
+      <li><a href="#"><span class="num">04</span><span data-en="Spacing">Spasi</span></a></li>
+      <li class="sep" data-en="Library">Pustaka</li>
+      <li><a href="#"><span data-en="All icons">Semua ikon</span></a></li>
     </ul>
   </nav>
 </aside>
@@ -352,12 +363,37 @@ The active menu item has three markers at once: a `red-soft` background, a 3px b
 .side-nav .sub a { margin-left: 25px; padding-left: var(--space-4); min-height: 32px; font-size: var(--text-base); color: var(--color-gray-500); border-left: 1px solid var(--color-gray-200); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
 .side-nav .sub.active > a { background: transparent; color: var(--color-red); border-left: 2px solid var(--color-red); }
 .side-nav .sub.active > a::before { display: none; }
+/* Layar lebar: tombol menu menutup sidebar, lalu isi dan footer ikut melebar */
+@media (min-width: 769px) {
+  .sidebar { transition: transform var(--transition-slow), visibility var(--transition-slow); }
+  .main.with-sidebar, .main.with-sidebar ~ .site-footer { transition: margin-left var(--transition-slow); }
+  .sidebar-tutup .sidebar { transform: translateX(-100%); visibility: hidden; }
+  .sidebar-tutup .main.with-sidebar { margin-left: max(0px, (100% - 1200px) / 2); }
+  .sidebar-tutup .main.with-sidebar ~ .site-footer { margin-left: 0; }
+}
 @media (max-width: 768px) {
   /* visibility: menu yang tertutup tidak ikut terjangkau tombol Tab */
   .sidebar { transform: translateX(-100%); visibility: hidden; transition: transform var(--transition-normal), visibility var(--transition-normal); }
   .side-nav a, .side-nav .sub a { min-height: 44px; }
   .sidebar.open { transform: none; visibility: visible; box-shadow: var(--shadow-lg); }
 }
+```
+
+For material read in order, finished items get a green tick (`.done`) and the topics inside become submenu items (`.sub`):
+
+```html
+<aside class="sidebar">
+  <nav aria-label="Materi pelatihan" data-en-label="Training material">
+    <ul class="side-nav">
+      <li class="sep" data-en="Training material">Materi pelatihan</li>
+      <li class="done"><a href="#"><span class="num">✓</span><span data-en="Introduction">Pengantar</span><span class="visually-hidden" data-en=" (done)"> (selesai)</span></a></li>
+      <li class="active"><a href="#" aria-current="page"><span class="num">02</span><span data-en="First aid">Pertolongan pertama</span></a></li>
+      <li class="sub"><a href="#" data-en="Wound care">Perawatan luka</a></li>
+      <li class="sub"><a href="#" data-en="Splinting">Pembidaian</a></li>
+      <li><a href="#"><span class="num">03</span><span data-en="Evacuation">Evakuasi</span></a></li>
+    </ul>
+  </nav>
+</aside>
 ```
 
 ## 4. Breadcrumb
@@ -1392,6 +1428,58 @@ The full list of every icon, with search and filters, is in Library → [All ico
 
 Take them from the [`icon/`](icon) folder; do not draw a new icon if a fitting one exists. It holds four main folders by source: `go-ifrc/` (interface, go-icons), `sims-ifrc/` (humanitarian services, official IFRC icons), `pmi/` (PMI services made for this guide, same style as `sims-ifrc/`), and `ui/` (interface and DevOps made for this guide, same style as `go-ifrc/`). Pick a category, or search by file name (English), for example `flood`, `water`, `download`.
 
+```html
+<div class="ikon-contoh">
+  <figure>
+    <div class="ikon-layar">
+      <button type="button" class="btn btn-primary">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m18.031 16.617 4.283 4.282-1.415 1.415-4.282-4.283A8.96 8.96 0 0 1 11 20c-4.968 0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9a8.96 8.96 0 0 1-1.969 5.617Zm-2.006-.742A6.977 6.977 0 0 0 18 11c0-3.868-3.133-7-7-7-3.868 0-7 3.132-7 7 0 3.867 3.132 7 7 7a6.977 6.977 0 0 0 4.875-1.975l.15-.15Z"/></svg>
+        Cari lokasi
+      </button>
+    </div>
+    <figcaption><strong>Tombol dan menu, 18px</strong><code>go-ifrc/</code> <code>ui/</code></figcaption>
+  </figure>
+  <figure>
+    <div class="ikon-layar">
+      <span class="ikon-penanda"><svg viewBox="0 0 56 56" fill="currentColor" aria-hidden="true"><g transform="translate(4.2 1.9) scale(.87)"><path d="M4 14v37a1 1 0 0 0 1 1h44.2a1 1 0 0 0 .63-1.77Z"/><g transform="translate(26 32) rotate(39.3)"><path d="M-9-3.5v-11.5L0-23l9 8v11.5Z"/><circle cx="-19" cy="-8" r="4.5"/><circle cx="17.5" cy="-7.5" r="4"/><circle cx="16" cy="-18" r="2.8"/></g></g></svg></span>
+      Longsor, 3 lokasi
+    </div>
+    <figcaption><strong>Penanda peta dan legenda, 20px</strong><code>go-ifrc/humanitarian/</code> <code>ui/humanitarian/</code></figcaption>
+  </figure>
+  <figure>
+    <div class="ikon-layar">
+      <div class="card card-topic">
+        <span class="icon-ifrc" style="--icon:url('/icon/sims-ifrc/disasters/black/IFRC-icons-black_Floods.svg')" aria-hidden="true"></span>
+        <div><h3>Banjir</h3><p>Panduan siaga dan evakuasi.</p></div>
+      </div>
+    </div>
+    <figcaption><strong>Kartu topik, 40px</strong><code>sims-ifrc/…/black/</code> <code>pmi/…/black/</code></figcaption>
+  </figure>
+  <figure>
+    <div class="ikon-layar">
+      <img class="icon-colour ikon-besar only-light" src="/icon/pmi/relief/colour/PMI-icons-colour_Family-kit.svg" alt="">
+      <span class="icon-ifrc ikon-besar only-dark" style="--icon:url('/icon/pmi/relief/black/PMI-icons-black_Family-kit.svg')" aria-hidden="true"></span>
+    </div>
+    <figcaption><strong>Ilustrasi dua warna, 80px</strong><code>…/colour/</code>, di mode gelap <code>…/black/</code></figcaption>
+  </figure>
+</div>
+```
+
+```css
+.icon-ifrc, .icon-colour { display: inline-block; width: 40px; height: 40px; flex-shrink: 0; }
+.icon-ifrc { color: var(--color-navy); background-color: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.ikon-besar { width: 80px; height: 80px; }
+.ikon-penanda { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border: 3px solid var(--color-red); border-radius: var(--radius-full); background: var(--color-white); color: var(--color-red); }
+.ikon-penanda svg { width: 20px; height: 20px; }
+/* susunan contoh di panduan ini */
+.ikon-contoh { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-6); }
+.ikon-contoh figure { margin: 0; min-width: 0; }
+.ikon-layar { display: flex; align-items: center; justify-content: center; gap: var(--space-3); min-height: 160px; padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-gray-50); color: var(--color-gray-700); }
+.ikon-contoh figcaption { margin-top: var(--space-3); font-size: var(--text-base); color: var(--color-gray-500); }
+.ikon-contoh figcaption strong { display: block; font-weight: 600; color: var(--color-navy); }
+.ikon-contoh figcaption code { font-family: var(--font-mono); font-size: var(--text-xs); }
+```
+
 | File location | For | How to use |
 |---|---|---|
 | `icon/go-ifrc/<category>/`, `icon/ui/<category>/` | Small icons, usually 18–20px: buttons, menus, status. For 24–32px still use these icons and change their width and height. Pick the `-line` suffix; `-fill` is only for the active state. The solid icons in `go-ifrc/humanitarian/` are also only for small sizes | Paste the SVG content directly and add `class="icon"`. In React you may use the `@ifrc-go/icons` package, except for icons in `icon/ui/` |
@@ -1456,38 +1544,6 @@ Mapping of PMI and Movement services. All are in `black/`, `colour/`, and `white
 | During a disaster | `disasters/Victim-evacuation`, `health/*First-aid-CPR`, `relief/*Tent`, `relief/*Water-tank` |
 | After a disaster | `disasters/Public-facility-rehabilitation`, `disasters/Housing-reconstruction`, `disasters/Reconstruction`, `disasters/New-start`, `disasters/*Early-recovery`, `relief/*Livelihoods` |
 | Protection and ICRC services (detention visits, weapon contamination, IHL, physical rehabilitation, management of the dead) | `people/Safeguarding`, `people/Detention-visit`, `disasters/Weapon-contamination`, `movement/International-humanitarian-law`, `health/Physical-rehabilitation`, `health/Dead-body-management` |
-
-```html
-<div class="stack">
-  <p class="tags">
-    <svg class="icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-        <g clip-path="url(#alert-line_svg__a)">
-            <path d="m12.866 3 9.526 16.5a1 1 0 0 1-.866 1.5H2.474a1 1 0 0 1-.866-1.5L11.134 3a1 1 0 0 1 1.732 0Zm-8.66 16h15.588L12 5.5 4.206 19ZM11 16h2v2h-2v-2Zm0-7h2v5h-2V9Z"/>
-        </g>
-        <defs>
-            <clipPath id="alert-line_svg__a">
-                <path d="M0 0h24v24H0z"/>
-            </clipPath>
-        </defs>
-    </svg>
-    Ikon antarmuka, 18px
-  </p>
-  <p class="tags">
-    <span class="icon-ifrc" style="--icon:url('/icon/sims-ifrc/disasters/black/IFRC-icons-black_Floods.svg')" aria-hidden="true"></span>
-    Ikon topik, 40px
-  </p>
-  <p class="tags">
-    <img class="icon-colour only-light" src="/icon/sims-ifrc/transport/colour/IFRC-icons-colour_Airdrop.svg" alt="">
-    <span class="icon-ifrc only-dark" style="--icon:url('/icon/sims-ifrc/transport/black/IFRC-icons-black_Airdrop.svg')" aria-hidden="true"></span>
-    Ikon dua warna, 40px
-  </p>
-</div>
-```
-
-```css
-.icon-ifrc, .icon-colour { display: inline-block; width: 40px; height: 40px; flex-shrink: 0; }
-.icon-ifrc { color: var(--color-navy); background-color: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
-```
 
 - Copy only the icon files you use into the target project, then change `/icon/...` to the asset folder path there. Write it from the site root.
 - `icon-ifrc` needs a web server. If the HTML is opened straight from disk (`file://`), the browser blocks the mask and the icon does not show.
@@ -1563,7 +1619,7 @@ For social media profile pictures, apps, and official avatars: PMI uses the init
 .logo-avatar-grid { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 .logo-avatar { display: flex; align-items: center; gap: var(--space-4); margin: 0; }
 /* lingkaran putih juga di mode gelap; logo di file avatar sudah muat utuh di dalam lingkaran */
-.logo-avatar img { display: block; width: 144px; height: 144px; border-radius: var(--radius-full); background: #FFFFFF; box-shadow: 0 0 0 1px var(--color-gray-200); }
+.logo-avatar img { display: block; width: 80px; height: 80px; border-radius: var(--radius-full); background: #FFFFFF; box-shadow: 0 0 0 1px var(--color-gray-200); }
 .logo-avatar figcaption { display: flex; flex-direction: column; gap: var(--space-1); }
 .logo-avatar strong { font-size: var(--text-base); font-weight: 600; color: var(--color-navy); }
 .logo-avatar small { font-size: var(--text-base); color: var(--color-gray-500); }
@@ -1842,36 +1898,80 @@ export function Logo({ jenis = 'pmi', lebar, tempat = 'umum' }) {
 
 **Print and PDF**
 
-Reports, letters and certificates made by the system are printed on paper, so the 3 cm minimum applies in full.
+The letterhead follows the 2024 PMI organisation identity guideline (Pedoman Penggunaan Identitas Organisasi PMI), section Media Korespondensi. The size is A4 (210 x 297 mm).
 
-- In print CSS (`@media print`) set the logo size in cm, not px. A full file 4.4 cm wide is a 3 cm logo plus its clear space.
-- Use the SVG file so it stays sharp on paper. If the PDF tool does not support SVG, use a PNG of at least 300 dpi (about 520px for 4.4 cm wide).
-- The letterhead line may be red `#E10A16`, but must not touch the logo's clear space.
-- The PMI logo goes top left. Partner logos follow the With partner logos rules.
+- **First sheet:** the PMI primary logo at the top right, with a red accent band 20 mm high to its left. The band stops at the edge of the logo's clear space.
+- **Next sheets:** plain paper with the PMI primary logo in the same place, without the band or the address. Make one `.cetak-halaman` for each sheet.
+- **The address** goes at the bottom left of the first sheet, not beside the logo. The office or unit name is red, and the address is that of the local office.
+- **The space below the logo** must stay free of any graphic, including a letterhead line.
+- **The letter text** starts 40 mm from the top, with a 25 mm left margin and a 20 mm right margin.
+- **Fonts:** Trebuchet MS for the text, Arial Narrow for the address. This is for letters only; app screens still use Inter.
+- Use the SVG file so it stays sharp on paper. If the PDF tool does not support SVG, use a PNG of at least 300 dpi (about 565px for 47.6 mm wide).
+- Decrees (Surat Keputusan) and organisation regulations use the PMI emblem, not this letterhead. Charters and certificates also have their own format. See the PMI guideline.
 
 ```html
-<div class="cetak-halaman">
-  <div class="cetak-kop">
-    <img class="cetak-logo" src="/logo/pmi/logo-pmi-horizontal.svg" alt="Palang Merah Indonesia" width="166" height="96">
-    <div class="cetak-alamat">Markas Kota Contoh<br>Jl. Contoh No. 1, Kota Contoh</div>
+<div class="cetak-contoh">
+  <div class="cetak-bingkai">
+    <div class="cetak-halaman">
+      <div class="cetak-pita"></div>
+      <img class="cetak-logo" src="/logo/pmi/logo-pmi-horizontal.svg" alt="Palang Merah Indonesia" width="250" height="145">
+      <div class="cetak-isi">
+        <p>Kota Contoh, 8 Mei 2026</p>
+        <table class="cetak-perihal">
+          <tr><td>No</td><td>: 001/PMI/V/2026</td></tr>
+          <tr><td>Lampiran</td><td>: 1 (satu) berkas</td></tr>
+          <tr><td>Perihal</td><td>: <strong>Undangan rapat koordinasi relawan</strong></td></tr>
+        </table>
+        <p>Kepada Yth.<br><strong>Pengurus PMI Kecamatan</strong><br>Di Kota Contoh</p>
+        <p>Dengan hormat,</p>
+        <p>Isi surat yang dibuat oleh sistem ditulis di sini, rata kiri dan kanan, dengan huruf Trebuchet MS.</p>
+        <p>Kalau surat lebih dari satu lembar, lembar berikutnya memakai kertas polos dengan Logo Utama PMI saja.</p>
+      </div>
+      <div class="cetak-alamat"><strong>Markas PMI Kota Contoh</strong>, Jl. Contoh No. 1, Kota Contoh 12345<br>Telepon: 021 000 0000, email: kota@contoh.id, website: contoh.id</div>
+    </div>
   </div>
-  <p class="cetak-isi">Isi laporan atau surat yang dibuat oleh sistem.</p>
+  <div class="cetak-bingkai">
+    <div class="cetak-halaman">
+      <img class="cetak-logo" src="/logo/pmi/logo-pmi-horizontal.svg" alt="Palang Merah Indonesia" width="250" height="145">
+      <div class="cetak-isi">
+        <p>Atas perhatian dan kerja sama Saudara, kami ucapkan terima kasih.</p>
+        <p>Pengurus<br><strong>PALANG MERAH INDONESIA</strong><br>Kota Contoh<br>Ketua,</p>
+        <p class="cetak-nama"><strong>Nama Lengkap</strong></p>
+      </div>
+    </div>
+  </div>
 </div>
 ```
 
 ```css
-/* pratinjau di layar: kertas A4 diperkecil */
-.cetak-halaman { max-width: 420px; aspect-ratio: 210 / 297; margin: 0 auto; padding: 24px; background: #FFFFFF; color: #1C1917; box-shadow: var(--shadow-md); }
-.cetak-kop { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-bottom: var(--space-2); border-bottom: 2px solid #E10A16; }
-.cetak-logo { display: block; width: 104px; height: auto; }
-.cetak-alamat { font-size: 9px; line-height: 1.4; text-align: right; color: #57534E; }
-.cetak-isi { font-size: 10px; }
+/* semua ukuran memakai --mm: di layar kertas A4 mengecil mengikuti lebar bingkai, di kertas 1 mm sungguhan */
+.cetak-contoh { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-6); width: 100%; }
+.cetak-bingkai { container-type: inline-size; }
+.cetak-halaman {
+  --mm: calc(100cqw / 210);
+  position: relative; box-sizing: border-box; width: calc(210 * var(--mm)); height: calc(297 * var(--mm)); overflow: hidden;
+  padding: calc(40 * var(--mm)) calc(20 * var(--mm)) calc(25 * var(--mm)) calc(25 * var(--mm));
+  background: #FFFFFF; color: #1C1917; box-shadow: var(--shadow-md);
+  font: calc(3.88 * var(--mm)) / 1.35 'Trebuchet MS', Arial, sans-serif; /* 11pt */
+}
+/* pita berhenti tepat di tepi bidang kosong logo */
+.cetak-pita {
+  position: absolute; top: 0; left: 0; width: calc(162.4 * var(--mm)); height: calc(20 * var(--mm));
+  background: linear-gradient(to right, #E10A16 0 44.9%, #EA6745 0 70.3%, #F89C80 0 87.3%, #FFCDBE 0);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; /* tanpa ini browser tidak mencetak warna latar */
+}
+.cetak-logo { position: absolute; top: 0; right: 0; width: calc(47.6 * var(--mm)); height: auto; }
+.cetak-isi p { margin: 0 0 1.35em; font: inherit; color: inherit; max-width: none; text-align: justify; }
+.cetak-perihal { margin: 0 0 1.35em; border-collapse: collapse; font: inherit; color: inherit; }
+.cetak-perihal td { padding: 0 calc(8 * var(--mm)) 0 0; border: 0; vertical-align: top; }
+.cetak-isi .cetak-nama { margin-top: calc(18 * var(--mm)); }
+.cetak-alamat { position: absolute; left: calc(7 * var(--mm)); bottom: calc(6 * var(--mm)); font: calc(3.53 * var(--mm)) / 1.15 'Arial Narrow', Arial, sans-serif; } /* 10pt */
+.cetak-alamat strong { font-weight: 400; color: #E10A16; }
+@page surat { size: A4; margin: 0; }
 @media print {
-  /* di kertas pakai cm: file 4,4 cm = logo 3 cm + bidang kosong, minimum pedoman PMI */
-  .cetak-halaman { max-width: none; aspect-ratio: auto; padding: 0; box-shadow: none; }
-  .cetak-logo { width: 4.4cm; }
-  .cetak-alamat { font-size: 9pt; }
-  .cetak-isi { font-size: 11pt; }
+  .cetak-contoh { display: block; }
+  .cetak-bingkai { container-type: normal; }
+  .cetak-halaman { --mm: 1mm; page: surat; break-inside: avoid; box-shadow: none; }
 }
 ```
 
@@ -1909,6 +2009,10 @@ PNG files are ready in `logo/pmi/png/` and `logo/ifrc/png/`, made from the avata
 
 **Email**
 
+- The layout follows the PMI guideline: the message, then the signature, then the PMI primary logo at the very bottom. Do not put a logo or a red line at the top of the email.
+- Signature order: name, office or unit, job title, office address, office and personal phone, then email address. Automatic emails from a system use the office or unit name as the sender.
+- The font is Trebuchet MS, with Arial as the fallback.
+- The logo cell has no `padding`, because the logo file already carries clear space that lines it up with the text.
 - Many email apps do not show SVG and drop CSS in `<head>`. Use tables, styles written on the elements, and PNG.
 - Use `logo-pmi-email-332.png`, shown at 166 x 96px (twice the size so it stays sharp). Set `width`, `height` and `alt`, because many apps hide images until the reader allows them.
 - In a real email the image address must be complete (`https://...`), not `/logo/...`.
@@ -1917,13 +2021,25 @@ PNG files are ready in `logo/pmi/png/` and `logo/ifrc/png/`, made from the avata
 ```html
 <table class="email-contoh" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #E7E5E4;border-collapse:collapse;">
   <tr>
-    <td style="padding:16px 24px;border-bottom:3px solid #E10A16;">
-      <img src="/logo/pmi/png/logo-pmi-email-332.png" alt="Palang Merah Indonesia" width="166" height="96" style="display:block;border:0;">
+    <td style="padding:24px 24px 0;border:0;font-family:'Trebuchet MS',Arial,sans-serif;font-size:15px;line-height:1.6;color:#1C1917;">
+      Halo Siti,<br><br>
+      Pendaftaran relawan Anda sudah kami terima. Kami akan menghubungi Anda paling lambat tiga hari kerja.<br><br>
+      Salam,
     </td>
   </tr>
   <tr>
-    <td style="padding:24px;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1C1917;">
-      Halo Siti, pendaftaran relawan Anda sudah kami terima.
+    <td style="padding:24px 24px 0;border:0;font-family:'Trebuchet MS',Arial,sans-serif;font-size:13px;line-height:1.5;color:#1C1917;">
+      <strong>Nama Lengkap</strong><br>
+      <strong>Markas PMI Kota Contoh</strong><br>
+      Staf Bidang Relawan<br>
+      Jl. Contoh No. 1, Kota Contoh 12345<br>
+      T. 021 000 0000 HP. 0800 0000 0000<br>
+      E. nama@contoh.id
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:0;border:0;">
+      <img src="/logo/pmi/png/logo-pmi-email-332.png" alt="Palang Merah Indonesia" width="166" height="96" style="display:block;border:0;">
     </td>
   </tr>
 </table>
@@ -1935,9 +2051,55 @@ PNG files are ready in `logo/pmi/png/` and `logo/ifrc/png/`, made from the avata
 - Android adaptive icons are cropped to a circle or other shape by the system. Use the avatar file, because its content already fits inside a circle with its clear space.
 - Do not add animation that changes the logo's shape, such as spinning, bouncing or breaking up the cross.
 
+```html
+<div class="pembuka-contoh">
+  <figure>
+    <div class="pembuka-layar"><img src="/logo/pmi/logo-pmi-vertical.svg" alt="PMI" width="146" height="184"></div>
+    <figcaption>Layar pembuka: Logo Inisial di tengah layar putih</figcaption>
+  </figure>
+  <figure>
+    <div class="pembuka-layar pembuka-beranda">
+      <div class="pembuka-ikon"><img src="/logo/pmi/avatar-pmi.svg" alt="" width="56" height="56"><span>PMI</span></div>
+    </div>
+    <figcaption>Ikon di layar utama: file avatar dipotong lingkaran</figcaption>
+  </figure>
+</div>
+```
+
+```css
+.pembuka-contoh { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); }
+.pembuka-contoh figure { margin: 0; width: 200px; }
+.pembuka-contoh figcaption { margin-top: var(--space-3); font-size: var(--text-base); color: var(--color-gray-500); text-align: center; }
+/* layar pembuka selalu putih, juga di mode gelap */
+.pembuka-layar { display: grid; place-items: center; box-sizing: border-box; aspect-ratio: 9 / 19; border: 6px solid #1C1917; border-radius: 28px; background: #FFFFFF; overflow: hidden; }
+.pembuka-layar > img { display: block; width: 110px; height: auto; }
+.pembuka-beranda { background: #DCE6EE; }
+.pembuka-ikon { display: grid; justify-items: center; gap: var(--space-1); font-size: 12px; color: #1C1917; }
+.pembuka-ikon img { display: block; border-radius: var(--radius-full); background: #FFFFFF; }
+```
+
 **Link preview image**
 
 The image shown when a link is shared on WhatsApp or social media. `og-pmi-1200x630.png` in `logo/pmi/png/` has the PMI primary logo in the middle of a white background. For a specific page, make your own image with the logo top left on a white area, not on a photo.
+
+```html
+<div class="tautan-contoh">
+  <img src="/logo/pmi/png/og-pmi-1200x630.png" alt="Logo Palang Merah Indonesia" width="1200" height="630" loading="lazy">
+  <div class="tautan-teks">
+    <strong>Daftar jadi relawan PMI</strong>
+    <span>Isi formulir pendaftaran relawan di markas terdekat.</span>
+    <small>contoh.pmi.or.id</small>
+  </div>
+</div>
+```
+
+```css
+/* tiruan kartu tautan di aplikasi obrolan; warnanya milik aplikasi itu, jadi tidak memakai token */
+.tautan-contoh { max-width: 360px; margin: 0 auto; padding: 4px; border-radius: 12px; background: #D9FDD3; color: #1C1917; }
+.tautan-contoh img { display: block; width: 100%; height: auto; border-radius: 8px 8px 0 0; }
+.tautan-teks { display: grid; gap: 2px; padding: 10px 12px; border-radius: 0 0 8px 8px; background: #CFF3C9; font-size: 14px; line-height: 1.4; }
+.tautan-teks small { font-size: 12px; color: #57534E; }
+```
 
 ```text
 <meta property="og:image" content="https://contoh.pmi.or.id/logo/pmi/png/og-pmi-1200x630.png">

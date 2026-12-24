@@ -1030,7 +1030,7 @@
           <h1 class="card-title" id="title404">Halaman tidak ditemukan</h1>
           <p class="card-desc">Halaman ini mungkin sedang kami bangun, atau alamatnya sudah berubah.</p>
           <div class="card-aksi">
-            <a class="btn-home" href="./">Kembali ke beranda</a>
+            <a class="btn-home" href="demo.html">Kembali ke beranda</a>
             <button type="button" class="btn-play" id="btnPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5Z" /></svg>Mainkan game</button>
           </div>
         </div>
@@ -1138,6 +1138,8 @@
       } catch (_) {}
       // Di dalam bingkai (contoh di panduan) musik hanya mengikuti game, supaya pembaca panduan tidak terganggu
       const DI_BINGKAI = window.self !== window.top;
+      // Tautan beranda di dalam bingkai akan memuat seluruh situs dalam ukuran kecil, jadi dimatikan
+      if (DI_BINGKAI) document.querySelector('.btn-home').addEventListener('click', (e) => e.preventDefault());
 
       // Setiap nada: [frekuensi Hz, mulai (detik), lama (detik)]
       const BUNYI = {
@@ -1412,19 +1414,20 @@
 
       // Helikopter sebagai satu bentuk utuh: badan, kokpit, ekor menyambung, baling-baling atas, rotor ekor
       // Logo PMI vertikal untuk helikopter, truk, dan kotak bantuan
-      // Lambang + tulisan PMI saja (bidang kosong putih dipotong), disiapkan sekali di kanvas kecil
-      const logoVertikal = document.createElement('canvas');
+      // Digambar langsung dari SVG supaya tajam di ukuran kecil; clip memotong bidang kosong putihnya
       const logoSumber = new Image();
-      logoSumber.onload = () => {
-        logoVertikal.width = 150; logoVertikal.height = 225;
-        logoVertikal.getContext('2d').drawImage(logoSumber, -35.6 * 2, -35.6 * 2, 146.29 * 2, 184.08 * 2);
-        logoVertikal.siap = true;
-      };
       logoSumber.src = 'logo/pmi/logo-pmi-vertical.svg';
       function drawLogo(cx, cy, tinggi) {
-        if (!logoVertikal.siap) return;
-        const lebar = tinggi * 75 / 112.7;
-        ctx.drawImage(logoVertikal, cx - lebar / 2, cy - tinggi / 2, lebar, tinggi);
+        if (!logoSumber.complete || !logoSumber.naturalWidth) return;
+        const k = tinggi / 112.7;
+        const x = cx - 75 * k / 2;
+        const y = cy - tinggi / 2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, 75 * k, tinggi);
+        ctx.clip();
+        ctx.drawImage(logoSumber, x - 35.6 * k, y - 35.6 * k, 146.29 * k, 184.08 * k);
+        ctx.restore();
       }
 
       function drawHelicopter(x, y, dir, rotorPhase, tailPhase) {

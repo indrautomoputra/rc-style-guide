@@ -43,26 +43,31 @@ const inline = (s) => esc(s).split(/(`[^`]+`)/).map((p) => (p.startsWith('`') ? 
 const baris = (l) => l.split('|').slice(1, -1).map((c) => inline(c.trim()));
 
 // Tabel palet tampil sebagai kartu warna. HEX dan RGB di tabel harus sama dengan token di :root.
-const palet = (l) => `<div class="demo-tokens demo-palet">${l.map((x) => {
+const palet = (l) => `<div class="reveal demo-tokens demo-palet">${l.map((x) => {
   const [nama, token, hex, rgb, cmyk] = x.split('|').slice(1, -1).map((c) => c.trim().replaceAll('`', ''));
   assert(fondasi.includes(`${token}: ${hex};`), `Warna ${token} di tabel palet berbeda dari :root`);
   assert.equal(rgb, hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(', '), `RGB ${token} tidak cocok dengan ${hex}`);
   return `<div><i class="demo-box" style="background:var(${token})"></i><strong>${esc(nama)}</strong><code>${token}</code><small>HEX ${hex}<br>RGB ${rgb}<br>CMYK ${cmyk}</small></div>`;
 }).join('')}</div>`;
 
+// Contoh yang hanya tampil di demo, dipasang tepat di bawah subjudul (kunci: judul Indonesia dan Inggris)
+const contohSub = {};
+const sisip = (judul) => (contohSub[judul] ? `<div class="reveal demo-contoh">${contohSub[judul]}</div>` : '');
+
 function teks(md) {
   return md.trim().split(/\n{2,}/).filter(Boolean).map((b) => {
     const l = b.split('\n');
-    if (b.startsWith('### ')) return `<h4>${inline(b.slice(4))}</h4>`;
-    if (b.startsWith('#### ')) return `<h5>${inline(b.slice(5))}</h5>`;
+    if (b.startsWith('### ')) return `<h4>${inline(b.slice(4))}</h4>${sisip(b.slice(4))}`;
+    if (b.startsWith('#### ')) return `<h5>${inline(b.slice(5))}</h5>${sisip(b.slice(5))}`;
     if (b.startsWith('- [ ] ')) return `<ul class="checklist">${l.map((x) => `<li><label><input type="checkbox"> <span>${inline(x.slice(6))}</span></label></li>`).join('')}</ul>`;
     if (b.startsWith('- ')) return `<ul>${l.map((x) => `<li>${inline(x.slice(2))}</li>`).join('')}</ul>`;
     if (/^\d+\. /.test(b)) return `<ol>${l.map((x) => `<li>${inline(x.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>`;
     if (/^\| (Warna|Colour) \| Token \| HEX/.test(b)) return palet(l.slice(2));
+    if (/^\| (Layanan|Service) \| (Ikon|Icons) \|/.test(b)) return padanan(l);
     if (b.startsWith('|')) {
       return `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabel panduan"><table><thead><tr>${baris(l[0]).map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${l.slice(2).map((r) => `<tr>${baris(r).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     }
-    return `<p>${inline(b)}</p>`;
+    return `<p>${inline(b)}</p>${sisip(b.match(/^\*\*([^*]+)\*\*$/)?.[1])}`;
   }).join('\n');
 }
 
@@ -74,11 +79,11 @@ const nilai = (blok) => Object.fromEntries([...blok.matchAll(/(--[\w-]+):\s*([^;
 const terang = nilai(css.match(/:root \{[\s\S]*?\n\}/)[0]);
 const gelap = nilai(css.match(/\[data-theme="dark"\] \{[\s\S]*?\n\}/)[0]);
 const token = (awalan) => Object.keys(terang).filter((k) => k.startsWith(awalan));
-const daftar = (awalan, contoh) => `<div class="demo-tokens">${token(awalan).map((k) => `<div>${contoh(k)}<code>${k}</code><small>${terang[k]}</small></div>`).join('')}</div>`;
+const daftar = (awalan, contoh) => `<div class="reveal demo-tokens">${token(awalan).map((k) => `<div>${contoh(k)}<code>${k}</code><small>${terang[k]}</small></div>`).join('')}</div>`;
 const tampilan = {
-  '2. Token': `<div class="demo-tokens">${token('--color-').map((k) => `<div><i class="demo-box" style="background:var(${k})"></i><code>${k}</code><small><span data-en="Light">Terang</span> ${terang[k]}<br><span data-en="Dark">Gelap</span> ${gelap[k] ?? terang[k]}</small></div>`).join('')}</div>`,
-  '3. Tipografi': `<div class="demo-type">${token('--text-').reverse().map((k) => `<div><span style="font-size:var(${k})">Contoh teks</span><code>${k} · ${terang[k]}</code></div>`).join('')}<div><span style="font-family:var(--font-mono)">Geist Mono 0123</span><code>--font-mono</code></div></div>`,
-  '4. Spasi': `<div class="demo-type">${token('--space-').map((k) => `<div><i class="demo-bar" style="width:var(${k})"></i><code>${k} · ${terang[k]}</code></div>`).join('')}</div>`,
+  '2. Token': `<div class="reveal demo-tokens">${token('--color-').map((k) => `<div><i class="demo-box" style="background:var(${k})"></i><code>${k}</code><small><span data-en="Light">Terang</span> ${terang[k]}<br><span data-en="Dark">Gelap</span> ${gelap[k] ?? terang[k]}</small></div>`).join('')}</div>`,
+  '3. Tipografi': `<div class="reveal demo-type">${token('--text-').reverse().map((k) => `<div><span style="font-size:var(${k})">Contoh teks</span><code>${k} · ${terang[k]}</code></div>`).join('')}<div><span style="font-family:var(--font-mono)">Geist Mono 0123</span><code>--font-mono</code></div></div>`,
+  '4. Spasi': `<div class="reveal demo-type">${token('--space-').map((k) => `<div><i class="demo-bar" style="width:var(${k})"></i><code>${k} · ${terang[k]}</code></div>`).join('')}</div>`,
   '5. Radius, bayangan, gerak': daftar('--radius-', (k) => `<i class="demo-box" style="border-radius:var(${k})"></i>`) + daftar('--shadow-', (k) => `<i class="demo-box" style="box-shadow:var(${k})"></i>`),
 };
 // Palet IFRC ikut tampil di bagian Token; isinya diambil dari bagian 10 supaya hanya ditulis sekali
@@ -93,8 +98,13 @@ for (const j of Object.keys(tampilan)) assert(fondasi.includes(`\n## ${j}\n`), `
 // Ikon ditanam sebagai data URI karena browser memblokir mask dari file://
 const tanam = (s) => s.replace(/(?<=['"])\/((?:icon|logo)\/[^'"]+\.(svg|png))/g, (_, p, ext) => `data:image/${ext === 'svg' ? 'svg+xml' : 'png'};base64,${readFileSync(new URL(p, import.meta.url)).toString('base64')}`);
 const tanpaId = (s) => s.replace(/ (id|aria-controls)="(nav-toggle|theme-toggle|lang-toggle|sidebar)"/g, '').replace(/ autofocus(?=[ >])/g, '').replace(/^<a [^>]*skip-link.*\n/m, '');
-const bingkai = { '3. Sidebar': 'demo-frame demo-frame-sidebar', '2. Pencarian': 'demo-stage-search' };
-const panggung = (judul, html) => `<div class="demo-stage ${bingkai[judul] ?? (html.includes('class="site-header') ? 'demo-frame demo-frame-header' : null) ?? (html.includes('reveal') ? '' : 'reveal')}">\n${tanam(tanpaId(html))}</div>`;
+const bingkai = { '3. Sidebar': 'demo-frame demo-frame-sidebar reveal', '2. Pencarian': 'demo-stage-search' };
+// Contoh sidebar tampil di dalam halaman tiruan: header bagian 1 di atas, hero di kanan. Judul hero diisi skrip dari menu aktif.
+const halamanTiruan = (sidebar) => `${blocks(komponen, 'html')[0].replace('<div class="site-tools">', '<div class="site-tools" inert>')}${sidebar}<div class="demo-isi" inert>
+<div class="demo-isi-hero"><div><p class="eyebrow-pill" data-en="Volunteer guide">Panduan relawan</p><strong class="demo-isi-judul"></strong><p data-en="One sentence about what readers will find on this page.">Satu kalimat tentang apa yang akan ditemukan pembaca di halaman ini.</p><div class="actions"><span class="btn btn-primary" data-en="Start reading">Mulai membaca</span><span class="btn btn-ghost" data-en="Download">Unduh</span></div></div><span class="demo-isi-gambar"><img src="/icon/pmi/disasters/colour/PMI-icons-colour_Victim-evacuation.svg" alt=""></span></div>
+<div class="demo-isi-kartu"><div class="card"><i></i><i></i></div><div class="card"><i></i><i></i></div></div>
+</div>`;
+const panggung = (judul, asli, html = judul === '3. Sidebar' ? halamanTiruan(asli) : asli) => `<div class="demo-stage ${bingkai[judul] ?? (html.includes('class="site-header') ? 'demo-frame demo-frame-header' : null) ?? (html.includes('reveal') ? '' : 'reveal')}">\n${tanam(tanpaId(html))}</div>`;
 // Pewarna kode. shortcut: regex untuk contoh di panduan ini saja, ganti dengan Shiki kalau butuh bahasa atau sintaks lain.
 const POLA = {
   css: /(?<com>\/\*[\s\S]*?\*\/)|(?<key>@[\w-]+)|(?<sel>(?<=^|[{}]\s*|\*\/\s*)[^\s{}@/;][^{};]*(?=\s*\{))|(?<str>'[^'\n]*'|"[^"\n]*")|(?<attr>--[\w-]+|[\w-]+(?=:\s))|(?<num>#[\da-f]{3,8}\b|(?<![\w-])-?\d*\.?\d+(?:[a-z]+|%)?)|(?<fn>[\w-]+(?=\())/gi,
@@ -237,6 +247,83 @@ ${[
 </div>
 `;
 
+// Tabel padanan layanan: setiap nama ikon tampil bersama gambarnya. Gambarnya dipasang skrip halaman dari #isi-ikon.
+function padanan(l) {
+  const ubin = (kode) => {
+    const [, kategori, ifrc, nama] = kode.match(/^([\w-]+)\/(\*?)(.+)$/);
+    const f = `${ifrc ? 'sims-ifrc' : 'pmi'}/${kategori}/colour/${ifrc ? 'IFRC' : 'PMI'}-icons-colour_${nama}.svg`;
+    assert(berkas.includes(f), `Tabel padanan layanan: ikon ${kode} tidak ada (${f})`);
+    return `<span class="demo-padanan-ikon"><img data-padanan="${esc(f)}" alt="" width="48" height="48"><code>${esc(kode).replace(/[/-]/g, '$&<wbr>')}</code></span>`;
+  };
+  const isi = (sel) => sel.trim().split(/(`[\w-]+\/[^`]+`)/).map((p) => (/^`[\w-]+\//.test(p) ? ubin(p.slice(1, -1)) : p.replace(/^[,.\s]+|[,\s]+$/g, '') && `<span class="demo-padanan-ket">${inline(p.replace(/^[,.\s]+|[,\s]+$/g, ''))}</span>`)).join('');
+  return `<div class="reveal demo-padanan" tabindex="0" role="region" aria-label="Padanan layanan">${l.slice(2).map((r) => { const [nama, ikon] = r.split('|').slice(1, -1); return `<section><h5>${inline(nama.trim())}</h5><div>${isi(ikon)}</div></section>`; }).join('')}</div>`;
+}
+
+// --- Contoh untuk bagian yang isinya hanya teks. T('Indonesia|English') menulis teks dua bahasa.
+const T = (t, tag = 'span', atribut = '') => { const [a, b] = t.split('|'); return `<${tag}${atribut}${b ? ` data-en="${esc(b)}"` : ''}>${esc(a)}</${tag}>`; };
+const pasangSub = (id, enJ, html) => { contohSub[id] = contohSub[enJ] = tanam(html); };
+const sampel = (isi, ket, kode) => `<figure class="demo-sampel"><div>${isi}</div><figcaption>${T(ket)}${kode ? `<code>${kode}</code>` : ''}</figcaption></figure>`;
+const rak = (...isi) => `<div class="demo-rak-sampel">${isi.join('')}</div>`;
+const menuAktif = `<ul class="side-nav"><li class="active"><a><span class="num">02</span>${T('Menu aktif|Active item')}</a></li></ul>`;
+const cat = (jenis, tebal, isi) => `<div class="note ${jenis}">${T(tebal, 'strong')} ${T(isi)}</div>`;
+
+pasangSub('Peran warna', 'Colour roles', `<div class="demo-porsi" aria-hidden="true"><i></i><i></i><i></i></div><p class="demo-ket">${T('90% netral, 8% navy, 2% aksen|90% neutral, 8% navy, 2% accent')}</p>` + rak(
+  sampel(`<span class="btn btn-primary">${T('Simpan|Save')}</span>`, 'Tombol utama|Primary button', '--color-navy'),
+  sampel(menuAktif, 'Menu aktif|Active menu item', '--color-red, --color-red-soft'),
+  sampel(`<div class="card card-short">${T('Judul kartu|Card title', 'strong')}${T('Keterangan|Description')}</div>`, 'Kartu dan garis tepi|Card and border', '--color-white, --color-gray-200'),
+  sampel(cat('note-bad', 'Salah.|Error.', 'Email belum diisi.|Email is empty.'), 'Salah dan peringatan|Errors and warnings', '--color-danger-soft'),
+  sampel(cat('note-good', 'Berhasil.|Done.', 'Data tersimpan.|Data saved.'), 'Benar dan selesai|Correct and done', '--color-green-soft'),
+  sampel(`<strong style="color:var(--color-orange)">${T('Sedang|Medium')}</strong>`, 'Prioritas sedang|Medium priority', '--color-orange')));
+const aksen = (kelas, ket) => sampel(`<div class="${kelas}">${menuAktif}${cat('note-bad', 'Salah.|Error.', 'Tetap merah.|Stays red.')}</div>`, ket);
+pasangSub('Mengganti warna aksen', 'Changing the accent colour', rak(aksen('', 'Aksen bawaan, merah|Default accent, red'), aksen('demo-aksen-biru', 'Aksen diganti biru|Accent changed to blue')));
+
+const daftarLatar = [['red-dark', 'white'], ['navy', 'white'], ['blue-dark', 'white'], ['purple-dark', 'white'], ['purple', 'white'], ['black', 'white'], ['red', 'white', 1], ['green-dark', 'navy', 1], ['green', 'navy'], ['green-light', 'navy'], ['blue', 'navy'], ['blue-light', 'navy'], ['orange', 'navy'], ['orange-light', 'navy'], ['purple-light', 'navy'], ['white', 'navy']];
+pasangSub('Memakai palet di antarmuka', 'Using the palette in interfaces', `<div class="demo-latar">${daftarLatar.map(([l, t, besar]) => `<div style="background:var(--ifrc-${l});color:var(--ifrc-${t})"><span${besar ? ' class="besar"' : ''} data-en="${besar ? '24px+ only' : 'Sample text'}">${besar ? 'Hanya 24px+' : 'Contoh teks'}</span><small>--ifrc-${l}</small></div>`).join('')}</div>`);
+
+const kotakTata = (t, kelas) => T(t, 'div', ` class="${kelas}"`);
+tampilan['7. Layout dan grid'] = `<div class="reveal demo-contoh demo-dua"><figure><div class="demo-tata demo-tata-a">${[['Header|Header', 'th'], ['Hero|Hero', 'hero'], ['Judul section|Section title', 'judul'], ['Kartu|Card', 'k'], ['Kartu|Card', 'k'], ['Footer|Footer', 'tf']].map((x) => kotakTata(...x)).join('')}</div><figcaption>${T('A. Halaman depan: tanpa sidebar, isi 1120px di tengah|A. Home page: no sidebar, 1120px content in the centre')}</figcaption></figure><figure><div class="demo-tata demo-tata-b">${[['Header 64px|Header 64px', 'th'], ['Sidebar 272px|Sidebar 272px', 'ts'], ['Breadcrumb|Breadcrumb', 'tb'], ['Kepala halaman|Page header', 'tk'], ['Section bacaan|Reading section', 'tm'], ['Sebelumnya dan berikutnya|Previous and next', 'tp'], ['Footer|Footer', 'tf']].map((x) => kotakTata(...x)).join('')}</div><figcaption>${T('B. Halaman kerja: sidebar bisa ditutup, isi paling lebar 1200px|B. Work page: sidebar can be closed, content up to 1200px')}</figcaption></figure></div>`;
+
+// Kedua tema tampil sekaligus: token terang ditulis langsung, token gelap datang dari [data-theme="dark"]
+const layarTema = (atribut) => `<div class="demo-tema" ${atribut}><div class="card"><img src="/logo/pmi/logo-pmi-horizontal.svg" alt="" width="110">${T('Laporan kegiatan|Activity report', 'strong')}${T('Kartu, teks, dan garis ikut berganti. Logo tetap di atas putih.|Cards, text, and borders change. The logo stays on white.', 'p')}<span class="btn btn-primary">${T('Buat laporan|Create report')}</span></div>${T('Footer tetap gelap|The footer stays dark', 'div', ' class="demo-tema-kaki"')}</div>`;
+tampilan['8. Mode gelap'] = tanam(`<div class="reveal demo-contoh demo-dua"><figure>${layarTema(`style="${Object.entries(terang).filter(([k]) => /^--(color|shadow)-/.test(k)).map(([k, v]) => `${k}:${v}`).join(';')}"`)}<figcaption>${T('Terang|Light')}</figcaption></figure><figure>${layarTema('data-theme="dark"')}<figcaption>${T('Gelap|Dark')}</figcaption></figure></div>`);
+
+const garis = (px, tebal) => `<svg width="${px}" height="${px}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${tebal}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>`;
+tampilan['9. Ikon dan gambar'] = `<div class="reveal demo-contoh">${rak(
+  sampel(garis(20, 2), 'Antarmuka, 18–20px|Interface, 18–20px', 'stroke-width="2"'),
+  sampel(garis(40, 1.5), 'Kartu, 40px|Card, 40px', 'stroke-width="1.5"'),
+  sampel(`<span class="btn btn-ghost">${garis(18, 2)}${T('Beranda|Home')}</span>`, 'Ada teks: ikon hanya hiasan|With text: icon is decorative', 'aria-hidden="true"'),
+  sampel(`<span class="btn-icon">${garis(20, 2)}</span>`, 'Hanya ikon: wajib diberi nama|Icon only: needs a name', 'aria-label="Beranda"'))}</div>`;
+
+const nilaiKata = (benar, isi) => `<figure class="demo-kata"><figcaption class="${benar ? 'ya' : 'tidak'}">${benar ? T('✓ Pakai|✓ Use') : T('✗ Hindari|✗ Avoid')}</figcaption>${isi}</figure>`;
+const dialogMini = (judul, isi, a, b) => `<div class="card">${T(judul, 'strong')}${T(isi, 'p')}<div class="dialog-aksi"><span class="btn btn-ghost">${T(a)}</span><span class="btn btn-ghost btn-bahaya">${T(b)}</span></div></div>`;
+tampilan['11. Gaya bahasa antarmuka'] = `<div class="reveal demo-contoh demo-dua">${nilaiKata(false, dialogMini('Apakah Anda yakin?|Are you sure?', 'Tindakan ini tidak bisa dibatalkan!|This cannot be undone!', 'Tidak|No', 'Ya|Yes') + `<div class="note note-bad">${T('Error! Field wajib diisi!|Error! Field required!')}</div>` + `<span class="btn btn-primary">${T('Submit')}</span>`)}${nilaiKata(true, dialogMini('Hapus laporan ini?|Delete this report?', 'Laporan yang dihapus tidak bisa dikembalikan.|A deleted report cannot be restored.', 'Batal|Cancel', 'Hapus|Delete') + `<div class="note note-bad">${T('Email belum diisi.|Email is empty.')}</div>` + `<span class="btn btn-primary">${T('Kirim laporan|Send report')}</span>`)}</div>`;
+
+pasangSub('Menu akun', 'Account menu', `<div class="demo-tengah">${komponen.match(/<div class="menu-akun" id="menu-akun-contoh"[\s\S]*?\n      <\/div>/)[0].replace(/ (id="menu-akun-contoh"|role="\w+")/g, '')}</div>`);
+pasangSub('Favicon, ikon aplikasi, dan manifest', 'Favicon, app icon and manifest', rak(
+  sampel('<div class="demo-tab"><img src="/logo/pmi/avatar-pmi.svg" alt="" width="16" height="16">NamaProject<i>×</i></div>', 'Favicon di tab browser|Favicon in a browser tab', 'avatar-pmi.svg'),
+  sampel('<div class="demo-apl"><img src="/logo/pmi/png/ikon-pmi-180.png" alt="" width="60" height="60"><small>NamaProject</small></div>', 'Ikon di layar utama iPhone|iPhone home screen icon', 'ikon-pmi-180.png'),
+  sampel('<div class="demo-apl bulat"><img src="/logo/pmi/png/ikon-pmi-192.png" alt="" width="60" height="60"><small>NamaProject</small></div>', 'Ikon di Android, dari manifest|Android icon, from the manifest', 'ikon-pmi-192.png')));
+
+const gbr = (warna, nama, px, kategori = 'disasters') => `<img class="demo-ubin-${warna}" src="/icon/pmi/${kategori}/${warna}/PMI-icons-${warna}_${nama}.svg" alt="" width="${px}" height="${px}">`;
+const satu = (f, px) => `<span class="icon-ifrc" style="--icon:url('/icon/${f}.svg');width:${px}px;height:${px}px" aria-hidden="true"></span>`;
+const kanvas = (isi, tepi) => `<span class="demo-kanvas" style="--tepi:${tepi}%">${isi}</span>`;
+pasangSub('Ukuran dan warna', 'Size and colour', rak(
+  sampel(kanvas(gbr('colour', 'Flash-flood', 160), 8), 'Layanan: garis 16, area 40–460|Service: 16 stroke, area 40–460', '0 0 500 500'),
+  sampel(kanvas(satu('ui/devops/server-line', 160), 8.33), 'Antarmuka: garis 2, area 2–22|Interface: 2 stroke, area 2–22', '0 0 24 24')));
+pasangSub('Ikon padat', 'Solid icons', rak(
+  sampel(kanvas(satu('ui/humanitarian/flash-flood', 160), 10.7), 'Area gambar 6–50|Drawing area 6–50', '0 0 56 56'),
+  sampel(satu('ui/humanitarian/flash-flood', 26) + satu('ui/humanitarian/flash-flood', 20), 'Tetap dikenali di 26px dan 20px|Still recognisable at 26px and 20px')));
+pasangSub('Cara memakai warna kedua', 'Using the second colour', rak(
+  sampel(gbr('colour', 'Flash-flood', 96), 'Garis navy dengan bidang merah|Navy lines with a red area', 'colour'),
+  sampel(gbr('black', 'Flash-flood', 96), 'Bidang merah hilang|The red area is gone', 'black'),
+  sampel(gbr('white', 'Flash-flood', 96), 'Bidang merah hilang|The red area is gone', 'white')));
+pasangSub('Bentuk', 'Shape', rak(
+  sampel(gbr('colour', 'Flash-flood', 48), 'Layanan: terbaca di 40px|Service: readable at 40px'),
+  sampel(satu('ui/devops/server-line', 18), 'Antarmuka: terbaca di 18px|Interface: readable at 18px')));
+pasangSub('Lambang yang dilindungi', 'Protected emblems', rak(
+  sampel(gbr('colour', 'Health-service', 72, 'health'), '✓ Layanan kesehatan tanpa lambang|✓ Health service without an emblem'),
+  sampel(gbr('colour', 'Blood-stock', 72, 'health'), '✓ Darah digambar sebagai tetes|✓ Blood drawn as a drop')));
+
 // Lembar contoh untuk README. Awalan kelas mencegah gaya antar-ikon IFRC saling menimpa.
 function lembar(file, judul, daftarIkon) {
   const kolom = 8, lebar = 104, tinggi = 104, baris = Math.ceil(daftarIkon.length / kolom);
@@ -338,7 +425,7 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 .demo-sec > .prose > :is(p, ul, ol) { max-width: 68ch; }
 .demo-sec > .prose .table-wrap, .demo-sec > .prose .checklist { margin: var(--space-4) 0; }
 .demo-sec > .prose .checklist li { margin: 0; padding: 0; }
-.demo-stage { padding: var(--space-6); border: 1px dashed var(--color-gray-300); border-radius: var(--radius-lg); }
+.demo-stage, .demo-type, .demo-tokens { padding: var(--space-6); border: 1px dashed var(--color-gray-300); border-radius: var(--radius-lg); }
 /* transform membuat elemen position: fixed tetap di dalam bingkai */
 .search-item small { display: block; font-size: var(--text-xs); color: var(--color-gray-500); }
 .demo-cari-pratinjau { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-1); }
@@ -359,12 +446,103 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 .demo-kursor.klik::before { content: ''; position: absolute; left: -9px; top: -10px; width: 24px; height: 24px; border-radius: 50%; background: var(--color-red); animation: demo-riak 450ms ease-out forwards; }
 @keyframes demo-riak { from { opacity: 0.45; scale: 0.3; } to { opacity: 0; scale: 1.8; } }
 /* contoh kecil diletakkan di tengah panggung */
-.demo-stage:has(> :is(.login-pmi, .toast, .tooltip-contoh, .cetak-halaman, .email-contoh, .dialog)) { display: grid; justify-items: center; }
+.demo-stage:has(> :is(.login-pmi, .toast, .tooltip-contoh, .email-contoh, .dialog)) { display: grid; justify-items: center; }
 /* tooltip contoh ditampilkan terus supaya terlihat tanpa hover */
 .demo-stage:has(> .tooltip-contoh) { padding-top: 88px; }
 .demo-stage .tooltip-contoh .tooltip { opacity: 1; transform: translate(-50%, 0); }
-.demo-frame-sidebar { --header-height: 0px; height: 340px; }
-.demo-frame-sidebar .sidebar { transform: none; visibility: visible; }
+/* Halaman tiruan: sidebar dan isi menempati baris yang sama. Bingkai lebar: isi bergeser saat sidebar dibuka. Bingkai sempit: sidebar menjadi laci di atas isi. */
+.demo-frame-sidebar { display: grid; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
+.demo-frame-sidebar .site-header { position: relative; z-index: 3; }
+.demo-frame-sidebar .sidebar { grid-area: 2 / 1; position: relative; top: 0; z-index: 2; transform: none; visibility: visible; transition: transform var(--transition-slow), visibility var(--transition-slow); }
+.demo-frame-sidebar.tutup .sidebar { transform: translateX(-100%); visibility: hidden; }
+.demo-isi { grid-area: 2 / 1; display: grid; align-content: start; gap: var(--space-6); margin-left: var(--sidebar-width); padding: var(--space-8); transition: margin-left var(--transition-slow); }
+.demo-frame-sidebar.tutup .demo-isi { margin-left: 0; }
+.demo-isi-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-6); }
+.demo-isi-hero > div { display: grid; align-content: center; justify-items: start; gap: var(--space-3); }
+.demo-isi-hero p { margin: 0; color: var(--color-gray-500); }
+.demo-isi-judul { font-size: var(--text-3xl); font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; color: var(--color-navy); }
+/* ikon berwarna selalu di atas putih, di kedua tema */
+.demo-isi-gambar { display: grid; place-items: center; padding: var(--space-4); border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); background: #FFFFFF; }
+.demo-isi-gambar img { width: 100%; max-width: 140px; }
+.demo-isi-kartu { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.demo-isi i { display: block; height: 10px; border-radius: var(--radius-full); background: var(--color-gray-100); }
+.demo-isi i:last-child { width: 60%; margin-top: var(--space-3); }
+@container (max-width: 760px) { .demo-isi { padding: var(--space-6); } .demo-isi-hero { grid-template-columns: minmax(0, 1fr); } .demo-isi-gambar { display: none; } }
+@container (max-width: 520px) { .demo-isi { margin-left: 0; } .demo-frame-sidebar .sidebar { width: min(var(--sidebar-width), 80%); box-shadow: var(--shadow-lg); } }
+.demo-contoh { margin: var(--space-4) 0 var(--space-6); padding: var(--space-6); border: 1px dashed var(--color-gray-300); border-radius: var(--radius-lg); font-size: var(--text-base); line-height: 1.55; }
+.demo-contoh :is(figure, p, ul) { margin: 0; padding: 0; }
+.demo-contoh .side-nav { width: 100%; }
+.demo-contoh .side-nav li { margin: 0; padding: 0; }
+.demo-contoh .side-nav a { color: var(--color-navy); text-decoration: none; }
+.demo-contoh .side-nav .active > a::before { left: 0; }
+.demo-contoh img { margin: 0; border: 0; border-radius: var(--radius-sm); }
+.demo-contoh figcaption { color: var(--color-gray-500); }
+.demo-contoh figcaption code { display: block; width: fit-content; margin-top: var(--space-1); font-family: var(--font-mono); font-size: var(--text-xs); }
+.demo-rak-sampel { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr)); gap: var(--space-6) var(--space-4); }
+.demo-sampel > div { display: flex; align-items: center; justify-content: center; gap: var(--space-4); min-height: 112px; margin-bottom: var(--space-2); padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-bg); box-shadow: inset 0 0 0 1px var(--color-gray-200); color: var(--color-navy); }
+.demo-sampel > div > :is(div, ul) { min-width: 0; }
+.demo-sampel .side-nav + .note { margin-top: var(--space-3); }
+.demo-porsi { display: flex; height: 28px; overflow: hidden; border: 1px solid var(--color-gray-200); border-radius: var(--radius-sm); }
+.demo-porsi i { flex: 90; background: var(--color-bg); }
+.demo-porsi i:nth-child(2) { flex: 8; background: var(--color-navy); }
+.demo-porsi i:nth-child(3) { flex: 2; background: var(--color-red); }
+.demo-contoh .demo-ket { margin: var(--space-2) 0 var(--space-6); color: var(--color-gray-500); }
+.demo-aksen-biru { --color-red: #1D4ED8; --color-red-soft: rgba(29, 78, 216, 0.08); }
+[data-theme="dark"] .demo-aksen-biru { --color-red: #7AA7FF; --color-red-soft: rgba(122, 167, 255, 0.12); }
+.demo-latar { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: var(--space-2); }
+.demo-latar > div { display: flex; flex-direction: column; justify-content: space-between; min-height: 88px; padding: var(--space-3); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); font-weight: 600; }
+.demo-latar .besar { font-size: 24px; line-height: 1.1; }
+.demo-latar small { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 400; }
+.demo-latar > div:has(.besar) small { width: fit-content; padding: 0 var(--space-1); border-radius: 4px; background: var(--ifrc-white); color: var(--ifrc-navy); }
+.demo-dua { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+@media (max-width: 768px) { .demo-dua { grid-template-columns: minmax(0, 1fr); } .demo-contoh { padding: var(--space-4); } }
+.demo-dua > figure > figcaption { margin-top: var(--space-2); }
+.demo-tata { display: grid; gap: var(--space-1); height: 260px; padding: var(--space-2); border-radius: var(--radius-md); background: var(--color-gray-100); font-size: var(--text-xs); font-weight: 500; color: var(--color-gray-600); }
+.demo-tata > div { display: grid; place-items: center; min-width: 0; text-align: center; border: 1px solid var(--color-gray-200); border-radius: var(--radius-sm); background: var(--color-white); }
+.demo-tata-a { grid-template: 24px 1fr 24px 60px 32px / 10% 1fr 1fr 10%; }
+.demo-tata-a :is(.th, .tf) { grid-column: 1 / -1; }
+.demo-tata-a :is(.hero, .judul) { grid-column: 2 / 4; }
+.demo-tata-a .k:nth-child(4) { grid-column: 2; }
+.demo-tata-b { grid-template: 24px 20px 40px 1fr 24px 32px / 28% 1fr; }
+.demo-tata-b .th { grid-column: 1 / -1; }
+.demo-tata-b .ts { grid-row: 2 / -1; }
+.demo-tata-b > :is(.tb, .tk, .tm, .tp, .tf) { grid-column: 2; }
+.demo-tata .tf { background: #011E41; color: #FFFFFF; }
+.demo-tema { overflow: hidden; border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-bg); color: var(--color-gray-700); }
+.demo-tema .card { display: grid; justify-items: start; gap: var(--space-3); margin: var(--space-4); }
+.demo-tema .card strong { font-size: var(--text-lg); color: var(--color-navy); }
+.demo-tema .card img { background: #FFFFFF; }
+.demo-tema-kaki { padding: var(--space-3) var(--space-4); background: #011E41; color: #FFFFFF; }
+.demo-kata { display: grid; align-content: start; justify-items: start; gap: var(--space-3); }
+.demo-kata > :is(.card, .note) { width: 100%; }
+.demo-kata .card strong { font-size: var(--text-lg); color: var(--color-navy); }
+.demo-contoh .demo-kata figcaption { margin: 0; font-weight: 600; }
+.demo-contoh .demo-kata .ya { color: var(--color-green); }
+.demo-contoh .demo-kata .tidak { color: var(--color-danger); }
+.demo-tengah { display: grid; justify-items: center; }
+.demo-contoh .menu-akun a { text-decoration: none; }
+.demo-tab { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md) var(--radius-md) 0 0; background: var(--color-white); border: 1px solid var(--color-gray-200); border-bottom: 0; font-size: var(--text-xs); }
+.demo-tab i { margin-left: var(--space-6); font-style: normal; color: var(--color-gray-500); }
+.demo-apl { display: grid; justify-items: center; gap: var(--space-1); }
+.demo-contoh .demo-apl img { border-radius: 14px; box-shadow: var(--shadow-md); }
+.demo-contoh .demo-apl.bulat img { border-radius: 50%; }
+.demo-kanvas { position: relative; display: block; line-height: 0; background: repeating-linear-gradient(0deg, var(--color-gray-200) 0 1px, transparent 1px 16px), repeating-linear-gradient(90deg, var(--color-gray-200) 0 1px, transparent 1px 16px); }
+.demo-kanvas::after { content: ''; position: absolute; inset: var(--tepi); border: 1px dashed var(--color-red); }
+.demo-contoh :is(.demo-ubin-colour, .demo-ubin-black) { background: #FFFFFF; }
+.demo-contoh .demo-ubin-white { background: #011E41; }
+.demo-contoh .demo-kanvas img { border-radius: 0; }
+/* ratusan ikon: digulir di dalam kotak supaya halaman tidak memanjang */
+.demo-padanan { max-height: 640px; margin: var(--space-4) 0; padding: 0 var(--space-4); overflow-y: auto; border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); }
+.demo-padanan section { padding: var(--space-4) 0; }
+.demo-padanan section + section { border-top: 1px solid var(--color-gray-200); }
+.demo-padanan img:not([src]) { visibility: hidden; }
+.demo-padanan h5 { margin: 0 0 var(--space-3); font-size: var(--text-lg); font-weight: 600; color: var(--color-navy); }
+.demo-padanan section > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(112px, 100%), 1fr)); gap: var(--space-3) var(--space-2); }
+@media (max-width: 768px) { .demo-padanan section > div { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); } }
+.demo-padanan-ikon { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); min-width: 0; text-align: center; line-height: 1.4; }
+.prose .demo-padanan img { width: 56px; height: 56px; margin: 0; padding: var(--space-1); background: #FFFFFF; }
+.prose .demo-padanan code { max-width: 100%; padding: 0; background: none; font-size: var(--text-xs); color: var(--color-gray-600); }
+.demo-padanan-ket { grid-column: 1 / -1; font-size: var(--text-base); color: var(--color-gray-500); }
 .demo-code, .demo-code[open] summary { border-color: #3C3C3C; }
 .demo-code { overflow: hidden; background: #252526; }
 .demo-code summary, .demo-code summary:hover { font-size: var(--text-base); font-weight: 500; color: #D4D4D4; }
@@ -372,7 +550,7 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 .demo-code summary::after { border-color: #A0A0A0; }
 .demo-code :focus-visible { outline-color: #FFFFFF; outline-offset: -3px; }
 .demo-code pre { max-height: 420px; border-radius: 0; }
-.demo-tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: var(--space-4); }
+.demo-tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr)); gap: var(--space-4); }
 @media (min-width: 769px) { .demo-tokens { grid-template-columns: repeat(4, 1fr); } }
 .demo-tokens code, .demo-type code { display: block; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-gray-700); overflow-wrap: anywhere; }
 .demo-tokens small { display: block; font-size: var(--text-xs); line-height: 1.5; color: var(--color-gray-500); }
@@ -383,6 +561,8 @@ html[lang="en"] .prose[data-lang="id"], html:not([lang="en"]) .prose[data-lang="
 .demo-palet small { margin-top: var(--space-1); }
 .demo-box { display: block; height: 64px; margin-bottom: var(--space-2); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-white); }
 .demo-type > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-gray-200); line-height: 1.2; color: var(--color-navy); }
+.demo-type > div:first-child { padding-top: 0; }
+.demo-type > div:last-child { padding-bottom: 0; border-bottom: 0; }
 .demo-bar { height: 16px; border-radius: 2px; background: var(--color-navy); }
 .demo-saring { position: sticky; top: var(--header-height); z-index: 1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3) var(--space-4); margin-top: var(--space-4); padding: var(--space-4) 0; background: var(--color-bg); }
 .demo-saring .field { flex: 1 1 180px; min-width: 0; }
@@ -542,38 +722,72 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('.demo-stage a')) e.preventDefault();
   if (e.target.closest('#sidebar a') && sidebar.classList.contains('open')) navBtn.click();
 });
-// Hanya untuk demo: kursor tiruan mengklik avatar di contoh header berulang-ulang, berhenti begitu pengguna menyentuh contohnya
+// Hanya untuk demo: kursor tiruan mengklik contoh berulang-ulang, berhenti begitu pengguna menyentuh contohnya
+const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
+function kursorDemo(bingkai, putaran, saatDisentuh = () => {}) {
+  if (!bingkai || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const kursor = document.createElement('span');
+  kursor.className = 'demo-kursor';
+  kursor.setAttribute('aria-hidden', 'true');
+  bingkai.append(kursor);
+  let terlihat = false;
+  const k = {
+    jalan: true,
+    ke(x, y) { kursor.style.translate = x + 'px ' + y + 'px'; },
+    keTengah(el) { const b = bingkai.getBoundingClientRect(), a = el.getBoundingClientRect(); k.ke(a.left - b.left + a.width / 2, a.top - b.top + a.height / 2); },
+    tampil(ya) { kursor.classList.toggle('tampil', ya); },
+    async klik(el) { kursor.classList.add('klik'); el.click(); await tidur(450); kursor.classList.remove('klik'); },
+  };
+  new IntersectionObserver(([e]) => { terlihat = e.isIntersecting; }).observe(bingkai);
+  bingkai.addEventListener('pointerdown', () => {
+    if (!k.jalan) return;
+    k.jalan = false; kursor.remove();
+    saatDisentuh();
+  }, { capture: true });
+  (async () => { while (k.jalan) { if (terlihat) await putaran(k, bingkai); else await tidur(600); } })();
+}
 {
-  const wadah = document.querySelector('.site-header-pmi .akun-wrap'), bingkai = wadah?.closest('.demo-stage');
-  if (wadah && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const tombol = wadah.querySelector('.akun'), kursor = document.createElement('span');
-    kursor.className = 'demo-kursor';
-    kursor.setAttribute('aria-hidden', 'true');
-    bingkai.append(kursor);
-    let jalan = true, terlihat = false;
-    const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
-    const ke = (x, y) => { kursor.style.translate = x + 'px ' + y + 'px'; };
-    new IntersectionObserver(([e]) => { terlihat = e.isIntersecting; }).observe(bingkai);
-    bingkai.addEventListener('pointerdown', () => {
-      if (!jalan) return;
-      jalan = false; kursor.remove();
-      if (wadah.classList.contains('terbuka')) tombol.click(); // tutup dulu, klik pengguna yang membukanya
-    }, { capture: true });
-    (async () => {
-      while (jalan) {
-        const b = bingkai.getBoundingClientRect(), a = tombol.getBoundingClientRect();
-        if (!terlihat || !a.width || wadah.classList.contains('terbuka')) { await tidur(600); continue; }
-        ke(b.width * 0.5, 100); await tidur(50);
-        kursor.classList.add('tampil'); await tidur(350);
-        ke(a.left - b.left + a.width / 2, a.top - b.top + a.height / 2); await tidur(900);
-        if (!jalan) break;
-        kursor.classList.add('klik'); tombol.click(); await tidur(450); kursor.classList.remove('klik');
-        await tidur(2400); if (!jalan) break;
-        kursor.classList.add('klik'); tombol.click(); await tidur(450); kursor.classList.remove('klik', 'tampil');
-        await tidur(1800);
-      }
-    })();
-  }
+  const wadah = document.querySelector('.site-header-pmi .akun-wrap'), tombol = wadah?.querySelector('.akun');
+  kursorDemo(wadah?.closest('.demo-stage'), async (k, bingkai) => {
+    if (!tombol.offsetWidth || wadah.classList.contains('terbuka')) return tidur(600);
+    k.ke(bingkai.offsetWidth * 0.5, 100); await tidur(50);
+    k.tampil(true); await tidur(350);
+    k.keTengah(tombol); await tidur(900); if (!k.jalan) return;
+    await k.klik(tombol); await tidur(2400); if (!k.jalan) return;
+    await k.klik(tombol); k.tampil(false); await tidur(1800);
+  }, () => { if (wadah.classList.contains('terbuka')) tombol.click(); }); // tutup dulu, klik pengguna yang membukanya
+}
+// Contoh sidebar: klik memindahkan menu aktif dan judul hero; tombol menu membuka dan menutup sidebar
+for (const bingkai of document.querySelectorAll('.demo-frame-sidebar')) {
+  const tautan = [...bingkai.querySelectorAll('.side-nav a')];
+  const judul = () => { const a = bingkai.querySelector('[aria-current]'); bingkai.querySelector('.demo-isi-judul').textContent = (a.querySelector('[data-en]') ?? a).textContent; };
+  judul();
+  document.addEventListener('langchange', judul);
+  const tombol = bingkai.querySelector('.nav-toggle'), laci = () => bingkai.clientWidth <= 520; // sama dengan @container di CSS
+  const buka = (ya) => { bingkai.classList.toggle('tutup', !ya); tombol.setAttribute('aria-expanded', String(ya)); };
+  buka(true);
+  tombol.addEventListener('click', () => buka(bingkai.classList.contains('tutup')));
+  bingkai.addEventListener('click', (e) => {
+    const pilih = e.target.closest('.side-nav a');
+    if (!pilih) return;
+    for (const a of tautan) {
+      a.parentElement.classList.toggle('active', a === pilih);
+      if (a === pilih) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    }
+    judul();
+    if (laci()) buka(false);
+  });
+  let giliran = 0;
+  kursorDemo(bingkai, async (k) => {
+    const tertutup = bingkai.classList.contains('tutup');
+    if (tertutup || (!laci() && giliran++ % 3 === 2)) { // setelah dua menu, sidebar ditutup lalu dibuka lagi
+      k.tampil(true); k.keTengah(tombol); await tidur(900); if (!k.jalan) return;
+      await k.klik(tombol); return tidur(tertutup ? 700 : 1500);
+    }
+    const berikut = tautan[(tautan.findIndex((a) => a.hasAttribute('aria-current')) + 1) % tautan.length];
+    k.tampil(true); k.keTengah(berikut); await tidur(900); if (!k.jalan) return;
+    await k.klik(berikut); await tidur(1300);
+  });
 }
 const amati = new IntersectionObserver((daftar) => {
   for (const { isIntersecting, target } of daftar) {
@@ -619,6 +833,14 @@ const isiIkon = JSON.parse(document.getElementById('isi-ikon').textContent);
     }, n * 60));
   }, 3000);
 }
+// Tabel padanan layanan: gambar baru dipasang saat barisnya hampir terlihat
+const amatiPadanan = new IntersectionObserver((daftar) => {
+  for (const { isIntersecting, target } of daftar) if (isIntersecting) {
+    target.src = 'data:image/svg+xml,' + encodeURIComponent(isiIkon[target.dataset.padanan]);
+    amatiPadanan.unobserve(target);
+  }
+}, { rootMargin: '400px' });
+document.querySelectorAll('[data-padanan]').forEach((i) => amatiPadanan.observe(i));
 function pasang(kategori) {
   if (!kategori.open) return;
   for (const t of kategori.querySelectorAll('.demo-ikon:not([hidden])')) {
