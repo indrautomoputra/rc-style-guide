@@ -1526,7 +1526,7 @@ Mapping of PMI and Movement services. All are in `black/`, `colour/`, and `white
 | Home repair and livelihoods | `relief/Shelter-tool-kit`, `relief/Roofing-sheet`, `relief/Plywood`, `relief/Cement`, `relief/Nails`, `relief/Paint`, `relief/Seedlings`, `relief/Fertilizer`, `finance/Voucher` |
 | Relief distribution, Restoring Family Links (RFL), shelter, public kitchen | `relief/Relief-distribution`, `people/Restoring-family-links`, `people/I-am-safe`, `people/I-am-searching`, `relief/*Shelter`, `relief/Family-tent`, `relief/Public-kitchen` |
 | Psychosocial Support (PSS) | `health/*PSS-psychosocial-support`, `health/Trauma-healing` |
-| Information management (IM), emergency operations post (Posko), data and information centre (Pusdatin) | `operations/Information-management`, `operations/Command-post`, `operations/Data-information-center` |
+| Information management (IM), emergency operations post (Posko), emergency operations centre (EOC), data and information centre (Pusdatin) | `operations/Information-management`, `operations/Command-post`, `operations/Emergency-operations-center`, `operations/Data-information-center` |
 | Logistics, assessment, mapping | `transport/*Logistics`, `operations/Warehouse`, `operations/Assessment`, `operations/Mapping` |
 | Cars | `transport/Double-cabin-pickup`, `transport/Water-tanker`, `transport/Relief-truck`, `transport/Tracked-vehicle-Hagglunds`, `transport/Mobile-kitchen`, `transport/Mobile-clinic` |
 | Heavy and haulage equipment | `transport/Excavator`, `transport/Forklift`, `transport/Trailer` |

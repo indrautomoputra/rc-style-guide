@@ -1526,7 +1526,7 @@ Padanan layanan PMI dan Gerakan. Semua ada dalam `black/`, `colour/`, dan `white
 | Perbaikan rumah dan mata pencaharian | `relief/Shelter-tool-kit`, `relief/Roofing-sheet`, `relief/Plywood`, `relief/Cement`, `relief/Nails`, `relief/Paint`, `relief/Seedlings`, `relief/Fertilizer`, `finance/Voucher` |
 | Relief, RFL, shelter, dapur umum | `relief/Relief-distribution`, `people/Restoring-family-links`, `people/I-am-safe`, `people/I-am-searching`, `relief/*Shelter`, `relief/Family-tent`, `relief/Public-kitchen` |
 | Dukungan psikososial (PSP) | `health/*PSS-psychosocial-support`, `health/Trauma-healing` |
-| IM, posko, pusat data dan informasi | `operations/Information-management`, `operations/Command-post`, `operations/Data-information-center` |
+| IM, posko, EOC (pusat operasi darurat), pusat data dan informasi | `operations/Information-management`, `operations/Command-post`, `operations/Emergency-operations-center`, `operations/Data-information-center` |
 | Logistik, asesmen, pemetaan | `transport/*Logistics`, `operations/Warehouse`, `operations/Assessment`, `operations/Mapping` |
 | Mobil | `transport/Double-cabin-pickup`, `transport/Water-tanker`, `transport/Relief-truck`, `transport/Tracked-vehicle-Hagglunds`, `transport/Mobile-kitchen`, `transport/Mobile-clinic` |
 | Alat berat dan angkut | `transport/Excavator`, `transport/Forklift`, `transport/Trailer` |
