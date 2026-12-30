@@ -11,7 +11,7 @@
 
 Paket ini berisi semua yang dibutuhkan AI (Claude, Cursor, Copilot, dan lain-lain) untuk meniru gaya situs elearning-im di project lain. Salin `README.md`, `01-fondasi.md`, dan `02-komponen.md` ke project tujuan. AI tidak perlu melihat repo asalnya.
 
-**Demo:** [indrautomoputra.github.io/rc-style-guide](https://indrautomoputra.github.io/rc-style-guide/)
+**Demo:** [style.im-pmisulsel.site](https://style.im-pmisulsel.site/)
 
 Bahasa Indonesia · [English](README.en.md)
 
@@ -31,8 +31,8 @@ git clone https://github.com/indrautomoputra/rc-style-guide.git
 | [`demo.html`](demo.html) | Panduan gaya yang bisa dilihat di browser: aturan, token, semua komponen beserta kodenya, dan pustaka semua ikon. Dibuat otomatis, jangan diedit |
 | `*.en.md` | Versi bahasa Inggris dari README, 01-fondasi, 02-komponen, dan CONTRIBUTING, dipakai demo saat bahasa EN aktif. Setiap perubahan isi ditulis di kedua versi; blok kodenya harus sama persis, dan build gagal kalau tidak |
 | `build-demo.mjs` | Jalankan `node build-demo.mjs` setelah mengubah file `.md` atau isi `icon/` |
-| `index.html` | Halaman depan GitHub Pages, langsung membuka `demo.html` |
-| `404.html` | Halaman galat GitHub Pages, sekaligus contoh lengkap Halaman galat di bagian 23 `02-komponen.md`: pemandangan posko PMI dan mini game menangkap bantuan, dalam satu file HTML |
+| `index.html` | Halaman depan Cloudflare, langsung membuka `demo.html` |
+| `404.html` | Halaman galat Cloudflare, sekaligus contoh lengkap Halaman galat di bagian 23 `02-komponen.md`: pemandangan posko PMI dan mini game menangkap bantuan, dalam satu file HTML |
 | [`icon/rc-style-guide.svg`](icon/rc-style-guide.svg) | Ikon panduan ini, dipakai di header dan tab browser |
 | `demo-aset/` | Potret peta untuk `demo.html` saat dibuka tanpa server web |
 | `build-icons.mjs` | Membuat ikon di `icon/pmi/` dan `icon/ui/`. Juga mengubah SVG dari desainer di `icon/pmi-masuk/` menjadi tiga warna. Jalankan `node build-icons.mjs` setelah mengubah gambarnya |

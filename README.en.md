@@ -11,7 +11,7 @@
 
 This package holds everything an AI (Claude, Cursor, Copilot, and others) needs to reproduce the elearning-im site style in another project. Copy `README.md`, `01-fondasi.md`, and `02-komponen.md` (or their English versions `README.en.md`, `01-fondasi.en.md`, and `02-komponen.en.md`) into the target project. The AI does not need to see the original repo.
 
-**Demo:** [indrautomoputra.github.io/rc-style-guide](https://indrautomoputra.github.io/rc-style-guide/)
+**Demo:** [style.im-pmisulsel.site](https://style.im-pmisulsel.site/)
 
 [Bahasa Indonesia](README.md) · English
 
@@ -31,8 +31,8 @@ git clone https://github.com/indrautomoputra/rc-style-guide.git
 | [`demo.html`](demo.html) | The style guide viewable in a browser: rules, tokens, every component with its code, and the full icon library. Generated automatically, do not edit |
 | `*.en.md` | English versions of README, 01-fondasi, 02-komponen, and CONTRIBUTING, used by the demo when EN is active. Every content change is written in both versions; their code blocks must be identical, or the build fails |
 | `build-demo.mjs` | Run `node build-demo.mjs` after changing a `.md` file or the contents of `icon/` |
-| `index.html` | GitHub Pages front page, opens `demo.html` straight away |
-| `404.html` | The GitHub Pages error page, and the full Error pages example in section 23 of `02-komponen.en.md`: a PMI post scene and a catch-the-relief mini game, in one HTML file |
+| `index.html` | Cloudflare front page, opens `demo.html` straight away |
+| `404.html` | The Cloudflare error page, and the full Error pages example in section 23 of `02-komponen.en.md`: a PMI post scene and a catch-the-relief mini game, in one HTML file |
 | [`icon/rc-style-guide.svg`](icon/rc-style-guide.svg) | This guide's icon, used in the header and browser tab |
 | `demo-aset/` | Map snapshots for `demo.html` when opened without a web server |
 | `build-icons.mjs` | Generates the icons in `icon/pmi/` and `icon/ui/`. Also turns designer SVGs in `icon/pmi-masuk/` into three colours. Run `node build-icons.mjs` after changing a drawing |
