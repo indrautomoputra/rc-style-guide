@@ -461,6 +461,15 @@ writeFileSync(new URL('demo.html', import.meta.url), `<!DOCTYPE html>
 <html lang="id">
 <head>
 ${head}<title>RC Style Guide</title>
+<meta name="description" content="Token, komponen siap salin, dan pustaka ikon supaya tampilan setiap aplikasi seragam.">
+<meta property="og:title" content="RC Style Guide">
+<meta property="og:description" content="Token, komponen siap salin, dan pustaka ikon supaya tampilan setiap aplikasi seragam.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://indrautomoputra.github.io/rc-style-guide/demo-aset/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RC Style Guide">
+<meta name="twitter:card" content="summary_large_image">
 ${tanam('<link rel="icon" type="image/svg+xml" href="/icon/rc-style-guide.svg">')}
 <style>
 ${css}
