@@ -1306,7 +1306,7 @@ Untuk kuis, opsi tunggal, atau pilihan paket. Setelah dijawab, semua tombol dino
 
 ### Halaman galat
 
-- Contoh lengkapnya ada di [404.html](404.html), satu file HTML tanpa library luar. GitHub Pages memakainya sebagai halaman galat situs ini; salin file itu untuk project lain dan sesuaikan alamat logo dan tombol beranda.
+- Contoh lengkapnya ada di [404.html](404.html), satu file HTML tanpa library luar. Cloudflare memakainya sebagai halaman galat situs ini; salin file itu untuk project lain dan sesuaikan alamat logo dan tombol beranda.
 - Halaman galat boleh memakai pemandangan penuh: posko PMI di malam hari dengan tenda komando, kendaraan PMI, relawan yang melambai di bawah bendera, dan warung di tepi jalan. Pemandangan memakai palet IFRC yang tetap, jadi sama di tema terang dan gelap.
 - Kartu pesan diletakkan di pojok kiri atas di desktop supaya pemandangan terlihat penuh, dan di atas tengah di ponsel. Logo PMI horizontal tetap di atas pita putih.
 - Boleh ada mini game ringan supaya pengguna tidak langsung pergi: truk PMI menangkap dus bantuan berparasut yang dijatuhkan helikopter. Dus yang jatuh ke tanah mengurangi satu nyawa. Game baru berjalan setelah pengguna menekan "Mainkan game". Musik latar menyala saat halaman dibuka, atau di klik pertama kalau browser memblokirnya. Volumenya pelan dan selalu ada tombol untuk mematikannya; pilihannya disimpan di `localStorage`.

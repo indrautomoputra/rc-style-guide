@@ -1306,7 +1306,7 @@ For quizzes, single options, or plan choices. Once answered, all buttons are dis
 
 ### Error pages
 
-- The full example is [404.html](404.html), one HTML file with no outside libraries. GitHub Pages uses it as this site's error page; copy the file for other projects and adjust the logo paths and the home button.
+- The full example is [404.html](404.html), one HTML file with no outside libraries. Cloudflare uses it as this site's error page; copy the file for other projects and adjust the logo paths and the home button.
 - An error page may use a full scene: a PMI post at night with a command tent, PMI vehicles, a volunteer waving under the flag, and roadside food stalls. The scene uses the fixed IFRC palette, so it looks the same in light and dark themes.
 - The message card sits in the top-left corner on desktop so the scene shows in full, and at the top centre on phones. The horizontal PMI logo stays on a white strip.
 - A light mini game may keep users from leaving right away: a PMI truck catches parachuted relief boxes dropped by a helicopter. A box that hits the ground costs a life. The game only starts after the user presses "Mainkan game". Background music starts when the page opens, or on the first click if the browser blocks it. It stays quiet and there is always a button to turn it off; the choice is kept in `localStorage`.
